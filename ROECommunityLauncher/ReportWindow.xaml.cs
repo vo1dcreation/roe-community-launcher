@@ -1,0 +1,110 @@
+using System.Diagnostics;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Controls;
+using ROECommunityLauncher.Roe;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>„Problem melden“: Kategorie, Beschreibung, optional Kontakt, Protokoll und Diagnose – mit Vorschau vor dem Senden.</summary>
+public partial class ReportWindow : Window
+{
+    private readonly string _supportUrl, _server, _system;
+    private string? _diagnostics;   // einmal ausgeführt, dann wiederverwendet
+
+    public ReportWindow(Window owner, string supportUrl, string server, string system)
+    {
+        InitializeComponent();
+        SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
+        Owner = owner;
+        _supportUrl = supportUrl; _server = server; _system = system;
+        foreach (var c in ReportService.Categories)
+            CategoryPanel.Children.Add(new RadioButton
+            {
+                Content = Loc.T("rep_cat_" + c), Tag = c, GroupName = "repcat", Style = (Style)FindResource("LangChip"), IsChecked = c == "other"
+            });
+        DiagBox.IsEnabled = server != "";
+        if (server == "") DiagBox.IsChecked = false;
+        Loaded += (_, _) => DescBox.Focus();
+    }
+
+    private string Category => CategoryPanel.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true)?.Tag as string ?? "other";
+
+    private void State(string text)
+    {
+        StateText.Text = text;
+        StateText.Visibility = text == "" ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private async Task<ReportService.Report?> BuildAsync()
+    {
+        var desc = DescBox.Text.Trim();
+        var contact = ContactBox.Text.Trim();
+        if (desc.Length < 10) { State(Loc.T("rep_err_desc")); return null; }
+        var notify = NotifyBox.IsChecked == true;
+        if (notify && !Regex.IsMatch(contact, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) { State(Loc.T("rep_err_contact")); return null; }
+
+        var diag = "";
+        if (DiagBox.IsChecked == true && _server != "")
+        {
+            if (_diagnostics == null)
+            {
+                State(Loc.T("rep_diag_running"));
+                var lines = new List<string>();
+                try { await ServerDiagnostics.RunAsync(_server, l => { lock (lines) lines.Add(l); }); }
+                catch (Exception ex) { lines.Add("✘ " + ex.Message); }
+                lock (lines) _diagnostics = ReportService.Anonymize(string.Join("\n", lines));
+            }
+            diag = _diagnostics;
+        }
+        State("");
+        return new ReportService.Report(Category, desc, contact, notify, _system, diag, LogBox.IsChecked == true ? ReportService.ReadLog() : "");
+    }
+
+    private async void Preview_Click(object sender, RoutedEventArgs e)
+    {
+        SetBusy(true);
+        try
+        {
+            var r = await BuildAsync();
+            if (r != null) Dlg.Show(this, ReportService.Preview(r), Loc.T("rep_preview_title"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        finally { SetBusy(false); }
+    }
+
+    private async void Send_Click(object sender, RoutedEventArgs e)
+    {
+        if (ConsentBox.IsChecked != true) { State(Loc.T("rep_err_consent")); return; }
+        SetBusy(true);
+        try
+        {
+            var r = await BuildAsync();
+            if (r == null) return;
+            State(Loc.T("rep_sending"));
+            var res = await ReportService.SendAsync(_supportUrl, r);
+            try { Clipboard.SetText($"{res.Ticket}  {res.Code}"); } catch { }
+            State("");
+            if (Dlg.Show(this, Loc.T("rep_done", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                try { Process.Start(new ProcessStartInfo(res.StatusUrl) { UseShellExecute = true }); } catch { }
+            DialogResult = true;
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("report: " + ex.Message);
+            State(Loc.T("rep_err_send", ex.Message));
+        }
+        finally { if (IsLoaded) SetBusy(false); }
+    }
+
+    private void SetBusy(bool busy)
+    {
+        SendButton.IsEnabled = PreviewButton.IsEnabled = !busy;
+        Cursor = busy ? System.Windows.Input.Cursors.Wait : null;
+    }
+
+    private void Privacy_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(_supportUrl.TrimEnd('/') + "/privacy.php?lang=" + Loc.Lang) { UseShellExecute = true }); } catch { }
+    }
+}

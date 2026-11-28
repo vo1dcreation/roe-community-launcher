@@ -17,5 +17,7 @@
   // Leer = nur die mitgelieferte Config\news.json
   "newsUrl": "https://raw.githubusercontent.com/vo1dcreation/roe-community-launcher/main/news/news.json",
   // Discord-Einladung (Seitenleiste)
-  "discordUrl": "https://discord.gg/4rwvTUkXY"
+  "discordUrl": "https://discord.gg/4rwvTUkXY",
+  // Support-Seite für „Problem melden“ (Ordner auf dem Webspace mit api/report.php). Leer = Funktion aus.
+  "supportUrl": "https://www.void-creation.de/roe-support"
 }

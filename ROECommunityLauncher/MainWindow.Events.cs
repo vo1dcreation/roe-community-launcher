@@ -205,6 +205,19 @@ public partial class MainWindow
         }
     }
 
+    // ---------- Problem melden ----------
+    private void Report_Click(object sender, RoutedEventArgs e)
+    {
+        if (!ReportService.Configured(_cfg.SupportUrl))
+        {
+            Dlg.Show(this, Loc.T("rep_off"), Loc.T("btn_report"), MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var server = SelectedServer?.Address ?? "";
+        var system = ReportService.SystemInfo(server, Dx12Box.IsChecked == true, VoiceBox.IsChecked == true, _s.Firewall);
+        new ReportWindow(this, _cfg.SupportUrl, server, system).ShowDialog();
+    }
+
     private void SteamCopy_Click(object sender, RoutedEventArgs e)
     {
         try

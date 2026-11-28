@@ -1,0 +1,48 @@
+<Window x:Class="ROECommunityLauncher.ReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:ROECommunityLauncher.Services"
+        Title="{loc:T btn_report}" Width="600" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" ShowInTaskbar="False" Background="{StaticResource BgBrush}" Foreground="White"
+        FontFamily="{StaticResource AppFont}" UseLayoutRounding="True" SnapsToDevicePixels="True" FlowDirection="{Binding Flow, Source={x:Static loc:Loc.I}}">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Border x:Name="FrameBorder" BorderBrush="#2E3A48" BorderThickness="1">
+  <Grid>
+   <Border Height="3" VerticalAlignment="Top" Background="{StaticResource OrangeBrush}"/>
+   <StackPanel Margin="26,24,26,22">
+    <TextBlock Text="{loc:T btn_report}" FontSize="24" FontWeight="Black"/>
+    <TextBlock Text="{loc:T rep_intro}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,16"/>
+
+    <TextBlock Text="{loc:T rep_cat}" Style="{StaticResource SectionLabel}"/>
+    <WrapPanel x:Name="CategoryPanel" Margin="0,0,0,12"/>
+
+    <TextBlock Text="{loc:T rep_desc}" Style="{StaticResource SectionLabel}"/>
+    <TextBox x:Name="DescBox" AcceptsReturn="True" TextWrapping="Wrap" Height="120" MaxLength="4000" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12"/>
+
+    <TextBlock Text="{loc:T rep_contact}" Style="{StaticResource SectionLabel}"/>
+    <TextBox x:Name="ContactBox" MaxLength="120" Margin="0,0,0,8"/>
+    <CheckBox x:Name="NotifyBox" Content="{loc:T rep_notify}" Margin="0,0,0,14"/>
+
+    <CheckBox x:Name="LogBox" Content="{loc:T rep_attach_log}" IsChecked="True" Margin="0,0,0,8"/>
+    <CheckBox x:Name="DiagBox" Content="{loc:T rep_attach_diag}" IsChecked="True" Margin="0,0,0,14"/>
+
+    <DockPanel Margin="0,0,0,6">
+     <Button DockPanel.Dock="Right" Content="{loc:T rep_privacy}" Style="{StaticResource LinkButton}" Click="Privacy_Click" VerticalAlignment="Center" Margin="10,0,0,0"/>
+     <CheckBox x:Name="ConsentBox" Content="{loc:T rep_consent}"/>
+    </DockPanel>
+
+    <TextBlock x:Name="StateText" Foreground="#E0A070" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0" Visibility="Collapsed"/>
+
+    <DockPanel Margin="0,18,0,0">
+     <Button x:Name="PreviewButton" DockPanel.Dock="Left" Content="{loc:T rep_preview}" Click="Preview_Click" MinWidth="110"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="{loc:T btn_cancel}" IsCancel="True" MinWidth="110" Margin="0,0,10,0"/>
+      <Button x:Name="SendButton" Content="{loc:T rep_send}" Click="Send_Click" Style="{StaticResource PrimaryButton}" MinWidth="130" Margin="0"/>
+     </StackPanel>
+    </DockPanel>
+   </StackPanel>
+  </Grid>
+ </Border>
+</Window>

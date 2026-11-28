@@ -47,6 +47,8 @@ public sealed class LauncherConfig
     public string NewsUrl { get; set; } = "";
     /// <summary>Einladungslink zum Discord-Server (https://discord.gg/…).</summary>
     public string DiscordUrl { get; set; } = "";
+    /// <summary>Support-Seite für „Problem melden“ (HTTPS, Ordner mit api/report.php). Leer = Funktion aus.</summary>
+    public string SupportUrl { get; set; } = "";
 }
 
 public sealed class NewsFeed

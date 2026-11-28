@@ -459,6 +459,7 @@
         <StackPanel>
          <TextBlock Text="{loc:T set_help}" Style="{StaticResource SectionLabel}"/>
          <WrapPanel>
+          <Button x:Name="ReportButton" Content="{loc:T btn_report}" Click="Report_Click" Style="{StaticResource PrimaryButton}" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
           <Button Content="{loc:T btn_wizard}" Click="SetupNav_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
           <Button Content="{loc:T btn_openlog}" Click="OpenLog_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
          </WrapPanel>

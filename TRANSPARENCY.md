@@ -15,6 +15,7 @@ Dieselben Angaben zeigt die Seite **Transparenz** im Launcher, dort mit Pfaden, 
 | DNS | Namensauflösung | `Roe/PlayService.cs` |
 | Diagnose (nur auf Klick) | Ping und TCP 443 zum selben Host | `Roe/Activity.cs` |
 | api.github.com (nur wenn `updateRepo` gesetzt) | Neueste Version abfragen | `Services/UpdateService.cs` |
+| Support-Seite (`supportUrl`, nur auf Klick „Problem melden“ und nach Bestätigung) | Bericht: Kategorie, Beschreibung, optionale Kontaktangabe, Windows-/Launcher-Version, Einstellungen (DX12, Sprachchat, Firewall), optional die letzten 300 Protokollzeilen und die Verbindungsdiagnose. Vorher vollständig in der Vorschau sichtbar; Benutzername und 64-stellige Schlüssel werden entfernt. Quellcode der Gegenseite: `web/roe-support/`. | `Services/ReportService.cs` |
 | github.com (nur nach Bestätigung) | Update laden: `ROECommunityLauncher-<Version>-windows.zip` und `SHA256SUMS.txt`, ausschließlich aus den Releases dieses Repositorys; Prüfsummenkontrolle, dann Austausch der Programmdateien und Neustart | `Services/UpdateInstaller.cs` |
 | `newsUrl` (nur wenn gesetzt) | News-Feed laden: Text und Titelbilder (JPG/PNG, max. 2 MB) nur aus dem Ordner des Feeds, keine Skripte; beim Start und alle 15 Minuten | `Services/NewsService.cs` |
 | Browser / Steam (nur auf Klick) | Websites, Discord, Links aus Neuigkeiten (nur https), Admin-Seite (mit Bestätigung), `steam://` | `MainWindow.xaml.cs`, `SetupWindow.xaml.cs` |

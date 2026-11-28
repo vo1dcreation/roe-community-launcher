@@ -1,0 +1,11 @@
+# Keine Verzeichnislisten, interne Dateien sperren
+Options -Indexes
+<FilesMatch "(^config\.php|^config\.sample\.php|^README\.md|\.sqlite$|\.log$)">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+</IfModule>
