@@ -69,7 +69,7 @@ admin_head('Statistik', 'stats');
     <?php endforeach; ?>
   </div>
   <?php if (count($total) < 2): ?>
-    <p class="muted">Noch zu wenige Messungen. Messungen entstehen alle <?= (int)cfg('sample_minutes') ?> Minuten über den Cronjob oder bei Aufrufen dieser Seiten.</p>
+    <p class="muted">Noch zu wenige Messungen. <?= ingest_enabled() ? 'Die GitHub Action liefert alle 15 Minuten eine Messung.' : 'Messungen entstehen alle ' . (int)cfg('sample_minutes') . ' Minuten über den Cronjob oder bei Aufrufen dieser Seiten.' ?></p>
   <?php else: ?>
     <?= svg_chart($series, $colors, $from, $to) ?>
     <div class="legend"><?php foreach ($colors as $n => $c): ?><span><svg width="14" height="4" aria-hidden="true"><rect width="14" height="4" fill="<?= e($c) ?>"/></svg> <?= e($n) ?></span><?php endforeach; ?></div>
@@ -90,7 +90,8 @@ admin_head('Statistik', 'stats');
         <td><?= e($d['date'] ? date('d.m.Y', strtotime($d['date'])) : '–') ?></td><td class="num"><?= (int)$d['count'] ?></td></tr>
     <?php endforeach; ?>
   </table>
-  <?php if (setting('gh_error')): ?><p class="error">GitHub-Abruf fehlgeschlagen: <?= e(setting('gh_error')) ?><?= ingest_enabled() ? '' : ' – Abhilfe: github_token oder ingest_key in config.php (siehe README).' ?></p><?php endif; ?>
-  <form method="post" class="inline"><?= csrf_field() ?><button class="btn small" name="action" value="downloads">Aktualisieren</button></form>
+  <?php if (ingest_enabled()): ?><p class="muted">Quelle: GitHub Action (letzte Lieferung <?= e(local_time(setting('last_ingest'))) ?>).</p><?php endif; ?>
+  <?php if (setting('gh_error') && !ingest_enabled()): ?><p class="error">GitHub-Abruf fehlgeschlagen: <?= e(setting('gh_error')) ?><?= ingest_enabled() ? '' : ' – Abhilfe: github_token oder ingest_key in config.php (siehe README).' ?></p><?php endif; ?>
+  <?php if (!ingest_enabled()): ?><form method="post" class="inline"><?= csrf_field() ?><button class="btn small" name="action" value="downloads">Aktualisieren</button></form><?php endif; ?>
 </div>
 <?php admin_foot();

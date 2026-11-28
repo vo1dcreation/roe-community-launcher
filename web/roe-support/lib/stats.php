@@ -110,6 +110,8 @@ function github_downloads(bool $force = false): array
     $cached = setting('gh_cache');
     $at = (int)(setting('gh_cache_at') ?? 0);
     if (!$force && $cached && $at > time() - 3600) return json_decode($cached, true) ?: [];
+    // Zahlen kommen per GitHub Action: nicht selbst bei GitHub abfragen (geteilte Hoster-Adressen werden dort gesperrt)
+    if (ingest_enabled()) return $cached ? (json_decode($cached, true) ?: []) : [];
     $url = 'https://api.github.com/repos/' . cfg('github_repo') . '/releases?per_page=100';
     [$json, $err] = http_get($url, ['Accept: application/vnd.github+json'] + (cfg('github_token') ? [1 => 'Authorization: Bearer ' . cfg('github_token')] : []));
     $data = $json !== null ? json_decode($json, true) : null;
