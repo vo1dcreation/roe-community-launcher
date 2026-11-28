@@ -25,6 +25,13 @@ return [
 
     // GitHub-Repository für die Download-Zahlen
     'github_repo' => 'vo1dcreation/roe-community-launcher',
+    // Optional: GitHub-Token (nur Lesezugriff auf öffentliche Repos) gegen das Abruflimit geteilter Webhoster-Adressen
+    'github_token' => '',
+
+    // Zulieferung durch die GitHub Action „Statistik an Support-Seite“ (.github/workflows/stats.yml):
+    // gleicher langer Zufallswert hier und als Repository-Secret SUPPORT_INGEST_KEY. Leer = Webspace misst selbst.
+    // Nötig, wenn der Webhoster ausgehende Verbindungen zu Port 8002 sperrt (z. B. Strato).
+    'ingest_key' => '',
 
     // Spielserver für den Statusverlauf (Kontodienst, TLS)
     'game_server'      => 'roe-os.de',

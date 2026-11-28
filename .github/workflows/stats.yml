@@ -1,0 +1,94 @@
+# Liefert alle 15 Minuten Serverstatus (STATS vom Kontodienst roe-os.de:8002) und Download-Zahlen der Releases
+# an die Support-Seite (web/roe-support/api/ingest.php). Nötig, weil Webhoster wie Strato ausgehende Verbindungen
+# zu Port 8002 sperren und GitHub die Abrufe geteilter Hoster-Adressen begrenzt.
+#
+# Einrichten (einmalig, GitHub → Settings → Secrets and variables → Actions):
+#   Secret   SUPPORT_INGEST_KEY = derselbe lange Zufallswert wie ingest_key in config.php der Support-Seite
+#   Variable SUPPORT_INGEST_URL = https://www.void-creation.de/roe-support/api/ingest.php (nur nötig, wenn abweichend)
+# Ohne Secret wird der Lauf einfach übersprungen. Es werden keine Spielerdaten übertragen, nur die Zahlen je Region.
+name: Statistik an Support-Seite
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: support-stats
+  cancel-in-progress: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Messen und an die Support-Seite senden
+        env:
+          INGEST_URL: ${{ vars.SUPPORT_INGEST_URL }}
+          INGEST_KEY: ${{ secrets.SUPPORT_INGEST_KEY }}
+          SERVER_PIN: ${{ vars.ROE_SERVER_PIN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$INGEST_KEY" ]; then echo "SUPPORT_INGEST_KEY ist nicht gesetzt – nichts zu tun."; exit 0; fi
+          python3 - <<'PY'
+          import hashlib, json, os, socket, ssl, urllib.request
+
+          payload = {}
+          # 1) Serverstatus wie der Launcher: TLS 1.2, Servername roe-os.de, Zertifikat optional per Pin geprüft
+          try:
+              ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+              ctx.check_hostname = False
+              ctx.verify_mode = ssl.CERT_NONE
+              ctx.minimum_version = ctx.maximum_version = ssl.TLSVersion.TLSv1_2
+              with socket.create_connection(("roe-os.de", 8002), timeout=8) as raw:
+                  with ctx.wrap_socket(raw, server_hostname="roe-os.de") as s:
+                      pin = hashlib.sha256(s.getpeercert(binary_form=True)).hexdigest()
+                      want = os.environ.get("SERVER_PIN", "").strip().lower()
+                      if want and want != pin:
+                          raise RuntimeError("Serverzertifikat weicht vom Pin ab")
+                      s.sendall(b"STATS\n")
+                      buf = b""
+                      while b"\n" not in buf and len(buf) < 65536:
+                          chunk = s.recv(4096)
+                          if not chunk:
+                              break
+                          buf += chunk
+              line = buf.split(b"\n", 1)[0].decode("utf-8", "replace").strip()
+              if not line.startswith("OK"):
+                  raise RuntimeError("unerwartete Antwort")
+              payload["stats"] = line
+              print("STATS:", len(line.split()) - 1, "Regionen")
+          except Exception as ex:
+              payload["stats_error"] = str(ex)[:200]
+              print("STATS fehlgeschlagen:", ex)
+
+          # 2) Downloads je Release (nur ZIP-Pakete)
+          try:
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{os.environ['REPO']}/releases?per_page=100",
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json",
+                           "User-Agent": "roe-support-stats"})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  rel = json.load(r)
+              payload["downloads"] = [{
+                  "tag": x["tag_name"], "date": (x.get("published_at") or "")[:10], "pre": bool(x.get("prerelease")),
+                  "draft": bool(x.get("draft")),
+                  "count": sum(a.get("download_count", 0) for a in x.get("assets", []) if a.get("name", "").endswith(".zip")),
+              } for x in rel]
+              print("Releases:", len(payload["downloads"]))
+          except Exception as ex:
+              print("Downloads fehlgeschlagen:", ex)
+
+          # 3) Senden
+          url = os.environ.get("INGEST_URL") or "https://www.void-creation.de/roe-support/api/ingest.php"
+          key = os.environ["INGEST_KEY"]
+          req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
+              "Content-Type": "application/json", "Authorization": f"Bearer {key}", "X-Ingest-Key": key,
+              "User-Agent": "roe-support-stats"})
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("Support-Seite:", r.status, r.read(300).decode("utf-8", "replace"))
+          PY

@@ -2,6 +2,26 @@
 declare(strict_types=1);
 // Serverstatus-Verlauf (STATS vom Kontodienst) und Download-Zahlen (GitHub Releases).
 
+/** HTTPS-GET mit curl (falls vorhanden), sonst über PHP-Streams. Ergebnis: [Antwort oder null, Fehlertext]. */
+function http_get(string $url, array $headers = []): array
+{
+    $headers[] = 'User-Agent: RoE-Support/' . APP_VERSION;
+    if (function_exists('curl_init')) {
+        $c = curl_init($url);
+        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_HTTPHEADER => array_values($headers), CURLOPT_FOLLOWLOCATION => false]);
+        $body = curl_exec($c);
+        $code = (int)curl_getinfo($c, CURLINFO_HTTP_CODE);
+        $err = curl_error($c);
+        curl_close($c);
+        if ($body === false) return [null, "curl: $err"];
+        return [$body, $code >= 400 ? "HTTP $code" : ''];
+    }
+    $ctx = stream_context_create(['http' => ['header' => implode("\r\n", $headers) . "\r\n", 'timeout' => 10, 'ignore_errors' => true]]);
+    $body = @file_get_contents($url, false, $ctx);
+    return $body === false ? [null, 'Abruf nicht möglich (allow_url_fopen?)'] : [$body, ''];
+}
+
 /** Eine Zeile vom Kontodienst holen (TLS, Zertifikat per SHA-256 festgenagelt wie im Launcher). */
 function game_server_command(string $command, ?string &$error = null): ?string
 {
@@ -12,7 +32,7 @@ function game_server_command(string $command, ?string &$error = null): ?string
         'capture_peer_cert' => true, 'peer_name' => 'roe-os.de', 'SNI_enabled' => true,
         'crypto_method' => STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT,
     ]]);
-    $s = @stream_socket_client("tls://$host:$port", $errno, $errstr, 6, STREAM_CLIENT_CONNECT, $ctx);
+    $s = @stream_socket_client("tls://$host:$port", $errno, $errstr, 4, STREAM_CLIENT_CONNECT, $ctx);
     if (!$s) { $error = "Verbindung zu $host:$port fehlgeschlagen: $errstr ($errno)"; return null; }
     stream_set_timeout($s, 6);
     $params = stream_context_get_params($s);
@@ -49,7 +69,13 @@ function parse_stats(?string $reply): array
 
 function collect_sample(?string &$error = null): bool
 {
-    $regions = parse_stats(game_server_command('STATS', $error));
+    return store_sample(game_server_command('STATS', $error), $error);
+}
+
+/** STATS-Antwort speichern (direkt gemessen oder von der GitHub Action geliefert). */
+function store_sample(?string $reply, ?string &$error = null): bool
+{
+    $regions = parse_stats($reply);
     if (!$regions) { $error ??= 'Leere STATS-Antwort.'; setting('last_sample_error', $error . ' (' . local_time(now(), 'd.m.Y H:i') . ')'); return false; }
     $ts = now();
     $st = db()->prepare('INSERT INTO {pre}samples (ts, region, online, searching, matches) VALUES (?, ?, ?, ?, ?)');
@@ -59,7 +85,12 @@ function collect_sample(?string &$error = null): bool
     return true;
 }
 
-/** Ohne Cronjob: bei Seitenaufrufen messen, wenn die letzte Messung älter als das Intervall ist (höchstens einmal je Intervall). */
+function ingest_enabled(): bool
+{
+    $k = (string)(cfg('ingest_key') ?? '');
+    return strlen($k) >= 24 && !str_contains($k, 'BITTE');
+}
+
 function maybe_collect(): void
 {
     try {
@@ -67,7 +98,8 @@ function maybe_collect(): void
         $last = setting('last_sample_try');
         if ($last !== null && strtotime($last . ' UTC') > time() - $every) return;
         setting('last_sample_try', now());
-        collect_sample();
+        // Kommen die Zahlen per GitHub Action (api/ingest.php), hier nicht selbst verbinden (spart Wartezeit bei gesperrtem Port)
+        if (!ingest_enabled()) collect_sample();
         if (random_int(1, 20) === 1) housekeeping();
     } catch (Throwable $ex) { /* Statistik darf keine Seite stören */ }
 }
@@ -79,17 +111,30 @@ function github_downloads(bool $force = false): array
     $at = (int)(setting('gh_cache_at') ?? 0);
     if (!$force && $cached && $at > time() - 3600) return json_decode($cached, true) ?: [];
     $url = 'https://api.github.com/repos/' . cfg('github_repo') . '/releases?per_page=100';
-    $ctx = stream_context_create(['http' => ['header' => "User-Agent: RoE-Support/" . APP_VERSION . "\r\nAccept: application/vnd.github+json\r\n", 'timeout' => 8]]);
-    $json = @file_get_contents($url, false, $ctx);
-    $data = $json ? json_decode($json, true) : null;
-    if (!is_array($data)) return $cached ? (json_decode($cached, true) ?: []) : [];
+    [$json, $err] = http_get($url, ['Accept: application/vnd.github+json'] + (cfg('github_token') ? [1 => 'Authorization: Bearer ' . cfg('github_token')] : []));
+    $data = $json !== null ? json_decode($json, true) : null;
+    if (!is_array($data) || !array_is_list($data)) {
+        setting('gh_error', ($err ?: (is_array($data) ? (string)($data['message'] ?? 'unerwartete Antwort') : 'keine Antwort')) . ' (' . local_time(now()) . ')');
+        return $cached ? (json_decode($cached, true) ?: []) : [];
+    }
+    setting('gh_error', '');
+    return store_downloads(array_map(fn($rel) => [
+        'tag' => (string)$rel['tag_name'], 'date' => substr((string)($rel['published_at'] ?? ''), 0, 10), 'pre' => !empty($rel['prerelease']),
+        'draft' => !empty($rel['draft']),
+        'count' => array_sum(array_map(fn($a) => str_ends_with((string)$a['name'], '.zip') ? (int)$a['download_count'] : 0, $rel['assets'] ?? [])),
+    ], $data));
+}
+
+/** Download-Zahlen speichern (aus der GitHub-API oder von der GitHub Action über api/ingest.php). */
+function store_downloads(array $releases): array
+{
+    $data = $releases;
     $rows = [];
     foreach ($data as $rel) {
-        if (!empty($rel['draft'])) continue;
-        $n = 0;
-        foreach ($rel['assets'] ?? [] as $a) if (str_ends_with((string)$a['name'], '.zip')) $n += (int)$a['download_count'];
-        $rows[] = ['tag' => (string)$rel['tag_name'], 'date' => substr((string)($rel['published_at'] ?? ''), 0, 10),
-            'pre' => !empty($rel['prerelease']), 'count' => $n];
+        if (!empty($rel['draft']) || !preg_match('/^[A-Za-z0-9._-]{1,32}$/', (string)($rel['tag'] ?? ''))) continue;
+        $rows[] = ['tag' => (string)$rel['tag'], 'date' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($rel['date'] ?? '')) ? $rel['date'] : '',
+            'pre' => !empty($rel['pre']), 'count' => max(0, (int)($rel['count'] ?? 0))];
+        if (count($rows) >= 200) break;
     }
     setting('gh_cache', json_encode($rows));
     setting('gh_cache_at', (string)time());

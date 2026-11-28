@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $err = null;
         $msg = collect_sample($err) ? 'Messung gespeichert.' : 'Messung fehlgeschlagen: ' . $err;
     }
-    if (($_POST['action'] ?? '') === 'downloads') { github_downloads(true); $msg = 'Download-Zahlen aktualisiert.'; }
+    if (($_POST['action'] ?? '') === 'downloads') { github_downloads(true); $msg = setting('gh_error') ? 'Abruf fehlgeschlagen: ' . setting('gh_error') : 'Download-Zahlen aktualisiert.'; }
 }
 maybe_collect();
 
@@ -74,9 +74,10 @@ admin_head('Statistik', 'stats');
     <?= svg_chart($series, $colors, $from, $to) ?>
     <div class="legend"><?php foreach ($colors as $n => $c): ?><span><svg width="14" height="4" aria-hidden="true"><rect width="14" height="4" fill="<?= e($c) ?>"/></svg> <?= e($n) ?></span><?php endforeach; ?></div>
   <?php endif; ?>
-  <p class="muted">Letzte erfolgreiche Messung: <?= e(local_time(setting('last_sample'))) ?></p>
+  <p class="muted">Letzte erfolgreiche Messung: <?= e(local_time(setting('last_sample'))) ?>
+    · Quelle: <?= ingest_enabled() ? 'GitHub Action (letzte Lieferung ' . e(local_time(setting('last_ingest'))) . ')' : 'dieser Webspace' ?></p>
   <?php if (setting('last_sample_error')): ?><p class="error">Letzte Messung fehlgeschlagen: <?= e(setting('last_sample_error')) ?></p><?php endif; ?>
-  <form method="post" class="inline"><?= csrf_field() ?><button class="btn small" name="action" value="sample">Jetzt messen</button></form>
+  <?php if (!ingest_enabled()): ?><form method="post" class="inline"><?= csrf_field() ?><button class="btn small" name="action" value="sample">Jetzt messen</button></form><?php endif; ?>
 </div>
 
 <div class="card scroll">
@@ -89,6 +90,7 @@ admin_head('Statistik', 'stats');
         <td><?= e($d['date'] ? date('d.m.Y', strtotime($d['date'])) : '–') ?></td><td class="num"><?= (int)$d['count'] ?></td></tr>
     <?php endforeach; ?>
   </table>
+  <?php if (setting('gh_error')): ?><p class="error">GitHub-Abruf fehlgeschlagen: <?= e(setting('gh_error')) ?><?= ingest_enabled() ? '' : ' – Abhilfe: github_token oder ingest_key in config.php (siehe README).' ?></p><?php endif; ?>
   <form method="post" class="inline"><?= csrf_field() ?><button class="btn small" name="action" value="downloads">Aktualisieren</button></form>
 </div>
 <?php admin_foot();

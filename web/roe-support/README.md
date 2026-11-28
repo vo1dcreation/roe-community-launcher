@@ -28,12 +28,17 @@ Kleine PHP-Anwendung für den Webspace (getestet mit PHP 8.3, benötigt **PHP 8.
 6. **Backend:** `https://www.void-creation.de/roe-support/admin/`
 7. **Testen:** Auf `https://www.void-creation.de/roe-support/` eine Testmeldung absenden – sie erscheint im Backend, und an `admin_email` geht eine Mail.
 
-### Regelmäßige Messung (Statistik)
-- **Mit Cronjob (empfohlen):** Falls dein Strato-Paket Cronjobs bietet (*Cronjobs* im Kundenlogin), alle 10 Minuten aufrufen lassen:
-  `https://www.void-creation.de/roe-support/cron.php?key=<cron_key>`
-  Alternativ ein kostenloser Dienst wie cron-job.org mit derselben Adresse.
-- **Ohne Cronjob:** Gemessen wird automatisch, wenn jemand eine der Seiten aufruft (höchstens alle 10 Minuten). Lücken in ruhigen Zeiten sind dann normal.
-- Der Statusverlauf fragt – wie der Launcher – den Kontodienst des Spielservers ab (`roe-os.de`, Port 8002, TLS). Manche Webhoster sperren ausgehende Verbindungen zu ungewöhnlichen Ports. Dann zeigt *Statistik* „Letzte Messung fehlgeschlagen“; die Tickets funktionieren trotzdem. In dem Fall kann Barrufet die Zahlen alternativ über eine HTTPS-Adresse bereitstellen.
+### Statistik (Spieler online und Downloads)
+Strato sperrt ausgehende Verbindungen zum Spielserver (Port 8002), und GitHub begrenzt Abrufe von geteilten Hoster-Adressen. Deshalb liefert eine **GitHub Action** die Zahlen alle 15 Minuten an die Support-Seite:
+
+1. Einen langen Zufallswert erzeugen (40+ Zeichen) und in `config.php` bei `'ingest_key'` eintragen.
+2. Auf GitHub im Repository: *Settings → Secrets and variables → Actions → New repository secret*
+   Name `SUPPORT_INGEST_KEY`, Wert = derselbe Zufallswert.
+3. Liegt die Seite nicht unter `https://www.void-creation.de/roe-support/`: unter *Variables* `SUPPORT_INGEST_URL` = `https://…/roe-support/api/ingest.php` anlegen.
+4. *Actions → Statistik an Support-Seite → Run workflow* einmal von Hand starten. Im Protokoll steht „Support-Seite: 200 …“, im Backend unter *Statistik* erscheinen Zahlen und „Quelle: GitHub Action“.
+
+Hinweise: Geplante Läufe starten bei GitHub teils einige Minuten verspätet. In öffentlichen Repositories pausiert GitHub geplante Läufe nach 60 Tagen ohne Commits; dann unter *Actions* wieder aktivieren.
+Ohne `ingest_key` misst der Webspace selbst (bei Hostern ohne Portsperre), per Cronjob `cron.php?key=<cron_key>` oder bei Seitenaufrufen.
 
 ## Launcher anbinden
 In `ROECommunityLauncher\Config\launcher.json` steht bereits:
