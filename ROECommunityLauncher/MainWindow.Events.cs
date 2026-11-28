@@ -205,6 +205,37 @@ public partial class MainWindow
         }
     }
 
+    // ---------- Ping ----------
+    /// <summary>Antwortzeit zum Spielserver: Dauer des TCP-Verbindungsaufbaus zum Lobby-Port (wie ihn das Spiel nutzt), ohne Daten zu senden.</summary>
+    private async Task UpdatePingAsync()
+    {
+        var ip = _serverIp;
+        if (ip == null) return;
+        int? ms = null;
+        try
+        {
+            using var tcp = new System.Net.Sockets.TcpClient();
+            using var cts = new CancellationTokenSource(2000);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            await tcp.ConnectAsync(ip, RoePaths.LobbyPort, cts.Token);
+            ms = (int)Math.Max(1, sw.ElapsedMilliseconds);
+        }
+        catch { }
+        if (ip == _serverIp) ShowPing(ms);
+    }
+
+    private void ShowPing(int? ms)
+    {
+        if (ms == null) { PingText.Visibility = StatPing.Visibility = Visibility.Collapsed; return; }
+        var brush = ms < 80 ? OkBrush : ms < 160 ? (System.Windows.Media.Brush)FindResource("OrangeBrush") : BadBrush;
+        foreach (var t in new[] { PingText, StatPing })
+        {
+            t.Text = "● " + Loc.T("ping_ms", ms);
+            t.Foreground = brush;
+            t.Visibility = Visibility.Visible;
+        }
+    }
+
     // ---------- Problem melden ----------
     private void Report_Click(object sender, RoutedEventArgs e)
     {

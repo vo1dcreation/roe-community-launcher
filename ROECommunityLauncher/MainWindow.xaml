@@ -45,35 +45,35 @@
       <StackPanel DockPanel.Dock="Top" Margin="0,26,0,0">
        <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Width="176" HorizontalAlignment="Center" Margin="0,0,0,30"/>
        <RadioButton x:Name="PlayNav" GroupName="nav" Click="PlayNav_Click" IsChecked="True">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="▶" Width="26"/><TextBlock Text="{loc:T nav_play}"/></StackPanel>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE768;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_play}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="NewsNav" GroupName="nav" Click="NewsNav_Click">
         <DockPanel LastChildFill="False" Width="170">
-         <TextBlock Text="✦" Width="26"/>
-         <TextBlock Text="{loc:T nav_news}"/>
+         <TextBlock Text="&#xE789;" Style="{StaticResource Icon}" Width="26"/>
+         <TextBlock Text="{loc:T nav_news}" VerticalAlignment="Center"/>
          <Border x:Name="NewsBadge" DockPanel.Dock="Right" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0" VerticalAlignment="Center">
           <TextBlock x:Name="NewsBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          </Border>
         </DockPanel>
        </RadioButton>
        <RadioButton x:Name="SetupNav" GroupName="nav" Click="SetupNav_Click">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="◈" Width="26"/><TextBlock Text="{loc:T nav_setup}"/></StackPanel>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE896;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_setup}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="SettingsNav" GroupName="nav" Click="SettingsNav_Click">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="⚙" Width="26"/><TextBlock Text="{loc:T nav_settings}"/></StackPanel>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_settings}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="TransNav" GroupName="nav" Click="TransNav_Click">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="◎" Width="26"/><TextBlock Text="{loc:T nav_trans}"/></StackPanel>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xEA18;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_trans}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
       </StackPanel>
 
       <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20">
        <Button x:Name="SideUpdateButton" Visibility="Collapsed" Click="UpdateNow_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" Padding="12,10" FontSize="11"/>
        <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,8" Padding="12,10" FontSize="11" Background="#335865F2" BorderBrush="#995865F2" ToolTip="Discord">
-        <TextBlock Text="{loc:T btn_discord}" FontWeight="Bold"/>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8BD;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T btn_discord}" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel>
        </Button>
        <Button x:Name="SideReportButton" Click="Report_Click" HorizontalContentAlignment="Center" Margin="0,0,0,18" Padding="12,10" FontSize="11" Background="#26FF9900" BorderBrush="#80FF9900" ToolTip="{loc:T rep_intro}">
-        <TextBlock Text="{loc:T btn_report}" FontWeight="Bold"/>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xEBE8;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T btn_report}" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel>
        </Button>
        <Rectangle Height="1" Fill="#1FFFFFFF" Margin="0,0,0,16"/>
        <TextBlock Text="{loc:T side_credit}" Style="{StaticResource StatLabel}"/>
@@ -102,7 +102,7 @@
 
       <!-- Hinweise: Update und neueste Neuigkeit -->
       <StackPanel Grid.Row="0" Margin="36,0,36,0">
-       <Border x:Name="UpdateBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,12" Background="#E62A1E0A" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
+       <Border CornerRadius="5" x:Name="UpdateBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,12" Background="#E62A1E0A" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
         <StackPanel>
          <DockPanel>
           <Button x:Name="UpdateNowButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_now}" Style="{StaticResource PrimaryButton}" Padding="16,7" FontSize="11" Margin="0" Click="UpdateNow_Click"/>
@@ -114,14 +114,14 @@
         </StackPanel>
        </Border>
        <!-- Start über Steam: kurzer Countdown mit Abbrechen -->
-       <Border x:Name="SteamBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,10" Background="#E60E1621" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
+       <Border CornerRadius="5" x:Name="SteamBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,10" Background="#E60E1621" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
         <DockPanel>
          <Button x:Name="SteamCancelButton" DockPanel.Dock="Right" Content="{loc:T steam_cancel}" Padding="14,6" FontSize="11" Click="SteamCancel_Click"/>
          <TextBlock x:Name="SteamBannerText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
         </DockPanel>
        </Border>
        <!-- Nächstes Event (News-Eintrag mit "start"): Countdown in Ortszeit -->
-       <Border x:Name="EventBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+       <Border CornerRadius="5" x:Name="EventBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
          <Button x:Name="EventOpen" DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="EventOpen_Click"/>
          <TextBlock x:Name="EventCountdown" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="20" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="12,0,0,0"/>
@@ -134,7 +134,7 @@
          </StackPanel>
         </DockPanel>
        </Border>
-       <Border x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+       <Border CornerRadius="5" x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
          <Button x:Name="NewsBannerOpen" DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="NewsNav_Click"/>
          <Border x:Name="NewsBannerThumb" Width="72" Height="40" Margin="0,0,12,0" ClipToBounds="True" Visibility="Collapsed">
@@ -171,11 +171,14 @@
           <StackPanel>
            <DockPanel Margin="0,0,0,10">
             <Button DockPanel.Dock="Right" Content="{loc:T btn_add_server}" Click="AddServer_Click" Padding="10,4" FontSize="11" Margin="6,0,0,0"/>
-            <Button DockPanel.Dock="Right" Content="{loc:T btn_diag}" Click="Diagnose_Click" Padding="10,4" FontSize="11" Margin="0"/>
+            <Button DockPanel.Dock="Right" Click="Diagnose_Click" Padding="10,4" FontSize="11" Margin="0"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/><TextBlock Text="{loc:T btn_diag}" VerticalAlignment="Center"/></StackPanel></Button>
             <TextBlock Text="{loc:T lbl_server}" Style="{StaticResource SectionLabel}" Margin="0" VerticalAlignment="Center"/>
            </DockPanel>
            <ListBox x:Name="ServerBox" MaxHeight="132" DisplayMemberPath="Label" SelectionChanged="ServerBox_SelectionChanged"/>
-           <TextBlock x:Name="ServerStatus" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"/>
+           <DockPanel Margin="0,6,0,0">
+            <TextBlock x:Name="PingText" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold" Margin="10,0,0,0" Visibility="Collapsed" ToolTip="{loc:T ping_tip}"/>
+            <TextBlock x:Name="ServerStatus" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+           </DockPanel>
           </StackPanel>
          </Border>
 
@@ -203,12 +206,13 @@
        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="18,6,36,12">
          <DockPanel Margin="0,0,0,10">
-          <Button DockPanel.Dock="Right" Content="↻" Click="StatsRefresh_Click" Padding="9,3" FontSize="13" Margin="0" ToolTip="{loc:T stat_refresh}"/>
+          <Button DockPanel.Dock="Right" Click="StatsRefresh_Click" Padding="9,5" Margin="0" ToolTip="{loc:T stat_refresh}"><TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" Margin="0" FontSize="12"/></Button>
           <TextBlock Text="{loc:T stat_title}" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+          <TextBlock x:Name="StatPing" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" Visibility="Collapsed" ToolTip="{loc:T ping_tip}"/>
           <TextBlock x:Name="StatServerName" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
          </DockPanel>
 
-         <Border Background="#99070C12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="22,14" Margin="0,0,0,12">
+         <Border CornerRadius="5" Background="#99070C12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="22,14" Margin="0,0,0,12">
           <StackPanel>
            <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -233,7 +237,7 @@
              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
              <ItemsControl.ItemTemplate>
                <DataTemplate>
-                <Border Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="7,2" Margin="0,0,5,4">
+                <Border CornerRadius="4" Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="7,2" Margin="0,0,5,4">
                  <StackPanel Orientation="Horizontal">
                   <TextBlock Text="{Binding Mode}" FontSize="11" FontWeight="SemiBold"/>
                   <TextBlock Text="{Binding Count}" FontSize="11" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="5,0,0,0"/>
@@ -253,7 +257,7 @@
          <ItemsControl x:Name="RegionList">
           <ItemsControl.ItemTemplate>
            <DataTemplate>
-            <Border Background="#B30E1621" BorderBrush="{Binding Accent}" BorderThickness="3,0,0,0" Padding="14,9" Margin="0,0,0,6" Opacity="{Binding Dim}">
+            <Border CornerRadius="5" Background="#B30E1621" BorderBrush="{Binding Accent}" BorderThickness="3,0,0,0" Padding="14,9" Margin="0,0,0,6" Opacity="{Binding Dim}">
              <Grid>
               <Grid.ColumnDefinitions>
                <ColumnDefinition Width="*"/><ColumnDefinition Width="92"/><ColumnDefinition Width="92"/><ColumnDefinition Width="72"/>
@@ -279,7 +283,7 @@
                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                <ItemsControl.ItemTemplate>
                <DataTemplate>
-                <Border Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="7,2" Margin="0,0,5,4">
+                <Border CornerRadius="4" Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="7,2" Margin="0,0,5,4">
                  <StackPanel Orientation="Horizontal">
                   <TextBlock Text="{Binding Mode}" FontSize="11" FontWeight="SemiBold"/>
                   <TextBlock Text="{Binding Count}" FontSize="11" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="5,0,0,0"/>
@@ -299,7 +303,7 @@
         </StackPanel>
        </ScrollViewer>
 
-       <Border x:Name="LogPanel" Grid.Column="1" Visibility="Collapsed" VerticalAlignment="Bottom" Height="200" Margin="18,0,36,12" Background="#F2070C12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+       <Border CornerRadius="5" x:Name="LogPanel" Grid.Column="1" Visibility="Collapsed" VerticalAlignment="Bottom" Height="200" Margin="18,0,36,12" Background="#F2070C12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <TextBox x:Name="LogBox" FlowDirection="LeftToRight" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0" FontFamily="Consolas" FontSize="12"/>
        </Border>
       </Grid>
@@ -312,7 +316,7 @@
          <TextBlock x:Name="StatusText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
          <Button x:Name="LogToggle" Content="{loc:T log_show}" Click="LogToggle_Click" Style="{StaticResource LinkButton}" Margin="0,6,0,0" HorizontalAlignment="Left"/>
         </StackPanel>
-        <Button x:Name="SteamPlayButton" Grid.Column="1" Content="{loc:T btn_steam_play}" ToolTip="{loc:T steam_play_tip}" Height="60" Padding="18,0" FontSize="13" FontWeight="Bold" Margin="0,0,12,0" Click="SteamPlay_Click" Visibility="Collapsed"/>
+        <Button x:Name="SteamPlayButton" Grid.Column="1" ToolTip="{loc:T steam_play_tip}" Height="60" Padding="18,0" FontSize="13" FontWeight="Bold" Margin="0,0,12,0" Click="SteamPlay_Click" Visibility="Collapsed"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7FC;" Style="{StaticResource Icon}" FontSize="16"/><TextBlock Text="{loc:T btn_steam_play}" VerticalAlignment="Center"/></StackPanel></Button>
         <Button x:Name="PlayButton" Grid.Column="2" Style="{StaticResource PlayButton}" Width="300" Height="60" Click="Play_Click" Margin="0"/>
        </Grid>
       </Border>
@@ -325,7 +329,7 @@
        <!-- Übersicht: Kacheln -->
        <StackPanel x:Name="NewsOverview">
         <DockPanel Margin="0,0,0,4">
-         <Button x:Name="NewsRefreshButton" DockPanel.Dock="Right" Content="{loc:T news_refresh}" Click="NewsRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"/>
+         <Button x:Name="NewsRefreshButton" DockPanel.Dock="Right" Click="NewsRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,0"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
          <TextBlock Text="{loc:T news_title}" FontSize="34" FontWeight="Black"/>
         </DockPanel>
         <TextBlock Text="{loc:T news_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,4"/>
@@ -363,7 +367,7 @@
        <!-- Artikel -->
        <StackPanel x:Name="NewsArticle" Visibility="Collapsed" MaxWidth="760" HorizontalAlignment="Left">
         <Button Content="{loc:T news_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="NewsBack_Click" HorizontalAlignment="Left" Margin="0,4,0,16"/>
-        <Border Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1">
+        <Border CornerRadius="5" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1">
          <StackPanel>
           <Border x:Name="ArticleAccent" Height="3"/>
           <Grid x:Name="ArticleCoverBox" Height="300" ClipToBounds="True">

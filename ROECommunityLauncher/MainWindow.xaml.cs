@@ -346,6 +346,7 @@ public partial class MainWindow : Window
         if (sv == null) return;
         StatServerName.Text = sv.Label;
         ServerStatus.Text = Loc.T("stat_connecting");
+        ShowPing(null);
         ClearStats("");
         try
         {
@@ -358,6 +359,7 @@ public partial class MainWindow : Window
             if (c.Name != "" && _s.SetServerName(sv.Address, c.Name)) { _s.Save(); StatServerName.Text = $"{c.Name} ({sv.Address})"; }
             ServerStatus.Text = Loc.T("stat_reachable") + (c.Notice != null ? "\n" + c.Notice : "");
             ShowStats(c.Info, c.Regions);
+            _ = UpdatePingAsync();
         }
         catch (Exception ex)
         {
@@ -383,6 +385,7 @@ public partial class MainWindow : Window
             var info = await AccountClient.InvokeAsync(_serverIp, folder, "INFO");
             var stats = await AccountClient.StatsAsync(_serverIp, folder);
             if (!_busy && SelectedServer?.Address == _serverAddress) ShowStats(info, AccountClient.ParseStats(stats));
+            await UpdatePingAsync();
         }
         catch { /* beim nächsten Takt erneut */ }
     }

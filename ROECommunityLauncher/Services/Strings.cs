@@ -467,6 +467,8 @@ internal static class Strings
         ["tr_net9_h"] = "Problem melden (nur auf Klick)",
         ["tr_net9_on"] = "Ein Bericht wird nur nach Bestätigung an {0} gesendet. Vorher lässt er sich in der Vorschau vollständig ansehen; Protokoll und Diagnose sind abwählbar, Zugangsschlüssel werden entfernt.",
         ["tr_net9_off"] = "Nicht eingerichtet: Es werden keine Berichte gesendet.",
+        ["ping_ms"] = "{0} ms",
+        ["ping_tip"] = "Antwortzeit zum Spielserver (Verbindungsaufbau zum Spielport), alle 15 Sekunden gemessen.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -931,6 +933,8 @@ internal static class Strings
         ["tr_net9_h"] = "Report a problem (on click only)",
         ["tr_net9_on"] = "A report is only sent to {0} after confirmation. It can be reviewed in full in the preview first; log and diagnostics can be deselected, access keys are removed.",
         ["tr_net9_off"] = "Not configured: no reports are sent.",
+        ["ping_ms"] = "{0} ms",
+        ["ping_tip"] = "Response time to the game server (connection to the game port), measured every 15 seconds.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1395,6 +1399,8 @@ internal static class Strings
         ["tr_net9_h"] = "报告问题（仅在点击时）",
         ["tr_net9_on"] = "报告仅在确认后发送到 {0}。发送前可在预览中查看全部内容；日志和诊断可取消勾选，访问密钥会被移除。",
         ["tr_net9_off"] = "未配置：不会发送任何报告。",
+        ["ping_ms"] = "{0} 毫秒",
+        ["ping_tip"] = "到游戏服务器的响应时间（连接游戏端口），每 15 秒测量一次。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -1859,6 +1865,8 @@ internal static class Strings
         ["tr_net9_h"] = "Сообщить о проблеме (только по нажатию)",
         ["tr_net9_on"] = "Отчёт отправляется на {0} только после подтверждения. Перед этим его можно полностью просмотреть; журнал и диагностику можно отключить, ключи доступа удаляются.",
         ["tr_net9_off"] = "Не настроено: отчёты не отправляются.",
+        ["ping_ms"] = "{0} мс",
+        ["ping_tip"] = "Время отклика игрового сервера (подключение к игровому порту), измеряется каждые 15 секунд.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2323,6 +2331,8 @@ internal static class Strings
         ["tr_net9_h"] = "الإبلاغ عن مشكلة (عند النقر فقط)",
         ["tr_net9_on"] = "لا يُرسل البلاغ إلى {0} إلا بعد التأكيد. ويمكن الاطلاع عليه كاملًا في المعاينة قبل ذلك؛ ويمكن إلغاء تحديد السجل والتشخيص، وتُزال مفاتيح الوصول.",
         ["tr_net9_off"] = "غير مُعد: لا تُرسل أي بلاغات.",
+        ["ping_ms"] = "{0} مللي ثانية",
+        ["ping_tip"] = "زمن الاستجابة لخادم اللعبة (الاتصال بمنفذ اللعبة)، يُقاس كل 15 ثانية.",
     };
 
 }

@@ -2,6 +2,8 @@
   <Application.Resources>
     <!-- Schrift: Eurostile, wenn installiert; sonst Bahnschrift (in Windows 10/11 enthalten), dann Segoe UI -->
     <FontFamily x:Key="AppFont">Eurostile, Bahnschrift, Segoe UI</FontFamily>
+    <!-- Symbole aus Windows: Segoe Fluent Icons (Windows 11), sonst Segoe MDL2 Assets (Windows 10) -->
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
     <!-- Farben (Orange aus dem RoE-Logo) -->
     <SolidColorBrush x:Key="OrangeBrush" Color="#FF9900"/>
@@ -27,7 +29,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <Border CornerRadius="5" x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -46,7 +48,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Bd" Background="{StaticResource OrangeBrush}" Padding="{TemplateBinding Padding}">
+            <Border CornerRadius="5" x:Name="Bd" Background="{StaticResource OrangeBrush}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -70,7 +72,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Grid>
-              <Border x:Name="Bd" Background="{StaticResource OrangeBrush}" RenderTransformOrigin="0.5,0.5">
+              <Border CornerRadius="5" x:Name="Bd" Background="{StaticResource OrangeBrush}" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform><SkewTransform AngleX="-14"/></Border.RenderTransform>
                 <Border.Effect><DropShadowEffect Color="#FF9900" BlurRadius="26" ShadowDepth="0" Opacity="0.45"/></Border.Effect>
               </Border>
@@ -138,7 +140,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="18,14">
+            <Border CornerRadius="5" x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="18,14">
               <ContentPresenter VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -167,7 +169,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ListBoxItem">
-            <Border x:Name="Bd" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="14,10" Margin="0,0,0,4">
+            <Border CornerRadius="5" x:Name="Bd" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="14,10" Margin="0,0,0,4">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -191,7 +193,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="CheckBox">
             <StackPanel Orientation="Horizontal" Background="Transparent">
-              <Border x:Name="Box" Width="20" Height="20" Background="#26FFFFFF" BorderBrush="#66FFFFFF" BorderThickness="1" VerticalAlignment="Center">
+              <Border CornerRadius="4" x:Name="Box" Width="20" Height="20" Background="#26FFFFFF" BorderBrush="#66FFFFFF" BorderThickness="1" VerticalAlignment="Center">
                 <Path x:Name="Tick" Data="M4,10 L8,14 L16,5" Stroke="#0A0F16" StrokeThickness="2.4" Visibility="Collapsed"/>
               </Border>
               <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
@@ -218,6 +220,20 @@
       <Setter Property="SelectionBrush" Value="{StaticResource OrangeBrush}"/>
       <Setter Property="Padding" Value="10,8"/>
       <Setter Property="FontSize" Value="13"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Bd" CornerRadius="5" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+              <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource OrangeBrush}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.55"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
     <Style TargetType="ProgressBar">
       <Setter Property="Foreground" Value="{StaticResource OrangeBrush}"/>
@@ -256,6 +272,14 @@
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Padding" Value="18"/>
       <Setter Property="Margin" Value="0,0,0,14"/>
+      <Setter Property="CornerRadius" Value="5"/>
+    </Style>
+    <Style x:Key="Icon" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
     </Style>
     <Style x:Key="SectionLabel" TargetType="TextBlock">
       <Setter Property="FontSize" Value="11"/>
@@ -273,7 +297,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Bd" Background="#14FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="16,9">
+            <Border CornerRadius="5" x:Name="Bd" Background="#14FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="16,9">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -302,7 +326,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ToolTip">
-            <Border Background="#F20E1621" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="10,6">
+            <Border CornerRadius="5" Background="#F20E1621" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="10,6">
               <ContentPresenter/>
             </Border>
           </ControlTemplate>
@@ -320,7 +344,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Bd" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+            <Border CornerRadius="5" x:Name="Bd" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
               <Border.RenderTransform><ScaleTransform x:Name="Scale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
               <ContentPresenter/>
             </Border>
@@ -340,6 +364,7 @@
 
     <!-- Kennzeichnung eines News-Typs -->
     <Style x:Key="Chip" TargetType="Border">
+      <Setter Property="CornerRadius" Value="4"/>
       <Setter Property="Padding" Value="8,3"/>
       <Setter Property="Margin" Value="0,0,8,0"/>
       <Setter Property="VerticalAlignment" Value="Center"/>
