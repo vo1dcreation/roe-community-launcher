@@ -1,0 +1,114 @@
+using System.Text.Json;
+
+namespace ROECommunityLauncher.Models;
+
+public static class Json
+{
+    public static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true
+    };
+}
+
+public sealed class UserSettings
+{
+    /// <summary>Nur zur Übernahme aus v0.2/v0.3; der Spielordner steht jetzt in roe-join.json.</summary>
+    public string GameFolder { get; set; } = "";
+    public string ServerListUrl { get; set; } = "";
+    public bool SetupDone { get; set; }
+    public bool SkipFileCheck { get; set; }
+    /// <summary>de, en, zh, ru; leer = Windows-Sprache.</summary>
+    public string Language { get; set; } = "";
+    public bool CheckUpdates { get; set; } = true;
+    /// <summary>IDs bereits gelesener Neuigkeiten (für den Hinweis „neu“).</summary>
+    public List<string> SeenNews { get; set; } = new();
+}
+
+public sealed class LauncherConfig
+{
+    public bool DownloadEnabled { get; set; }
+    public string ManifestUrl { get; set; } = "";
+    public string ManifestPublicKey { get; set; } = "";
+    public int SteamAppId { get; set; } = 755790;
+    public string ServerListUrl { get; set; } = "";
+    /// <summary>Link zum öffentlichen Quellcode (leer = noch nicht veröffentlicht).</summary>
+    public string SourceUrl { get; set; } = "";
+    /// <summary>GitHub-Repository für die Update-Prüfung, z. B. "owner/repo" (leer = keine Prüfung).</summary>
+    public string UpdateRepo { get; set; } = "";
+    /// <summary>HTTPS-Adresse des News-Feeds (news.json). Leer = nur Config\news.json.</summary>
+    public string NewsUrl { get; set; } = "";
+    /// <summary>Einladungslink zum Discord-Server (https://discord.gg/…).</summary>
+    public string DiscordUrl { get; set; } = "";
+}
+
+public sealed class NewsFeed
+{
+    public int Version { get; set; } = 1;
+    public List<NewsItem> Items { get; set; } = new();
+}
+
+/// <summary>Ein Eintrag im News-Feed. Titel und Text je Sprache (de, en, zh, ru).</summary>
+public sealed class NewsItem
+{
+    public string Id { get; set; } = "";
+    /// <summary>event, patch, maintenance oder info.</summary>
+    public string Type { get; set; } = "info";
+    /// <summary>Veröffentlichung (yyyy-MM-dd). Liegt sie in der Zukunft, wird der Eintrag erst ab dann angezeigt.</summary>
+    public string Date { get; set; } = "";
+    /// <summary>Optional: Ablaufdatum (yyyy-MM-dd), danach wird der Eintrag ausgeblendet.</summary>
+    public string Until { get; set; } = "";
+    public bool Pinned { get; set; }
+    public Dictionary<string, string> Title { get; set; } = new();
+    public Dictionary<string, string> Text { get; set; } = new();
+    /// <summary>Optional: Link (nur https).</summary>
+    public string Link { get; set; } = "";
+}
+
+public sealed class ServerEntry
+{
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string Region { get; set; } = "";
+    public string Host { get; set; } = "";
+    public int Port { get; set; }
+    public string Website { get; set; } = "";
+    public string Discord { get; set; } = "";
+}
+
+public sealed class ServerList
+{
+    public List<ServerEntry> Servers { get; set; } = new();
+}
+
+public sealed class SteamInstall
+{
+    public string Path { get; init; } = "";
+    public string Library { get; init; } = "";
+    public bool Manual { get; init; }
+    public string Display => Manual ? Services.Loc.T("su_disp_manual", Path) : Services.Loc.T("su_disp_steam", Path, Library);
+}
+
+public sealed class ReleaseManifest
+{
+    public string Version { get; set; } = "";
+    /// <summary>Muss vom Manifest-Ersteller ausdruecklich auf true gesetzt werden (Freigabe durch Rechteinhaber).</summary>
+    public bool DistributionAuthorized { get; set; }
+    public string AuthorizationNote { get; set; } = "";
+    public string BaseUrl { get; set; } = "";
+    public List<ManifestFile> Files { get; set; } = new();
+    public long TotalSize => Files.Sum(f => f.Size);
+}
+
+public sealed class ManifestFile
+{
+    public string Path { get; set; } = "";
+    public long Size { get; set; }
+    public string Sha256 { get; set; } = "";
+    public string? Url { get; set; }
+}
+
+public sealed record DownloadProgress(long BytesDone, long BytesTotal, string CurrentFile, double BytesPerSecond, int FileIndex, int FileCount);

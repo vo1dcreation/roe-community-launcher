@@ -1,0 +1,31 @@
+<Window x:Class="ROECommunityLauncher.DialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ROE Community Launcher" Width="500" SizeToContent="Height" MaxHeight="640"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{StaticResource BgBrush}" Foreground="White" FontFamily="{StaticResource AppFont}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Border x:Name="FrameBorder" BorderBrush="#2E3A48" BorderThickness="1">
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Border x:Name="AccentBar" Height="3" VerticalAlignment="Top" Background="{StaticResource OrangeBrush}"/>
+   <DockPanel Grid.Row="0" Margin="24,22,24,0">
+    <Border x:Name="GlyphBox" DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="{StaticResource OrangeBrush}" Margin="0,0,14,0" VerticalAlignment="Top">
+     <TextBlock x:Name="Glyph" Text="!" FontWeight="Black" FontSize="16" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <TextBlock x:Name="TitleText" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+   </DockPanel>
+   <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="68,10,24,0">
+    <TextBox x:Name="Body" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0" Padding="0"
+             Foreground="#D5DEE8" FontSize="13" Cursor="Arrow"/>
+   </ScrollViewer>
+   <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,22,24,22">
+    <Button x:Name="SecondaryButton" Click="Secondary_Click" MinWidth="110" Margin="0,0,10,0"/>
+    <Button x:Name="PrimaryButton" Click="Primary_Click" MinWidth="110" Margin="0" Style="{StaticResource PrimaryButton}"/>
+   </StackPanel>
+  </Grid>
+ </Border>
+</Window>

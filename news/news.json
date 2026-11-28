@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "launcher-0.6",
+      "type": "patch",
+      "date": "2026-11-28",
+      "pinned": false,
+      "title": {
+        "de": "ROE Community Launcher 0.6",
+        "en": "ROE Community Launcher 0.6",
+        "zh": "ROE Community Launcher 0.6",
+        "ru": "ROE Community Launcher 0.6"
+      },
+      "text": {
+        "de": "Neu: Neuigkeiten direkt im Launcher, Discord-Link und überarbeitete Dialoge.",
+        "en": "New: news directly in the launcher, a Discord link and redesigned dialogs.",
+        "zh": "新增：启动器内新闻、Discord 链接以及重新设计的对话框。",
+        "ru": "Новое: новости прямо в лаунчере, ссылка на Discord и обновлённые диалоги."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Baut den Launcher in GitHub Actions („in der Pipeline kompilieren“) und veröffentlicht ihn als GitHub Release.
+# Auslöser: ein Tag wie v0.5.0  →  git tag v0.5.0 && git push origin v0.5.0
+# Ergebnis: ZIP (Programmordner), SHA256SUMS.txt und eine Build-Bescheinigung (Provenance), die belegt,
+# aus welchem Commit die Dateien gebaut wurden. Prüfen: gh attestation verify <datei> --repo <owner>/<repo>
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write       # Release anlegen
+  id-token: write       # Build-Bescheinigung signieren
+  attestations: write   # Build-Bescheinigung speichern
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Version aus dem Tag
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { $v = '0.0.0' }
+          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Bauen
+        run: >
+          dotnet publish ROECommunityLauncher/ROECommunityLauncher.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:Version=${{ env.VERSION }} -p:ContinuousIntegrationBuild=true -p:Deterministic=true
+          -o publish/ROECommunityLauncher
+
+      - name: Paket und Prüfsummen
+        shell: pwsh
+        run: |
+          $zip = "ROECommunityLauncher-$env:VERSION-win-x64.zip"
+          Compress-Archive -Path publish/ROECommunityLauncher/* -DestinationPath $zip
+          $files = @($zip, 'publish/ROECommunityLauncher/ROECommunityLauncher.exe', 'publish/ROECommunityLauncher/ROECommunityLauncher.dll', 'publish/ROECommunityLauncher/tools/voice/GCloudVoice.dll')
+          Get-FileHash $files -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt -Encoding utf8
+          Get-Content SHA256SUMS.txt
+
+      - name: Build-Bescheinigung
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: |
+            ROECommunityLauncher-*.zip
+            publish/ROECommunityLauncher/ROECommunityLauncher.exe
+            publish/ROECommunityLauncher/ROECommunityLauncher.dll
+
+      - name: GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create "${{ github.ref_name }}" "ROECommunityLauncher-$env:VERSION-win-x64.zip" SHA256SUMS.txt `
+            --title "ROE Community Launcher $env:VERSION" --generate-notes

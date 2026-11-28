@@ -1,0 +1,21 @@
+{
+  // Download-Modul. Bleibt aus, bis die Weitergabe der Spieldateien mit dem Rechteinhaber geklärt ist.
+  "downloadEnabled": false,
+  // HTTPS-URL der signierten manifest.json (die Signatur liegt unter <url>.sig)
+  "manifestUrl": "",
+  // Öffentlicher ECDSA-P-256-Schlüssel (Base64, SPKI), erzeugt mit: ManifestTool keygen
+  "manifestPublicKey": "",
+  // Steam-App-ID von Ring of Elysium
+  "steamAppId": 755790,
+  // Optionale Remote-Serverliste (HTTPS). Leer = nur Config\servers.json
+  "serverListUrl": "",
+  // Öffentlicher Quellcode (erscheint auf der Transparenz-Seite). Leer = noch nicht veröffentlicht.
+  "sourceUrl": "https://github.com/vo1dcreation/roe-community-launcher",
+  // GitHub-Repository für die Update-Prüfung ("owner/repo"). Leer = keine Update-Prüfung.
+  "updateRepo": "vo1dcreation/roe-community-launcher",
+  // HTTPS-Adresse des News-Feeds, z. B. https://raw.githubusercontent.com/<owner>/<repo>/main/news/news.json
+  // Leer = nur die mitgelieferte Config\news.json
+  "newsUrl": "https://raw.githubusercontent.com/vo1dcreation/roe-community-launcher/main/news/news.json",
+  // Discord-Einladung (Seitenleiste)
+  "discordUrl": "https://discord.gg/4rwvTUkXY"
+}

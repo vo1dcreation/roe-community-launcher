@@ -1,0 +1,183 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using ROECommunityLauncher.Roe;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>Seite „Transparenz“: was der Launcher tut, live aus dem laufenden Programm.</summary>
+public partial class MainWindow
+{
+    private bool _transBuilt, _activityHooked;
+    private TextBox? _activityBox, _diagBox;
+    private TextBlock? _exeHash, _dllHash;
+    private Button? _diagButton;
+
+    private Style Sty(string key) => (Style)FindResource(key);
+    private Brush Muted => (Brush)FindResource("MutedBrush");
+
+    private TextBlock Para(string text, bool muted = false, double size = 13, double bottom = 8) => new()
+    {
+        Text = text, TextWrapping = TextWrapping.Wrap, FontSize = size,
+        Foreground = muted ? Muted : Brushes.White, Margin = new Thickness(0, 0, 0, bottom)
+    };
+
+    private UIElement Item(string head, string body)
+    {
+        var p = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
+        p.Children.Add(new TextBlock { Text = head, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, FontSize = 13 });
+        p.Children.Add(new TextBlock { Text = body, Foreground = Muted, TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 3, 0, 0) });
+        return p;
+    }
+
+    private Border Card(string title, params UIElement[] content)
+    {
+        var panel = new StackPanel();
+        panel.Children.Add(new TextBlock { Text = title, Style = Sty("SectionLabel") });
+        foreach (var c in content) panel.Children.Add(c);
+        return new Border { Style = Sty("Card"), Child = panel };
+    }
+
+    private static Button Btn(string text, RoutedEventHandler click)
+    {
+        var b = new Button { Content = text, Padding = new Thickness(12, 6, 12, 6), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
+        b.Click += click;
+        return b;
+    }
+
+    private static UIElement Row(params UIElement[] buttons)
+    {
+        var p = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+        foreach (var b in buttons) p.Children.Add(b);
+        return p;
+    }
+
+    private TextBlock Mono() => new()
+    {
+        Text = Loc.T("tr_hash_calc"), Foreground = Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap,
+        FontFamily = new FontFamily("Consolas"), Margin = new Thickness(0, 0, 0, 12)
+    };
+
+    private void BuildTransparencyPage()
+    {
+        if (_transBuilt) return;
+        _transBuilt = true;
+        TransHost.Children.Clear();
+        var version = UpdateService.Current.ToString(3);
+
+        TransHost.Children.Add(new TextBlock { Text = Loc.T("tr_title"), FontSize = 34, FontWeight = FontWeights.Black });
+        TransHost.Children.Add(Para(Loc.T("tr_intro"), true, 13, 18));
+
+        // Live-Protokoll
+        _activityBox = new TextBox { IsReadOnly = true, Height = 210, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12 };
+        foreach (var e in ActivityLog.Snapshot()) _activityBox.AppendText(e + "\n");
+        if (!_activityHooked)
+        {
+            _activityHooked = true;
+            ActivityLog.Added += e => Dispatcher.BeginInvoke(() => { if (_activityBox == null) return; _activityBox.AppendText(e + "\n"); _activityBox.ScrollToEnd(); });
+        }
+        var box = _activityBox;
+        TransHost.Children.Add(Card(Loc.T("tr_log_h"),
+            Para(Loc.T("tr_log_d"), true, 12),
+            box,
+            Row(Btn(Loc.T("btn_openlog"), (_, _) => OpenFolder(AppPaths.ConfigDir)),
+                Btn(Loc.T("tr_log_copy"), (_, _) => { try { Clipboard.SetText(box.Text); } catch { } }))));
+
+        // Diagnose
+        _diagBox = new TextBox { IsReadOnly = true, Height = 190, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12 };
+        _diagButton = Btn(Loc.T("tr_diag_btn"), async (_, _) => await RunDiagnosticAsync());
+        TransHost.Children.Add(Card(Loc.T("tr_diag_h"), Para(Loc.T("tr_diag_d"), true, 12), Row(_diagButton), _diagBox));
+
+        // Netzwerk
+        var server = SelectedServer?.Address ?? "–";
+        var dl = _cfg.DownloadEnabled && Uri.TryCreate(_cfg.ManifestUrl, UriKind.Absolute, out var mu) ? Loc.T("tr_net6_on", mu.Host) : Loc.T("tr_net6_off");
+        var upd = UpdateService.Configured(_cfg.UpdateRepo) && _u.CheckUpdates ? Loc.T("tr_net4_on", _cfg.UpdateRepo) : Loc.T("tr_net4_off");
+        TransHost.Children.Add(Card(Loc.T("tr_net_h"),
+            Item(Loc.T("tr_net1_h", RoePaths.LobbyPort), Loc.T("tr_net1_d", server)),
+            Item(Loc.T("tr_net2_h", RoePaths.AccountPort), Loc.T("tr_net2_d")),
+            Item(Loc.T("tr_net3_h"), Loc.T("tr_net3_d")),
+            Item(Loc.T("tr_net4_h"), upd),
+            Item(Loc.T("tr_net8_h"), NewsService.Configured(_cfg.NewsUrl) ? Loc.T("tr_net8_on", new Uri(_cfg.NewsUrl).Host) : Loc.T("tr_net8_off")),
+            Item(Loc.T("tr_net5_h"), Loc.T("tr_net5_d")),
+            Item(Loc.T("tr_net6_h"), dl),
+            Item(Loc.T("tr_net7_h"), Loc.T("tr_net7_d"))));
+
+        // Dateien
+        TransHost.Children.Add(Card(Loc.T("tr_files_h"),
+            Item(RoePaths.Root, Loc.T("tr_f1_d")),
+            Item(RoePaths.SettingsFile, Loc.T("tr_f2_d")),
+            Item(AppPaths.ConfigDir, Loc.T("tr_f3_d")),
+            Item(Loc.T("tr_f4_h"), Loc.T("tr_f4_d", VoiceService.VoiceFile, VoiceService.BackupName)),
+            Row(Btn(Loc.T("tr_open_roe"), (_, _) => OpenFolder(RoePaths.Root)),
+                Btn(Loc.T("tr_open_launcher"), (_, _) => OpenFolder(AppPaths.ConfigDir)))));
+
+        // System
+        var groupId = RoePaths.IsClient(_s.Client) ? RoePaths.GroupId(_s.Client) : "<ID>";
+        TransHost.Children.Add(Card(Loc.T("tr_sys_h"),
+            Item(Loc.T("tr_s1_h"), Loc.T("tr_s1_d", groupId) + "\n" + Loc.T("tr_s1_b")),
+            Item(Loc.T("tr_s2_h"), Loc.T("tr_s2_d", VoiceService.VoiceFile)),
+            Item(Loc.T("tr_s3_h"), Loc.T("tr_s3_d")),
+            Item(Loc.T("tr_s4_h"), $"{RoePaths.ClientExe} -language=en -garena -uid=<ID> -server=<IP>:{RoePaths.LobbyPort}")));
+
+        // Herkunft & Prüfsummen
+        _exeHash = Mono();
+        _dllHash = Mono();
+        var sourceOk = Uri.TryCreate(_cfg.SourceUrl, UriKind.Absolute, out var su) && su.Scheme == Uri.UriSchemeHttps;
+        TransHost.Children.Add(Card(Loc.T("tr_orig_h"),
+            Item(Loc.T("tr_o1_h", version), Loc.T("tr_o1_d")),
+            _exeHash,
+            Item(Loc.T("tr_o2_h"), Loc.T("tr_o2_d")),
+            Item(Loc.T("tr_o3_h", VoiceService.VoiceFile), Loc.T("tr_o3_d")),
+            _dllHash,
+            sourceOk ? new TextBlock { Height = 0 } : Para(Loc.T("tr_src_none"), true, 12),
+            sourceOk
+                ? Row(Btn(Loc.T("tr_src_open"), (_, _) => OpenUrl(_cfg.SourceUrl)), Btn(Loc.T("tr_btn_creator"), (_, _) => OpenUrl(CreatorUrl)), Btn(Loc.T("tr_btn_tech"), (_, _) => OpenUrl(TechUrl)))
+                : Row(Btn(Loc.T("tr_btn_creator"), (_, _) => OpenUrl(CreatorUrl)), Btn(Loc.T("tr_btn_tech"), (_, _) => OpenUrl(TechUrl)))));
+        _ = FillHashesAsync();
+
+        // Grundsätze
+        TransHost.Children.Add(Card(Loc.T("tr_dec_h"),
+            new[] { "tr_dec1", "tr_dec2", "tr_dec3", "tr_dec4", "tr_dec5" }.Select(k => (UIElement)Para("• " + Loc.T(k), false, 12, 6)).ToArray()));
+    }
+
+    private async Task FillHashesAsync()
+    {
+        var exeBox = _exeHash!; var dllBox = _dllHash!;
+        var exe = Environment.ProcessPath ?? "";
+        try
+        {
+            var h = await Task.Run(() => Hashing.Sha256File(exe));
+            var dll = typeof(MainWindow).Assembly.Location;
+            var text = $"{exe}\nSHA-256: {h}";
+            if (dll != "" && !string.Equals(dll, exe, StringComparison.OrdinalIgnoreCase))
+                text += $"\n{dll}\nSHA-256: {await Task.Run(() => Hashing.Sha256File(dll))}";
+            exeBox.Text = text;
+        }
+        catch (Exception ex) { exeBox.Text = Loc.T("tr_hash_unreadable", ex.Message); }
+
+        var path = VoiceService.BundledDll;
+        try
+        {
+            var h = await Task.Run(() => Hashing.Sha256File(path));
+            dllBox.Text = $"{path}\nSHA-256: {h}\n" + (Hashing.Same(h, VoiceService.PublishedSha256) ? Loc.T("tr_hash_ok") : Loc.T("tr_hash_bad", VoiceService.PublishedSha256));
+        }
+        catch { dllBox.Text = Loc.T("tr_hash_missing", path); }
+    }
+
+    private async Task RunDiagnosticAsync()
+    {
+        BuildTransparencyPage();
+        var sv = SelectedServer;
+        if (sv == null || _diagBox == null || _diagButton == null) return;
+        var box = _diagBox; var button = _diagButton;
+        box.Clear();
+        button.IsEnabled = false;
+        try
+        {
+            await ServerDiagnostics.RunAsync(sv.Address, line => Dispatcher.BeginInvoke(() => { box.AppendText(line + "\n"); box.ScrollToEnd(); }));
+        }
+        catch (Exception ex) { box.AppendText("✘ " + ex.Message + "\n"); }
+        finally { button.IsEnabled = true; }
+    }
+}

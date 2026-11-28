@@ -1,0 +1,13 @@
+{
+  "servers": [
+    {
+      "name": "ROE-OS",
+      "description": "Default server operated by Barrufet (mschnati).",
+      "region": "EU",
+      "host": "roe-os.de",
+      "port": 8001,
+      "website": "https://github.com/mschnati/roe-os-client",
+      "discord": ""
+    }
+  ]
+}

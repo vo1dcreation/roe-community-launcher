@@ -1,0 +1,92 @@
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>Dialog im Launcher-Design. Ersetzt die Windows-MessageBox (gleiche Aufrufform über <see cref="Dlg"/>).</summary>
+public partial class DialogWindow : Window
+{
+    private readonly MessageBoxButton _buttons;
+    private readonly MessageBoxResult _default;
+    public MessageBoxResult Result { get; private set; }
+
+    public DialogWindow(Window? owner, string text, string title, MessageBoxButton buttons, MessageBoxImage image, MessageBoxResult defaultResult)
+    {
+        InitializeComponent();
+        if (owner != null && owner.IsLoaded) Owner = owner; else WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        _buttons = buttons;
+        TitleText.Text = title;
+        Body.Text = text;
+
+        var (glyph, color) = image switch
+        {
+            MessageBoxImage.Error => ("✕", Color.FromRgb(0xE0, 0x6C, 0x6C)),
+            MessageBoxImage.Information => ("i", Color.FromRgb(0x8F, 0xB8, 0xE8)),
+            MessageBoxImage.Question => ("?", Color.FromRgb(0xFF, 0x99, 0x00)),
+            _ => ("!", Color.FromRgb(0xFF, 0x99, 0x00))
+        };
+        Glyph.Text = glyph;
+        var brush = new SolidColorBrush(color); brush.Freeze();
+        GlyphBox.Background = brush;
+        AccentBar.Background = brush;
+
+        var yesNo = buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel;
+        PrimaryButton.Content = yesNo ? Loc.T("dlg_yes") : Loc.T("btn_ok");
+        SecondaryButton.Content = yesNo ? Loc.T("dlg_no") : Loc.T("btn_cancel");
+        SecondaryButton.Visibility = buttons == MessageBoxButton.OK ? Visibility.Collapsed : Visibility.Visible;
+        _default = defaultResult;
+        Result = buttons == MessageBoxButton.OK ? MessageBoxResult.OK : yesNo ? MessageBoxResult.No : MessageBoxResult.Cancel;
+
+        SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
+        Loaded += (_, _) => (_default is MessageBoxResult.No or MessageBoxResult.Cancel && SecondaryButton.IsVisible ? SecondaryButton : PrimaryButton).Focus();
+        PreviewKeyDown += OnKey;
+    }
+
+    private void OnKey(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape) { Close(); e.Handled = true; }
+        else if (e.Key == Key.Enter && Keyboard.FocusedElement is not System.Windows.Controls.Button)
+        {
+            if (_default is MessageBoxResult.No or MessageBoxResult.Cancel && SecondaryButton.IsVisible) Secondary_Click(this, e); else Primary_Click(this, e);
+            e.Handled = true;
+        }
+    }
+
+    private void Primary_Click(object sender, RoutedEventArgs e)
+    {
+        Result = _buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel ? MessageBoxResult.Yes : MessageBoxResult.OK;
+        Close();
+    }
+
+    private void Secondary_Click(object sender, RoutedEventArgs e)
+    {
+        Result = _buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel ? MessageBoxResult.No : MessageBoxResult.Cancel;
+        Close();
+    }
+}
+
+/// <summary>Drop-in-Ersatz für MessageBox.Show im Launcher-Design.</summary>
+public static class Dlg
+{
+    public static MessageBoxResult Show(Window? owner, string text, string title, MessageBoxButton buttons = MessageBoxButton.OK,
+        MessageBoxImage image = MessageBoxImage.Information, MessageBoxResult defaultResult = MessageBoxResult.None)
+    {
+        try
+        {
+            var d = new DialogWindow(owner, text, title, buttons, image, defaultResult);
+            d.ShowDialog();
+            return d.Result;
+        }
+        catch (Exception ex)
+        {
+            // Fallback, falls ein Dialog nicht erzeugt werden kann (z. B. beim Beenden)
+            Log.Write("dialog: " + ex.Message);
+            return owner != null ? MessageBox.Show(owner, text, title, buttons, image, defaultResult) : MessageBox.Show(text, title, buttons, image, defaultResult);
+        }
+    }
+
+    public static MessageBoxResult Show(string text, string title, MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.Information)
+        => Show(null, text, title, buttons, image);
+}

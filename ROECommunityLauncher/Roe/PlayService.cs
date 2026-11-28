@@ -1,0 +1,317 @@
+using System.Diagnostics;
+using System.Net;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher.Roe;
+
+public sealed class PlayOptions
+{
+    public string Client = "";
+    public string Server = "";
+    public RoeAccount? Account;
+    public bool NewAccount;
+    public bool UseVoice;
+    public bool SkipFileCheck;
+}
+
+/// <summary>Der komplette Beitritt: Dateien prüfen, Server kontaktieren, Firewall, Login, Spiel starten.</summary>
+public sealed class PlayService
+{
+    private readonly IPrompt _prompt;
+    private readonly Action<string> _log;
+    private readonly Action<string> _stats;
+    private readonly Action<List<AccountClient.RegionStat>> _regions;
+    private readonly Action<bool> _gameState;
+
+    public PlayService(IPrompt prompt, Action<string> log, Action<string> stats, Action<List<AccountClient.RegionStat>> regions, Action<bool> gameState)
+    { _prompt = prompt; _log = log; _stats = stats; _regions = regions; _gameState = gameState; }
+
+    /// <summary>Regionstabelle aktualisieren; ohne Regionen (älterer Server) die INFO-Zeile.</summary>
+    private void ShowStats(string? info, string? stats)
+    {
+        var regions = AccountClient.ParseStats(stats);
+        if (regions.Count > 0) _regions(regions);
+        else if (info != null && info.StartsWith("OK ")) _stats(AccountClient.FormatInfo(info));
+    }
+
+    public static string ServerHost(string server)
+    {
+        var m = Regex.Match(server, @"^(.+):(\d{1,5})$");
+        if (m.Success)
+        {
+            if (int.Parse(m.Groups[2].Value) != RoePaths.LobbyPort)
+                throw new InvalidOperationException(Loc.T("pf_port", RoePaths.LobbyPort, m.Groups[2].Value));
+            return m.Groups[1].Value;
+        }
+        return server;
+    }
+
+    public static async Task<List<string>> ResolveIpsAsync(string host)
+    {
+        if (IPAddress.TryParse(host, out var ip) && ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) return new List<string> { ip.ToString() };
+        ActivityLog.Net($"DNS lookup {host}");
+        var ips = (await Dns.GetHostAddressesAsync(host)).Where(a => a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork).Select(a => a.ToString()).ToList();
+        if (ips.Count == 0) throw new InvalidOperationException(Loc.T("pf_noipv4", host));
+        return ips;
+    }
+
+    public async Task<string> RunAsync(PlayOptions o)
+    {
+        var client = await Task.Run(() => GameFiles.ValidateClient(o.Client));
+
+        if (!o.SkipFileCheck)
+        {
+            _log(Loc.T("pf_files"));
+            var found = await Task.Run(() => GameFiles.ChangedFiles(client));
+            if (found.Count > 0 && !await _prompt.ConfirmAsync(Loc.T("prompt_files_title"), GameFiles.Describe(found, client) + "\n\n" + Loc.T("prompt_start_anyway"), "", ""))
+                throw new OperationCanceledException();
+        }
+
+        var hostName = ServerHost(o.Server);
+        var settings = RoeSettings.Load();
+        settings.Client = client;
+        settings.Voice = o.UseVoice;
+        settings.AddUse(o.Server);
+        settings.Save();
+
+        var serverIps = await ResolveIpsAsync(hostName);
+        var serverIp = serverIps[0];
+        _log(Loc.T("pf_contact", serverIp));
+        var folder = RoePaths.AccountFolder(o.Server);
+        var contact = await AccountClient.ConnectAsync(serverIp, folder, serverIps, true);
+        if (contact.Info != null && contact.Info.StartsWith("OK ") && settings.SetServerName(o.Server, contact.Name)) settings.Save();
+        if (contact.TooOld != "") throw new InvalidOperationException(contact.TooOld);
+        if (contact.Notice != null) _log(contact.Notice);
+        if (contact.Regions.Count > 0) _regions(contact.Regions);
+
+        await UpdateFirewallAsync(client, settings, o.Server, serverIps, contact.Listed, settings.Firewall == true);
+        settings.Save();
+
+        var accounts = AccountStore.Read(folder);
+        RoeAccount? entry = null;
+        if (!o.NewAccount)
+        {
+            entry = o.Account == null ? null : accounts.FirstOrDefault(a => o.Account.Token != "" ? a.Token == o.Account.Token : a.Token == "" && a.Name == o.Account.Name);
+            if (entry == null) throw new InvalidOperationException(Loc.T("pf_account_missing"));
+        }
+        var login = await AccountClient.LoginAsync(serverIp, folder, accounts, entry, _prompt);
+        bool service = login.Uid != null;
+        if (!service)
+        {
+            var reply = await AccountClient.RegisterLobbyNameAsync(serverIp, login.Name);
+            if (reply == "OK") _log(Loc.T("pf_name_ok", login.Name));
+            else if (reply != "") _log(Loc.T("pf_name_rejected", AccountClient.SafeName(reply)));
+            else _log(Loc.T("pf_name_none"));
+        }
+        var uid = login.Uid ?? "1";
+        _log(Loc.T("pf_logged", login.Name));
+        settings.Save();
+
+        if (service)
+        {
+            string? info = null, stats = null;
+            try { info = await AccountClient.InvokeAsync(serverIp, folder, "INFO"); } catch { }
+            try { stats = await AccountClient.StatsAsync(serverIp, folder); } catch { }
+            ShowStats(info, stats);
+        }
+
+        // ----- Spiel starten -----
+        _log(Loc.T("pf_starting"));
+        ActivityLog.Sys($"start {Path.Combine(client, RoePaths.ClientExe)} -language=en -garena -uid=<account-id> -server={serverIp}:{RoePaths.LobbyPort}");
+        bool voiceOn = false;
+        if (o.UseVoice) voiceOn = await Task.Run(() => VoiceService.Install(client, VoiceService.BundledDll, _log));
+        Process game;
+        try
+        {
+            var psi = new ProcessStartInfo(Path.Combine(client, RoePaths.ClientExe))
+            {
+                WorkingDirectory = client,
+                UseShellExecute = true,
+                Arguments = $"-language=en -garena -uid={uid} -server={serverIp}:{RoePaths.LobbyPort}"
+            };
+            game = Process.Start(psi) ?? throw new InvalidOperationException(Loc.T("dlg_play_failed"));
+        }
+        catch
+        {
+            if (voiceOn) await VoiceService.RestoreAsync(client, 15, _log);
+            throw;
+        }
+        _gameState(true);
+        try
+        {
+            // Solange das Spiel läuft: alle 30 s die Zahlen des Servers
+            while (true)
+            {
+                var exited = game.WaitForExitAsync();
+                if (await Task.WhenAny(exited, Task.Delay(30000)) == exited) break;
+                if (!service) continue;
+                string? info = null, stats = null;
+                try { info = await AccountClient.InvokeAsync(serverIp, folder, "INFO"); } catch { }
+                try { stats = await AccountClient.StatsAsync(serverIp, folder); } catch { }
+                ShowStats(info, stats);
+            }
+        }
+        finally
+        {
+            _gameState(false);
+            if (voiceOn) await VoiceService.RestoreAsync(client, 15, _log);
+        }
+        return login.Name;
+    }
+
+    // ---------- Firewall-Schritt eines Beitritts ----------
+    private async Task UpdateFirewallAsync(string client, RoeSettings settings, string server, List<string> serverIps, List<string>? listed, bool firewallOn)
+    {
+        var programs = await Task.Run(() => FirewallService.GamePrograms(client));
+        var group = $"ROE2022-join-{RoePaths.GroupId(client)}";
+        var q = await FirewallService.QueryAsync(programs, group);
+        var folder = FirewallService.FolderRules(client, programs, q);
+        var remoteIps = serverIps.Where(i => !i.StartsWith("127.")).ToList();
+        bool localOnly = remoteIps.Count == 0;
+        bool running = FirewallService.RunningGame(programs).Count > 0;
+        bool addressesDone = true;
+        var plan = new FwPlan { Programs = programs };
+
+        if (!firewallOn)
+        {
+            if ((folder.Own.Count > 0 || folder.Other.Count > 0) && localOnly && running)
+                _log(Loc.T("fw_log_running_keep"));
+            else if (folder.Own.Count > 0 || folder.Other.Count > 0)
+            {
+                FirewallService.AssertGameClosed(programs);
+                _log(Loc.T("fw_log_leftover"));
+                try { await FirewallService.RemoveRulesAsync(folder.Own.Concat(folder.Other)); } catch (Exception ex) { _log(ex.Message); }
+                plan.NeedsCheck = true; plan.RulesOn = false;
+            }
+            else if (folder.Fixed.Count > 0) { plan.NeedsCheck = true; plan.RulesOn = false; }
+        }
+        else
+        {
+            var trusted = FirewallService.TrustedServers(folder.Own);
+            var mine = settings.Find(server);
+            var wanted = FirewallService.TrustedUpdate(trusted, remoteIps, listed, mine?.Addresses ?? new(), settings.KeptAddresses(server), mine?.Ips ?? new());
+            bool current = FirewallService.RulesCurrent(folder.Own, programs.Count, wanted);
+            StepResult? step = null;
+            if ((!current || folder.Other.Count > 0) && localOnly && running)
+            {
+                _log(Loc.T("fw_log_running_keep"));
+                addressesDone = false;
+            }
+            else if (!current || folder.Other.Count > 0)
+            {
+                FirewallService.AssertGameClosed(programs);
+                _log(Loc.T("fw_log_allowed", string.Join(", ", wanted)));
+                var gone = trusted.Where(t => !wanted.Contains(t)).ToList();
+                if (gone.Count > 0) _log(Loc.T("fw_log_removed_addr", string.Join(", ", gone)));
+                var others = folder.Other.Where(r => r.Local).ToList();
+                if (others.Count > 0) _log(Loc.T("fw_log_others", string.Join(", ", others.Select(r => r.DisplayName))));
+                _log(Loc.T(FirewallService.IsAdministrator() ? "fw_log_admin_running" : "fw_log_admin_needed"));
+                while (true)
+                {
+                    step = await FirewallService.SetFolderRulesAsync(programs, folder, wanted);
+                    if (step.Ok || step.Reason is not ("declined" or "no-start")) break;
+                    if (!await _prompt.ConfirmAsync(Loc.T("prompt_admin_title"), step.Note + "\n\n" + Loc.T("prompt_retry"), "", "")) break;
+                }
+                if (!step.Ok) addressesDone = false;
+            }
+            // Ausgeschaltete Windows-Firewall ist kein Fehler: ein zusammengefasster Hinweis statt mehrerer Warnungen.
+            foreach (var line in FirewallService.DescribeProblems(q.Problems)) _log(line);
+            foreach (var p in q.Others) _log(Loc.T("fw_log_otherfw", p, string.Join(", ", wanted)));
+            if (q.Problems.Count == 0 && !(localOnly && running)) { plan.NeedsCheck = true; plan.Wanted = wanted; plan.RulesOn = true; plan.Step = step; }
+        }
+
+        if (addressesDone) settings.SetAddresses(server, listed, remoteIps);
+
+        if (plan.NeedsCheck)
+        {
+            var check = await FirewallService.CheckAsync(client, programs, plan.Wanted ?? Array.Empty<string>(), plan.RulesOn);
+            if (check.Problems.Count > 0)
+            {
+                var text = Loc.T("fw_prompt_head") + "\n";
+                if (plan.Step != null && plan.Step.Note != "") text += "\n" + plan.Step.Note + "\n";
+                text += "\n" + string.Join("\n", check.Problems.Take(5).Select(p => "• " + p));
+                if (check.Problems.Count > 5) text += "\n• " + Loc.T("fw_prompt_more", check.Problems.Count - 5);
+                text += "\n\n" + FirewallService.Advice(check) + "\n\n" + Loc.T("prompt_start_anyway");
+                if (!await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), text, "", "")) throw new OperationCanceledException();
+            }
+        }
+    }
+}
+
+/// <summary>Konten-Backup im selben Format wie join-roe-os.cmd/.py.</summary>
+public static class BackupService
+{
+    private const string Format = "roe-join-accounts";
+
+    private static bool ValidAddress(string a) => a != "" && a.Length <= 255 && Regex.IsMatch(a, @"^[A-Za-z0-9._:\[\]-]+$") && !Regex.IsMatch(a, @"^\.+$");
+
+    public static (int Servers, int Accounts) Export(RoeSettings s, string file)
+    {
+        var rows = new List<object>();
+        int accounts = 0;
+        foreach (var sv in s.Servers)
+        {
+            var folder = RoePaths.AccountFolder(sv.Address);
+            var pin = AccountStore.ReadPin(folder) ?? "";
+            var list = AccountStore.Read(folder).Select(a => new { name = a.Name, token = a.Token, last_used = a.LastUsed }).ToList();
+            if (list.Count == 0 && pin == "") continue;
+            accounts += list.Count;
+            rows.Add(new { address = sv.Address, name = sv.Name, pin, accounts = list });
+        }
+        File.WriteAllText(file, JsonSerializer.Serialize(new { format = Format, version = 1, servers = rows }, new JsonSerializerOptions { WriteIndented = true }), new System.Text.UTF8Encoding(false));
+        return (rows.Count, accounts);
+    }
+
+    public static async Task<(int Added, int Updated, List<string> Skipped)> ImportAsync(RoeSettings s, string file, IPrompt prompt)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(file));
+        var root = doc.RootElement;
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("format", out var f) || f.GetString() != Format ||
+            !root.TryGetProperty("version", out var v) || v.ValueKind != JsonValueKind.Number || v.GetInt64() < 1)
+            throw new InvalidDataException(Loc.T("err_reply", "format"));
+        int added = 0, updated = 0; var skipped = new List<string>();
+        if (!root.TryGetProperty("servers", out var servers) || servers.ValueKind != JsonValueKind.Array) return (0, 0, skipped);
+        foreach (var sv in servers.EnumerateArray())
+        {
+            var address = (sv.TryGetProperty("address", out var ad) ? ad.GetString() ?? "" : "").Trim();
+            if (!ValidAddress(address)) continue;
+            var folder = RoePaths.AccountFolder(address);
+            var pin = (sv.TryGetProperty("pin", out var pn) ? pn.GetString() ?? "" : "").Trim().ToLowerInvariant();
+            if (pin != "" && !Regex.IsMatch(pin, "^[0-9a-f]{64}$")) pin = "";
+            var mine = AccountStore.ReadPin(folder);
+            if (pin != "" && mine != null && !mine.Equals(pin, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!await prompt.ConfirmAsync(Loc.T("prompt_cert_title"), Loc.T("prompt_cert", address), "", ""))
+                { skipped.Add(address); continue; }
+            }
+            var list = AccountStore.Read(folder);
+            bool changed = false;
+            if (sv.TryGetProperty("accounts", out var accs) && accs.ValueKind == JsonValueKind.Array)
+                foreach (var a in accs.EnumerateArray())
+                {
+                    var token = a.TryGetProperty("token", out var t) ? t.GetString() ?? "" : "";
+                    if (!Regex.IsMatch(token, "^[0-9a-f]{64}$")) continue;
+                    var name = a.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "";
+                    if (name == "" || name.Length > 24 || Regex.IsMatch(name, @"[\x00-\x1f]")) name = "?";
+                    long last = 0; if (a.TryGetProperty("last_used", out var l) && l.ValueKind == JsonValueKind.Number) l.TryGetInt64(out last);
+                    var nw = new RoeAccount { Name = name, Token = token, LastUsed = last };
+                    var same = list.FirstOrDefault(x => x.Token == token || (name != "?" && string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)));
+                    if (same == null) { list.Add(nw); added++; changed = true; continue; }
+                    if (same.LastUsed < last) { list[list.IndexOf(same)] = nw; updated++; changed = true; }
+                }
+            if (changed) AccountStore.Save(folder, list);
+            if (pin != "") AccountStore.WritePin(folder, pin);
+            var name2 = Addr.CleanName(sv.TryGetProperty("name", out var nm) ? nm.GetString() : "");
+            var entry = s.Find(address);
+            if (entry == null)
+                s.Servers.Add(new RoeServer { Address = address, LastUsed = list.Count == 0 ? 0 : list.Max(x => x.LastUsed), Name = name2 });
+            else if (name2 != "" && entry.Name == "") entry.Name = name2;
+        }
+        s.Servers = s.Servers.OrderByDescending(x => x.LastUsed).ToList();
+        s.Save();
+        return (added, updated, skipped);
+    }
+}

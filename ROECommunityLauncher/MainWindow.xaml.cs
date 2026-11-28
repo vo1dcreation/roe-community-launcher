@@ -1,0 +1,703 @@
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Threading;
+using Microsoft.Win32;
+using ROECommunityLauncher.Models;
+using ROECommunityLauncher.Roe;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>Anzeige einer Region im Serverstatus.</summary>
+public sealed record RegionVm(string Title, string State, Brush Accent, double Dim, string Online, string OnlineLabel,
+    string Queue, string QueueLabel, string Matches, string MatchesLabel, string Modes, Visibility ModesVisibility);
+
+/// <summary>Anzeige eines News-Eintrags.</summary>
+public sealed record NewsVm(string Title, string Body, Visibility BodyVisibility, string TypeLabel, Brush Accent, string DateLabel,
+    Visibility PinnedVisibility, string PinnedLabel, string MoreLabel, string Link, Visibility LinkVisibility);
+
+public partial class MainWindow : Window
+{
+    private sealed record AccountItem(RoeAccount? Account, string Label);
+
+    public const string CreatorUrl = "https://www.void-creation.de";
+    public const string TechUrl = "https://github.com/mschnati";
+
+    private UserSettings _u = new();
+    private RoeSettings _s = new();
+    private readonly LauncherConfig _cfg = SettingsService.LoadConfig();
+    private SteamInstall? _steam;
+    private string _gameBase = "";
+    private bool _busy, _updating;
+    private int _serverToken, _roleToken;
+    private string? _serverIp, _serverAddress;
+    private UpdateInfo? _update;
+    private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromSeconds(30) };
+    private readonly DispatcherTimer _newsTimer = new() { Interval = TimeSpan.FromMinutes(15) };
+    private List<NewsEntry> _news = new();
+    private NewsSource _newsSource = NewsSource.Local;
+    private DateTime _newsStamp = DateTime.Now;
+
+    private static readonly Brush OkBrush = Frozen(0xA8, 0xE6, 0xB5);
+    private static readonly Brush BadBrush = Frozen(0xE0, 0x7F, 0x7F);
+    private static Brush Frozen(byte r, byte g, byte b) { var x = new SolidColorBrush(Color.FromRgb(r, g, b)); x.Freeze(); return x; }
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        _u = SettingsService.Load();
+        _s = RoeSettings.Load();
+        if (string.IsNullOrEmpty(_s.Client) && RoePaths.IsClient(_u.GameFolder)) { _s.Client = _u.GameFolder; _s.Save(); }
+        SourceInitialized += (_, _) => ApplyWindowFrame();
+        Loc.Changed += OnLanguageChanged;
+        Closed += (_, _) => Loc.Changed -= OnLanguageChanged;
+        Closing += (_, e) =>
+        {
+            // Während eines Spiels nur nach Rückfrage schließen (die Sprachchat-DLL wäre sonst bis zum nächsten Start getauscht)
+            if (_busy && Dlg.Show(this, Loc.T("dlg_close_running"), "ROE Community Launcher", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                e.Cancel = true;
+        };
+        ShowPage("play");
+        RefreshAll();
+        Loaded += async (_, _) =>
+        {
+            await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
+            try { _steam = await Task.Run(() => SteamLocator.FindInstalls(_cfg.SteamAppId).FirstOrDefault()); }
+            catch (Exception ex) { Services.Log.Write("steam: " + ex.Message); }
+            RefreshAll();
+            _statsTimer.Tick += async (_, _) => await StatsTickAsync();
+            _statsTimer.Start();
+            _newsTimer.Tick += async (_, _) => await LoadNewsAsync();
+            _newsTimer.Start();
+            if (!_u.SetupDone && !HasGame) OpenSetup();
+            await LoadNewsAsync();
+            if (_u.CheckUpdates) await CheckUpdatesAsync(false);
+        };
+    }
+
+    // ---------- Fensterrahmen ----------
+    /// <summary>Windows 11 zeichnet sonst einen Rahmen in der Akzentfarbe (oft gelb), der nicht zum Launcher passt.</summary>
+    private void ApplyWindowFrame()
+    {
+        if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0);
+    }
+
+    private bool HasGame => GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _) != null;
+    private RoeServer? SelectedServer => ServerBox.SelectedItem as RoeServer;
+    private AccountItem? SelectedAccount => AccountBox.SelectedItem as AccountItem;
+
+    // ---------- Navigation ----------
+    private void ShowPage(string page)
+    {
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("settings", SettingsPage), ("trans", TransPage) })
+        {
+            var show = name == page;
+            if (show && el.Visibility != Visibility.Visible) FadeIn(el);
+            el.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        }
+        PlayNav.IsChecked = page == "play";
+        NewsNav.IsChecked = page == "news";
+        SettingsNav.IsChecked = page == "settings";
+        TransNav.IsChecked = page == "trans";
+        SetupNav.IsChecked = false;
+        if (page == "settings") LoadSettingsPage();
+        if (page == "trans") BuildTransparencyPage();
+    }
+
+    private static void FadeIn(UIElement el)
+    {
+        var anim = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
+        el.BeginAnimation(OpacityProperty, anim);
+    }
+
+    private void PlayNav_Click(object sender, RoutedEventArgs e) => ShowPage("play");
+    private void SettingsNav_Click(object sender, RoutedEventArgs e) => ShowPage("settings");
+    private void TransNav_Click(object sender, RoutedEventArgs e) => ShowPage("trans");
+    private void SetupNav_Click(object sender, RoutedEventArgs e) => OpenSetup();
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+    private void Creator_Click(object sender, RoutedEventArgs e) => OpenUrl(CreatorUrl);
+    private void Tech_Click(object sender, RoutedEventArgs e) => OpenUrl(TechUrl);
+    private void Discord_Click(object sender, RoutedEventArgs e) { if (DiscordValid) OpenUrl(_cfg.DiscordUrl); }
+
+    /// <summary>Nur echte Discord-Einladungen werden als Link angeboten.</summary>
+    private bool DiscordValid => Regex.IsMatch(_cfg.DiscordUrl ?? "", @"^https://(discord\.gg/|discord\.com/invite/)[A-Za-z0-9-]{2,32}$");
+
+    private void LogToggle_Click(object sender, RoutedEventArgs e)
+    {
+        LogPanel.Visibility = LogPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        LogToggle.Content = Loc.T(LogPanel.Visibility == Visibility.Visible ? "log_hide" : "log_show");
+    }
+
+    /// <summary>Öffnet nur https-Adressen im Standardbrowser und protokolliert das.</summary>
+    internal static void OpenUrl(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var u) || u.Scheme != Uri.UriSchemeHttps) return;
+        ActivityLog.Net($"browser: {u.Host}");
+        try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); } catch (Exception ex) { Services.Log.Write("open url: " + ex.Message); }
+    }
+
+    private void OpenSetup()
+    {
+        var wiz = new SetupWindow(_u, _cfg) { Owner = this };
+        wiz.ShowDialog();
+        _u = SettingsService.Load();
+        _s = RoeSettings.Load();
+        RefreshAll();
+        ShowPage("play");
+    }
+
+    // ---------- Sprache ----------
+    private void OnLanguageChanged()
+    {
+        RefreshAll();
+        LogToggle.Content = Loc.T(LogPanel.Visibility == Visibility.Visible ? "log_hide" : "log_show");
+        if (_update != null) UpdateText.Text = Loc.T("upd_available", _update.Latest.ToString(3));
+        RenderNews();
+        _transBuilt = false;
+        if (TransPage.Visibility == Visibility.Visible) BuildTransparencyPage();
+        if (SettingsPage.Visibility == Visibility.Visible) LoadSettingsPage();
+        _ = RefreshServerAsync();
+    }
+
+    // ---------- Gesamtansicht ----------
+    private void RefreshAll()
+    {
+        (_gameBase, var dx12) = GameFiles.SplitFolder(_s.Client);
+        var hasX = _gameBase != "" && RoePaths.IsClient(Path.Combine(_gameBase, "XVersion"));
+        _updating = true;
+        try
+        {
+            Dx12Box.Visibility = hasX ? Visibility.Visible : Visibility.Collapsed;
+            Dx12Box.IsChecked = dx12 && hasX;
+            VoiceBox.IsChecked = _s.Voice != false;
+        }
+        finally { _updating = false; }
+
+        var ready = HasGame;
+        ReadyText.Text = Loc.T(ready ? "ready_ok" : "ready_no");
+        SetupBanner.Visibility = ready ? Visibility.Collapsed : Visibility.Visible;
+        AdoptButton.Visibility = !ready && _steam != null ? Visibility.Visible : Visibility.Collapsed;
+        BannerText.Text = !ready && _steam != null ? Loc.T("banner_steam", _steam.Path) : Loc.T("banner_setup");
+        // Nach abgeschlossener Einrichtung verschwindet der Menüpunkt; der Assistent bleibt über die Einstellungen erreichbar.
+        SetupNav.Visibility = ready && _u.SetupDone ? Visibility.Collapsed : Visibility.Visible;
+        VersionText.Text = Loc.T("side_version", UpdateService.Current.ToString(3));
+        DiscordButton.Visibility = DiscordValid ? Visibility.Visible : Visibility.Collapsed;
+        if (!_busy) { PlayButton.Content = Loc.T("btn_play"); StatusText.Text = ready ? Loc.T("ready_line") : ""; }
+        PlayButton.IsEnabled = ready && !_busy;
+        LoadServers();
+    }
+
+    private IEnumerable<ServerEntry> ConfigServers()
+    {
+        try
+        {
+            var p = AppPaths.Bundled("servers.json");
+            if (File.Exists(p)) return JsonSerializer.Deserialize<ServerList>(File.ReadAllText(p), Json.Options)?.Servers ?? new();
+        }
+        catch (Exception ex) { Services.Log.Write("servers.json: " + ex.Message); }
+        return Enumerable.Empty<ServerEntry>();
+    }
+
+    private void LoadServers(string? select = null)
+    {
+        var list = new List<RoeServer>(_s.Servers);
+        foreach (var c in ConfigServers().Where(c => c.Host != ""))
+            if (_s.Find(c.Host) == null) list.Add(new RoeServer { Address = c.Host, Name = c.Name });
+        if (list.Count == 0) list.Add(new RoeServer { Address = "roe-os.de", Name = "ROE-OS" });
+
+        var keep = select ?? SelectedServer?.Address;
+        ServerBox.ItemsSource = list;
+        ServerBox.SelectedItem = list.FirstOrDefault(s => keep != null && RoePaths.ServerFolderName(s.Address) == RoePaths.ServerFolderName(keep)) ?? list[0];
+    }
+
+    // ---------- Server & Konten ----------
+    private void ServerBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (SelectedServer == null) return;
+        LoadAccounts();
+        _ = RefreshServerAsync();
+    }
+
+    private void LoadAccounts()
+    {
+        var sv = SelectedServer;
+        if (sv == null) return;
+        var keep = SelectedAccount?.Account;
+        var accounts = AccountStore.Read(RoePaths.AccountFolder(sv.Address));
+        var items = accounts.Select(a => new AccountItem(a, a.Token == "" ? Loc.T("acct_nokey", a.Name) : a.Name)).ToList();
+        items.Add(new AccountItem(null, Loc.T("acct_new")));
+        AccountBox.ItemsSource = items;
+        AccountBox.SelectedItem = items.FirstOrDefault(i => keep != null && i.Account != null && i.Account.Token == keep.Token && i.Account.Name == keep.Name) ?? items[0];
+    }
+
+    private void AccountBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        AdminButton.Visibility = Visibility.Collapsed;
+        var item = SelectedAccount;
+        AccountHint.Text = item?.Account == null ? Loc.T("acct_new_hint") : "";
+        AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
+        if (item?.Account is { Token: not "" }) _ = RefreshRoleAsync(item.Account);
+    }
+
+    // ---------- Serverstatus ----------
+    private void ClearStats(string message)
+    {
+        TotalOnline.Text = TotalQueue.Text = TotalMatches.Text = "–";
+        RegionList.ItemsSource = null;
+        StatEmpty.Text = message;
+        StatEmpty.Visibility = message == "" ? Visibility.Collapsed : Visibility.Visible;
+        StatUpdated.Text = "";
+    }
+
+    private void ShowStats(string? info, List<AccountClient.RegionStat> regions)
+    {
+        var values = AccountClient.InfoValues(info);
+        var live = regions.Where(r => !r.Down).ToList();
+        int Pick(string key, Func<AccountClient.RegionStat, int> sum) =>
+            values.TryGetValue(key, out var v) ? v : live.Sum(sum);
+
+        if (values.Count == 0 && regions.Count == 0) { ClearStats(Loc.T("stat_nodata")); return; }
+        TotalOnline.Text = Pick("players", r => r.Online).ToString("N0");
+        TotalQueue.Text = Pick("waiting", r => r.Searching).ToString("N0");
+        TotalMatches.Text = Pick("matches", r => r.Matches).ToString("N0");
+
+        var muted = (Brush)FindResource("MutedBrush");
+        var orange = (Brush)FindResource("OrangeBrush");
+        RegionList.ItemsSource = regions.Select(r => new RegionVm(
+            r.Title,
+            Loc.T(r.Down ? "stat_offline" : "stat_online"),
+            r.Down ? BadBrush : r.Online > 0 ? orange : muted,
+            r.Down ? 0.55 : 1.0,
+            r.Down ? "–" : r.Online.ToString("N0"), Loc.T("stat_online"),
+            r.Down ? "–" : r.Searching.ToString("N0"), Loc.T("stat_queue"),
+            r.Down ? "–" : r.Matches.ToString("N0"), Loc.T("stat_matches"),
+            r.Modes, r.Modes == "" || r.Down ? Visibility.Collapsed : Visibility.Visible)).ToList();
+
+        var notes = new List<string>();
+        if (AccountClient.Restarting(info)) notes.Add(Loc.T("info_restart"));
+        StatEmpty.Text = string.Join("\n", notes);
+        StatEmpty.Visibility = notes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        StatUpdated.Text = Loc.T("stat_updated", DateTime.Now.ToString("HH:mm:ss"));
+    }
+
+    private async Task RefreshServerAsync()
+    {
+        var token = ++_serverToken;
+        var sv = SelectedServer;
+        if (sv == null) return;
+        StatServerName.Text = sv.Label;
+        ServerStatus.Text = Loc.T("stat_connecting");
+        ClearStats("");
+        try
+        {
+            var ips = await PlayService.ResolveIpsAsync(PlayService.ServerHost(sv.Address));
+            var c = await AccountClient.ConnectAsync(ips[0], RoePaths.AccountFolder(sv.Address), ips, false);
+            if (token != _serverToken) return;
+            _serverIp = ips[0]; _serverAddress = sv.Address;
+            if (c.Info == null) { ServerStatus.Text = Loc.T("stat_noreply"); ClearStats(Loc.T("stat_nodata")); return; }
+            if (c.TooOld != "") { ServerStatus.Text = c.TooOld; return; }
+            if (c.Name != "" && _s.SetServerName(sv.Address, c.Name)) { _s.Save(); StatServerName.Text = $"{c.Name} ({sv.Address})"; }
+            ServerStatus.Text = Loc.T("stat_reachable") + (c.Notice != null ? "\n" + c.Notice : "");
+            ShowStats(c.Info, c.Regions);
+        }
+        catch (Exception ex)
+        {
+            if (token != _serverToken) return;
+            ServerStatus.Text = Loc.T("stat_unreachable", ex.Message);
+            ClearStats(Loc.T("stat_noreply"));
+        }
+    }
+
+    /// <summary>Alle 30 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
+    private async Task StatsTickAsync()
+    {
+        if (_busy || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
+        try
+        {
+            var folder = RoePaths.AccountFolder(_serverAddress!);
+            var info = await AccountClient.InvokeAsync(_serverIp, folder, "INFO");
+            var stats = await AccountClient.StatsAsync(_serverIp, folder);
+            if (!_busy && SelectedServer?.Address == _serverAddress) ShowStats(info, AccountClient.ParseStats(stats));
+        }
+        catch { /* beim nächsten Takt erneut */ }
+    }
+
+    private async Task RefreshRoleAsync(RoeAccount account)
+    {
+        var token = ++_roleToken;
+        var sv = SelectedServer;
+        if (sv == null) return;
+        try
+        {
+            var ips = await PlayService.ResolveIpsAsync(PlayService.ServerHost(sv.Address));
+            var role = await AccountClient.RoleOfAsync(ips[0], RoePaths.AccountFolder(sv.Address), account);
+            if (token == _roleToken && role is "gm" or "admin") AdminButton.Visibility = Visibility.Visible;
+        }
+        catch { /* keine Admin-Seite anzeigen */ }
+    }
+
+    private void AddServer_Click(object sender, RoutedEventArgs e)
+    {
+        var input = InputDialog.Ask(this, Loc.T("dlg_add_server"));
+        if (input == null) return;
+        var address = Regex.Replace(input.Trim(), @"^https?://", "").TrimEnd('/');
+        try
+        {
+            if (!Regex.IsMatch(address, @"^[A-Za-z0-9._:\[\]-]{1,255}$")) throw new InvalidOperationException(Loc.T("dlg_bad_chars"));
+            PlayService.ServerHost(address);
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        _s.AddUse(address);
+        _s.Save();
+        LoadServers(address);
+    }
+
+    private async void Diagnose_Click(object sender, RoutedEventArgs e)
+    {
+        ShowPage("trans");
+        await RunDiagnosticAsync();
+    }
+
+    private async void Admin_Click(object sender, RoutedEventArgs e)
+    {
+        var sv = SelectedServer; var acc = SelectedAccount?.Account;
+        if (sv == null || acc == null) return;
+        try
+        {
+            var host = PlayService.ServerHost(sv.Address);
+            var ips = await PlayService.ResolveIpsAsync(host);
+            var (url, problem) = await AccountClient.AdminLinkAsync(ips[0], RoePaths.AccountFolder(sv.Address), host, acc);
+            if (url == "") { Dlg.Show(this, problem, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+            var u = new Uri(url);
+            // Der Link enthält ein Einmal-Ticket: Ziel vorher anzeigen (ohne Ticket).
+            if (Dlg.Show(this, Loc.T("dlg_admin_confirm", $"{u.Scheme}://{u.Authority}"), Loc.T("dlg_admin"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            ActivityLog.Net($"browser: {u.Host} (admin page, one-time login)");
+            Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true });
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    // ---------- Optionen ----------
+    private void Voice_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _s.Voice = VoiceBox.IsChecked == true;
+        _s.Save();
+    }
+
+    private void Dx12_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        PlayButton.IsEnabled = HasGame && !_busy;
+    }
+
+    private async void Adopt_Click(object sender, RoutedEventArgs e)
+    {
+        if (_steam == null) return;
+        try
+        {
+            var path = _steam.Path;
+            await Task.Run(() => GameFiles.ValidateClient(path));
+            _s.Client = path; _s.Save();
+            _u.SetupDone = true; SettingsService.Save(_u);
+            RefreshAll();
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_steam"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    // ---------- Spielen ----------
+    private void AddLog(string text)
+    {
+        Services.Log.Write(text);
+        Dispatcher.BeginInvoke(() =>
+        {
+            StatusText.Text = text;
+            LogBox.AppendText($"[{DateTime.Now:HH:mm:ss}] {text}\n");
+            LogBox.ScrollToEnd();
+        });
+    }
+
+    private async void Play_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) return;
+        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
+        if (folder == null) { Dlg.Show(this, problem, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        var sv = SelectedServer;
+        if (sv == null) { Dlg.Show(this, Loc.T("dlg_choose_server"), Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        var item = SelectedAccount;
+
+        if (_s.Firewall == null)
+        {
+            _s.Firewall = Dlg.Show(this, Loc.T("dlg_fw_ask"), Loc.T("dlg_firewall"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            _s.Save();
+        }
+
+        _busy = true;
+        PlayButton.IsEnabled = false;
+        PlayButton.Content = Loc.T("play_connecting");
+        try
+        {
+            var svc = new PlayService(new WpfPrompt(this), AddLog,
+                text => Dispatcher.BeginInvoke(() => { StatEmpty.Text = text; StatEmpty.Visibility = Visibility.Visible; }),
+                regions => Dispatcher.BeginInvoke(() => ShowStats(null, regions)),
+                running => Dispatcher.BeginInvoke(() => PlayButton.Content = Loc.T(running ? "play_running" : "btn_play")));
+            var name = await svc.RunAsync(new PlayOptions
+            {
+                Client = folder, Server = sv.Address, Account = item?.Account, NewAccount = item?.Account == null,
+                UseVoice = VoiceBox.IsChecked == true, SkipFileCheck = _u.SkipFileCheck
+            });
+            AddLog(Loc.T("play_done", name));
+        }
+        catch (OperationCanceledException) { AddLog(Loc.T("play_cancelled")); }
+        catch (Exception ex)
+        {
+            AddLog(Loc.T("play_error", ex.Message));
+            Services.Log.Write(ex.ToString());
+            Dlg.Show(this, ex.Message, Loc.T("dlg_play_failed"), MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            _busy = false;
+            _s = RoeSettings.Load();
+            var status = StatusText.Text;
+            RefreshAll();
+            StatusText.Text = status;
+            LoadAccounts();
+        }
+    }
+
+    // ---------- Updates ----------
+    private async Task CheckUpdatesAsync(bool manual)
+    {
+        if (!UpdateService.Configured(_cfg.UpdateRepo))
+        {
+            if (manual) UpdateState.Text = Loc.T("upd_off");
+            return;
+        }
+        if (manual) { UpdateCheckButton.IsEnabled = false; UpdateState.Text = "…"; }
+        try
+        {
+            _update = await UpdateService.CheckAsync(_cfg.UpdateRepo);
+            UpdateBanner.Visibility = _update != null ? Visibility.Visible : Visibility.Collapsed;
+            if (_update != null) UpdateText.Text = Loc.T("upd_available", _update.Latest.ToString(3));
+            if (manual) UpdateState.Text = _update != null ? Loc.T("upd_available", _update.Latest.ToString(3)) : Loc.T("upd_uptodate", UpdateService.Current.ToString(3));
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("update check: " + ex.Message);
+            if (manual) UpdateState.Text = Loc.T("upd_failed", ex.Message);
+        }
+        finally { if (manual) UpdateCheckButton.IsEnabled = true; }
+    }
+
+    private void UpdateOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (_update != null) OpenUrl(_update.Url);
+    }
+
+    private async void UpdateCheck_Click(object sender, RoutedEventArgs e) => await CheckUpdatesAsync(true);
+
+    private void UpdateBox_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _u.CheckUpdates = UpdateBox.IsChecked == true;
+        SettingsService.Save(_u);
+    }
+
+    // ---------- Neuigkeiten ----------
+    private async Task LoadNewsAsync()
+    {
+        try
+        {
+            (_news, _newsSource, _newsStamp) = await NewsService.LoadAsync(_cfg.NewsUrl);
+        }
+        catch (Exception ex) { Services.Log.Write("news: " + ex.Message); }
+        RenderNews();
+    }
+
+    private static Brush NewsBrush(string type) => type switch
+    {
+        "event" => Frozen(0xFF, 0x99, 0x00),
+        "patch" => Frozen(0x7F, 0xD6, 0xA0),
+        "maintenance" => Frozen(0xE0, 0x7F, 0x7F),
+        _ => Frozen(0x8F, 0xB8, 0xE8)
+    };
+
+    private void RenderNews()
+    {
+        string Date(DateTime d) => d.ToString("d", System.Globalization.CultureInfo.CurrentCulture);
+        NewsList.ItemsSource = _news.Select(n => new NewsVm(
+            n.TitleText, n.BodyText, n.BodyText == "" ? Visibility.Collapsed : Visibility.Visible,
+            Loc.T("news_type_" + n.Type), NewsBrush(n.Type),
+            Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : ""),
+            n.Pinned ? Visibility.Visible : Visibility.Collapsed, Loc.T("news_pinned"),
+            Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible)).ToList();
+        NewsEmpty.Visibility = _news.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        NewsSourceText.Text = _newsSource switch
+        {
+            NewsSource.Online => Loc.T("news_src_online", _newsStamp.ToString("g")),
+            NewsSource.Cache => Loc.T("news_src_cache", _newsStamp.ToString("g")),
+            _ => NewsService.Configured(_cfg.NewsUrl) ? Loc.T("news_src_cache", "–") : Loc.T("news_src_local")
+        };
+
+        var unseen = _news.Where(n => !_u.SeenNews.Contains(n.Id)).ToList();
+        NewsBadge.Visibility = unseen.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        NewsBadgeText.Text = unseen.Count > 9 ? "9+" : unseen.Count.ToString();
+
+        // Hinweis auf der Spielen-Seite: neuester ungelesener Eintrag, sonst eine laufende Wartung
+        var top = unseen.FirstOrDefault() ?? _news.FirstOrDefault(n => n.Type == "maintenance");
+        NewsBanner.Visibility = top != null ? Visibility.Visible : Visibility.Collapsed;
+        if (top != null)
+        {
+            NewsBannerType.Text = Loc.T("news_type_" + top.Type);
+            NewsBannerChip.Background = NewsBrush(top.Type);
+            NewsBannerText.Text = top.TitleText;
+        }
+    }
+
+    private void NewsNav_Click(object sender, RoutedEventArgs e)
+    {
+        ShowPage("news");
+        // Alles Angezeigte gilt als gelesen; die Liste bleibt klein (nur aktuelle IDs).
+        var ids = _news.Select(n => n.Id).ToList();
+        if (ids.Any(id => !_u.SeenNews.Contains(id)))
+        {
+            _u.SeenNews = _u.SeenNews.Where(ids.Contains).Concat(ids).Distinct().Take(200).ToList();
+            SettingsService.Save(_u);
+        }
+        RenderNews();
+    }
+
+    private async void NewsRefresh_Click(object sender, RoutedEventArgs e)
+    {
+        NewsRefreshButton.IsEnabled = false;
+        try { await LoadNewsAsync(); } finally { NewsRefreshButton.IsEnabled = true; }
+    }
+
+    private void NewsLink_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string link }) OpenUrl(link);
+    }
+
+    // ---------- Einstellungen ----------
+    private void LoadSettingsPage()
+    {
+        _updating = true;
+        try
+        {
+            FolderBox.Text = _s.Client;
+            FirewallBox.IsChecked = _s.Firewall == true;
+            FileCheckBox.IsChecked = !_u.SkipFileCheck;
+            UpdateBox.IsChecked = _u.CheckUpdates;
+            UpdateState.Text = UpdateService.Configured(_cfg.UpdateRepo) ? Loc.T("upd_current", UpdateService.Current.ToString(3)) : Loc.T("upd_off");
+
+            LangPanel.Children.Clear();
+            foreach (var (code, name) in Loc.Languages)
+            {
+                var chip = new RadioButton { Content = name, Tag = code, GroupName = "lang", Style = (Style)FindResource("LangChip"), IsChecked = Loc.Lang == code };
+                chip.Checked += Lang_Checked;
+                LangPanel.Children.Add(chip);
+            }
+        }
+        finally { _updating = false; }
+        GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
+        FolderNote.Text = problem != "" ? problem : Loc.T("folder_ok");
+    }
+
+    private void Lang_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_updating || sender is not RadioButton { Tag: string code } || code == Loc.Lang) return;
+        _u.Language = code;
+        SettingsService.Save(_u);
+        Loc.Set(code);
+    }
+
+    private async void ChangeFolder_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFolderDialog { Title = Loc.T("dlg_folder_title") };
+        if (dlg.ShowDialog(this) != true) return;
+        var root = GameValidator.FindClientRoot(dlg.FolderName);
+        if (root == null) { Dlg.Show(this, Loc.T("dlg_noexe"), Loc.T("dlg_invalid_folder"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        try
+        {
+            await Task.Run(() => GameFiles.ValidateClient(root));
+            _s.Client = root; _s.Save();
+            _u.SetupDone = true; SettingsService.Save(_u);
+            RefreshAll();
+            LoadSettingsPage();
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    private void Firewall_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _s.Firewall = FirewallBox.IsChecked == true;
+        _s.Save();
+    }
+
+    private void FileCheck_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _u.SkipFileCheck = FileCheckBox.IsChecked != true;
+        SettingsService.Save(_u);
+    }
+
+    private async void FirewallStatus_Click(object sender, RoutedEventArgs e)
+    {
+        try { Dlg.Show(this, await FirewallService.StatusAsync(_s.Client), Loc.T("dlg_fw_status"), MessageBoxButton.OK, MessageBoxImage.Information); }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_fw_status"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    private async void FirewallReset_Click(object sender, RoutedEventArgs e)
+    {
+        if (Dlg.Show(this, Loc.T("dlg_fw_reset_ask"), Loc.T("dlg_fw_reset_title"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        try
+        {
+            await FirewallService.ResetAllAsync();
+            Dlg.Show(this, Loc.T("dlg_fw_reset_done"), Loc.T("dlg_firewall"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_firewall"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    private void Export_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new SaveFileDialog { Title = Loc.T("dlg_export_title"), FileName = "roe-join-accounts.json", Filter = Loc.T("file_json") };
+        if (dlg.ShowDialog(this) != true) return;
+        try
+        {
+            var (servers, accounts) = BackupService.Export(RoeSettings.Load(), dlg.FileName);
+            Dlg.Show(this, Loc.T("dlg_export_done", accounts, servers), Loc.T("dlg_backup"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_backup"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    private async void Import_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog { Title = Loc.T("dlg_import_title"), Filter = Loc.T("file_json_all"), CheckFileExists = true };
+        if (dlg.ShowDialog(this) != true) return;
+        try
+        {
+            var (added, updated, skipped) = await BackupService.ImportAsync(RoeSettings.Load(), dlg.FileName, new WpfPrompt(this));
+            _s = RoeSettings.Load();
+            RefreshAll();
+            Dlg.Show(this, Loc.T("dlg_import_done", added, updated) + (skipped.Count > 0 ? Loc.T("dlg_import_skipped", string.Join(", ", skipped)) : ""),
+                Loc.T("dlg_backup"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_backup"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    private void OpenLog_Click(object sender, RoutedEventArgs e) => OpenFolder(AppPaths.ConfigDir);
+
+    internal static void OpenFolder(string path)
+    {
+        try { Directory.CreateDirectory(path); Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
+        catch (Exception ex) { Services.Log.Write("open folder: " + ex.Message); }
+    }
+}

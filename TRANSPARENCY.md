@@ -1,0 +1,42 @@
+# Transparenz
+
+Dieselben Angaben zeigt die Seite **Transparenz** im Launcher, dort mit Pfaden, Prüfsummen und Live-Protokoll aus dem laufenden Programm.
+
+## Herkunft
+- Launcher: **vo1dhaX** (https://www.void-creation.de). Unabhängiges Community-Projekt, nicht mit Tencent oder den Entwicklern des Spiels verbunden.
+- Protokoll, Beitrittslogik und Server: **Barrufet** (GitHub: mschnati, https://github.com/mschnati/roe-os-client). Der Launcher setzt diese Logik in C# um und bleibt mit ihren Dateiformaten kompatibel.
+- Sprachchat-DLL: aus dem Projekt von Barrufet, unverändert. SHA-256 in `THIRD_PARTY.md`.
+
+## Netzwerkverbindungen
+| Ziel | Zweck | Quellcode |
+|---|---|---|
+| Gewählter Server, Port 8001 | Spielverbindung (durch das Spiel), Erreichbarkeitsprüfung, Namensanmeldung (`ROE-NAME`) bei Servern ohne Account-Dienst | `Roe/PlayService.cs`, `Roe/AccountClient.cs` |
+| Gewählter Server, Port 8002, TLS 1.2, festes Zertifikat | Konten, Anmeldung, Serverstatus | `Roe/AccountClient.cs` |
+| DNS | Namensauflösung | `Roe/PlayService.cs` |
+| Diagnose (nur auf Klick) | Ping und TCP 443 zum selben Host | `Roe/Activity.cs` |
+| api.github.com (nur wenn `updateRepo` gesetzt) | Neueste Version abfragen, kein Download | `Services/UpdateService.cs` |
+| `newsUrl` (nur wenn gesetzt) | News-Feed laden: nur Text, keine Bilder, keine Skripte; beim Start und alle 15 Minuten | `Services/NewsService.cs` |
+| Browser / Steam (nur auf Klick) | Websites, Discord, Links aus Neuigkeiten (nur https), Admin-Seite (mit Bestätigung), `steam://` | `MainWindow.xaml.cs`, `SetupWindow.xaml.cs` |
+| Spiel-Download | Standard **aus**; nur HTTPS, signiertes Manifest | `Services/DownloadService.cs` |
+
+Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
+
+## Dateien
+- `%APPDATA%\roe-join\`: Konten, Zertifikat je Server, Sicherungen der Sprachchat-DLL, Cache der Dateiprüfung.
+- `%APPDATA%\roe-join.json`: Einstellungen (kompatibel mit dem Skript von Barrufet).
+- `%APPDATA%\ROECommunityStarter\`: Launcher-Einstellungen, `launcher.log`, `news.cache.json` (letzter News-Stand).
+- Spielordner: nur `GCloudVoice.dll` (während des Spiels ersetzt) und `roe-join-backup\` (Original). Alles andere wird nur gelesen.
+
+## Systemänderungen
+- **Firewall-Regeln (optional):** `ROE2022-join-<ID>-…`, ausgehend, blockierend, für die Programme des Spielordners, gültig für alle Adressen außer diesem Computer und den vertrauenswürdigen Servern. Der Administrator-Schritt wird als Befehl übergeben (`-EncodedCommand`); es wird keine Skriptdatei angelegt oder ausgeführt. Entfernen: Einstellungen → Alle Regeln entfernen. (`Roe/FirewallService.cs`)
+- **Sprachchat:** Original-DLL sichern, ersetzen, nach dem Spiel wiederherstellen (nach Absturz beim nächsten Start). (`Roe/VoiceService.cs`)
+- **Spielstart:** `Europa_Client.exe -language=en -garena -uid=<ID> -server=<IP>:8001`
+
+## Unabhängig prüfen
+- Prüfsummen und Build-Bescheinigung jedes Releases (siehe `RELEASE.md`).
+- Netzwerkverkehr mit Wireshark oder der Protokollierung der Windows-Firewall.
+- Selbst bauen mit `build.cmd`.
+
+## Grenzen
+- Die Sprachchat-DLL ist eine Binärdatei; ihr Quellcode liegt nicht in diesem Projekt.
+- Unterstützt wird ausschließlich die Spielversion 2022-0.2.989.0.
