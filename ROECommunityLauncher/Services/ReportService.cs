@@ -1,4 +1,3 @@
-using System.Net.Http.Json;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -83,7 +82,9 @@ public static class ReportService
             lang = Loc.Lang, category = r.Category, description = r.Description, contact = r.Contact, notify = r.Notify,
             consent = true, system = r.System, diagnostics = r.Diagnostics, log = r.Log
         };
-        using var resp = await Http.PostAsJsonAsync(url, body);
+        // Als fertiger Text mit Content-Length senden: Manche Webhoster (z. B. Strato) lehnen gestückelte Übertragung ab (HTTP 411).
+        using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
+        using var resp = await Http.PostAsync(url, content);
         var text = await resp.Content.ReadAsStringAsync();
         if (text.Length > 8192) text = text[..8192];
         string err = "", ticket = "", code = "", status = "";
