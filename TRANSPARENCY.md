@@ -26,6 +26,7 @@ Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
 - `%APPDATA%\roe-join\`: Konten, Zertifikat je Server, Sicherungen der Sprachchat-DLL, Cache der Dateiprüfung.
 - `%APPDATA%\roe-join.json`: Einstellungen (kompatibel mit dem Skript von Barrufet).
 - `%APPDATA%\ROECommunityStarter\`: Launcher-Einstellungen, `launcher.log`, `news.cache.json` und `news-images\` (letzter News-Stand und Titelbilder, nach 90 Tagen gelöscht).
+- `launcher.log` wird ab 2 MB zu `launcher.old.log` (nur eine Vorgängerdatei); die Live-Protokolle im Fenster behalten die letzten 400 Zeilen. Bei minimiertem Fenster und während des Spiels fragt der Launcher keine Serverzahlen ab.
 - `%LOCALAPPDATA%\ROECommunityLauncher\update\`: vorübergehend während eines Updates, wird beim nächsten Start gelöscht. Im Programmordner liegen nach einem Update kurz `*.old`-Dateien (vorherige Version), die beim Neustart entfernt werden.
 - Programmordner: Die .NET-Laufzeit liegt ab 0.9.1 in `runtime\` (unverändert von Microsoft, geladen über dot.net in der Pipeline). Nach einem Update von 0.8 werden einmalig die nicht mehr benötigten Laufzeitdateien in der obersten Ebene entfernt (`*.dll`/`*.pdb` außer `ROECommunityLauncher.dll`, `createdump.exe`, Laufzeit-Sprachordner; `Config\`, `runtime\` und `tools\` bleiben). (`Services/UpdateInstaller.cs`)
 - Spielordner: nur `GCloudVoice.dll` (während des Spiels ersetzt) und `roe-join-backup\` (Original). Alles andere wird nur gelesen.
@@ -33,7 +34,7 @@ Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
 ## Systemänderungen
 - **Firewall-Regeln (optional):** `ROE2022-join-<ID>-…`, ausgehend, blockierend, für die Programme des Spielordners, gültig für alle Adressen außer diesem Computer und den vertrauenswürdigen Servern. Der Administrator-Schritt wird als Befehl übergeben (`-EncodedCommand`); es wird keine Skriptdatei angelegt oder ausgeführt. Entfernen: Einstellungen → Alle Regeln entfernen. (`Roe/FirewallService.cs`)
 - **Sprachchat:** Original-DLL sichern, ersetzen, nach dem Spiel wiederherstellen (nach Absturz beim nächsten Start). (`Roe/VoiceService.cs`)
-- **Start über Steam (optional, von Hand):** Der Launcher ändert keine Steam-Einstellungen. Er zeigt nur die Zeile `"<Launcher>" --steam %command%`, die man selbst in die Startoptionen einträgt; Steams Spielbefehl wird dabei ignoriert. (`MainWindow.Events.cs`)
+- **Start über Steam (optional, von Hand):** Der Launcher ändert keine Steam-Einstellungen; er liest nur `Steam\userdata\*\config\localconfig.vdf`, um anzuzeigen, ob die Startoption eingetragen ist. Der Knopf „Über Steam“ ruft `steam://rungameid/755790` auf und beendet den Launcher, damit die von Steam gestartete Instanz übernimmt. Er zeigt nur die Zeile `"<Launcher>" --steam %command%`, die man selbst in die Startoptionen einträgt; Steams Spielbefehl wird dabei ignoriert. (`MainWindow.Events.cs`)
 - **Zweiter Start:** Läuft der Launcher bereits, gibt ein zweiter Start ihm nur ein benanntes Windows-Signal (`Local\ROECommunityLauncher.*`, ohne Daten) und beendet sich. (`App.xaml.cs`)
 - **Spielstart:** `Europa_Client.exe -language=en -garena -uid=<ID> -server=<IP>:8001`
 

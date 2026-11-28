@@ -21,7 +21,9 @@ public sealed class UserSettings
     public string ServerListUrl { get; set; } = "";
     public bool SetupDone { get; set; }
     public bool SkipFileCheck { get; set; }
-    /// <summary>de, en, zh, ru; leer = Windows-Sprache.</summary>
+    /// <summary>Spieler hat bestätigt, dass die Steam-Startoption eingetragen ist (Steam speichert sie teils erst beim Beenden).</summary>
+    public bool SteamLaunchConfirmed { get; set; }
+    /// <summary>de, en, zh, ru, ar; leer = Englisch.</summary>
     public string Language { get; set; } = "";
     public bool CheckUpdates { get; set; } = true;
     /// <summary>IDs bereits gelesener Neuigkeiten (für den Hinweis „neu“).</summary>
@@ -53,7 +55,7 @@ public sealed class NewsFeed
     public List<NewsItem> Items { get; set; } = new();
 }
 
-/// <summary>Ein Eintrag im News-Feed. Titel und Text je Sprache (de, en, zh, ru).</summary>
+/// <summary>Ein Eintrag im News-Feed. Titel und Text je Sprache (de, en, zh, ru, ar).</summary>
 public sealed class NewsItem
 {
     public string Id { get; set; } = "";

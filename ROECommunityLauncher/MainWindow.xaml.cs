@@ -211,6 +211,7 @@ public partial class MainWindow : Window
         ReadyText.Text = Loc.T(ready ? "ready_ok" : "ready_no");
         SetupBanner.Visibility = ready ? Visibility.Collapsed : Visibility.Visible;
         AdoptButton.Visibility = !ready && _steam != null ? Visibility.Visible : Visibility.Collapsed;
+        SteamPlayButton.Visibility = ready && _steam != null ? Visibility.Visible : Visibility.Collapsed;
         BannerText.Text = !ready && _steam != null ? Loc.T("banner_steam", _steam.Path) : Loc.T("banner_setup");
         // Nach abgeschlossener Einrichtung verschwindet der Menüpunkt; der Assistent bleibt über die Einstellungen erreichbar.
         SetupNav.Visibility = ready && _u.SetupDone ? Visibility.Collapsed : Visibility.Visible;
@@ -365,7 +366,7 @@ public partial class MainWindow : Window
     /// <summary>Alle 15 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
     private async Task StatsTickAsync()
     {
-        if (_busy || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
+        if (_busy || WindowState == WindowState.Minimized || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
         try
         {
             var folder = RoePaths.AccountFolder(_serverAddress!);
@@ -466,8 +467,7 @@ public partial class MainWindow : Window
         Dispatcher.BeginInvoke(() =>
         {
             StatusText.Text = text;
-            LogBox.AppendText($"[{DateTime.Now:HH:mm:ss}] {text}\n");
-            LogBox.ScrollToEnd();
+            AppendCapped(LogBox, $"[{DateTime.Now:HH:mm:ss}] {text}");
         });
     }
 
@@ -785,6 +785,7 @@ public partial class MainWindow : Window
     // ---------- Einstellungen ----------
     private void LoadSettingsPage()
     {
+        ShowSteamState();
         _updating = true;
         try
         {

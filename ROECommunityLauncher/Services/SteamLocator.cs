@@ -3,8 +3,43 @@ using ROECommunityLauncher.Models;
 
 namespace ROECommunityLauncher.Services;
 
+/// <summary>Stand der Startoption von Ring of Elysium in Steam.</summary>
+public enum SteamLaunchSetup { NoSteam, Missing, Ours, Other }
+
 public static class SteamLocator
 {
+    /// <summary>
+    /// Liest (nur lesend) die Startoptionen des Spiels aus Steam\userdata\*\config\localconfig.vdf.
+    /// "Ours": eine Option ruft genau diesen Launcher mit <paramref name="marker"/> auf. Steam schreibt Änderungen teils erst beim Beenden.
+    /// </summary>
+    public static (SteamLaunchSetup State, string Current) LaunchOptionState(int appId, string exePath, string marker)
+    {
+        var steam = GetSteamPath();
+        if (steam == null) return (SteamLaunchSetup.NoSteam, "");
+        var other = "";
+        try
+        {
+            var userdata = Path.Combine(steam, "userdata");
+            if (!Directory.Exists(userdata)) return (SteamLaunchSetup.Missing, "");
+            foreach (var dir in Directory.EnumerateDirectories(userdata))
+            {
+                var f = Path.Combine(dir, "config", "localconfig.vdf");
+                try
+                {
+                    if (!File.Exists(f) || new FileInfo(f).Length > 64L * 1024 * 1024) continue;
+                    var opt = VdfReader.Parse(File.ReadAllText(f))["UserLocalConfigStore"]?["Software"]?["Valve"]?["Steam"]?["apps"]?[appId.ToString()]?["LaunchOptions"]?.Value;
+                    if (string.IsNullOrWhiteSpace(opt)) continue;
+                    if (opt.Contains(exePath, StringComparison.OrdinalIgnoreCase) && opt.Contains(marker, StringComparison.OrdinalIgnoreCase))
+                        return (SteamLaunchSetup.Ours, opt);
+                    other = opt;
+                }
+                catch (Exception ex) { Log.Write("localconfig.vdf: " + ex.Message); }
+            }
+        }
+        catch (Exception ex) { Log.Write("steam userdata: " + ex.Message); }
+        return other != "" ? (SteamLaunchSetup.Other, other) : (SteamLaunchSetup.Missing, "");
+    }
+
     public static string? GetSteamPath()
     {
         var candidates = new List<string?>

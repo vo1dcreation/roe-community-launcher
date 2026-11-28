@@ -29,13 +29,14 @@ public partial class App : Application
         // Nach einem Update startet die neue Version, während die alte sich noch beendet: dann kurz warten.
         var updated = e.Args.Contains(UpdateInstaller.UpdatedArg);
         _single = new Mutex(false, @"Local\ROECommunityLauncher.SingleInstance");
-        try { _owned = _single.WaitOne(updated ? 20000 : 0); }
+        // Über Steam gestartet: Hat gerade der Launcher selbst Steam aufgerufen, gibt er die Sperre vorher frei und beendet sich; kurz warten.
+        var fromSteam = e.Args.Contains(ROECommunityLauncher.MainWindow.SteamArg);
+        try { _owned = _single.WaitOne(updated ? 20000 : fromSteam ? 2000 : 0); }
         catch (AbandonedMutexException) { _owned = true; }
         if (!_owned)
         {
             // Läuft schon: dem offenen Launcher Bescheid geben (nach vorn holen bzw. Start über Steam), statt eine Meldung zu zeigen.
-            var steam = e.Args.Contains(ROECommunityLauncher.MainWindow.SteamArg);
-            if (!InstanceSignal.Send(steam ? InstanceSignal.SteamPlay : InstanceSignal.Activate))
+            if (!InstanceSignal.Send(fromSteam ? InstanceSignal.SteamPlay : InstanceSignal.Activate))
                 Dlg.Show(Loc.T("app_running"), "RoE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
@@ -44,6 +45,12 @@ public partial class App : Application
         var main = new MainWindow();
         MainWindow = main;
         main.Show();
+    }
+
+    /// <summary>Vor der Übergabe an Steam: Sperre freigeben, damit der von Steam gestartete Launcher sofort übernehmen kann.</summary>
+    public void ReleaseSingleInstance()
+    {
+        try { if (_owned) { _single?.ReleaseMutex(); _owned = false; } } catch { }
     }
 
     protected override void OnExit(ExitEventArgs e)

@@ -4,7 +4,7 @@
         xmlns:loc="clr-namespace:ROECommunityLauncher.Services"
         Title="RoE Community Launcher" Width="480" SizeToContent="Height" WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize" ShowInTaskbar="False" Background="{StaticResource BgBrush}" Foreground="White"
-        FontFamily="{StaticResource AppFont}" UseLayoutRounding="True" SnapsToDevicePixels="True">
+        FontFamily="{StaticResource AppFont}" UseLayoutRounding="True" SnapsToDevicePixels="True" FlowDirection="{Binding Flow, Source={x:Static loc:Loc.I}}">
  <WindowChrome.WindowChrome>
   <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
  </WindowChrome.WindowChrome>

@@ -19,13 +19,15 @@ Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://gith
 - **Neuigkeiten im Blog-Stil:** Titelbilder je Eintrag (`image`, aus `news/images`), größere Karten, Vorschaubild in der Hinweisleiste. Bilder werden zwischengespeichert und sind offline verfügbar. Anleitung: `NEWS.md`.
 
 ## Neu in 0.6
-- **Neuigkeiten:** eigene Seite mit Events, Updates, Wartungen und Infos in vier Sprachen, Zähler für ungelesene Einträge, Hinweisleiste auf der Spielen-Seite. Gepflegt über `news/news.json` im Repository (siehe `NEWS.md`), automatisch geprüft bei jeder Änderung.
+- **Start über Steam:** Knopf „Über Steam“ neben SPIELEN (Spielzeit und Steam-Overlay) bzw. Steams eigener Spielen-Knopf; einmalig eine Startoption in Steam eintragen (Einstellungen → Start über Steam).
+- **Event-Countdown:** News-Einträge mit `start`/`end` erscheinen als Countdown auf der Spielen-Seite, in der Ortszeit jedes Spielers.
+- **Neuigkeiten:** eigene Seite mit Events, Updates, Wartungen und Infos in fünf Sprachen, Zähler für ungelesene Einträge, Hinweisleiste auf der Spielen-Seite. Gepflegt über `news/news.json` im Repository (siehe `NEWS.md`), automatisch geprüft bei jeder Änderung.
 - **Discord:** Einladung in der Seitenleiste (`discordUrl` in `launcher.json`).
 - **Optik:** eigene Dialoge im Launcher-Design statt Windows-Standardfenster, einheitliche dunkle Fensterrahmen für alle Fenster, Tooltips im Design, weiche Seitenübergänge, überarbeiteter Installationsassistent.
 - **Sicherheit:** Serveradressen aus nur Punkten können nicht mehr aus dem Kontenordner herausführen; Antworten des Account-Dienstes auf 64 KB begrenzt; Größenlimits für Update-, News- und Manifest-Abfragen; Rückfrage beim Schließen während eines laufenden Spiels; Hintergrundfehler werden protokolliert.
 
 ## Neu in 0.5
-- Vier Sprachen; Texte neutral und einheitlich formuliert. Die Sprache folgt Windows und ist in den Einstellungen umschaltbar.
+- Fünf Sprachen (Deutsch, Englisch, Chinesisch, Russisch, Arabisch mit Rechts-nach-links-Darstellung); Texte neutral und einheitlich formuliert. Erster Start auf Englisch, umschaltbar im Einrichtungsassistenten und in den Einstellungen.
 - Neue Serverstatus-Ansicht mit großen Kennzahlen und Regionskacheln.
 - Update-Prüfung über GitHub Releases (nur Hinweis mit Link, kein automatischer Download).
 - Sicherheit: Der Firewall-Schritt mit Administratorrechten führt keine Skriptdatei mehr aus (Übergabe als Befehl); PowerShell wird über den festen Systempfad gestartet; leeres Server-Zertifikat wird abgelehnt; Texte vom Server werden bereinigt; Admin-Link nur nach Bestätigung; nur eine Launcher-Instanz gleichzeitig.

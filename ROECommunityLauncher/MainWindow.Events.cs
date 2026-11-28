@@ -23,6 +23,8 @@ public partial class MainWindow
     {
         _eventTimer.Tick += (_, _) => RenderEvent();
         _steamTimer.Tick += (_, _) => SteamTick();
+        // Minimiert: keine Serverabfragen (siehe StatsTickAsync); beim Wiederherstellen sofort aktualisieren
+        StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized && !_busy) await StatsTickAsync(); };
         SteamLineBox.Text = $"\"{Environment.ProcessPath ?? UpdateInstaller.ExePath}\" {SteamArg} %command%";
 
         // Ein zweiter Start (Doppelklick oder Steams „Spielen“), während der Launcher schon offen ist
@@ -32,6 +34,22 @@ public partial class MainWindow
             BringToFront();
             StartSteamCountdown(closeAfterGame: false); // Steam sieht nur den kurzen zweiten Prozess, daher hier nicht schließen
         }));
+    }
+
+    /// <summary>Zeile anhängen und nur die letzten 400 Zeilen behalten (Live-Protokolle wachsen sonst über Stunden).</summary>
+    private static void AppendCapped(System.Windows.Controls.TextBox box, string line, int maxLines = 400)
+    {
+        box.AppendText(line + "\n");
+        // Zeilen selbst zählen: TextBox.LineCount ist bei ausgeblendeten Feldern -1
+        var text = box.Text;
+        var lines = text.Count(c => c == '\n');
+        if (lines > maxLines + 50)
+        {
+            int drop = lines - maxLines, i = -1;
+            while (drop-- > 0) i = text.IndexOf('\n', i + 1);
+            box.Text = text[(i + 1)..];
+        }
+        box.ScrollToEnd();
     }
 
     private void BringToFront()
@@ -51,7 +69,7 @@ public partial class MainWindow
     {
         var local = when.ToLocalTime();
         CultureInfo ci;
-        try { ci = CultureInfo.GetCultureInfo(Loc.Lang == "zh" ? "zh-CN" : Loc.Lang); } catch { ci = CultureInfo.CurrentCulture; }
+        try { ci = CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l }); } catch { ci = CultureInfo.CurrentCulture; }
         return $"{local.ToString("ddd", ci)}, {local.ToString("d", ci)} {local.ToString("t", ci)}";
     }
 
@@ -74,7 +92,7 @@ public partial class MainWindow
 
         var live = ev.Start <= now;
         EventChipText.Text = Loc.T(live ? "ev_live" : "ev_next");
-        EventChip.Background = live ? BadBrush : NewsBrush("event");
+        EventChip.Background = live ? OkBrush : NewsBrush("event");
         EventTitle.Text = ev.TitleText;
         EventWhen.Text = live
             ? Loc.T("ev_local", Loc.T("ev_until", EventTime(ev.End!.Value)))
@@ -127,6 +145,64 @@ public partial class MainWindow
         _steamCloseAfterGame = false;
         SteamBanner.Visibility = Visibility.Collapsed;
         AddLog(Loc.T("steam_cancelled"));
+    }
+
+    private string SteamExe => Environment.ProcessPath ?? UpdateInstaller.ExePath;
+
+    private (SteamLaunchSetup State, string Current) SteamSetup() =>
+        SteamLocator.LaunchOptionState(_cfg.SteamAppId, SteamExe, SteamArg);
+
+    /// <summary>Einstellungen: zeigt, ob die Startoption in Steam eingetragen ist.</summary>
+    private void ShowSteamState()
+    {
+        var (state, current) = SteamSetup();
+        (SteamStateText.Text, SteamStateText.Foreground) = state switch
+        {
+            SteamLaunchSetup.Ours => (Loc.T("steam_state_ours"), OkBrush),
+            SteamLaunchSetup.Other => (Loc.T("steam_state_other", current), BadBrush),
+            SteamLaunchSetup.NoSteam => (Loc.T("steam_notfound"), BadBrush),
+            _ => (Loc.T(_u.SteamLaunchConfirmed ? "steam_state_confirmed" : "steam_state_missing"), (System.Windows.Media.Brush)FindResource("MutedBrush"))
+        };
+    }
+
+    /// <summary>
+    /// Knopf „Über Steam“: Steam startet das Spiel (Spielzeit, Overlay) – über die Startoption ruft Steam dabei diesen Launcher
+    /// mit --steam auf. Dieser Launcher gibt dafür ab und beendet sich; der von Steam gestartete übernimmt mit Countdown.
+    /// </summary>
+    private void SteamPlay_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || _steamTimer.IsEnabled) return;
+        var (state, current) = SteamSetup();
+        if (state == SteamLaunchSetup.NoSteam)
+        {
+            Dlg.Show(this, Loc.T("steam_notfound"), Loc.T("steam_h"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        if (state != SteamLaunchSetup.Ours && !(state == SteamLaunchSetup.Missing && _u.SteamLaunchConfirmed))
+        {
+            try { Clipboard.SetText(SteamLineBox.Text); } catch { }
+            var text = state == SteamLaunchSetup.Other
+                ? Loc.T("steam_need_other", current, SteamLineBox.Text)
+                : Loc.T("steam_need_setup", SteamLineBox.Text);
+            if (Dlg.Show(this, text, Loc.T("steam_h"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.No) != MessageBoxResult.Yes)
+                return;
+            _u.SteamLaunchConfirmed = true;
+            SettingsService.Save(_u);
+        }
+
+        try
+        {
+            ActivityLog.Sys($"steam://rungameid/{_cfg.SteamAppId} (hand over to Steam)");
+            ((App)Application.Current).ReleaseSingleInstance();
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"steam://rungameid/{_cfg.SteamAppId}") { UseShellExecute = true });
+            AddLog(Loc.T("steam_starting"));
+            Close();
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("steam start: " + ex.Message);
+            Dlg.Show(this, ex.Message, Loc.T("steam_h"), MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void SteamCopy_Click(object sender, RoutedEventArgs e)

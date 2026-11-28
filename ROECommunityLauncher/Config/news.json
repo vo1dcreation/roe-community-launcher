@@ -11,13 +11,15 @@
         "de": "Launcher 0.8: Updates per Klick und Live-Warteschlangen",
         "en": "Launcher 0.8: One-click updates and live queues",
         "zh": "启动器 0.8：一键更新与实时匹配队列",
-        "ru": "Лаунчер 0.8: обновление в один клик и очереди в реальном времени"
+        "ru": "Лаунчер 0.8: обновление в один клик и очереди в реальном времени",
+        "ar": "المشغّل 0.8: تحديث بنقرة واحدة وقوائم انتظار مباشرة"
       },
       "text": {
         "de": "Neue Versionen lassen sich ab sofort mit einem Klick installieren. Dazu zeigt der Serverstatus wieder, wer in welchem Modus sucht.\n\nUpdates\n• „Jetzt aktualisieren“ lädt die neue Version aus den offiziellen GitHub-Releases, prüft die Prüfsumme, ersetzt die Programmdateien und startet den Launcher neu.\n• Konten und Einstellungen bleiben erhalten. Schlägt ein Update fehl, bleibt die bisherige Version unverändert.\n• Neue Versionen werden beim Start, über eine Hinweisleiste und in der Seitenleiste angezeigt – auch während der Launcher geöffnet ist.\n\nServerstatus\n• Suchende je Modus (Solo, Duo, Squad, Training, TPP/FPP) in jeder Region.\n• Warteschlangen des Servers mit maximaler Wartezeit.\n• Aktualisierung alle 15 Sekunden, zusätzlich per ↻-Knopf.\n\nNeuigkeiten\n• Übersicht als Kacheln, Beiträge öffnen sich in einer eigenen Artikelansicht.\n\nHinweis: Wer noch Version 0.6 oder 0.7 nutzt, installiert 0.8 einmalig manuell. Alle weiteren Updates erfolgen per Klick.",
         "en": "New versions can now be installed with a single click. The server status also shows again who is searching in which mode.\n\nUpdates\n• “Update now” downloads the new version from the official GitHub releases, verifies the checksum, replaces the program files and restarts the launcher.\n• Accounts and settings are kept. If an update fails, the current version remains unchanged.\n• New versions are announced on startup, in a banner and in the sidebar – even while the launcher is open.\n\nServer status\n• Players searching per mode (Solo, Duo, Squad, Training, TPP/FPP) in every region.\n• Server queues with maximum waiting time.\n• Refresh every 15 seconds, plus a ↻ button.\n\nNews\n• Overview as tiles; posts open in a dedicated article view.\n\nNote: if you are still on version 0.6 or 0.7, install 0.8 manually once. All further updates are one click.",
         "zh": "新版本现在可以一键安装。服务器状态也再次显示各模式的匹配情况。\n\n更新\n• “立即更新”会从官方 GitHub Releases 下载新版本、校验文件、替换程序文件并重新启动启动器。\n• 账号和设置将被保留。更新失败时，当前版本保持不变。\n• 新版本会在启动时、提示栏以及侧边栏中显示——启动器开启期间同样适用。\n\n服务器状态\n• 每个地区按模式（单人、双人、小队、训练，TPP/FPP）显示匹配人数。\n• 服务器匹配队列及最长等待时间。\n• 每 15 秒刷新一次，也可点击 ↻ 按钮手动刷新。\n\n新闻\n• 以卡片形式展示，点击后在独立的文章页面中打开。\n\n提示：仍在使用 0.6 或 0.7 版本的玩家需手动安装一次 0.8。之后的所有更新均可一键完成。",
-        "ru": "Новые версии теперь устанавливаются одним щелчком. Статус сервера снова показывает, кто ищет матч в каком режиме.\n\nОбновления\n• «Обновить сейчас» загружает новую версию из официальных релизов GitHub, проверяет контрольную сумму, заменяет файлы программы и перезапускает лаунчер.\n• Аккаунты и настройки сохраняются. Если обновление не удалось, текущая версия остаётся без изменений.\n• О новых версиях сообщается при запуске, в панели уведомлений и на боковой панели – в том числе пока лаунчер открыт.\n\nСтатус сервера\n• Ищущие игроки по режимам (Соло, Дуэт, Отряд, Тренировка, TPP/FPP) в каждом регионе.\n• Очереди сервера с максимальным временем ожидания.\n• Обновление каждые 15 секунд, а также кнопкой ↻.\n\nНовости\n• Обзор в виде плиток; публикации открываются в отдельном окне статьи.\n\nПримечание: если у вас версия 0.6 или 0.7, установите 0.8 один раз вручную. Все дальнейшие обновления – в один клик."
+        "ru": "Новые версии теперь устанавливаются одним щелчком. Статус сервера снова показывает, кто ищет матч в каком режиме.\n\nОбновления\n• «Обновить сейчас» загружает новую версию из официальных релизов GitHub, проверяет контрольную сумму, заменяет файлы программы и перезапускает лаунчер.\n• Аккаунты и настройки сохраняются. Если обновление не удалось, текущая версия остаётся без изменений.\n• О новых версиях сообщается при запуске, в панели уведомлений и на боковой панели – в том числе пока лаунчер открыт.\n\nСтатус сервера\n• Ищущие игроки по режимам (Соло, Дуэт, Отряд, Тренировка, TPP/FPP) в каждом регионе.\n• Очереди сервера с максимальным временем ожидания.\n• Обновление каждые 15 секунд, а также кнопкой ↻.\n\nНовости\n• Обзор в виде плиток; публикации открываются в отдельном окне статьи.\n\nПримечание: если у вас версия 0.6 или 0.7, установите 0.8 один раз вручную. Все дальнейшие обновления – в один клик.",
+        "ar": "يمكن الآن تثبيت الإصدارات الجديدة بنقرة واحدة. وتُظهر حالة الخادم مجددًا من يبحث في أي وضع.\n\nالتحديثات\n• „حدّث الآن“ ينزّل الإصدار الجديد من إصدارات GitHub الرسمية، ويتحقق من المجموع الاختباري، ويستبدل ملفات البرنامج، ثم يعيد تشغيل المشغّل.\n• تبقى الحسابات والإعدادات محفوظة. وإذا فشل التحديث يبقى الإصدار الحالي دون تغيير.\n\nحالة الخادم\n• الباحثون حسب الوضع في كل منطقة، وقوائم انتظار الخادم مع أقصى وقت انتظار، وتحديث كل 15 ثانية."
       },
       "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
     },
@@ -30,13 +32,15 @@
         "de": "Launcher 0.7: Neuigkeiten mit Titelbildern",
         "en": "Launcher 0.7: News with cover images",
         "zh": "启动器 0.7：带封面图片的新闻",
-        "ru": "Лаунчер 0.7: новости с обложками"
+        "ru": "Лаунчер 0.7: новости с обложками",
+        "ar": "المشغّل 0.7: أخبار مع صور غلاف"
       },
       "text": {
         "de": "Neuigkeiten erscheinen jetzt im Blog-Stil mit Titelbildern.\n\n• Jeder Beitrag kann ein eigenes Titelbild enthalten.\n• Die Hinweisleiste auf der Spielen-Seite zeigt ein Vorschaubild.\n• Bilder werden zwischengespeichert und stehen auch offline zur Verfügung.\n• Aus Sicherheitsgründen werden nur Bilder aus dem offiziellen News-Ordner geladen.",
         "en": "News now appears in a blog style with cover images.\n\n• Every post can include its own cover image.\n• The banner on the Play page shows a thumbnail.\n• Images are cached and remain available offline.\n• For security reasons, images are only loaded from the official news folder.",
         "zh": "新闻现在以博客形式展示，并配有封面图片。\n\n• 每篇文章都可以有自己的封面图片。\n• “开始游戏”页面的提示栏会显示缩略图。\n• 图片会被缓存，离线时也可查看。\n• 出于安全考虑，只会加载官方新闻文件夹中的图片。",
-        "ru": "Новости теперь оформлены в стиле блога с обложками.\n\n• Каждая публикация может иметь собственную обложку.\n• Панель уведомлений на странице «Играть» показывает миниатюру.\n• Изображения кэшируются и доступны без подключения.\n• В целях безопасности загружаются только изображения из официальной папки новостей."
+        "ru": "Новости теперь оформлены в стиле блога с обложками.\n\n• Каждая публикация может иметь собственную обложку.\n• Панель уведомлений на странице «Играть» показывает миниатюру.\n• Изображения кэшируются и доступны без подключения.\n• В целях безопасности загружаются только изображения из официальной папки новостей.",
+        "ar": "تظهر الأخبار الآن بأسلوب المدونة مع صور غلاف.\n\n• يمكن لكل منشور أن يحتوي على صورة غلاف خاصة به.\n• تُحفظ الصور مؤقتًا وتبقى متاحة دون اتصال.\n• لأسباب أمنية تُحمَّل الصور من مجلد الأخبار الرسمي فقط."
       }
     },
     {
@@ -48,13 +52,15 @@
         "de": "Launcher 0.6: Neuigkeiten, Discord und neue Dialoge",
         "en": "Launcher 0.6: News, Discord and new dialogs",
         "zh": "启动器 0.6：新闻、Discord 与全新对话框",
-        "ru": "Лаунчер 0.6: новости, Discord и новые диалоги"
+        "ru": "Лаунчер 0.6: новости, Discord и новые диалоги",
+        "ar": "المشغّل 0.6: الأخبار وDiscord ونوافذ حوار جديدة"
       },
       "text": {
         "de": "Mit Version 0.6 erhält der Launcher einen eigenen Bereich für Neuigkeiten.\n\n• Ankündigungen, Events, Updates und Wartungen direkt im Launcher, in vier Sprachen.\n• Ungelesene Beiträge werden in der Seitenleiste angezeigt.\n• Direkter Zugang zur Community über Discord.\n• Überarbeitete Dialoge und Fenster im einheitlichen Design.\n• Zusätzliche Schutzmaßnahmen bei Serververbindungen und Kontodaten.",
         "en": "With version 0.6 the launcher gets its own news section.\n\n• Announcements, events, updates and maintenance directly in the launcher, in four languages.\n• Unread posts are highlighted in the sidebar.\n• Direct access to the community via Discord.\n• Redesigned dialogs and windows in a consistent style.\n• Additional safeguards for server connections and account data.",
         "zh": "从 0.6 版本起，启动器拥有独立的新闻栏目。\n\n• 公告、活动、更新与维护信息直接在启动器中显示，支持四种语言。\n• 侧边栏会提示未读文章。\n• 通过 Discord 直接加入社区。\n• 统一风格的全新对话框与窗口。\n• 针对服务器连接和账号数据的额外安全措施。",
-        "ru": "С версией 0.6 в лаунчере появился собственный раздел новостей.\n\n• Объявления, события, обновления и техобслуживание прямо в лаунчере, на четырёх языках.\n• Непрочитанные публикации отмечаются на боковой панели.\n• Прямой доступ к сообществу через Discord.\n• Обновлённые диалоги и окна в едином стиле.\n• Дополнительная защита серверных соединений и данных аккаунтов."
+        "ru": "С версией 0.6 в лаунчере появился собственный раздел новостей.\n\n• Объявления, события, обновления и техобслуживание прямо в лаунчере, на четырёх языках.\n• Непрочитанные публикации отмечаются на боковой панели.\n• Прямой доступ к сообществу через Discord.\n• Обновлённые диалоги и окна в едином стиле.\n• Дополнительная защита серверных соединений и данных аккаунтов.",
+        "ar": "مع الإصدار 0.6 أصبح للمشغّل قسم أخبار خاص به.\n\n• الإعلانات والفعاليات والتحديثات والصيانة مباشرة في المشغّل.\n• وصول مباشر إلى المجتمع عبر Discord.\n• نوافذ حوار ونوافذ بتصميم موحّد.\n• حماية إضافية لاتصالات الخادم وبيانات الحسابات."
       },
       "link": "https://discord.gg/4rwvTUkXY"
     },
@@ -67,13 +73,15 @@
         "de": "Willkommen im RoE Community Launcher",
         "en": "Welcome to the RoE Community Launcher",
         "zh": "欢迎使用 RoE Community Launcher",
-        "ru": "Добро пожаловать в RoE Community Launcher"
+        "ru": "Добро пожаловать в RoE Community Launcher",
+        "ar": "مرحبًا بك في RoE Community Launcher"
       },
       "text": {
         "de": "Der RoE Community Launcher bringt Ring of Elysium zurück auf die Community-Server – mit einem Klick auf „Spielen“.\n\n• Erkennt eine vorhandene Steam-Installation automatisch.\n• Zeigt Spieler, Matchmaking und Matches je Region live an.\n• Verwaltet Konten, Sprachchat und optionale Firewall-Regeln.\n• Die Seite „Transparenz“ dokumentiert jede Verbindung und Systemänderung.\n\nDer Launcher ist ein unabhängiges Community-Projekt von vo1dhaX; Protokoll und Server stammen von Barrufet. Fragen, Feedback und Termine für gemeinsame Runden gibt es auf Discord.",
         "en": "The RoE Community Launcher brings Ring of Elysium back to the community servers – with a single click on “Play”.\n\n• Detects an existing Steam installation automatically.\n• Shows players, matchmaking and matches per region live.\n• Manages accounts, voice chat and optional firewall rules.\n• The “Transparency” page documents every connection and system change.\n\nThe launcher is an independent community project by vo1dhaX; protocol and servers are provided by Barrufet. Questions, feedback and game nights are on Discord.",
         "zh": "RoE Community Launcher 让 Ring of Elysium 重返社区服务器——只需点击“开始游戏”。\n\n• 自动检测已有的 Steam 安装。\n• 实时显示各地区的在线玩家、匹配人数和对局。\n• 管理账号、语音聊天及可选的防火墙规则。\n• “透明说明”页面记录每一次连接和系统更改。\n\n本启动器是由 vo1dhaX 开发的独立社区项目；协议与服务器由 Barrufet 提供。问题、反馈及组队活动请前往 Discord。",
-        "ru": "RoE Community Launcher возвращает Ring of Elysium на серверы сообщества – одним нажатием «Играть».\n\n• Автоматически находит существующую установку Steam.\n• Показывает игроков, поиск матчей и матчи по регионам в реальном времени.\n• Управляет аккаунтами, голосовым чатом и необязательными правилами брандмауэра.\n• Страница «Прозрачность» документирует каждое соединение и изменение в системе.\n\nЛаунчер – независимый проект сообщества от vo1dhaX; протокол и серверы предоставлены Barrufet. Вопросы, отзывы и совместные игры – в Discord."
+        "ru": "RoE Community Launcher возвращает Ring of Elysium на серверы сообщества – одним нажатием «Играть».\n\n• Автоматически находит существующую установку Steam.\n• Показывает игроков, поиск матчей и матчи по регионам в реальном времени.\n• Управляет аккаунтами, голосовым чатом и необязательными правилами брандмауэра.\n• Страница «Прозрачность» документирует каждое соединение и изменение в системе.\n\nЛаунчер – независимый проект сообщества от vo1dhaX; протокол и серверы предоставлены Barrufet. Вопросы, отзывы и совместные игры – в Discord.",
+        "ar": "يعيد RoE Community Launcher لعبة Ring of Elysium إلى خوادم المجتمع – بنقرة واحدة على „العب“.\n\n• يكتشف تثبيت Steam الموجود تلقائيًا.\n• يعرض اللاعبين والبحث عن المباريات والمباريات لكل منطقة مباشرة.\n• يدير الحسابات والدردشة الصوتية وقواعد جدار الحماية الاختيارية.\n• توثّق صفحة „الشفافية“ كل اتصال وكل تغيير في النظام.\n\nالمشغّل مشروع مجتمعي مستقل من vo1dhaX؛ ويوفّر Barrufet البروتوكول والخوادم. الأسئلة والملاحظات ومواعيد اللعب الجماعي على Discord."
       },
       "link": "https://discord.gg/4rwvTUkXY"
     }

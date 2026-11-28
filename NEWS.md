@@ -54,7 +54,7 @@ Nach wenigen Minuten sehen alle Spieler die Neuigkeit.
 | `until` | nein | `JJJJ-MM-TT`. Danach wird der Eintrag automatisch ausgeblendet. |
 | `pinned` | nein | `true` = immer oben. |
 | `image` | nein | Titelbild aus `news/images`, angegeben als `images/name.jpg`. Nur JPG/PNG, max. 2 MB. |
-| `title` | ja | Je Sprache `de`, `en`, `zh`, `ru`; mindestens Englisch (Fallback). Max. 120 Zeichen. |
+| `title` | ja | Je Sprache `de`, `en`, `zh`, `ru`, `ar` (Arabisch, wird von rechts nach links angezeigt); mindestens Englisch (Fallback). Max. 120 Zeichen. |
 | `text` | nein | Wie `title`, max. 4000 Zeichen. `\n` = neue Zeile, `\n\n` = neuer Absatz. |
 | `link` | nein | Nur `https://`. Erscheint als Knopf „Mehr erfahren“. |
 | `start` | nein | Beginn eines Events, `JJJJ-MM-TT HH:MM` in deutscher Zeit (z. B. `2026-12-05 20:00`; Sommer-/Winterzeit automatisch). Der Launcher zeigt dann auf der Spielen-Seite einen Countdown – jedem Spieler in seiner eigenen Ortszeit. |
@@ -75,7 +75,8 @@ Vorlage für das Wochenende. `date` ist der Tag, ab dem die Ankündigung erschei
     "de": "Community-Playtest am Samstag",
     "en": "Community playtest on Saturday",
     "zh": "周六社区测试",
-    "ru": "Тест сообщества в субботу"
+    "ru": "Тест сообщества в субботу",
+    "ar": "اختبار المجتمع يوم السبت"
   },
   "text": {
     "de": "Am Samstag ab 20:00 Uhr spielen wir gemeinsam. Treffpunkt ist der Discord.",

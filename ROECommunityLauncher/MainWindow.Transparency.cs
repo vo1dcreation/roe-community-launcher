@@ -70,12 +70,12 @@ public partial class MainWindow
         TransHost.Children.Add(Para(Loc.T("tr_intro"), true, 13, 18));
 
         // Live-Protokoll
-        _activityBox = new TextBox { IsReadOnly = true, Height = 210, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12 };
+        _activityBox = new TextBox { IsReadOnly = true, Height = 210, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12, FlowDirection = FlowDirection.LeftToRight };
         foreach (var e in ActivityLog.Snapshot()) _activityBox.AppendText(e + "\n");
         if (!_activityHooked)
         {
             _activityHooked = true;
-            ActivityLog.Added += e => Dispatcher.BeginInvoke(() => { if (_activityBox == null) return; _activityBox.AppendText(e + "\n"); _activityBox.ScrollToEnd(); });
+            ActivityLog.Added += e => Dispatcher.BeginInvoke(() => { if (_activityBox == null) return; AppendCapped(_activityBox, e.ToString()); });
         }
         var box = _activityBox;
         TransHost.Children.Add(Card(Loc.T("tr_log_h"),
@@ -85,7 +85,7 @@ public partial class MainWindow
                 Btn(Loc.T("tr_log_copy"), (_, _) => { try { Clipboard.SetText(box.Text); } catch { } }))));
 
         // Diagnose
-        _diagBox = new TextBox { IsReadOnly = true, Height = 190, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12 };
+        _diagBox = new TextBox { IsReadOnly = true, Height = 190, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12, FlowDirection = FlowDirection.LeftToRight };
         _diagButton = Btn(Loc.T("tr_diag_btn"), async (_, _) => await RunDiagnosticAsync());
         TransHost.Children.Add(Card(Loc.T("tr_diag_h"), Para(Loc.T("tr_diag_d"), true, 12), Row(_diagButton), _diagBox));
 
