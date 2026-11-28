@@ -1,59 +1,73 @@
-# RoE Community Launcher 0.7
+# RoE Community Launcher
 
-Windows-Launcher (WPF / .NET 11) für Ring of Elysium (Spielversion 2022-0.2.989.0).
+Windows-Launcher für **Ring of Elysium** auf den Community-Servern (Spielversion 2022-0.2.989.0).
 Entwickelt von **vo1dhaX** – https://www.void-creation.de
 Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://github.com/mschnati), [roe-os-client](https://github.com/mschnati/roe-os-client))
+Community: [Discord](https://discord.gg/4rwvTUkXY)
+
+> *English:* A Windows launcher that connects Ring of Elysium (Steam version 2022-0.2.989.0) to the community servers. Download the latest release, unzip it into an empty folder and start `ROECommunityLauncher.exe`. The launcher is available in English, German, Chinese, Russian and Arabic.
+
+## Herunterladen und starten
+1. Unter [Releases](https://github.com/vo1dcreation/roe-community-launcher/releases/latest) die Datei `ROECommunityLauncher-<Version>-windows.zip` laden.
+2. In einen **eigenen, leeren Ordner** entpacken (nicht unter „Programme“).
+3. `ROECommunityLauncher.exe` starten. Der Assistent übernimmt eine vorhandene Steam-Installation von Ring of Elysium.
+
+Es muss nichts installiert werden; die .NET-Laufzeit liegt im Unterordner `runtime\`. Neue Versionen installiert der Launcher danach per Klick.
+Wer von 0.8 oder älter kommt, entpackt einmalig in einen neuen Ordner; Konten und Einstellungen bleiben erhalten (sie liegen in `%APPDATA%`).
+
+Inhalt des Ordners:
+```
+Config\        Server, Einstellungen, mitgelieferte News
+runtime\       .NET-Laufzeit von Microsoft
+tools\         Sprachchat-DLL (von Barrufet)
+ROECommunityLauncher.exe   ← starten
+ROECommunityLauncher.dll / .deps.json / .runtimeconfig.json
+LICENSE.txt
+```
 
 ## Funktionen
-- **Spielen:** Server- und Kontoauswahl, Sprachchat an/aus, DirectX 12, Start mit einem Klick.
-- **Serverstatus:** Spieler online, Matchmaking und Matches gesamt und je Region, Suchende je Modus, alle 30 s aktualisiert.
-- **Installation:** Steam-Installation erkennen und übernehmen oder über Steam installieren. Der Menüpunkt verschwindet, sobald die Installation abgeschlossen ist; der Assistent bleibt unter Einstellungen → Hilfe erreichbar.
-- **Einstellungen:** Sprache (Deutsch, English, 中文, Русский), Spielordner, Firewall-Regeln, Dateiprüfung, Update-Prüfung, Konten-Backup.
-- **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen, Netzwerk-, Datei- und Systemzugriffe (siehe `TRANSPARENCY.md`).
+- **Spielen:** Server- und Kontoauswahl, Sprachchat, DirectX 12, Start mit einem Klick.
+- **Start über Steam:** Knopf „Über Steam“ neben SPIELEN oder Steams eigener Spielen-Knopf – mit Spielzeit und Steam-Overlay. Dafür einmalig die Startoption aus *Einstellungen → Start über Steam* in Steam eintragen.
+- **Serverstatus:** Spieler online, im Matchmaking und in Matches – gesamt und je Region, Suchende je Modus, Warteschlangen mit Wartezeit; alle 15 Sekunden aktualisiert.
+- **Neuigkeiten:** Blog mit Titelbildern für Events, Updates, Wartungen und Infos; Hinweis auf der Spielen-Seite.
+- **Event-Countdown:** Playtests und Events erscheinen als Countdown auf der Spielen-Seite, in der Ortszeit jedes Spielers.
+- **Update per Klick:** Download aus den GitHub-Releases, Prüfsummenkontrolle, Austausch und Neustart. Bei einem Fehler bleibt die bisherige Version unverändert.
+- **Fünf Sprachen:** Englisch (Standard beim ersten Start), Deutsch, Chinesisch, Russisch, Arabisch (von rechts nach links).
+- **Sicherheit:** optionale Firewall-Regeln (das Spiel erreicht nur vertrauenswürdige Server), Prüfung veränderter Spieldateien, festes Server-Zertifikat, Konten-Backup.
+- **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen und alle Netzwerk-, Datei- und Systemzugriffe im Launcher und in [`TRANSPARENCY.md`](TRANSPARENCY.md).
 
-## Neu in 0.8
-- **Update per Klick:** Bei einer neuen Version fragt der Launcher beim Start nach, zeigt eine Hinweisleiste und einen Update-Knopf in der Seitenleiste. „Jetzt aktualisieren“ lädt das Paket aus den GitHub-Releases, prüft die Prüfsumme, tauscht die Programmdateien und startet neu. Bei einem Fehler bleibt die bisherige Version unverändert.
-- **Modi im Serverstatus:** Suchende je Modus als Chips in jeder Region, Warteschlangen mit Wartezeit.
+## Neuigkeiten pflegen
+Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und erscheinen ohne neues Release bei allen Spielern. Anleitung mit Vorlagen (auch für Playtests mit Countdown): [`NEWS.md`](NEWS.md).
 
-## Neu in 0.7
-- **Neuigkeiten im Blog-Stil:** Titelbilder je Eintrag (`image`, aus `news/images`), größere Karten, Vorschaubild in der Hinweisleiste. Bilder werden zwischengespeichert und sind offline verfügbar. Anleitung: `NEWS.md`.
+## Versionen
+| Version | Neu |
+|---|---|
+| 0.11 | Kompakte Spielen-Seite ohne Scrollen, Arabisch, Knopf „Über Steam“, begrenzte Protokolle, keine Abfragen bei minimiertem Fenster |
+| 0.10 | Event-Countdown, Start über Steams Spielen-Knopf, TLS-Servername `roe-os.de` (wie Barrufets Skript), Firewall-Abfrage im Vordergrund, Name „RoE Community Launcher“, Lizenz GPL-3.0 |
+| 0.9 | Aufgeräumter Programmordner (.NET in `runtime\`), Starttest in der Pipeline, Englisch beim ersten Start, Sprachwahl im Assistenten |
+| 0.8 | Update per Klick, Modi und Warteschlangen im Serverstatus, News als Kacheln mit Artikelansicht |
+| 0.7 | Neuigkeiten mit Titelbildern |
+| 0.6 | Neuigkeiten, Discord, eigene Dialoge, Sicherheitsverbesserungen |
+| 0.5 | Mehrsprachigkeit, neuer Serverstatus, Update-Hinweis, Sicherheits- und Optikkorrekturen |
 
-## Neu in 0.6
-- **Start über Steam:** Knopf „Über Steam“ neben SPIELEN (Spielzeit und Steam-Overlay) bzw. Steams eigener Spielen-Knopf; einmalig eine Startoption in Steam eintragen (Einstellungen → Start über Steam).
-- **Event-Countdown:** News-Einträge mit `start`/`end` erscheinen als Countdown auf der Spielen-Seite, in der Ortszeit jedes Spielers.
-- **Neuigkeiten:** eigene Seite mit Events, Updates, Wartungen und Infos in fünf Sprachen, Zähler für ungelesene Einträge, Hinweisleiste auf der Spielen-Seite. Gepflegt über `news/news.json` im Repository (siehe `NEWS.md`), automatisch geprüft bei jeder Änderung.
-- **Discord:** Einladung in der Seitenleiste (`discordUrl` in `launcher.json`).
-- **Optik:** eigene Dialoge im Launcher-Design statt Windows-Standardfenster, einheitliche dunkle Fensterrahmen für alle Fenster, Tooltips im Design, weiche Seitenübergänge, überarbeiteter Installationsassistent.
-- **Sicherheit:** Serveradressen aus nur Punkten können nicht mehr aus dem Kontenordner herausführen; Antworten des Account-Dienstes auf 64 KB begrenzt; Größenlimits für Update-, News- und Manifest-Abfragen; Rückfrage beim Schließen während eines laufenden Spiels; Hintergrundfehler werden protokolliert.
+## Für Entwickler
+- **Bauen:** Visual Studio 2022/2026 mit „.NET-Desktopentwicklung“ (.NET SDK 11), `ROECommunityLauncher.sln`, F5.
+- **Paket lokal:** `build.cmd` (wie die Pipeline, Ergebnis in `publish\ROECommunityLauncher`).
+- **Release:** über die Pipeline, siehe [`RELEASE.md`](RELEASE.md) – zuerst als Pre-release, nach grünem Durchlauf und Test freigeben.
+- **Texte:** `ROECommunityLauncher\Services\Strings.cs` (je Sprache ein Wörterbuch mit gleichen Schlüsseln).
 
-## Neu in 0.5
-- Fünf Sprachen (Deutsch, Englisch, Chinesisch, Russisch, Arabisch mit Rechts-nach-links-Darstellung); Texte neutral und einheitlich formuliert. Erster Start auf Englisch, umschaltbar im Einrichtungsassistenten und in den Einstellungen.
-- Neue Serverstatus-Ansicht mit großen Kennzahlen und Regionskacheln.
-- Update-Prüfung über GitHub Releases (nur Hinweis mit Link, kein automatischer Download).
-- Sicherheit: Der Firewall-Schritt mit Administratorrechten führt keine Skriptdatei mehr aus (Übergabe als Befehl); PowerShell wird über den festen Systempfad gestartet; leeres Server-Zertifikat wird abgelehnt; Texte vom Server werden bereinigt; Admin-Link nur nach Bestätigung; nur eine Launcher-Instanz gleichzeitig.
-- Hinweis „Windows-Firewall ausgeschaltet“ ist jetzt ein zusammengefasster Hinweis statt drei Warnungen.
-- Fensterrahmen unter Windows 11 bündig (kein Akzentfarben-Rand mehr).
-- „Freigaben & Rechte“ entfernt; Herkunftsangaben zu vo1dhaX und Barrufet ergänzt.
+Konfiguration in `ROECommunityLauncher\Config\launcher.json`:
 
-## Bauen
-- Visual Studio 2022/2026 mit „.NET-Desktopentwicklung“, `ROECommunityLauncher.sln`, F5.
-- Release lokal: `build.cmd` (Ergebnis in `publish\ROECommunityLauncher`).
-- Release offiziell: über die Pipeline, siehe `RELEASE.md`.
-
-## Konfiguration (`ROECommunityLauncher\Config\launcher.json`)
 | Feld | Bedeutung |
 |---|---|
 | `newsUrl` | HTTPS-Adresse von `news/news.json`, z. B. über raw.githubusercontent.com. Leer = nur `Config\news.json`. |
 | `discordUrl` | Discord-Einladung (nur `https://discord.gg/…`). |
-| `updateRepo` | GitHub-Repository für die Update-Prüfung, z. B. `vo1dcreation/roe-community-launcher`. Leer = keine Prüfung. |
+| `updateRepo` | GitHub-Repository für Updates, z. B. `vo1dcreation/roe-community-launcher`. Leer = keine Prüfung. |
 | `sourceUrl` | Link zum öffentlichen Quellcode (Transparenz-Seite). |
-| `downloadEnabled`, `manifestUrl`, `manifestPublicKey` | Spiel-Download über signiertes Manifest. Standard: aus. |
+| `downloadEnabled`, `manifestUrl`, `manifestPublicKey` | Spiel-Download über signiertes Manifest. Standard: aus (erst nach Freigabe durch den Rechteinhaber). |
 | `steamAppId` | 755790 |
 | `serverListUrl` | Optionale Remote-Serverliste (HTTPS). |
 
-Texte: `ROECommunityLauncher\Services\Strings.cs` (je Sprache ein Wörterbuch, gleiche Schlüssel).
-
 ## Lizenz
-GNU General Public License v3.0 (siehe `LICENSE`), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.
+GNU General Public License v3.0 (siehe [`LICENSE`](LICENSE)), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.
 Ring of Elysium und zugehörige Marken gehören ihren jeweiligen Rechteinhabern; dies ist ein nicht-kommerzielles Community-Projekt ohne Verbindung zu ihnen.
-
