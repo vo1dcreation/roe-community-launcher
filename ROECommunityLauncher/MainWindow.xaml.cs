@@ -226,6 +226,7 @@ public partial class MainWindow : Window
         SetupNav.Visibility = ready && _u.SetupDone ? Visibility.Collapsed : Visibility.Visible;
         VersionText.Text = Loc.T("side_version", UpdateService.Current.ToString(3));
         DiscordButton.Visibility = DiscordValid ? Visibility.Visible : Visibility.Collapsed;
+        SideReportButton.Visibility = ReportService.Configured(_cfg.SupportUrl) ? Visibility.Visible : Visibility.Collapsed;
         if (!_busy) { PlayButton.Content = Loc.T("btn_play"); StatusText.Text = ready ? Loc.T("ready_line") : ""; }
         PlayButton.IsEnabled = ready && !_busy;
         LoadServers();

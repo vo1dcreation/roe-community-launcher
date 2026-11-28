@@ -69,8 +69,11 @@
 
       <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20">
        <Button x:Name="SideUpdateButton" Visibility="Collapsed" Click="UpdateNow_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" Padding="12,10" FontSize="11"/>
-       <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,18" Padding="12,10" FontSize="11" Background="#335865F2" BorderBrush="#995865F2" ToolTip="Discord">
+       <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,8" Padding="12,10" FontSize="11" Background="#335865F2" BorderBrush="#995865F2" ToolTip="Discord">
         <TextBlock Text="{loc:T btn_discord}" FontWeight="Bold"/>
+       </Button>
+       <Button x:Name="SideReportButton" Click="Report_Click" HorizontalContentAlignment="Center" Margin="0,0,0,18" Padding="12,10" FontSize="11" Background="#26FF9900" BorderBrush="#80FF9900" ToolTip="{loc:T rep_intro}">
+        <TextBlock Text="{loc:T btn_report}" FontWeight="Bold"/>
        </Button>
        <Rectangle Height="1" Fill="#1FFFFFFF" Margin="0,0,0,16"/>
        <TextBlock Text="{loc:T side_credit}" Style="{StaticResource StatLabel}"/>
