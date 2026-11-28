@@ -19,6 +19,7 @@ Kleine PHP-Anwendung für den Webspace (getestet mit PHP 8.3, benötigt **PHP 8.
    - SFTP: Server `ssh.strato.de` (bzw. laut Kundenlogin), Benutzer = deine Domain, Passwort = Webspace-/SFTP-Passwort.
 4. **Konfiguration:** Auf dem Webspace `config.sample.php` kopieren nach `config.php` und ausfüllen:
    - `db_dsn`, `db_user`, `db_pass` – aus Schritt 2, z. B. `mysql:host=rdbms.strato.de;dbname=DB1234567;charset=utf8mb4`
+   - `db_prefix` – Präfix aller Tabellen (Standard `roe_`). Damit kann auch die vorhandene WordPress-Datenbank genutzt werden: WordPress verwendet `wp_…`, der Support `roe_…`; es werden keine WordPress-Tabellen angefasst.
    - `admin_email` – hierhin gehen Benachrichtigungen über neue Tickets
    - `mail_from` – eine **existierende** Adresse deiner Domain (z. B. `support@void-creation.de`), sonst verschickt Strato keine Mails
    - `secret` und `cron_key` – je ein langer Zufallswert (z. B. von einem Passwortgenerator, 40+ Zeichen)

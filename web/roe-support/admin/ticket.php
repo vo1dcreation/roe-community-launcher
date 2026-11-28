@@ -8,7 +8,7 @@ require dirname(__DIR__) . '/lib/layout.php';
 require_admin();
 $id = (string)($_GET['id'] ?? $_POST['id'] ?? '');
 $load = function () use ($id) {
-    $st = db()->prepare('SELECT * FROM tickets WHERE public_id = ?');
+    $st = db()->prepare('SELECT * FROM {pre}tickets WHERE public_id = ?');
     $st->execute([$id]);
     return $st->fetch();
 };
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $action = (string)($_POST['action'] ?? '');
     if ($action === 'delete') {
-        db()->prepare('DELETE FROM tickets WHERE public_id = ?')->execute([$id]);
+        db()->prepare('DELETE FROM {pre}tickets WHERE public_id = ?')->execute([$id]);
         header('Location: index.php');
         exit;
     }
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $note = clean_text($_POST['note'] ?? '', 8000);
         $newAnswer = $answer !== '' && $answer !== $t['answer'];
         if ($newAnswer && $status === $t['status'] && in_array($status, ['new', 'open'], true)) $status = 'answered';
-        db()->prepare('UPDATE tickets SET status = ?, answer = ?, note = ?, updated = ?, answered = ? WHERE public_id = ?')
+        db()->prepare('UPDATE {pre}tickets SET status = ?, answer = ?, note = ?, updated = ?, answered = ? WHERE public_id = ?')
             ->execute([$status, $answer, $note, now(), $newAnswer ? now() : $t['answered'], $id]);
         $msg = 'Gespeichert.';
         if ($newAnswer && $t['notify'] && filter_var($t['contact'], FILTER_VALIDATE_EMAIL)) {
@@ -43,13 +43,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $t = $load();
     }
     if ($action === 'droplog') {
-        db()->prepare("UPDATE tickets SET log = '', diagnostics = '', updated = ? WHERE public_id = ?")->execute([now(), $id]);
+        db()->prepare("UPDATE {pre}tickets SET log = '', diagnostics = '', updated = ? WHERE public_id = ?")->execute([now(), $id]);
         $msg = 'Protokoll und Diagnose entfernt.';
         $t = $load();
     }
 }
 if ($t['status'] === 'new' && $_SERVER['REQUEST_METHOD'] !== 'POST') {
-    db()->prepare("UPDATE tickets SET status = 'open', updated = ? WHERE public_id = ?")->execute([now(), $id]);
+    db()->prepare("UPDATE {pre}tickets SET status = 'open', updated = ? WHERE public_id = ?")->execute([now(), $id]);
     $t['status'] = 'open';
 }
 

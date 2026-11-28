@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $code = strtoupper(preg_replace('/\s+/', '', (string)($_POST['code'] ?? '')));
     if (rate_limited('status', 20, 900)) $error = t('err_limit');
     else {
-        $st = db()->prepare('SELECT public_id, code_hash, created, status, category, description, answer, answered FROM tickets WHERE public_id = ?');
+        $st = db()->prepare('SELECT public_id, code_hash, created, status, category, description, answer, answered FROM {pre}tickets WHERE public_id = ?');
         $st->execute([$pub]);
         $row = $st->fetch();
         if ($row && hash_equals($row['code_hash'], keyed_hash($code))) $ticket = $row;

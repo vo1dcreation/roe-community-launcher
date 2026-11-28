@@ -22,7 +22,7 @@ $to = time();
 $from = $to - $range * 86400;
 
 // Spieler online: Summe aller Regionen je Messung, außerdem je Region
-$st = db()->prepare('SELECT ts, region, online, searching, matches FROM samples WHERE ts >= ? ORDER BY ts');
+$st = db()->prepare('SELECT ts, region, online, searching, matches FROM {pre}samples WHERE ts >= ? ORDER BY ts');
 $st->execute([gmdate('Y-m-d H:i:s', $from)]);
 $byTs = []; $byRegion = [];
 foreach ($st as $r) {
@@ -45,7 +45,7 @@ foreach ($byRegion as $name => $pts) { $series[$name] = $pts; $colors[$name] = $
 $downloads = github_downloads();
 $dlTotal = array_sum(array_column($downloads, 'count'));
 $dlWeek = 0;
-$st = db()->prepare('SELECT tag, MIN(count) mn, MAX(count) mx FROM downloads WHERE day >= ? GROUP BY tag');
+$st = db()->prepare('SELECT tag, MIN(count) mn, MAX(count) mx FROM {pre}downloads WHERE day >= ? GROUP BY tag');
 $st->execute([gmdate('Y-m-d', time() - 7 * 86400)]);
 foreach ($st as $r) $dlWeek += (int)$r['mx'] - (int)$r['mn'];
 

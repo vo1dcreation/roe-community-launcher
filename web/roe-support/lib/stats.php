@@ -52,7 +52,7 @@ function collect_sample(?string &$error = null): bool
     $regions = parse_stats(game_server_command('STATS', $error));
     if (!$regions) { $error ??= 'Leere STATS-Antwort.'; setting('last_sample_error', $error . ' (' . local_time(now(), 'd.m.Y H:i') . ')'); return false; }
     $ts = now();
-    $st = db()->prepare('INSERT INTO samples (ts, region, online, searching, matches) VALUES (?, ?, ?, ?, ?)');
+    $st = db()->prepare('INSERT INTO {pre}samples (ts, region, online, searching, matches) VALUES (?, ?, ?, ?, ?)');
     foreach ($regions as $r) $st->execute([$ts, $r['region'], $r['online'], $r['searching'], $r['matches']]);
     setting('last_sample', $ts);
     setting('last_sample_error', '');
@@ -95,8 +95,8 @@ function github_downloads(bool $force = false): array
     setting('gh_cache_at', (string)time());
     $day = gmdate('Y-m-d');
     $sql = is_sqlite()
-        ? 'INSERT INTO downloads (day, tag, count) VALUES (?, ?, ?) ON CONFLICT(day, tag) DO UPDATE SET count = excluded.count'
-        : 'INSERT INTO downloads (day, tag, count) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE count = VALUES(count)';
+        ? 'INSERT INTO {pre}downloads (day, tag, count) VALUES (?, ?, ?) ON CONFLICT(day, tag) DO UPDATE SET count = excluded.count'
+        : 'INSERT INTO {pre}downloads (day, tag, count) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE count = VALUES(count)';
     $st = db()->prepare($sql);
     foreach ($rows as $r) $st->execute([$day, $r['tag'], $r['count']]);
     return $rows;

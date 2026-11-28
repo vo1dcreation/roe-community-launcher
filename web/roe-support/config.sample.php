@@ -6,6 +6,8 @@ return [
     'db_dsn'  => 'mysql:host=rdbms.strato.de;dbname=DB1234567;charset=utf8mb4',
     'db_user' => 'U1234567',
     'db_pass' => 'PASSWORT',
+    // Präfix für alle Tabellen (z. B. roe_tickets). So können sie in derselben Datenbank wie WordPress (wp_…) liegen.
+    'db_prefix' => 'roe_',
 
     // Öffentliche Adresse dieses Ordners (ohne / am Ende)
     'base_url' => 'https://www.void-creation.de/roe-support',

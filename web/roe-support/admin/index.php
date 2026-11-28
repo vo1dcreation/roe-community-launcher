@@ -54,10 +54,10 @@ $where = match ($filter) {
     default => 'WHERE status = ' . db()->quote($filter),
 };
 $tickets = db()->query("SELECT public_id, created, status, source, lang, category, contact, launcher_version, description, answer
-    FROM tickets $where ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'open' THEN 1 ELSE 2 END, created DESC LIMIT 300")->fetchAll();
+    FROM {pre}tickets $where ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'open' THEN 1 ELSE 2 END, created DESC LIMIT 300")->fetchAll();
 $counts = [];
-foreach (db()->query('SELECT status, COUNT(*) n FROM tickets GROUP BY status') as $r) $counts[$r['status']] = (int)$r['n'];
-$week = db()->prepare('SELECT COUNT(*) FROM tickets WHERE created >= ?');
+foreach (db()->query('SELECT status, COUNT(*) n FROM {pre}tickets GROUP BY status') as $r) $counts[$r['status']] = (int)$r['n'];
+$week = db()->prepare('SELECT COUNT(*) FROM {pre}tickets WHERE created >= ?');
 $week->execute([gmdate('Y-m-d H:i:s', time() - 7 * 86400)]);
 
 admin_head('Tickets', 'tickets');

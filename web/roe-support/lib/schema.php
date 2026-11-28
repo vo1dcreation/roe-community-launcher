@@ -8,8 +8,8 @@ function schema_statements(bool $sqlite): array
     $text = $sqlite ? 'TEXT' : 'MEDIUMTEXT';
     $tail = $sqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
     return [
-        "CREATE TABLE IF NOT EXISTS settings (k VARCHAR(64) PRIMARY KEY, v $text NOT NULL)$tail",
-        "CREATE TABLE IF NOT EXISTS tickets (
+        "CREATE TABLE IF NOT EXISTS {pre}settings (k VARCHAR(64) PRIMARY KEY, v $text NOT NULL)$tail",
+        "CREATE TABLE IF NOT EXISTS {pre}tickets (
             id $id,
             public_id VARCHAR(16) NOT NULL UNIQUE,
             code_hash CHAR(64) NOT NULL,
@@ -31,16 +31,16 @@ function schema_statements(bool $sqlite): array
             note $text NOT NULL,
             ip_hash CHAR(64) NOT NULL
         )$tail",
-        "CREATE TABLE IF NOT EXISTS ratelimit (k CHAR(64) NOT NULL, created DATETIME NOT NULL)$tail",
-        "CREATE TABLE IF NOT EXISTS samples (
+        "CREATE TABLE IF NOT EXISTS {pre}ratelimit (k CHAR(64) NOT NULL, created DATETIME NOT NULL)$tail",
+        "CREATE TABLE IF NOT EXISTS {pre}samples (
             ts DATETIME NOT NULL,
             region VARCHAR(48) NOT NULL,
             online INT NOT NULL,
             searching INT NOT NULL,
             matches INT NOT NULL
         )$tail",
-        "CREATE TABLE IF NOT EXISTS downloads (day DATE NOT NULL, tag VARCHAR(32) NOT NULL, count INT NOT NULL, PRIMARY KEY (day, tag))$tail",
-        $sqlite ? "CREATE INDEX IF NOT EXISTS i_samples ON samples (ts)" : "CREATE INDEX i_samples ON samples (ts)",
-        $sqlite ? "CREATE INDEX IF NOT EXISTS i_rl ON ratelimit (k, created)" : "CREATE INDEX i_rl ON ratelimit (k, created)",
+        "CREATE TABLE IF NOT EXISTS {pre}downloads (day DATE NOT NULL, tag VARCHAR(32) NOT NULL, count INT NOT NULL, PRIMARY KEY (day, tag))$tail",
+        $sqlite ? "CREATE INDEX IF NOT EXISTS {pre}i_samples ON {pre}samples (ts)" : "CREATE INDEX {pre}i_samples ON {pre}samples (ts)",
+        $sqlite ? "CREATE INDEX IF NOT EXISTS {pre}i_rl ON {pre}ratelimit (k, created)" : "CREATE INDEX {pre}i_rl ON {pre}ratelimit (k, created)",
     ];
 }

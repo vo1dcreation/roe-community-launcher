@@ -26,15 +26,46 @@ function cfg(?string $key = null)
     return $key === null ? $c : ($c[$key] ?? null);
 }
 
-function db(): PDO
+/**
+ * Datenbank. Alle Tabellennamen tragen das Präfix aus config.php (db_prefix, z. B. "roe_"),
+ * damit die Tabellen neben anderen Anwendungen (z. B. WordPress mit "wp_") in derselben Datenbank liegen können.
+ * In SQL steht dafür {pre}, z. B. "SELECT * FROM {pre}tickets".
+ */
+final class Db extends PDO
+{
+    public function __construct(string $dsn, ?string $user, ?string $pass, array $options, private string $prefix)
+    {
+        parent::__construct($dsn, $user, $pass, $options);
+    }
+
+    private function sql(string $q): string { return str_replace('{pre}', $this->prefix, $q); }
+
+    public function prepare(string $query, array $options = []): PDOStatement|false { return parent::prepare($this->sql($query), $options); }
+
+    public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false
+    {
+        return $fetchMode === null ? parent::query($this->sql($query)) : parent::query($this->sql($query), $fetchMode, ...$fetchModeArgs);
+    }
+
+    public function exec(string $statement): int|false { return parent::exec($this->sql($statement)); }
+}
+
+function db_prefix(): string
+{
+    $p = (string)(cfg('db_prefix') ?? 'roe_');
+    if (!preg_match('/^[A-Za-z0-9_]{0,20}$/', $p)) { http_response_code(500); exit('db_prefix in config.php: nur Buchstaben, Ziffern und _ (max. 20 Zeichen).'); }
+    return $p;
+}
+
+function db(): Db
 {
     static $pdo = null;
     if ($pdo === null) {
-        $pdo = new PDO(cfg('db_dsn'), cfg('db_user'), cfg('db_pass'), [
+        $pdo = new Db(cfg('db_dsn'), cfg('db_user'), cfg('db_pass'), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        ], db_prefix());
         if (str_starts_with(cfg('db_dsn'), 'sqlite:')) $pdo->exec('PRAGMA foreign_keys = ON');
     }
     return $pdo;
@@ -59,12 +90,12 @@ function setting(string $key, ?string $value = null): ?string
 {
     if ($value !== null) {
         $sql = is_sqlite()
-            ? 'INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v'
-            : 'INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)';
+            ? 'INSERT INTO {pre}settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v'
+            : 'INSERT INTO {pre}settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)';
         db()->prepare($sql)->execute([$key, $value]);
         return $value;
     }
-    $st = db()->prepare('SELECT v FROM settings WHERE k = ?');
+    $st = db()->prepare('SELECT v FROM {pre}settings WHERE k = ?');
     $st->execute([$key]);
     $v = $st->fetchColumn();
     return $v === false ? null : (string)$v;
@@ -80,11 +111,11 @@ function rate_limited(string $bucket, int $max, int $seconds): bool
 {
     $key = keyed_hash($bucket . '|' . client_ip());
     $since = gmdate('Y-m-d H:i:s', time() - $seconds);
-    db()->prepare('DELETE FROM ratelimit WHERE created < ?')->execute([gmdate('Y-m-d H:i:s', time() - 86400)]);
-    $st = db()->prepare('SELECT COUNT(*) FROM ratelimit WHERE k = ? AND created >= ?');
+    db()->prepare('DELETE FROM {pre}ratelimit WHERE created < ?')->execute([gmdate('Y-m-d H:i:s', time() - 86400)]);
+    $st = db()->prepare('SELECT COUNT(*) FROM {pre}ratelimit WHERE k = ? AND created >= ?');
     $st->execute([$key, $since]);
     if ((int)$st->fetchColumn() >= $max) return true;
-    db()->prepare('INSERT INTO ratelimit (k, created) VALUES (?, ?)')->execute([$key, now()]);
+    db()->prepare('INSERT INTO {pre}ratelimit (k, created) VALUES (?, ?)')->execute([$key, now()]);
     return false;
 }
 
@@ -116,7 +147,7 @@ function create_ticket(array $t): array
 {
     $public = 'RoE-' . random_code(6);
     $code = random_code(8);
-    $st = db()->prepare('INSERT INTO tickets (public_id, code_hash, created, updated, status, source, lang, category, description,
+    $st = db()->prepare('INSERT INTO {pre}tickets (public_id, code_hash, created, updated, status, source, lang, category, description,
         contact, notify, launcher_version, system_info, diagnostics, log, answer, note, ip_hash)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $st->execute([$public, keyed_hash($code), now(), now(), 'new', $t['source'], $t['lang'], $t['category'], $t['description'],
@@ -151,9 +182,9 @@ function housekeeping(): void
 {
     $days = (int)(cfg('retention_days') ?? 90);
     $logDays = (int)(cfg('log_retention_days') ?? 30);
-    db()->prepare("DELETE FROM tickets WHERE status = 'closed' AND updated < ?")->execute([gmdate('Y-m-d H:i:s', time() - $days * 86400)]);
-    db()->prepare("UPDATE tickets SET log = '', diagnostics = '' WHERE created < ? AND log <> ''")->execute([gmdate('Y-m-d H:i:s', time() - $logDays * 86400)]);
-    db()->prepare('DELETE FROM samples WHERE ts < ?')->execute([gmdate('Y-m-d H:i:s', time() - 400 * 86400)]);
+    db()->prepare("DELETE FROM {pre}tickets WHERE status = 'closed' AND updated < ?")->execute([gmdate('Y-m-d H:i:s', time() - $days * 86400)]);
+    db()->prepare("UPDATE {pre}tickets SET log = '', diagnostics = '' WHERE created < ? AND log <> ''")->execute([gmdate('Y-m-d H:i:s', time() - $logDays * 86400)]);
+    db()->prepare('DELETE FROM {pre}samples WHERE ts < ?')->execute([gmdate('Y-m-d H:i:s', time() - 400 * 86400)]);
 }
 
 // ---------- Sitzung, CSRF ----------
