@@ -101,11 +101,52 @@ public static class AccountClient
     {
         public int Zone; public string Label = ""; public string Name = "";
         public int Online, Searching, Matches; public bool Down; public string Modes = "";
+        /// <summary>Suchende je Modus in Spielreihenfolge, z. B. ("Solo FPP", 2).</summary>
+        public List<(string Mode, int Count)> ModeList = new();
         public string Title => $"{Name} ({Label.ToUpperInvariant()})";
         public string Detail => Down ? Loc.T("stat_offline") : Loc.T("info_line", Online, Matches, Searching) + (Modes != "" ? $" ({Modes})" : "");
     }
 
     /// <summary>Suchende pro Modus ("solo-tpp:2;squad-fpp:1", "-" = keine) in Spielreihenfolge; Unbekanntes bleibt weg.</summary>
+    /// <summary>Bezeichnung eines Modus wie "solo-fpp" → "Solo FPP" (lokalisiert); unbekannte Modi bereinigt.</summary>
+    public static string ModeLabel(string mode)
+    {
+        var m = Regex.Match(mode ?? "", @"^(solo|duo|squad|training)-(tpp|fpp)$");
+        if (m.Success) return Loc.T("mode_" + m.Groups[1].Value) + (m.Groups[2].Value == "fpp" ? " FPP" : "");
+        var t = Regex.Replace(mode ?? "", @"[^A-Za-z0-9 ._-]", "");
+        return t.Length > 24 ? t[..24] : t;
+    }
+
+    /// <summary>Suchende je Modus als Liste (Feld "solo-tpp:2;squad-fpp:1"); Reihenfolge wie im Spiel.</summary>
+    public static List<(string Mode, int Count)> ModeCounts(string field)
+    {
+        var counts = new Dictionary<string, int>();
+        foreach (var part in (field ?? "").Split(';'))
+        {
+            var m = Regex.Match(part, @"^(solo|duo|squad|training)-(tpp|fpp):(\d{1,9})$");
+            if (m.Success && int.Parse(m.Groups[3].Value) != 0) counts[$"{m.Groups[1].Value}-{m.Groups[2].Value}"] = int.Parse(m.Groups[3].Value);
+        }
+        var list = new List<(string, int)>();
+        foreach (var mode in new[] { "solo", "duo", "squad", "training" })
+            foreach (var view in new[] { "tpp", "fpp" })
+                if (counts.TryGetValue($"{mode}-{view}", out var n)) list.Add((ModeLabel($"{mode}-{view}"), n));
+        return list;
+    }
+
+    /// <summary>Warteschlangen aus INFO ("queue.solo-tpp=2,30"): Modus, Suchende, maximale Wartezeit in Sekunden.</summary>
+    public static List<(string Mode, int Count, int Seconds)> InfoQueues(string? reply)
+    {
+        var list = new List<(string, int, int)>();
+        if (reply == null || !reply.StartsWith("OK ", StringComparison.Ordinal)) return list;
+        foreach (var pair in reply[3..].Split(' '))
+        {
+            var q = Regex.Match(pair, @"^queue\.([A-Za-z0-9._-]{1,32})=(\d{1,9}),(\d{1,9})$");
+            if (q.Success) list.Add((ModeLabel(q.Groups[1].Value), int.Parse(q.Groups[2].Value), int.Parse(q.Groups[3].Value)));
+            if (list.Count >= 16) break;
+        }
+        return list;
+    }
+
     public static string QueueCounts(string field)
     {
         var counts = new Dictionary<string, int>();
@@ -143,7 +184,8 @@ public static class AccountClient
                 Zone = int.Parse(f[0]), Label = f[1], Name = name,
                 Online = int.Parse(f[2]), Searching = int.Parse(f[3]), Matches = int.Parse(f[4]),
                 Down = f.Length > 6 && f[6] == "down",
-                Modes = f.Length > 7 ? QueueCounts(f[7]) : ""
+                Modes = f.Length > 7 ? QueueCounts(f[7]) : "",
+                ModeList = f.Length > 7 ? ModeCounts(f[7]) : new()
             });
         }
         return list;

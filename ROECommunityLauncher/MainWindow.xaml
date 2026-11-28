@@ -195,6 +195,24 @@
           </Grid>
          </Border>
 
+         <StackPanel x:Name="QueuePanel" Visibility="Collapsed" Margin="0,0,0,12">
+          <TextBlock Text="{loc:T stat_queues}" Style="{StaticResource StatLabel}" Margin="0,0,0,6"/>
+          <ItemsControl x:Name="QueueList">
+           <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+           <ItemsControl.ItemTemplate>
+           <DataTemplate>
+                <Border Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="8,3" Margin="0,0,6,6">
+                 <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding Mode}" FontSize="11" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Count}" FontSize="11" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="6,0,0,0"/>
+                  <TextBlock Text="{Binding Extra}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="6,0,0,0" Visibility="{Binding ExtraVisibility}"/>
+                 </StackPanel>
+                </Border>
+               </DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </StackPanel>
+
          <TextBlock x:Name="StatEmpty" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,10"/>
 
          <ItemsControl x:Name="RegionList">
@@ -224,7 +242,22 @@
                 <TextBlock Text="{Binding MatchesLabel}" Style="{StaticResource StatLabel}"/>
                </StackPanel>
               </Grid>
-              <TextBlock Text="{Binding Modes}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="{Binding ModesVisibility}"/>
+              <TextBlock Text="{Binding ModesLabel}" Style="{StaticResource StatLabel}" Margin="0,12,0,6"/>
+              <ItemsControl ItemsSource="{Binding Modes}" Visibility="{Binding ModesVisibility}">
+               <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+               <ItemsControl.ItemTemplate>
+               <DataTemplate>
+                <Border Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="8,3" Margin="0,0,6,6">
+                 <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding Mode}" FontSize="11" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Count}" FontSize="11" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="6,0,0,0"/>
+                  <TextBlock Text="{Binding Extra}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="6,0,0,0" Visibility="{Binding ExtraVisibility}"/>
+                 </StackPanel>
+                </Border>
+               </DataTemplate>
+               </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Text="{Binding NoModes}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Visibility="{Binding NoModesVisibility}"/>
              </StackPanel>
             </Border>
            </DataTemplate>

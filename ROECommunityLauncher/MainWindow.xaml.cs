@@ -13,9 +13,13 @@ using ROECommunityLauncher.Services;
 
 namespace ROECommunityLauncher;
 
+/// <summary>Ein Modus-Chip: Bezeichnung, Anzahl, optional Wartezeit.</summary>
+public sealed record ModeChip(string Mode, string Count, string Extra, Visibility ExtraVisibility);
+
 /// <summary>Anzeige einer Region im Serverstatus.</summary>
 public sealed record RegionVm(string Title, string State, Brush Accent, double Dim, string Online, string OnlineLabel,
-    string Queue, string QueueLabel, string Matches, string MatchesLabel, string Modes, Visibility ModesVisibility);
+    string Queue, string QueueLabel, string Matches, string MatchesLabel,
+    string ModesLabel, List<ModeChip> Modes, string NoModes, Visibility ModesVisibility, Visibility NoModesVisibility);
 
 /// <summary>Anzeige eines News-Eintrags.</summary>
 public sealed record NewsVm(string Title, string Body, Visibility BodyVisibility, string TypeLabel, Brush Accent, string DateLabel,
@@ -253,6 +257,8 @@ public partial class MainWindow : Window
     {
         TotalOnline.Text = TotalQueue.Text = TotalMatches.Text = "–";
         RegionList.ItemsSource = null;
+        QueueList.ItemsSource = null;
+        QueuePanel.Visibility = Visibility.Collapsed;
         StatEmpty.Text = message;
         StatEmpty.Visibility = message == "" ? Visibility.Collapsed : Visibility.Visible;
         StatUpdated.Text = "";
@@ -280,7 +286,19 @@ public partial class MainWindow : Window
             r.Down ? "–" : r.Online.ToString("N0"), Loc.T("stat_online"),
             r.Down ? "–" : r.Searching.ToString("N0"), Loc.T("stat_queue"),
             r.Down ? "–" : r.Matches.ToString("N0"), Loc.T("stat_matches"),
-            r.Modes, r.Modes == "" || r.Down ? Visibility.Collapsed : Visibility.Visible)).ToList();
+            Loc.T("stat_modes"),
+            r.ModeList.Select(m => new ModeChip(m.Mode, m.Count.ToString("N0"), "", Visibility.Collapsed)).ToList(),
+            Loc.T("stat_nosearch"),
+            r.Down || r.ModeList.Count == 0 ? Visibility.Collapsed : Visibility.Visible,
+            !r.Down && r.ModeList.Count == 0 ? Visibility.Visible : Visibility.Collapsed)).ToList();
+
+        // Warteschlangen des ganzen Servers (aus INFO): Modus, Suchende, maximale Wartezeit
+        var queues = AccountClient.InfoQueues(info);
+        if (info != null || regions.Count == 0)
+        {
+            QueueList.ItemsSource = queues.Select(q => new ModeChip(q.Mode, q.Count.ToString("N0"), Loc.T("stat_wait", q.Seconds), Visibility.Visible)).ToList();
+            QueuePanel.Visibility = queues.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
 
         var notes = new List<string>();
         if (AccountClient.Restarting(info)) notes.Add(Loc.T("info_restart"));
