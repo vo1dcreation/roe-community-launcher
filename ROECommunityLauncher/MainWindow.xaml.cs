@@ -181,9 +181,18 @@ public partial class MainWindow : Window
     }
 
     // ---------- Sprache ----------
+    private bool _gameRunning;
+
     private void OnLanguageChanged()
     {
         RefreshAll();
+        LoadAccounts(); // Eintrag „Neues Konto anlegen“ und Hinweise in der neuen Sprache
+        if (_busy)
+        {
+            // Während Verbindung/Spiel: Knopf und Statuszeile in der neuen Sprache (die Zeile im Protokoll bleibt wie geschrieben)
+            PlayButton.Content = Loc.T(_gameRunning ? "play_running" : "play_connecting");
+            StatusText.Text = Loc.T(_gameRunning ? "play_running" : "play_connecting");
+        }
         LogToggle.Content = Loc.T(LogPanel.Visibility == Visibility.Visible ? "log_hide" : "log_show");
         ShowUpdate();
         RenderNews();
@@ -498,7 +507,7 @@ public partial class MainWindow : Window
             var svc = new PlayService(new WpfPrompt(this), AddLog,
                 text => Dispatcher.BeginInvoke(() => { StatEmpty.Text = text; StatEmpty.Visibility = Visibility.Visible; }),
                 regions => Dispatcher.BeginInvoke(() => ShowStats(null, regions)),
-                running => Dispatcher.BeginInvoke(() => PlayButton.Content = Loc.T(running ? "play_running" : "btn_play")));
+                running => Dispatcher.BeginInvoke(() => { _gameRunning = running; PlayButton.Content = Loc.T(running ? "play_running" : "btn_play"); }));
             var name = await svc.RunAsync(new PlayOptions
             {
                 Client = folder, Server = sv.Address, Account = item?.Account, NewAccount = item?.Account == null,
@@ -517,6 +526,7 @@ public partial class MainWindow : Window
         finally
         {
             _busy = false;
+            _gameRunning = false;
             _s = RoeSettings.Load();
             var status = StatusText.Text;
             RefreshAll();
