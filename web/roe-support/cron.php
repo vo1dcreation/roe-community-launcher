@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+const NO_SESSION = true;
 // Regelmäßiger Aufruf (Strato-Cronjob oder externer Dienst): cron.php?key=<cron_key>
 // Misst den Serverstatus, aktualisiert die Download-Zahlen und räumt alte Tickets auf.
 require __DIR__ . '/lib/bootstrap.php';

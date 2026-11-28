@@ -11,6 +11,8 @@ const MAX_CONTACT = 120;
 
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
+// Ausgabe puffern: Cookies (Sitzung, Sprache) lassen sich dann auch setzen, nachdem die Seite begonnen hat.
+ob_start();
 
 function cfg(?string $key = null)
 {
@@ -191,8 +193,18 @@ function housekeeping(): void
 function start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) return;
+    // Falls der Webhoster keinen beschreibbaren Sitzungsordner bereitstellt: eigener, gesperrter Ordner data/sessions
+    $save = session_save_path();
+    $dir = $save === '' ? sys_get_temp_dir() : substr($save, (int)strrpos(';' . $save, ';'));
+    if (!is_dir($dir) || !is_writable($dir)) {
+        $own = dirname(__DIR__) . '/data/sessions';
+        if (!is_dir($own)) @mkdir($own, 0700, true);
+        if (!is_file(dirname($own) . '/.htaccess')) @file_put_contents(dirname($own) . '/.htaccess', "Require all denied\n");
+        if (is_dir($own) && is_writable($own)) session_save_path($own);
+    }
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
     session_name('roe_support');
-    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Strict']);
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
     session_start();
 }
 
@@ -222,3 +234,6 @@ function require_admin(): void
     if (($_SESSION['seen'] ?? 0) < time() - 8 * 3600) { session_destroy(); header('Location: index.php'); exit; }
     $_SESSION['seen'] = time();
 }
+
+// Seiten mit Formularen: Sitzung gleich zu Beginn starten, bevor etwas ausgegeben wird (nicht für API und Cron).
+if (!defined('NO_SESSION') && PHP_SAPI !== 'cli') start_session();

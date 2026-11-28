@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+const NO_SESSION = true;
 // Schnittstelle für den Launcher: „Problem melden“. Nimmt JSON entgegen, legt ein Ticket an, antwortet mit Nummer und Code.
 require dirname(__DIR__) . '/lib/bootstrap.php';
 require dirname(__DIR__) . '/lib/i18n.php';
