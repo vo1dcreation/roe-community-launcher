@@ -380,7 +380,7 @@ internal static class Strings
         ["dlg_no"] = "NEIN",
         ["btn_close"] = "SCHLIESSEN",
         ["tr_net8_h"] = "Neuigkeiten",
-        ["tr_net8_on"] = "Beim Start und beim Aktualisieren wird der News-Feed von {0} geladen (nur Text, keine Bilder, keine Skripte).",
+        ["tr_net8_on"] = "Beim Start und alle 15 Minuten wird der News-Feed von {0} geladen. Erlaubt sind nur Text und Titelbilder (JPG/PNG, max. 2 MB) aus demselben Ordner wie der Feed; keine Skripte.",
         ["tr_net8_off"] = "Es wird kein Online-Feed abgefragt; angezeigt werden nur mitgelieferte Neuigkeiten.",
         ["dlg_close_running"] = "Das Spiel läuft noch. Wird der Launcher jetzt geschlossen, wird die Original-Sprachchat-DLL erst beim nächsten Start wiederhergestellt.\n\nLauncher trotzdem schließen?",
     };
@@ -760,7 +760,7 @@ internal static class Strings
         ["dlg_no"] = "NO",
         ["btn_close"] = "CLOSE",
         ["tr_net8_h"] = "News",
-        ["tr_net8_on"] = "On startup and on refresh the news feed is loaded from {0} (text only, no images, no scripts).",
+        ["tr_net8_on"] = "On startup and every 15 minutes the news feed is loaded from {0}. Only text and cover images (JPG/PNG, max. 2 MB) from the same folder as the feed are allowed; no scripts.",
         ["tr_net8_off"] = "No online feed is requested; only bundled news is shown.",
         ["dlg_close_running"] = "The game is still running. If the launcher is closed now, the original voice chat DLL is only restored on the next start.\n\nClose the launcher anyway?",
     };
@@ -1140,7 +1140,7 @@ internal static class Strings
         ["dlg_no"] = "否",
         ["btn_close"] = "关闭",
         ["tr_net8_h"] = "新闻",
-        ["tr_net8_on"] = "启动和刷新时会从 {0} 加载新闻源（仅文本，无图片，无脚本）。",
+        ["tr_net8_on"] = "启动时及每 15 分钟会从 {0} 加载新闻源。仅允许文本以及与新闻源同一文件夹中的封面图片（JPG/PNG，最大 2 MB）；不含脚本。",
         ["tr_net8_off"] = "不会请求在线新闻源；仅显示随附的新闻。",
         ["dlg_close_running"] = "游戏仍在运行。如果现在关闭启动器，原始语音聊天 DLL 将在下次启动时才会恢复。\n\n仍要关闭启动器吗？",
     };
@@ -1520,7 +1520,7 @@ internal static class Strings
         ["dlg_no"] = "НЕТ",
         ["btn_close"] = "ЗАКРЫТЬ",
         ["tr_net8_h"] = "Новости",
-        ["tr_net8_on"] = "При запуске и обновлении лента новостей загружается с {0} (только текст, без изображений и скриптов).",
+        ["tr_net8_on"] = "При запуске и каждые 15 минут лента новостей загружается с {0}. Допускаются только текст и обложки (JPG/PNG, до 2 МБ) из той же папки, что и лента; без скриптов.",
         ["tr_net8_off"] = "Онлайн-лента не запрашивается; показываются только встроенные новости.",
         ["dlg_close_running"] = "Игра ещё запущена. Если закрыть лаунчер сейчас, оригинальная DLL голосового чата будет восстановлена только при следующем запуске.\n\nВсё равно закрыть лаунчер?",
     };

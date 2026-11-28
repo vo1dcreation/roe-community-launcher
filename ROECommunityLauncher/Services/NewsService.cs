@@ -1,4 +1,7 @@
 using System.Globalization;
+using System.Security.Cryptography;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -11,7 +14,7 @@ public enum NewsSource { Online, Cache, Local }
 
 /// <summary>Bereinigter, anzeigefertiger News-Eintrag.</summary>
 public sealed record NewsEntry(string Id, string Type, DateTime Date, DateTime? Until, bool Pinned,
-    IReadOnlyDictionary<string, string> Title, IReadOnlyDictionary<string, string> Text, string Link)
+    IReadOnlyDictionary<string, string> Title, IReadOnlyDictionary<string, string> Text, string Link, string Image)
 {
     public string TitleText => Pick(Title);
     public string BodyText => Pick(Text);
@@ -30,7 +33,7 @@ public sealed record NewsEntry(string Id, string Type, DateTime Date, DateTime? 
 /// </summary>
 public static class NewsService
 {
-    private const int MaxBytes = 256 * 1024, MaxItems = 50;
+    private const int MaxBytes = 256 * 1024, MaxItems = 50, MaxImageBytes = 2 * 1024 * 1024;
     private static readonly string[] Types = { "event", "patch", "maintenance", "info" };
     private static readonly HttpClient Http = CreateClient();
 
@@ -42,6 +45,8 @@ public static class NewsService
     }
 
     public static string CacheFile => Path.Combine(AppPaths.ConfigDir, "news.cache.json");
+    public static string ImageCacheDir => Path.Combine(AppPaths.ConfigDir, "news-images");
+    private static readonly HttpClient ImageHttp = new() { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = MaxImageBytes };
 
     public static bool Configured(string url) => Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps;
 
@@ -53,7 +58,8 @@ public static class NewsService
             {
                 ActivityLog.Net($"HTTPS {new Uri(url).Host} · news feed");
                 var json = await Http.GetStringAsync(url, ct);
-                var items = Parse(json); // erst prüfen, dann cachen
+                var baseUri = new Uri(url);
+                var items = Parse(json, baseUri, null); // erst prüfen, dann cachen
                 try
                 {
                     Directory.CreateDirectory(AppPaths.ConfigDir);
@@ -68,7 +74,7 @@ public static class NewsService
             try
             {
                 if (File.Exists(CacheFile))
-                    return (Parse(File.ReadAllText(CacheFile)), NewsSource.Cache, File.GetLastWriteTime(CacheFile));
+                    return (Parse(File.ReadAllText(CacheFile), new Uri(url), null), NewsSource.Cache, File.GetLastWriteTime(CacheFile));
             }
             catch (Exception ex) { Log.Write("news cache: " + ex.Message); }
         }
@@ -76,14 +82,14 @@ public static class NewsService
         try
         {
             var p = AppPaths.Bundled("news.json");
-            if (File.Exists(p)) return (Parse(File.ReadAllText(p)), NewsSource.Local, File.GetLastWriteTime(p));
+            if (File.Exists(p)) return (Parse(File.ReadAllText(p), null, Path.GetDirectoryName(p)), NewsSource.Local, File.GetLastWriteTime(p));
         }
         catch (Exception ex) { Log.Write("news.json: " + ex.Message); }
         return (new List<NewsEntry>(), NewsSource.Local, DateTime.Now);
     }
 
     /// <summary>Prüft und bereinigt den Feed. Ungültige Einträge werden übersprungen, nicht der ganze Feed.</summary>
-    public static List<NewsEntry> Parse(string json)
+    public static List<NewsEntry> Parse(string json, Uri? baseUri, string? localDir)
     {
         if (Encoding.UTF8.GetByteCount(json) > MaxBytes) throw new InvalidDataException("news feed too large");
         var feed = JsonSerializer.Deserialize<NewsFeed>(json, Json.Options) ?? new NewsFeed();
@@ -101,10 +107,100 @@ public static class NewsService
             var link = (it.Link ?? "").Trim();
             if (link.Length > 300 || !(Uri.TryCreate(link, UriKind.Absolute, out var lu) && lu.Scheme == Uri.UriSchemeHttps)) link = "";
             var type = Types.Contains((it.Type ?? "").ToLowerInvariant()) ? it.Type!.ToLowerInvariant() : "info";
-            list.Add(new NewsEntry(it.Id!, type, date, until, it.Pinned, title, Clean(it.Text, 4000), link));
+            list.Add(new NewsEntry(it.Id!, type, date, until, it.Pinned, title, Clean(it.Text, 4000), link, ResolveImage(it.Image, baseUri, localDir)));
             if (list.Count >= MaxItems) break;
         }
         return list.OrderByDescending(n => n.Pinned).ThenByDescending(n => n.Date).ToList();
+    }
+
+    /// <summary>
+    /// Titelbild nur relativ zum Feed und nur aus dessen Ordner (keine fremden Server, kein "..").
+    /// Ergebnis: https-Adresse, lokaler Pfad oder "".
+    /// </summary>
+    private static string ResolveImage(string? image, Uri? baseUri, string? localDir)
+    {
+        var rel = (image ?? "").Trim().Replace('\\', '/');
+        if (!Regex.IsMatch(rel, @"^[A-Za-z0-9_-][A-Za-z0-9._/-]{0,119}$") || rel.Contains("..") || rel.Contains("//")) return "";
+        if (!Regex.IsMatch(rel, @"\.(jpe?g|png)$", RegexOptions.IgnoreCase)) return "";
+        try
+        {
+            if (baseUri != null)
+            {
+                var u = new Uri(baseUri, rel);
+                var folder = baseUri.AbsoluteUri[..(baseUri.AbsoluteUri.LastIndexOf('/') + 1)];
+                return u.Scheme == Uri.UriSchemeHttps && u.AbsoluteUri.StartsWith(folder, StringComparison.Ordinal) ? u.AbsoluteUri : "";
+            }
+            if (localDir != null)
+            {
+                var root = Path.GetFullPath(localDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                var full = Path.GetFullPath(Path.Combine(root, rel));
+                return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) && File.Exists(full) ? full : "";
+            }
+        }
+        catch { }
+        return "";
+    }
+
+    private static bool IsImage(byte[] b) =>
+        (b.Length > 8 && b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4E && b[3] == 0x47) || // PNG
+        (b.Length > 3 && b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF);                    // JPEG
+
+    /// <summary>Titelbild laden: online mit Zwischenspeicher (für offline), sonst aus dem Cache bzw. lokal. null bei Fehler.</summary>
+    public static async Task<ImageSource?> LoadImageAsync(string source)
+    {
+        if (source == "") return null;
+        byte[]? data = null;
+        try
+        {
+            if (source.StartsWith("https://", StringComparison.Ordinal))
+            {
+                var name = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source)))[..20].ToLowerInvariant() + ".img";
+                var cache = Path.Combine(ImageCacheDir, name);
+                if (File.Exists(cache) && (DateTime.Now - File.GetLastWriteTime(cache)).TotalHours < 24)
+                    data = await File.ReadAllBytesAsync(cache);
+                else
+                {
+                    try
+                    {
+                        ActivityLog.Net($"HTTPS {new Uri(source).Host} · news image {Path.GetFileName(new Uri(source).AbsolutePath)}");
+                        var fresh = await ImageHttp.GetByteArrayAsync(source);
+                        if (IsImage(fresh))
+                        {
+                            data = fresh;
+                            Directory.CreateDirectory(ImageCacheDir);
+                            await File.WriteAllBytesAsync(cache, fresh);
+                        }
+                    }
+                    catch (Exception ex) { Log.Write("news image: " + ex.Message); }
+                    if (data == null && File.Exists(cache)) data = await File.ReadAllBytesAsync(cache);
+                }
+            }
+            else if (File.Exists(source) && new FileInfo(source).Length <= MaxImageBytes)
+                data = await File.ReadAllBytesAsync(source);
+
+            if (data == null || data.Length > MaxImageBytes || !IsImage(data)) return null;
+            var img = new BitmapImage();
+            img.BeginInit();
+            img.CacheOption = BitmapCacheOption.OnLoad;
+            img.DecodePixelWidth = 1100;
+            img.StreamSource = new MemoryStream(data);
+            img.EndInit();
+            img.Freeze();
+            return img;
+        }
+        catch (Exception ex) { Log.Write("news image decode: " + ex.Message); return null; }
+    }
+
+    /// <summary>Alte Bilder aus dem Zwischenspeicher entfernen (älter als 90 Tage).</summary>
+    public static void CleanImageCache()
+    {
+        try
+        {
+            if (!Directory.Exists(ImageCacheDir)) return;
+            foreach (var f in Directory.EnumerateFiles(ImageCacheDir, "*.img"))
+                if ((DateTime.Now - File.GetLastWriteTime(f)).TotalDays > 90) File.Delete(f);
+        }
+        catch { }
     }
 
     private static Dictionary<string, string> Clean(Dictionary<string, string>? texts, int max)

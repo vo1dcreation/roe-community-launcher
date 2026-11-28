@@ -33,6 +33,15 @@ jobs:
             if (-not $n.title -or -not ($n.title.PSObject.Properties | Where-Object { $_.Value })) { $errors += "${where}: title fehlt" }
             elseif (-not $n.title.en) { Write-Warning "${where}: kein englischer Titel (Fallback für andere Sprachen)" }
             if ($n.link -and $n.link -notmatch '^https://') { $errors += "${where}: link muss mit https:// beginnen" }
+            if ($n.image) {
+              if ($n.image -notmatch '^[A-Za-z0-9_-][A-Za-z0-9._/-]{0,119}$' -or $n.image -match '\.\.' -or $n.image -notmatch '\.(jpe?g|png)$') {
+                $errors += "${where}: image muss ein Pfad wie images/name.jpg sein (nur .jpg, .jpeg, .png)"
+              } elseif (-not (Test-Path (Join-Path 'news' $n.image))) {
+                $errors += "${where}: Bild news/$($n.image) nicht gefunden"
+              } elseif ((Get-Item (Join-Path 'news' $n.image)).Length -gt 2MB) {
+                $errors += "${where}: Bild news/$($n.image) ist größer als 2 MB"
+              }
+            }
           }
           if ($errors) { $errors | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "news.json ist gültig: $i Einträge."

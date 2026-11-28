@@ -107,6 +107,9 @@
        <Border x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
          <Button DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="NewsNav_Click"/>
+         <Border x:Name="NewsBannerThumb" Width="72" Height="40" Margin="0,0,12,0" ClipToBounds="True" Visibility="Collapsed">
+          <Image x:Name="NewsBannerImage" Stretch="UniformToFill"/>
+         </Border>
          <Border x:Name="NewsBannerChip" Style="{StaticResource Chip}" Background="{StaticResource OrangeBrush}">
           <TextBlock x:Name="NewsBannerType" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
          </Border>
@@ -263,8 +266,17 @@
        <ItemsControl x:Name="NewsList">
         <ItemsControl.ItemTemplate>
          <DataTemplate>
-          <Border Background="#B30E1621" BorderBrush="{Binding Accent}" BorderThickness="3,0,0,0" Padding="22,18" Margin="0,0,0,14">
+          <Border Background="#B30E1621" BorderBrush="{Binding Accent}" BorderThickness="3,0,0,0" Margin="0,0,0,16" ClipToBounds="True">
            <StackPanel>
+            <Grid Height="240" Visibility="{Binding CoverVisibility}" ClipToBounds="True">
+             <Image Source="{Binding Cover}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+             <Rectangle Height="90" VerticalAlignment="Bottom">
+              <Rectangle.Fill>
+               <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#E60E1621" Offset="1"/></LinearGradientBrush>
+              </Rectangle.Fill>
+             </Rectangle>
+            </Grid>
+            <StackPanel Margin="22,16,22,20">
             <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
              <Border Style="{StaticResource Chip}" Background="{Binding Accent}">
               <TextBlock Text="{Binding TypeLabel}" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
@@ -274,9 +286,10 @@
              </Border>
              <TextBlock Text="{Binding DateLabel}" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
             </StackPanel>
-            <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" TextWrapping="Wrap"/>
             <TextBlock Text="{Binding Body}" Foreground="#D5DEE8" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20" Visibility="{Binding BodyVisibility}"/>
             <Button Content="{Binding MoreLabel}" Tag="{Binding Link}" Click="NewsLink_Click" Visibility="{Binding LinkVisibility}" HorizontalAlignment="Left" Padding="12,6" FontSize="11" Margin="0,14,0,0" ToolTip="{Binding Link}"/>
+            </StackPanel>
            </StackPanel>
           </Border>
          </DataTemplate>

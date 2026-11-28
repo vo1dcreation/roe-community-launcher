@@ -1,23 +1,27 @@
 # Neuigkeiten pflegen
 
-Der Launcher zeigt Neuigkeiten auf der Seite **Neuigkeiten**. Ungelesene Einträge zählt ein Hinweis in der Seitenleiste,
-der neueste erscheint zusätzlich als Leiste auf der Spielen-Seite. Laufende Wartungen werden dort immer angezeigt.
+Der Launcher zeigt Neuigkeiten als Blog auf der Seite **Neuigkeiten**: Titelbild, Kategorie, Datum, Titel, Text und optional ein Link.
+Ungelesene Einträge zählt ein Hinweis in der Seitenleiste; der neueste erscheint mit kleinem Vorschaubild auch auf der Spielen-Seite.
+Neuigkeiten brauchen kein neues Launcher-Release: Änderungen an `news/` sind nach wenigen Minuten bei allen Spielern sichtbar.
 
-## Einmalig einrichten
-1. Die Datei `news/news.json` liegt im GitHub-Repository des Launchers.
-2. In `ROECommunityLauncher\Config\launcher.json` die Adresse eintragen (Beispiel):
-   `"newsUrl": "https://raw.githubusercontent.com/vo1dcreation/roe-community-launcher/main/news/news.json"`
-3. Mit dem nächsten Release ausliefern. Ab dann lädt jeder Launcher die Datei beim Start und alle 15 Minuten.
+## Eine Neuigkeit mit Titelbild veröffentlichen (im Browser, ohne Programme)
 
-Ohne `newsUrl` zeigt der Launcher nur die mitgelieferte `Config\news.json`.
+**1. Bild hochladen**
+1. Im Repository den Ordner `news/images` öffnen.
+2. **Add file → Upload files** → Bild hineinziehen → **Commit changes**.
+   - Format JPG oder PNG, höchstens 2 MB.
+   - Empfohlen: 1280 × 720 Pixel (16:9). Der Launcher zeigt das Bild 240 Pixel hoch und schneidet oben/unten passend zu.
+   - Dateiname ohne Leer- und Sonderzeichen, z. B. `2026-12-01-wartung.jpg`. Für ein neues Bild immer einen neuen Namen wählen (der Launcher hält Bilder 24 Stunden im Zwischenspeicher).
 
-## Eine Neuigkeit veröffentlichen
-1. Auf GitHub `news/news.json` öffnen → Stift-Symbol (Bearbeiten).
-2. Einen Eintrag oben in `items` einfügen (Vorlage unten), auf Kommas zwischen den Einträgen achten.
-3. „Commit changes“. Die Prüfung „News prüfen“ läuft automatisch; ein roter Haken nennt den Fehler.
-4. Nach wenigen Minuten sehen alle Spieler die Neuigkeit (GitHub hält die Datei bis zu ca. 5 Minuten im Zwischenspeicher).
+**2. Eintrag schreiben**
+1. `news/news.json` öffnen → Stift-Symbol (Bearbeiten).
+2. Direkt nach `"items": [` den neuen Eintrag einfügen (Vorlage unten) und hinter seine schließende `}` ein Komma setzen.
+3. **Commit changes**.
 
-Kein neues Launcher-Release nötig.
+**3. Prüfung abwarten**
+Unter **Actions** läuft „News prüfen“. Grüner Haken = alles in Ordnung. Ein rotes ✕ nennt den Fehler (z. B. fehlendes Komma, falscher Bildname); dann Datei korrigieren und erneut speichern.
+
+Nach wenigen Minuten sehen alle Spieler die Neuigkeit.
 
 ## Vorlage
 ```json
@@ -27,6 +31,7 @@ Kein neues Launcher-Release nötig.
   "date": "2026-12-01",
   "until": "2026-12-02",
   "pinned": true,
+  "image": "images/2026-12-01-wartung.jpg",
   "title": {
     "de": "Serverwartung am 1. Dezember",
     "en": "Server maintenance on December 1",
@@ -34,26 +39,33 @@ Kein neues Launcher-Release nötig.
     "ru": "Техническое обслуживание 1 декабря"
   },
   "text": {
-    "de": "Der Server ist von 18:00 bis 20:00 Uhr nicht erreichbar.",
-    "en": "The server is unavailable from 6:00 pm to 8:00 pm (CET)."
+    "de": "Der Server ist von 18:00 bis 20:00 Uhr nicht erreichbar.\n\nDanach stehen neue Matchmaking-Einstellungen bereit.",
+    "en": "The server is unavailable from 6:00 pm to 8:00 pm CET.\n\nNew matchmaking settings are available afterwards."
   },
   "link": "https://discord.gg/4rwvTUkXY"
-}
+},
 ```
 
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `id` | ja | Eindeutig, nur Buchstaben, Ziffern, `.` `_` `-`. Nie ändern, sonst gilt der Eintrag als neu. |
-| `type` | ja | `event`, `patch` (Update), `maintenance` (Wartung) oder `info`. Bestimmt Farbe und Bezeichnung. |
-| `date` | ja | `JJJJ-MM-TT`. Ein Datum in der Zukunft veröffentlicht den Eintrag erst an diesem Tag. |
-| `until` | nein | `JJJJ-MM-TT`. Danach wird der Eintrag ausgeblendet. |
+| `id` | ja | Eindeutig; nur Buchstaben, Ziffern, `.` `_` `-`. Nie ändern, sonst gilt der Eintrag als neu. |
+| `type` | ja | `event` (orange), `patch` = Update (grün), `maintenance` = Wartung (rot), `info` (blau). |
+| `date` | ja | `JJJJ-MM-TT`. Ein Datum in der Zukunft veröffentlicht den Eintrag automatisch an diesem Tag. |
+| `until` | nein | `JJJJ-MM-TT`. Danach wird der Eintrag automatisch ausgeblendet. |
 | `pinned` | nein | `true` = immer oben. |
-| `title` | ja | Je Sprache `de`, `en`, `zh`, `ru`. Mindestens Englisch, das ist der Fallback. Max. 120 Zeichen. |
-| `text` | nein | Wie `title`, max. 4000 Zeichen. Zeilenumbruch mit `\n`. |
+| `image` | nein | Titelbild aus `news/images`, angegeben als `images/name.jpg`. Nur JPG/PNG, max. 2 MB. |
+| `title` | ja | Je Sprache `de`, `en`, `zh`, `ru`; mindestens Englisch (Fallback). Max. 120 Zeichen. |
+| `text` | nein | Wie `title`, max. 4000 Zeichen. `\n` = neue Zeile, `\n\n` = neuer Absatz. |
 | `link` | nein | Nur `https://`. Erscheint als Knopf „Mehr erfahren“. |
 
-## Gut zu wissen
-- Angezeigt wird nur Text. Bilder, HTML oder Skripte werden nicht unterstützt; das hält den Feed sicher und transparent.
+## Tipps für einen guten Blog
+- **Titel kurz halten**, die Details gehören in den Text.
+- **Ein Bild pro Eintrag** wirkt am stärksten; Screenshots aus dem Spiel oder Event-Grafiken eignen sich gut.
+- **Wartungen** mit `until` versehen, dann verschwinden sie danach von selbst.
+- **Wichtiges anheften** (`pinned`), aber nur ein, zwei Einträge gleichzeitig.
 - Fehlt eine Sprache, zeigt der Launcher Englisch, dann Deutsch.
-- Höchstens 50 Einträge werden angezeigt. Alte Einträge mit `until` laufen automatisch aus, ohne Löschen.
-- Ist GitHub nicht erreichbar, zeigt der Launcher den zuletzt geladenen Stand.
+
+## Sicherheit und Grenzen
+- Angezeigt werden nur Text und Bilder aus `news/images` (derselbe Ordner wie der Feed). Fremde Bildadressen, HTML oder Skripte werden ignoriert.
+- Höchstens 50 Einträge und 20 Bilder werden geladen. Ist GitHub nicht erreichbar, zeigt der Launcher den zuletzt geladenen Stand.
+- Titelbilder erscheinen ab Launcher-Version 0.7. Ältere Versionen zeigen dieselben Einträge ohne Bild.

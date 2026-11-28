@@ -1,4 +1,4 @@
-# ROE Community Launcher 0.6
+# ROE Community Launcher 0.7
 
 Windows-Launcher (WPF / .NET 11) für Ring of Elysium (Spielversion 2022-0.2.989.0).
 Entwickelt von **vo1dhaX** – https://www.void-creation.de
@@ -10,6 +10,9 @@ Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://gith
 - **Installation:** Steam-Installation erkennen und übernehmen oder über Steam installieren. Der Menüpunkt verschwindet, sobald die Installation abgeschlossen ist; der Assistent bleibt unter Einstellungen → Hilfe erreichbar.
 - **Einstellungen:** Sprache (Deutsch, English, 中文, Русский), Spielordner, Firewall-Regeln, Dateiprüfung, Update-Prüfung, Konten-Backup.
 - **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen, Netzwerk-, Datei- und Systemzugriffe (siehe `TRANSPARENCY.md`).
+
+## Neu in 0.7
+- **Neuigkeiten im Blog-Stil:** Titelbilder je Eintrag (`image`, aus `news/images`), größere Karten, Vorschaubild in der Hinweisleiste. Bilder werden zwischengespeichert und sind offline verfügbar. Anleitung: `NEWS.md`.
 
 ## Neu in 0.6
 - **Neuigkeiten:** eigene Seite mit Events, Updates, Wartungen und Infos in vier Sprachen, Zähler für ungelesene Einträge, Hinweisleiste auf der Spielen-Seite. Gepflegt über `news/news.json` im Repository (siehe `NEWS.md`), automatisch geprüft bei jeder Änderung.

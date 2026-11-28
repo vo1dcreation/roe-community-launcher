@@ -15,7 +15,7 @@ Dieselben Angaben zeigt die Seite **Transparenz** im Launcher, dort mit Pfaden, 
 | DNS | Namensauflösung | `Roe/PlayService.cs` |
 | Diagnose (nur auf Klick) | Ping und TCP 443 zum selben Host | `Roe/Activity.cs` |
 | api.github.com (nur wenn `updateRepo` gesetzt) | Neueste Version abfragen, kein Download | `Services/UpdateService.cs` |
-| `newsUrl` (nur wenn gesetzt) | News-Feed laden: nur Text, keine Bilder, keine Skripte; beim Start und alle 15 Minuten | `Services/NewsService.cs` |
+| `newsUrl` (nur wenn gesetzt) | News-Feed laden: Text und Titelbilder (JPG/PNG, max. 2 MB) nur aus dem Ordner des Feeds, keine Skripte; beim Start und alle 15 Minuten | `Services/NewsService.cs` |
 | Browser / Steam (nur auf Klick) | Websites, Discord, Links aus Neuigkeiten (nur https), Admin-Seite (mit Bestätigung), `steam://` | `MainWindow.xaml.cs`, `SetupWindow.xaml.cs` |
 | Spiel-Download | Standard **aus**; nur HTTPS, signiertes Manifest | `Services/DownloadService.cs` |
 
@@ -24,7 +24,7 @@ Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
 ## Dateien
 - `%APPDATA%\roe-join\`: Konten, Zertifikat je Server, Sicherungen der Sprachchat-DLL, Cache der Dateiprüfung.
 - `%APPDATA%\roe-join.json`: Einstellungen (kompatibel mit dem Skript von Barrufet).
-- `%APPDATA%\ROECommunityStarter\`: Launcher-Einstellungen, `launcher.log`, `news.cache.json` (letzter News-Stand).
+- `%APPDATA%\ROECommunityStarter\`: Launcher-Einstellungen, `launcher.log`, `news.cache.json` und `news-images\` (letzter News-Stand und Titelbilder, nach 90 Tagen gelöscht).
 - Spielordner: nur `GCloudVoice.dll` (während des Spiels ersetzt) und `roe-join-backup\` (Original). Alles andere wird nur gelesen.
 
 ## Systemänderungen

@@ -66,6 +66,8 @@ public sealed class NewsItem
     public Dictionary<string, string> Text { get; set; } = new();
     /// <summary>Optional: Link (nur https).</summary>
     public string Link { get; set; } = "";
+    /// <summary>Optional: Titelbild, relativ zum Feed (z. B. "images/event.jpg"); nur JPG/PNG bis 2 MB.</summary>
+    public string Image { get; set; } = "";
 }
 
 public sealed class ServerEntry

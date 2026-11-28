@@ -19,7 +19,8 @@ public sealed record RegionVm(string Title, string State, Brush Accent, double D
 
 /// <summary>Anzeige eines News-Eintrags.</summary>
 public sealed record NewsVm(string Title, string Body, Visibility BodyVisibility, string TypeLabel, Brush Accent, string DateLabel,
-    Visibility PinnedVisibility, string PinnedLabel, string MoreLabel, string Link, Visibility LinkVisibility);
+    Visibility PinnedVisibility, string PinnedLabel, string MoreLabel, string Link, Visibility LinkVisibility,
+    ImageSource? Cover, Visibility CoverVisibility);
 
 public partial class MainWindow : Window
 {
@@ -42,6 +43,8 @@ public partial class MainWindow : Window
     private List<NewsEntry> _news = new();
     private NewsSource _newsSource = NewsSource.Local;
     private DateTime _newsStamp = DateTime.Now;
+    private readonly Dictionary<string, ImageSource?> _newsImages = new();
+    private bool _imagesLoading;
 
     private static readonly Brush OkBrush = Frozen(0xA8, 0xE6, 0xB5);
     private static readonly Brush BadBrush = Frozen(0xE0, 0x7F, 0x7F);
@@ -519,7 +522,26 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) { Services.Log.Write("news: " + ex.Message); }
         RenderNews();
+        await LoadNewsImagesAsync();
     }
+
+    /// <summary>Titelbilder nach dem Text nachladen (nacheinander, höchstens 20), dann neu anzeigen.</summary>
+    private async Task LoadNewsImagesAsync()
+    {
+        if (_imagesLoading) return;
+        _imagesLoading = true;
+        try
+        {
+            var missing = _news.Select(n => n.Image).Where(i => i != "" && !_newsImages.ContainsKey(i)).Distinct().Take(20).ToList();
+            if (missing.Count == 0) return;
+            foreach (var src in missing) _newsImages[src] = await NewsService.LoadImageAsync(src);
+            RenderNews();
+            await Task.Run(NewsService.CleanImageCache);
+        }
+        finally { _imagesLoading = false; }
+    }
+
+    private ImageSource? CoverOf(NewsEntry n) => n.Image != "" && _newsImages.TryGetValue(n.Image, out var img) ? img : null;
 
     private static Brush NewsBrush(string type) => type switch
     {
@@ -537,7 +559,8 @@ public partial class MainWindow : Window
             Loc.T("news_type_" + n.Type), NewsBrush(n.Type),
             Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : ""),
             n.Pinned ? Visibility.Visible : Visibility.Collapsed, Loc.T("news_pinned"),
-            Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible)).ToList();
+            Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible,
+            CoverOf(n), CoverOf(n) != null ? Visibility.Visible : Visibility.Collapsed)).ToList();
         NewsEmpty.Visibility = _news.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         NewsSourceText.Text = _newsSource switch
         {
@@ -558,6 +581,9 @@ public partial class MainWindow : Window
             NewsBannerType.Text = Loc.T("news_type_" + top.Type);
             NewsBannerChip.Background = NewsBrush(top.Type);
             NewsBannerText.Text = top.TitleText;
+            var thumb = CoverOf(top);
+            NewsBannerImage.Source = thumb;
+            NewsBannerThumb.Visibility = thumb != null ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
