@@ -56,7 +56,7 @@ public static class UpdateService
         if (N(latest) <= N(cur)) return null;
 
         // Download-Paket und Prüfsummen nur von der Release-Download-Adresse genau dieses Repositorys
-        var zipName = $"ROECommunityLauncher-{N(latest).ToString(3)}-win-x64.zip";
+        var zipName = $"ROECommunityLauncher-{N(latest).ToString(3)}-windows.zip";
         string zipUrl = "", sumsUrl = ""; long zipSize = 0;
         var prefix = $"https://github.com/{repo}/releases/download/";
         if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)

@@ -176,36 +176,40 @@ public static class UpdateInstaller
     }
 
     /// <summary>
-    /// Ab 0.9 besteht der Launcher aus einer einzigen EXE. Wer per Klick von 0.8 aktualisiert hat, hat im Programmordner
-    /// noch die alten Laufzeitdateien (DLLs, *.json der Laufzeit, Sprachordner der Laufzeit). Diese werden jetzt nicht mehr
-    /// gebraucht und hier einmalig entfernt. Nur in der obersten Ebene des Programmordners; Config\ und tools\ bleiben unberührt.
+    /// Ab 0.9.1 liegt die .NET-Laufzeit im Unterordner runtime\. Wer per Klick von 0.8 (Laufzeit-DLLs direkt im Programmordner)
+    /// oder vom fehlerhaften 0.9.0 aktualisiert hat, hat in der obersten Ebene noch die alten, jetzt unbenutzten Laufzeitdateien.
+    /// Diese werden hier einmalig entfernt. Programmdateien des Launchers, Config\, runtime\ und tools\ bleiben unberührt.
     /// </summary>
     private static void RemoveOldLayout()
     {
         try
         {
-            // Nur in der Einzeldatei-Version (dort ist der Speicherort der Programm-DLL leer)
-            // und nur, wenn die alte Programm-DLL noch daneben liegt.
-            if (typeof(UpdateInstaller).Assembly.Location != "") return;
-            if (!File.Exists(Path.Combine(AppDir, "ROECommunityLauncher.dll"))) return;
+            // Nur wenn die Laufzeit wirklich aus runtime\ kommt und alte Laufzeitdateien danebenliegen.
+            var runtimeDir = Path.Combine(AppDir, "runtime") + Path.DirectorySeparatorChar;
+            if (!Path.GetFullPath(typeof(object).Assembly.Location).StartsWith(runtimeDir, StringComparison.OrdinalIgnoreCase)) return;
+            if (!File.Exists(Path.Combine(AppDir, "coreclr.dll")) && !File.Exists(Path.Combine(AppDir, "hostfxr.dll"))) return;
 
+            var keep = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "ROECommunityLauncher.exe", "ROECommunityLauncher.dll",
+                "ROECommunityLauncher.deps.json", "ROECommunityLauncher.runtimeconfig.json"
+            };
             int removed = 0;
             void Remove(string f) { try { File.Delete(f); removed++; } catch { try { File.Move(f, f + ".old", true); } catch { } } }
 
             foreach (var f in Directory.EnumerateFiles(AppDir, "*", SearchOption.TopDirectoryOnly))
             {
                 var name = Path.GetFileName(f);
+                if (keep.Contains(name)) continue;
                 if (name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase)
-                    || name.Equals("ROECommunityLauncher.deps.json", StringComparison.OrdinalIgnoreCase)
-                    || name.Equals("ROECommunityLauncher.runtimeconfig.json", StringComparison.OrdinalIgnoreCase)
                     || name.Equals("createdump.exe", StringComparison.OrdinalIgnoreCase))
                     Remove(f);
             }
-            // Sprachordner der Laufzeit (cs, de, zh-Hans …): nur Ordner, die ausschließlich *.resources.dll enthalten
+            // Sprachordner der alten Laufzeit (cs, de, zh-Hans …): nur Ordner, die ausschließlich *.resources.dll enthalten
             foreach (var d in Directory.EnumerateDirectories(AppDir))
             {
                 var dn = Path.GetFileName(d);
-                if (dn.Equals("Config", StringComparison.OrdinalIgnoreCase) || dn.Equals("tools", StringComparison.OrdinalIgnoreCase)) continue;
+                if (new[] { "Config", "tools", "runtime" }.Any(k => dn.Equals(k, StringComparison.OrdinalIgnoreCase))) continue;
                 var files = Directory.GetFiles(d, "*", SearchOption.AllDirectories);
                 if (files.Length == 0 || !files.All(x => x.EndsWith(".resources.dll", StringComparison.OrdinalIgnoreCase))) continue;
                 foreach (var f in files) Remove(f);

@@ -23,7 +23,7 @@ Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul)
 3. **Choose a tag** → neuen Tag eintippen, z. B. `v0.6.0` → „Create new tag on publish“.
 4. Titel z. B. `ROE Community Launcher 0.6.0`, optional „Generate release notes“, dann **Publish release**.
 5. Die Pipeline (`.github/workflows/release.yml`) startet automatisch (Reiter **Actions**), baut den Launcher und hängt nach einigen Minuten
-   `ROECommunityLauncher-0.6.0-win-x64.zip` und `SHA256SUMS.txt` an das Release.
+   `ROECommunityLauncher-0.9.1-windows.zip` und `SHA256SUMS.txt` an das Release.
 6. Spieler mit älterer Version sehen beim nächsten Start den Hinweis „Version x ist verfügbar“.
 
 Der Tag muss zur Version in der `.csproj` passen (`v0.6.0` ↔ `0.6.0`); die Pipeline setzt die Version aus dem Tag.
@@ -43,14 +43,16 @@ Wichtig:
 - **Neue Version gefahrlos testen:** Release zuerst als **Pre-release** veröffentlichen. Die Pipeline baut trotzdem, Spieler sehen es aber noch nicht (der Launcher ignoriert Pre-releases). Wenn unter **Actions** der Haken grün ist und ZIP + `SHA256SUMS.txt` am Release hängen: Release bearbeiten, „Set as a pre-release“ abwählen, „Set as the latest release“ anhaken, speichern.
 
 ## Was Spieler bekommen
-`ROECommunityLauncher-<Version>-win-x64.zip`, lauffähig ohne installiertes .NET. Ab 0.9 enthält das Paket nur drei Einträge:
-`ROECommunityLauncher.exe` (Programm samt .NET-Laufzeit in einer Datei), `Config\` (Server, Einstellungen, mitgelieferte News) und `tools\voice\GCloudVoice.dll`.
+`ROECommunityLauncher-<Version>-windows.zip`, lauffähig ohne installiertes .NET. Ab 0.9.1 enthält der Ordner:
+`ROECommunityLauncher.exe` (zum Starten) mit drei zugehörigen Programmdateien (`.dll`, `.deps.json`, `.runtimeconfig.json`), `Config\` (Server, Einstellungen, mitgelieferte News), `runtime\` (.NET-Laufzeit von Microsoft) und `tools\voice\GCloudVoice.dll`.
 Wer per Klick von 0.8 aktualisiert, dessen alte Laufzeit-DLLs entfernt der Launcher beim ersten Start von selbst.
+**Wechsel von 0.8/0.9.0 auf 0.9.1:** Das Paket heißt ab 0.9.1 `…-windows.zip`. Launcher 0.8 finden es deshalb nicht und öffnen stattdessen die Download-Seite. Das ist Absicht: Die neue Version muss einmalig **in einen neuen, leeren Ordner** entpackt werden (alte Laufzeitdateien im Ordner würden den Start verhindern). Ab 0.9.1 geht es wieder per Klick.
+Die Pipeline startet jedes Paket vor dem Veröffentlichen einmal testweise (Schritt „Starttest“); startet es nicht, wird nichts an das Release gehängt.
 Entpacken, `ROECommunityLauncher.exe` starten. Bei einem Update den Ordner ersetzen; Konten und Einstellungen liegen in `%APPDATA%` und bleiben erhalten.
 
 ## Prüfen (für Spieler und Tester)
 - Prüfsummen: `Get-FileHash ROECommunityLauncher.exe -Algorithm SHA256` und mit `SHA256SUMS.txt` vergleichen. Die Transparenz-Seite im Launcher zeigt dieselben Werte.
-- Herkunft: `gh attestation verify ROECommunityLauncher-<Version>-win-x64.zip --repo <owner>/<repo>`
+- Herkunft: `gh attestation verify ROECommunityLauncher-<Version>-windows.zip --repo <owner>/<repo>`
 - Selbst bauen: `build.cmd` aus dem Quellcode.
 
 ## Hinweise

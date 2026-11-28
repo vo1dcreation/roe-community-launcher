@@ -1,7 +1,7 @@
 # Baut den Launcher in GitHub Actions („in der Pipeline kompilieren“) und hängt ihn an ein GitHub Release.
 # Auslöser: auf GitHub unter „Releases → Draft a new release“ einen Tag wie v0.6.0 anlegen und „Publish release“ klicken.
 # (Alternativ per Kommandozeile: gh release create v0.6.0 --generate-notes)
-# Ergebnis: ZIP (ROECommunityLauncher.exe, Config\, tools\), SHA256SUMS.txt und eine Build-Bescheinigung (Provenance), die belegt,
+# Ergebnis: ZIP (ROECommunityLauncher.exe + 3 Programmdateien, Config\, runtime\ = .NET, tools\), SHA256SUMS.txt und eine Build-Bescheinigung (Provenance), die belegt,
 # aus welchem Commit die Dateien gebaut wurden. Prüfen: gh attestation verify <datei> --repo <owner>/<repo>
 name: Release
 
@@ -35,17 +35,52 @@ jobs:
       - name: Bauen
         run: >
           dotnet publish ROECommunityLauncher/ROECommunityLauncher.csproj
-          -c Release -r win-x64 --self-contained true
+          -c Release -r win-x64 --self-contained false
           -p:Version=${{ env.VERSION }} -p:ContinuousIntegrationBuild=true -p:Deterministic=true
           -o publish/ROECommunityLauncher
+
+      - name: .NET-Laufzeit in runtime\ ablegen
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rt = 'publish/ROECommunityLauncher/runtime'
+          Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1
+          ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 11.0 -Architecture x64 -InstallDir $rt -NoPath
+          Remove-Item "$rt/dotnet.exe" -ErrorAction SilentlyContinue
+          foreach ($need in 'host/fxr', 'shared/Microsoft.NETCore.App', 'shared/Microsoft.WindowsDesktop.App') {
+            if (-not (Test-Path "$rt/$need")) { throw "Laufzeit unvollständig: $need fehlt" }
+          }
+          Get-ChildItem "$rt/shared/*" -Directory | ForEach-Object { "$($_.Parent.Name) $($_.Name)" }
+
+      - name: Starttest (Launcher muss starten und laufen)
+        shell: pwsh
+        run: |
+          $dir = (Resolve-Path publish/ROECommunityLauncher).Path
+          $trace = Join-Path $env:RUNNER_TEMP 'host-trace.txt'
+          $env:COREHOST_TRACE = '1'; $env:COREHOST_TRACEFILE = $trace
+          $p = Start-Process (Join-Path $dir 'ROECommunityLauncher.exe') -WorkingDirectory $dir -PassThru
+          Start-Sleep -Seconds 20
+          $alive = -not $p.HasExited
+          if ($alive) { Stop-Process -Id $p.Id -Force } else { "Exitcode: $($p.ExitCode)" }
+          Remove-Item Env:COREHOST_TRACE, Env:COREHOST_TRACEFILE
+          $usesLocal = Select-String -Path $trace -SimpleMatch -Pattern (Join-Path $dir 'runtime') -Quiet
+          Get-Content $trace -Tail 15
+          $log = "$env:APPDATA/ROECommunityStarter/launcher.log"
+          $crashed = (Test-Path $log) -and (Select-String -Path $log -Pattern 'Unhandled' -Quiet)
+          if (Test-Path $log) { Get-Content $log -Tail 20 }
+          Get-ChildItem "$env:APPDATA/ROECommunityStarter" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          if (-not $alive) { throw 'Der Launcher hat sich beim Start beendet.' }
+          if ($crashed) { throw 'Der Launcher meldet einen Fehler beim Start (launcher.log).' }
+          if (-not $usesLocal) { throw 'Der Launcher verwendet nicht die mitgelieferte Laufzeit aus runtime\.' }
+          'Starttest bestanden.'
 
       - name: Paket und Prüfsummen
         shell: pwsh
         run: |
-          $zip = "ROECommunityLauncher-$env:VERSION-win-x64.zip"
+          $zip = "ROECommunityLauncher-$env:VERSION-windows.zip"
           Get-ChildItem publish/ROECommunityLauncher | Format-Table Name, Length
           Compress-Archive -Path publish/ROECommunityLauncher/* -DestinationPath $zip
-          $files = @($zip, 'publish/ROECommunityLauncher/ROECommunityLauncher.exe', 'publish/ROECommunityLauncher/tools/voice/GCloudVoice.dll')
+          $files = @($zip, 'publish/ROECommunityLauncher/ROECommunityLauncher.exe', 'publish/ROECommunityLauncher/ROECommunityLauncher.dll', 'publish/ROECommunityLauncher/tools/voice/GCloudVoice.dll')
           Get-FileHash $files -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt -Encoding utf8
           Get-Content SHA256SUMS.txt
 
@@ -55,6 +90,7 @@ jobs:
           subject-path: |
             ROECommunityLauncher-*.zip
             publish/ROECommunityLauncher/ROECommunityLauncher.exe
+            publish/ROECommunityLauncher/ROECommunityLauncher.dll
 
       - name: Dateien an das Release hängen
         if: github.event_name == 'release'
@@ -62,7 +98,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          gh release upload "${{ github.event.release.tag_name }}" "ROECommunityLauncher-$env:VERSION-win-x64.zip" SHA256SUMS.txt --clobber --repo "${{ github.repository }}"
+          gh release upload "${{ github.event.release.tag_name }}" "ROECommunityLauncher-$env:VERSION-windows.zip" SHA256SUMS.txt --clobber --repo "${{ github.repository }}"
 
       - name: Build-Ergebnis bei manuellem Start aufbewahren
         if: github.event_name == 'workflow_dispatch'
