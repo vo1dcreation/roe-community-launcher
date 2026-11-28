@@ -9,8 +9,10 @@ Neuigkeiten brauchen kein neues Launcher-Release: Änderungen an `news/` sind na
 **1. Bild hochladen**
 1. Im Repository den Ordner `news/images` öffnen.
 2. **Add file → Upload files** → Bild hineinziehen → **Commit changes**.
-   - Format JPG oder PNG, höchstens 2 MB.
-   - Empfohlen: 1280 × 720 Pixel (16:9). Der Launcher zeigt das Bild 240 Pixel hoch und schneidet oben/unten passend zu.
+   - Format **1280 × 720 Pixel (16:9)**, JPG mit Qualität ~85, möglichst unter 500 KB (erlaubt: JPG/PNG bis 2 MB).
+   - Der Launcher schneidet das Bild passend zu: Die Kachel zeigt die Mitte (ca. 1280 × 540), die Artikelansicht ca. 1280 × 506, das kleine Vorschaubild auf der Spielen-Seite kürzt links und rechts.
+   - **Sicherer Bereich:** Text und Logos nur innerhalb von 1160 × 460 Pixeln in der Bildmitte (oben und unten je 130 px, links und rechts je 60 px Rand). Vorlage mit Hilfslinien: [`news/vorlage-titelbild-1280x720.png`](news/vorlage-titelbild-1280x720.png).
+   - Überschriften mindestens 60 px hoch – in der Kachel erscheinen sie etwa viermal kleiner. Lieber wenig Text, die Details stehen im Beitrag.
    - Dateiname ohne Leer- und Sonderzeichen, z. B. `2026-12-01-wartung.jpg`. Für ein neues Bild immer einen neuen Namen wählen (der Launcher hält Bilder 24 Stunden im Zwischenspeicher).
 
 **2. Eintrag schreiben**

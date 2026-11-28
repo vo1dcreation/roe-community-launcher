@@ -2,6 +2,27 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.12",
+      "type": "patch",
+      "date": "2026-11-29",
+      "image": "images/launcher-0.12.jpg",
+      "title": {
+        "de": "Launcher 0.12: Probleme direkt aus dem Launcher melden",
+        "en": "Launcher 0.12: Report problems right from the launcher",
+        "zh": "启动器 0.12：直接在启动器中报告问题",
+        "ru": "Лаунчер 0.12: сообщайте о проблемах прямо из лаунчера",
+        "ar": "المشغّل 0.12: أبلغ عن المشكلات مباشرة من المشغّل"
+      },
+      "text": {
+        "de": "Etwas funktioniert nicht? Mit „Problem melden“ erreicht dein Hinweis direkt das Support-Team – inklusive allem, was wir zur Hilfe brauchen.\n\n• Neuer Knopf „Problem melden“ in der Seitenleiste, auf jeder Seite erreichbar.\n• Kategorie wählen, kurz beschreiben, absenden – optional mit Launcher-Protokoll und Verbindungsdiagnose.\n• Vor dem Senden zeigt eine Vorschau alle Daten; Benutzernamen und Zugangsschlüssel werden entfernt.\n• Du erhältst eine Ticketnummer und einen Code, mit denen du die Antwort auf der Support-Seite abrufst – auf Wunsch auch per E-Mail.\n• Ohne Launcher geht es über das Formular auf der Support-Seite.\n\nDas Update ist per Klick verfügbar.",
+        "en": "Something not working? With “Report a problem” your report goes straight to the support team – including everything we need to help.\n\n• New “Report a problem” button in the sidebar, available on every page.\n• Choose a category, describe the issue, send – optionally with the launcher log and a connection check.\n• A preview shows all data before sending; user names and access keys are removed.\n• You receive a ticket number and a code to check the answer on the support page – by e-mail too, if you like.\n• Without the launcher, use the form on the support page.\n\nThe update is available with one click.",
+        "zh": "遇到问题了吗？通过“报告问题”，你的反馈会直接送达支持团队——并附上我们提供帮助所需的一切信息。\n\n• 侧边栏新增“报告问题”按钮，在每个页面都可使用。\n• 选择类型、简要描述并发送——可选附上启动器日志和连接诊断。\n• 发送前会预览所有数据；用户名和访问密钥会被移除。\n• 你会获得工单号和访问码，可在支持页面查看回复——也可选择通过电子邮件接收。\n• 没有启动器时，可使用支持页面上的表单。\n\n可一键更新。",
+        "ru": "Что-то не работает? Кнопка «Сообщить о проблеме» отправит ваше сообщение прямо команде поддержки – со всем, что нужно для помощи.\n\n• Новая кнопка «Сообщить о проблеме» на боковой панели, доступна на каждой странице.\n• Выберите тему, кратко опишите проблему и отправьте – при желании с журналом лаунчера и диагностикой подключения.\n• Перед отправкой предпросмотр показывает все данные; имена пользователей и ключи доступа удаляются.\n• Вы получите номер обращения и код, чтобы узнать ответ на странице поддержки – по желанию и по e-mail.\n• Без лаунчера можно воспользоваться формой на странице поддержки.\n\nОбновление доступно в один клик.",
+        "ar": "هل هناك ما لا يعمل؟ مع „الإبلاغ عن مشكلة“ يصل بلاغك مباشرة إلى فريق الدعم – مع كل ما نحتاجه للمساعدة.\n\n• زر جديد „الإبلاغ عن مشكلة“ في الشريط الجانبي، متاح في كل صفحة.\n• اختر الموضوع، وصِف المشكلة باختصار، وأرسل – مع سجل المشغّل وتشخيص الاتصال اختياريًا.\n• تعرض المعاينة جميع البيانات قبل الإرسال؛ وتُزال أسماء المستخدمين ومفاتيح الوصول.\n• تحصل على رقم تذكرة ورمز للاطلاع على الرد في صفحة الدعم – وبالبريد الإلكتروني إن رغبت.\n• بدون المشغّل، استخدم النموذج في صفحة الدعم.\n\nالتحديث متاح بنقرة واحدة."
+      },
+      "link": "https://www.void-creation.de/roe-support/"
+    },
+    {
       "id": "launcher-0.11",
       "type": "patch",
       "date": "2026-11-28",
