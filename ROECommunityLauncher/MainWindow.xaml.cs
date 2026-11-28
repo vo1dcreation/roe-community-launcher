@@ -81,7 +81,14 @@ public partial class MainWindow : Window
             RefreshAll();
             _statsTimer.Tick += async (_, _) => await StatsTickAsync();
             _statsTimer.Start();
-            _newsTimer.Tick += async (_, _) => await LoadNewsAsync();
+            _newsTimer.Tick += async (_, _) =>
+            {
+                await LoadNewsAsync();
+                // Updates auch während der Launcher offen ist erkennen (ohne erneute Rückfrage, nur Hinweis)
+                if (_u.CheckUpdates && !_installing && UpdateService.Configured(_cfg.UpdateRepo))
+                    try { _update = await UpdateService.CheckAsync(_cfg.UpdateRepo); ShowUpdate(); }
+                    catch (Exception ex) { Services.Log.Write("update check: " + ex.Message); }
+            };
             _newsTimer.Start();
             if (!_u.SetupDone && !HasGame) OpenSetup();
             await LoadNewsAsync();
@@ -555,7 +562,13 @@ public partial class MainWindow : Window
     private async void UpdateNow_Click(object sender, RoutedEventArgs e)
     {
         if (_update == null) return;
-        if (!_update.CanInstall) { OpenUrl(_update.Url); return; }
+        if (!_update.CanInstall)
+        {
+            // Das Paket war beim letzten Prüfen evtl. noch nicht angehängt (Pipeline lief noch): jetzt erneut nachsehen.
+            try { _update = await UpdateService.CheckAsync(_cfg.UpdateRepo) ?? _update; ShowUpdate(); }
+            catch (Exception ex) { Services.Log.Write("update recheck: " + ex.Message); }
+            if (!_update.CanInstall) { OpenUrl(_update.Url); return; }
+        }
         ShowPage("play");
         await InstallUpdateAsync();
     }
