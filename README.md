@@ -11,6 +11,10 @@ Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://gith
 - **Einstellungen:** Sprache (Deutsch, English, 中文, Русский), Spielordner, Firewall-Regeln, Dateiprüfung, Update-Prüfung, Konten-Backup.
 - **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen, Netzwerk-, Datei- und Systemzugriffe (siehe `TRANSPARENCY.md`).
 
+## Neu in 0.8
+- **Update per Klick:** Bei einer neuen Version fragt der Launcher beim Start nach, zeigt eine Hinweisleiste und einen Update-Knopf in der Seitenleiste. „Jetzt aktualisieren“ lädt das Paket aus den GitHub-Releases, prüft die Prüfsumme, tauscht die Programmdateien und startet neu. Bei einem Fehler bleibt die bisherige Version unverändert.
+- **Modi im Serverstatus:** Suchende je Modus als Chips in jeder Region, Warteschlangen mit Wartezeit.
+
 ## Neu in 0.7
 - **Neuigkeiten im Blog-Stil:** Titelbilder je Eintrag (`image`, aus `news/images`), größere Karten, Vorschaubild in der Hinweisleiste. Bilder werden zwischengespeichert und sind offline verfügbar. Anleitung: `NEWS.md`.
 

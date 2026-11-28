@@ -29,17 +29,17 @@ Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul)
 Der Tag muss zur Version in der `.csproj` passen (`v0.6.0` ↔ `0.6.0`); die Pipeline setzt die Version aus dem Tag.
 
 ## So funktioniert das Update aus Spielersicht
-1. Ihr veröffentlicht ein neues Release (z. B. `v0.7.0`). Die Pipeline baut es und hängt die Dateien an das Release.
-2. Beim nächsten Start fragt jeder Launcher (sofern „Beim Start nach Updates suchen“ aktiv ist) bei GitHub die neueste Version ab.
-   Das ist eine einzelne, kleine Anfrage an api.github.com; sie erscheint im Live-Protokoll der Transparenz-Seite.
-3. Ist die Version neuer als die installierte, erscheint oben auf der Spielen-Seite „Version 0.7.0 ist verfügbar“ mit dem Knopf **Herunterladen**.
-   Der Knopf öffnet die Release-Seite im Browser; Entwürfe und Vorab-Versionen (Pre-Release) werden nicht angeboten.
-4. Der Spieler lädt das ZIP, schließt den Launcher und ersetzt den Programmordner. Konten, Einstellungen und Neuigkeiten-Stand liegen in `%APPDATA%` und bleiben erhalten.
-5. Manuell prüfen geht jederzeit unter Einstellungen → Updates → **Jetzt prüfen**.
+1. Ihr veröffentlicht ein neues Release (z. B. `v0.9.0`, **nicht** als Pre-release, „Set as the latest release“ angehakt). Die Pipeline hängt ZIP und `SHA256SUMS.txt` an.
+2. Beim nächsten Start fragt der Launcher bei GitHub nach der neuesten Version und fragt einmalig: „Version 0.9.0 ist verfügbar. Jetzt aktualisieren?“
+3. Zusätzlich erscheinen eine Hinweisleiste auf der Spielen-Seite und der Knopf „Update auf 0.9.0“ in der Seitenleiste, bis aktualisiert wurde.
+4. „Jetzt aktualisieren“: Download mit Fortschritt → Prüfsummenkontrolle → Austausch der Programmdateien → automatischer Neustart → Meldung „Update abgeschlossen“.
+5. Konten, Einstellungen und Neuigkeiten-Stand liegen in `%APPDATA%` und bleiben erhalten.
 
-Der Launcher lädt und startet bewusst nichts selbst: Jede neue Version kommt nachvollziehbar aus der Pipeline, mit Prüfsummen und Build-Bescheinigung.
-
-Unabhängig davon können Neuigkeiten jederzeit ohne Release veröffentlicht werden (`NEWS.md`), z. B. um ein Update anzukündigen.
+Wichtig:
+- Die Pipeline muss die Dateien angehängt haben, bevor Spieler starten (ein paar Minuten nach „Publish“). Vorher zeigt der Launcher nur „Was ist neu?“.
+- Liegt der Launcher in einem schreibgeschützten Ordner (z. B. „Programme“), schlägt das Update mit einem Hinweis fehl; dann manuell aktualisieren oder den Launcher in einen eigenen Ordner entpacken.
+- Während das Spiel läuft, wird nicht aktualisiert.
+- Updates aus Releases vor 0.8 (z. B. 0.7) müssen einmalig von Hand installiert werden; ab 0.8 geht es per Klick.
 
 ## Was Spieler bekommen
 `ROECommunityLauncher-<Version>-win-x64.zip`: ein Programmordner (keine einzelne EXE), lauffähig ohne installiertes .NET:

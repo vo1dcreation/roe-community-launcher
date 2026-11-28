@@ -5,11 +5,15 @@ using ROECommunityLauncher.Roe;
 
 namespace ROECommunityLauncher.Services;
 
-public sealed record UpdateInfo(Version Latest, string Url);
+/// <summary>Neuere Version: Release-Seite und (falls vorhanden) Download-Paket mit Prüfsummendatei.</summary>
+public sealed record UpdateInfo(Version Latest, string Url, string ZipName, string ZipUrl, long ZipSize, string SumsUrl)
+{
+    public bool CanInstall => ZipUrl != "" && SumsUrl != "";
+}
 
 /// <summary>
 /// Prüft über GitHub Releases, ob eine neuere Launcher-Version veröffentlicht ist.
-/// Es wird nichts heruntergeladen oder ausgeführt: Der Launcher zeigt nur einen Hinweis mit Link zur Release-Seite.
+/// Heruntergeladen wird erst nach Bestätigung (UpdateInstaller), und nur Dateien dieses Repositorys.
 /// </summary>
 public static class UpdateService
 {
@@ -49,6 +53,21 @@ public static class UpdateService
 
         var cur = Current;
         static Version N(Version v) => new(v.Major, v.Minor, Math.Max(v.Build, 0));
-        return N(latest) > N(cur) ? new UpdateInfo(N(latest), url) : null;
+        if (N(latest) <= N(cur)) return null;
+
+        // Download-Paket und Prüfsummen nur von der Release-Download-Adresse genau dieses Repositorys
+        var zipName = $"ROECommunityLauncher-{N(latest).ToString(3)}-win-x64.zip";
+        string zipUrl = "", sumsUrl = ""; long zipSize = 0;
+        var prefix = $"https://github.com/{repo}/releases/download/";
+        if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
+            foreach (var a in assets.EnumerateArray())
+            {
+                var name = a.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "";
+                var dl = a.TryGetProperty("browser_download_url", out var b) ? b.GetString() ?? "" : "";
+                if (!dl.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                if (name == zipName) { zipUrl = dl; if (a.TryGetProperty("size", out var sz) && sz.TryGetInt64(out var l)) zipSize = l; }
+                else if (name == "SHA256SUMS.txt") sumsUrl = dl;
+            }
+        return new UpdateInfo(N(latest), url, zipName, zipUrl, zipSize, sumsUrl);
     }
 }

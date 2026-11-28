@@ -42,6 +42,7 @@ public partial class MainWindow : Window
     private int _serverToken, _roleToken;
     private string? _serverIp, _serverAddress;
     private UpdateInfo? _update;
+    private bool _installing;
     private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromSeconds(30) };
     private readonly DispatcherTimer _newsTimer = new() { Interval = TimeSpan.FromMinutes(15) };
     private List<NewsEntry> _news = new();
@@ -83,6 +84,12 @@ public partial class MainWindow : Window
             _newsTimer.Start();
             if (!_u.SetupDone && !HasGame) OpenSetup();
             await LoadNewsAsync();
+            if (Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg))
+            {
+                AddLog(Loc.T("upd_done", UpdateService.Current.ToString(3)));
+                Dlg.Show(this, Loc.T("upd_done", UpdateService.Current.ToString(3)), Loc.T("upd_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            _ = Task.Run(UpdateInstaller.Cleanup);
             if (_u.CheckUpdates) await CheckUpdatesAsync(false);
         };
     }
@@ -164,7 +171,7 @@ public partial class MainWindow : Window
     {
         RefreshAll();
         LogToggle.Content = Loc.T(LogPanel.Visibility == Visibility.Visible ? "log_hide" : "log_show");
-        if (_update != null) UpdateText.Text = Loc.T("upd_available", _update.Latest.ToString(3));
+        ShowUpdate();
         RenderNews();
         _transBuilt = false;
         if (TransPage.Visibility == Visibility.Visible) BuildTransparencyPage();
@@ -505,9 +512,18 @@ public partial class MainWindow : Window
         try
         {
             _update = await UpdateService.CheckAsync(_cfg.UpdateRepo);
-            UpdateBanner.Visibility = _update != null ? Visibility.Visible : Visibility.Collapsed;
-            if (_update != null) UpdateText.Text = Loc.T("upd_available", _update.Latest.ToString(3));
+            ShowUpdate();
             if (manual) UpdateState.Text = _update != null ? Loc.T("upd_available", _update.Latest.ToString(3)) : Loc.T("upd_uptodate", UpdateService.Current.ToString(3));
+
+            // Einmal je Version beim Start nachfragen (manuell immer)
+            if (_update != null && _update.CanInstall && !_busy && (manual || _u.UpdatePrompted != _update.Latest.ToString(3)))
+            {
+                _u.UpdatePrompted = _update.Latest.ToString(3);
+                SettingsService.Save(_u);
+                if (Dlg.Show(this, Loc.T("upd_prompt", _update.Latest.ToString(3), UpdateService.Current.ToString(3)), Loc.T("upd_prompt_title"),
+                        MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                    await InstallUpdateAsync();
+            }
         }
         catch (Exception ex)
         {
@@ -515,6 +531,57 @@ public partial class MainWindow : Window
             if (manual) UpdateState.Text = Loc.T("upd_failed", ex.Message);
         }
         finally { if (manual) UpdateCheckButton.IsEnabled = true; }
+    }
+
+    /// <summary>Hinweise auf eine neue Version: Leiste auf der Spielen-Seite und Knopf in der Seitenleiste.</summary>
+    private void ShowUpdate()
+    {
+        var v = _update?.Latest.ToString(3);
+        UpdateBanner.Visibility = _update != null ? Visibility.Visible : Visibility.Collapsed;
+        SideUpdateButton.Visibility = _update != null ? Visibility.Visible : Visibility.Collapsed;
+        if (_update == null || _installing) return;
+        UpdateText.Text = Loc.T("upd_banner", v!);
+        SideUpdateButton.Content = Loc.T("side_update", v!);
+        UpdateNowButton.Visibility = _update.CanInstall ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void UpdateNow_Click(object sender, RoutedEventArgs e)
+    {
+        if (_update == null) return;
+        if (!_update.CanInstall) { OpenUrl(_update.Url); return; }
+        ShowPage("play");
+        await InstallUpdateAsync();
+    }
+
+    /// <summary>Update laden, prüfen, einspielen und neu starten. Bei Fehlern bleibt alles beim Alten.</summary>
+    private async Task InstallUpdateAsync()
+    {
+        if (_update == null || _installing) return;
+        if (_busy) { Dlg.Show(this, Loc.T("upd_game_running"), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        _installing = true;
+        UpdateNowButton.IsEnabled = SideUpdateButton.IsEnabled = PlayButton.IsEnabled = false;
+        UpdateProgress.Visibility = Visibility.Visible;
+        UpdateProgress.Value = 0;
+        try
+        {
+            var progress = new Progress<(string Stage, int Percent)>(p => { UpdateText.Text = p.Stage; UpdateProgress.Value = p.Percent; });
+            var staging = await UpdateInstaller.PrepareAsync(_update, progress, CancellationToken.None);
+            await Task.Run(() => UpdateInstaller.Apply(staging));
+            UpdateText.Text = Loc.T("upd_restart");
+            AddLog(Loc.T("upd_restart"));
+            UpdateInstaller.Restart();
+            Application.Current.Shutdown();
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("update: " + ex);
+            _installing = false;
+            UpdateProgress.Visibility = Visibility.Collapsed;
+            UpdateNowButton.IsEnabled = SideUpdateButton.IsEnabled = true;
+            PlayButton.IsEnabled = HasGame && !_busy;
+            ShowUpdate();
+            Dlg.Show(this, Loc.T("upd_err", ex.Message), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void UpdateOpen_Click(object sender, RoutedEventArgs e)

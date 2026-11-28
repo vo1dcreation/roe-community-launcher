@@ -68,6 +68,7 @@
       </StackPanel>
 
       <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20">
+       <Button x:Name="SideUpdateButton" Visibility="Collapsed" Click="UpdateNow_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" Padding="12,10" FontSize="11"/>
        <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,18" Padding="12,10" FontSize="11" Background="#335865F2" BorderBrush="#995865F2" ToolTip="Discord">
         <TextBlock Text="{loc:T btn_discord}" FontWeight="Bold"/>
        </Button>
@@ -98,11 +99,16 @@
 
       <!-- Hinweise: Update und neueste Neuigkeit -->
       <StackPanel Grid.Row="0" Margin="36,0,36,0">
-       <Border x:Name="UpdateBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,10" Background="#CC2A1E0A" BorderBrush="#99FF9900" BorderThickness="1">
-        <DockPanel>
-         <Button DockPanel.Dock="Right" Content="{loc:T btn_upd_open}" Style="{StaticResource PrimaryButton}" Padding="14,6" FontSize="11" Margin="0" Click="UpdateOpen_Click"/>
-         <TextBlock x:Name="UpdateText" VerticalAlignment="Center" FontWeight="SemiBold"/>
-        </DockPanel>
+       <Border x:Name="UpdateBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,12" Background="#E62A1E0A" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
+        <StackPanel>
+         <DockPanel>
+          <Button x:Name="UpdateNowButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_now}" Style="{StaticResource PrimaryButton}" Padding="16,7" FontSize="11" Margin="0" Click="UpdateNow_Click"/>
+          <Button x:Name="UpdateNotesButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_notes}" Padding="14,6" FontSize="11" Margin="0,0,8,0" Click="UpdateOpen_Click"/>
+          <TextBlock Text="⬆" DockPanel.Dock="Left" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <TextBlock x:Name="UpdateText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,12,0"/>
+         </DockPanel>
+         <ProgressBar x:Name="UpdateProgress" Visibility="Collapsed" Minimum="0" Maximum="100" Height="6" Margin="0,10,0,0"/>
+        </StackPanel>
        </Border>
        <Border x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
