@@ -72,7 +72,7 @@ Vorlage für das Wochenende. `date` ist der Tag, ab dem die Ankündigung erschei
   "until": "2026-12-06",
   "start": "2026-12-05 20:00",
   "end": "2026-12-05 23:00",
-  "image": "images/playtest.jpg",
+  "image": "images/events.jpg",
   "title": {
     "de": "Community-Playtest am Samstag",
     "en": "Community playtest on Saturday",
@@ -88,6 +88,10 @@ Vorlage für das Wochenende. `date` ist der Tag, ab dem die Ankündigung erschei
 },
 ```
 Liegen mehrere Events in der Zukunft, zeigt der Launcher immer das nächste.
+
+## Fertige Titelbilder
+- `images/launcher-updates-v2.jpg` – für Update-Beiträge (`patch`, `info`)
+- `images/events.jpg` – für Playtests und Events (`event`)
 
 ## Tipps für einen guten Blog
 - **Titel kurz halten**, die Details gehören in den Text.

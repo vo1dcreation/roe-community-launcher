@@ -5,7 +5,7 @@
       "id": "launcher-0.12",
       "type": "patch",
       "date": "2026-11-29",
-      "image": "images/launcher-updates.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Launcher 0.12: Probleme direkt aus dem Launcher melden",
         "en": "Launcher 0.12: Report problems right from the launcher",
@@ -26,7 +26,7 @@
       "id": "launcher-0.11",
       "type": "patch",
       "date": "2026-11-28",
-      "image": "images/launcher-0.11.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Launcher 0.11: Übersichtlicher, auf Arabisch und über Steam",
         "en": "Launcher 0.11: Clearer layout, Arabic and start via Steam",
@@ -47,7 +47,7 @@
       "id": "launcher-0.10",
       "type": "patch",
       "date": "2026-11-28",
-      "image": "images/launcher-0.10.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Launcher 0.9 und 0.10: Event-Countdown und aufgeräumter Ordner",
         "en": "Launcher 0.9 and 0.10: Event countdown and a tidy folder",
@@ -69,7 +69,7 @@
       "type": "patch",
       "date": "2026-11-28",
       "pinned": false,
-      "image": "images/launcher-0.8.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Launcher 0.8: Updates per Klick und Live-Warteschlangen",
         "en": "Launcher 0.8: One-click updates and live queues",
@@ -90,7 +90,7 @@
       "id": "launcher-0.7",
       "type": "patch",
       "date": "2026-11-28",
-      "image": "images/launcher-0.7.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Launcher 0.7: Neuigkeiten mit Titelbildern",
         "en": "Launcher 0.7: News with cover images",
@@ -110,7 +110,7 @@
       "id": "launcher-0.6",
       "type": "patch",
       "date": "2026-11-28",
-      "image": "images/launcher-0.6-v2.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Launcher 0.6: Neuigkeiten, Discord und neue Dialoge",
         "en": "Launcher 0.6: News, Discord and new dialogs",
@@ -131,7 +131,7 @@
       "id": "welcome",
       "type": "info",
       "date": "2026-11-28",
-      "image": "images/welcome.jpg",
+      "image": "images/launcher-updates-v2.jpg",
       "title": {
         "de": "Willkommen im RoE Community Launcher",
         "en": "Welcome to the RoE Community Launcher",
