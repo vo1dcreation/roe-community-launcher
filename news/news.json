@@ -2,6 +2,29 @@
   "version": 1,
   "items": [
     {
+      "id": "playtest-2026-11-28",
+      "type": "event",
+      "date": "2026-11-28",
+      "until": "2026-11-28",
+      "pinned": true,
+      "start": "2026-11-28 20:00",
+      "end": "2026-11-29 00:00",
+      "image": "images/playtest-2026-11-28.jpg",
+      "title": {
+        "de": "Community-Playtest läuft: heute bis 0 Uhr",
+        "en": "Community playtest live: tonight until midnight CET",
+        "zh": "社区测试进行中：今晚至午夜（中欧时间）",
+        "ru": "Тест сообщества идёт: сегодня до полуночи (CET)"
+      },
+      "text": {
+        "de": "Seit 20:00 Uhr läuft ein Community-Playtest auf ROE-OS, voraussichtlich bis 0:00 Uhr. Einfach den Launcher starten und auf SPIELEN klicken.\n\n• Server: ROE-OS (roe-os.de)\n• Absprachen, Gruppen und Fragen im Discord\n• Feedback und Fehlerberichte sind ausdrücklich willkommen",
+        "en": "A community playtest has been running on ROE-OS since 8:00 pm CET and is expected to last until midnight. Just start the launcher and click PLAY.\n\n• Server: ROE-OS (roe-os.de)\n• Coordination, groups and questions on Discord\n• Feedback and bug reports are very welcome",
+        "zh": "社区测试已于中欧时间 20:00 在 ROE-OS 开始，预计持续至午夜。启动启动器并点击“开始游戏”即可加入。\n\n• 服务器：ROE-OS（roe-os.de）\n• 组队、沟通与提问请前往 Discord\n• 欢迎提供反馈和错误报告",
+        "ru": "С 20:00 по центральноевропейскому времени на ROE-OS идёт тест сообщества, предположительно до полуночи. Просто запустите лаунчер и нажмите «ИГРАТЬ».\n\n• Сервер: ROE-OS (roe-os.de)\n• Договорённости, группы и вопросы – в Discord\n• Отзывы и сообщения об ошибках приветствуются"
+      },
+      "link": "https://discord.gg/4rwvTUkXY"
+    },
+    {
       "id": "launcher-0.8",
       "type": "patch",
       "date": "2026-11-28",
