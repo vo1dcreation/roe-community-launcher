@@ -26,6 +26,7 @@
   <Grid>
    <!-- 0: Auswahl -->
    <StackPanel x:Name="P0">
+    <WrapPanel x:Name="LangPanel" Margin="0,0,0,16"/>
     <TextBlock Text="{loc:T su_howto}" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,18"/>
     <Button Click="ChooseExisting_Click" HorizontalContentAlignment="Left" Padding="20" Margin="0,0,0,12">
      <StackPanel><TextBlock Text="{loc:T su_has}" FontSize="18" FontWeight="Bold"/><TextBlock Text="{loc:T su_has_d}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel>

@@ -29,12 +29,8 @@ public sealed class Loc : INotifyPropertyChanged
         catch (FormatException) { return text; }
     }
 
-    /// <summary>Gespeicherte Wahl, sonst Windows-Anzeigesprache (de, zh, ru), sonst Englisch.</summary>
-    public static string Detect(string? configured)
-    {
-        if (Languages.Any(l => l.Code == configured)) return configured!;
-        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName switch { "de" => "de", "zh" => "zh", "ru" => "ru", _ => "en" };
-    }
+    /// <summary>Gespeicherte Wahl, sonst Englisch (beim ersten Start; umstellbar im Einrichtungsassistenten und unter Einstellungen).</summary>
+    public static string Detect(string? configured) => Languages.Any(l => l.Code == configured) ? configured! : "en";
 
     public static void Set(string lang)
     {

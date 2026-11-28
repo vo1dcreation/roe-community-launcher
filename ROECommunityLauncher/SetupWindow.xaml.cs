@@ -18,7 +18,7 @@ public partial class SetupWindow : Window
     private int _page = -1;
     private string? _gameRoot;
     private CancellationTokenSource? _cts;
-    private bool _downloading;
+    private bool _downloading, _gateOk;
 
     public SetupWindow(UserSettings u, LauncherConfig cfg)
     {
@@ -29,10 +29,34 @@ public partial class SetupWindow : Window
         TargetBox.Text = AppPaths.DefaultInstallDir;
 
         var gate = DownloadService.Evaluate(_cfg);
+        _gateOk = gate.Ok;
         GateText.Text = gate.Ok ? Loc.T("su_dl_on") : Loc.T("su_dl_off");
         StartButton.IsEnabled = gate.Ok;
+        BuildLanguageChips();
         TargetBox.IsEnabled = TargetBrowse.IsEnabled = gate.Ok;
         GoTo(0, push: false);
+    }
+
+    /// <summary>Sprachwahl gleich auf der ersten Seite, damit niemand erst die Einstellungen suchen muss.</summary>
+    private void BuildLanguageChips()
+    {
+        LangPanel.Children.Clear();
+        foreach (var (code, name) in Loc.Languages)
+        {
+            var chip = new RadioButton { Content = name, Tag = code, GroupName = "setuplang", Style = (Style)FindResource("LangChip"), IsChecked = Loc.Lang == code };
+            chip.Checked += Lang_Checked;
+            LangPanel.Children.Add(chip);
+        }
+    }
+
+    private void Lang_Checked(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: string code } || code == Loc.Lang) return;
+        _u.Language = code;
+        SettingsService.Save(_u);
+        Loc.Set(code);
+        GateText.Text = _gateOk ? Loc.T("su_dl_on") : Loc.T("su_dl_off");
+        GoTo(_page, push: false);
     }
 
     private void GoTo(int page, bool push = true)

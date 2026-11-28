@@ -40,10 +40,12 @@ Wichtig:
 - Liegt der Launcher in einem schreibgeschützten Ordner (z. B. „Programme“), schlägt das Update mit einem Hinweis fehl; dann manuell aktualisieren oder den Launcher in einen eigenen Ordner entpacken.
 - Während das Spiel läuft, wird nicht aktualisiert.
 - Updates aus Releases vor 0.8 (z. B. 0.7) müssen einmalig von Hand installiert werden; ab 0.8 geht es per Klick.
+- **Neue Version gefahrlos testen:** Release zuerst als **Pre-release** veröffentlichen. Die Pipeline baut trotzdem, Spieler sehen es aber noch nicht (der Launcher ignoriert Pre-releases). Wenn unter **Actions** der Haken grün ist und ZIP + `SHA256SUMS.txt` am Release hängen: Release bearbeiten, „Set as a pre-release“ abwählen, „Set as the latest release“ anhaken, speichern.
 
 ## Was Spieler bekommen
-`ROECommunityLauncher-<Version>-win-x64.zip`: ein Programmordner (keine einzelne EXE), lauffähig ohne installiertes .NET:
-`ROECommunityLauncher.exe`, die Programm-DLLs, `Config\`, `tools\voice\GCloudVoice.dll`.
+`ROECommunityLauncher-<Version>-win-x64.zip`, lauffähig ohne installiertes .NET. Ab 0.9 enthält das Paket nur drei Einträge:
+`ROECommunityLauncher.exe` (Programm samt .NET-Laufzeit in einer Datei), `Config\` (Server, Einstellungen, mitgelieferte News) und `tools\voice\GCloudVoice.dll`.
+Wer per Klick von 0.8 aktualisiert, dessen alte Laufzeit-DLLs entfernt der Launcher beim ersten Start von selbst.
 Entpacken, `ROECommunityLauncher.exe` starten. Bei einem Update den Ordner ersetzen; Konten und Einstellungen liegen in `%APPDATA%` und bleiben erhalten.
 
 ## Prüfen (für Spieler und Tester)

@@ -27,6 +27,8 @@ Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
 - `%APPDATA%\roe-join.json`: Einstellungen (kompatibel mit dem Skript von Barrufet).
 - `%APPDATA%\ROECommunityStarter\`: Launcher-Einstellungen, `launcher.log`, `news.cache.json` und `news-images\` (letzter News-Stand und Titelbilder, nach 90 Tagen gelöscht).
 - `%LOCALAPPDATA%\ROECommunityLauncher\update\`: vorübergehend während eines Updates, wird beim nächsten Start gelöscht. Im Programmordner liegen nach einem Update kurz `*.old`-Dateien (vorherige Version), die beim Neustart entfernt werden.
+- `%TEMP%\.net\ROECommunityLauncher\`: Die .NET-Laufzeit entpackt hier beim Start die Grafik-Bibliotheken von WPF aus der EXE (Einzeldatei-Programm ab 0.9). Inhalt ist Teil der geprüften EXE.
+- Programmordner: einmalig nach dem Update von 0.8 auf 0.9 werden die nicht mehr benötigten Laufzeitdateien der alten Ordnerstruktur entfernt (nur `*.dll`, `*.pdb`, Laufzeit-`*.json` und Laufzeit-Sprachordner in der obersten Ebene; `Config\` und `tools\` bleiben). (`Services/UpdateInstaller.cs`)
 - Spielordner: nur `GCloudVoice.dll` (während des Spiels ersetzt) und `roe-join-backup\` (Original). Alles andere wird nur gelesen.
 
 ## Systemänderungen
