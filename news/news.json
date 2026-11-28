@@ -23,6 +23,29 @@
       "link": "https://www.void-creation.de/roe-support/"
     },
     {
+      "id": "playtest-2026-11-28",
+      "type": "event",
+      "date": "2026-11-28",
+      "start": "2026-11-28 20:00",
+      "end": "2026-11-29 00:00",
+      "image": "images/events.jpg",
+      "title": {
+        "de": "Community-Playtest am 28. November",
+        "en": "Community playtest on 28 November",
+        "zh": "11 月 28 日社区测试",
+        "ru": "Тест сообщества 28 ноября",
+        "ar": "اختبار المجتمع في 28 نوفمبر"
+      },
+      "text": {
+        "de": "Am Samstag, 28. November, haben wir von 20:00 bis 0:00 Uhr gemeinsam auf ROE-OS gespielt – mit über 75 Spielern gleichzeitig online.\n\n• Server: ROE-OS (roe-os.de), Regionen EU und NA\n• Danke an alle, die dabei waren und Feedback gegeben haben!\n• Playtests finden regelmäßig am Wochenende statt. Termine und Absprachen gibt es im Discord und als Countdown im Launcher.",
+        "en": "On Saturday, 28 November, we played together on ROE-OS from 8:00 pm to midnight (CET) – with more than 75 players online at the same time.\n\n• Server: ROE-OS (roe-os.de), regions EU and NA\n• Thanks to everyone who joined and gave feedback!\n• Playtests take place regularly on weekends. Dates and coordination on Discord and as a countdown in the launcher.",
+        "zh": "11 月 28 日（周六）中欧时间 20:00 至午夜，我们在 ROE-OS 上一起游玩——同时在线玩家超过 75 人。\n\n• 服务器：ROE-OS（roe-os.de），欧洲和北美地区\n• 感谢所有参与并提供反馈的玩家！\n• 测试会定期在周末举行。日期与安排请见 Discord，启动器中也会显示倒计时。",
+        "ru": "В субботу, 28 ноября, мы играли вместе на ROE-OS с 20:00 до полуночи (CET) – одновременно в сети было более 75 игроков.\n\n• Сервер: ROE-OS (roe-os.de), регионы EU и NA\n• Спасибо всем, кто участвовал и оставил отзывы!\n• Тесты проходят регулярно по выходным. Даты и договорённости – в Discord и в виде обратного отсчёта в лаунчере.",
+        "ar": "يوم السبت 28 نوفمبر لعبنا معًا على ROE-OS من الساعة 20:00 حتى منتصف الليل بتوقيت وسط أوروبا – بأكثر من 75 لاعبًا متصلين في الوقت نفسه.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)، منطقتا أوروبا وأمريكا الشمالية\n• شكرًا لكل من شارك وقدّم ملاحظاته!\n• تُقام الاختبارات بانتظام في عطلات نهاية الأسبوع. المواعيد والتنسيق على Discord وكعدّ تنازلي في المشغّل."
+      },
+      "link": "https://discord.gg/4rwvTUkXY"
+    },
+    {
       "id": "launcher-0.11",
       "type": "patch",
       "date": "2026-11-28",
