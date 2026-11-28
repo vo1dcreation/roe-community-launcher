@@ -18,17 +18,18 @@ Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul)
 3. Unter Settings → Actions → General „Workflow permissions: Read and write“ erlauben.
 
 ## Ein Release veröffentlichen
-1. Version in `ROECommunityLauncher\ROECommunityLauncher.csproj` (`<Version>`) erhöhen und committen.
-2. Tag setzen und hochladen:
-   ```
-   git tag v0.5.0
-   git push origin v0.5.0
-   ```
-3. Die Pipeline (`.github/workflows/release.yml`) baut, erzeugt Prüfsummen und Bescheinigung und legt das Release an.
-4. Spieler mit älterer Version sehen beim nächsten Start den Hinweis „Version x ist verfügbar“.
+1. Version in `ROECommunityLauncher\ROECommunityLauncher.csproj` (`<Version>`) erhöhen und committen (beim ersten Release: 0.6.0, bereits gesetzt).
+2. Auf GitHub im Repository: **Releases → Draft a new release**.
+3. **Choose a tag** → neuen Tag eintippen, z. B. `v0.6.0` → „Create new tag on publish“.
+4. Titel z. B. `ROE Community Launcher 0.6.0`, optional „Generate release notes“, dann **Publish release**.
+5. Die Pipeline (`.github/workflows/release.yml`) startet automatisch (Reiter **Actions**), baut den Launcher und hängt nach einigen Minuten
+   `ROECommunityLauncher-0.6.0-win-x64.zip` und `SHA256SUMS.txt` an das Release.
+6. Spieler mit älterer Version sehen beim nächsten Start den Hinweis „Version x ist verfügbar“.
+
+Der Tag muss zur Version in der `.csproj` passen (`v0.6.0` ↔ `0.6.0`); die Pipeline setzt die Version aus dem Tag.
 
 ## So funktioniert das Update aus Spielersicht
-1. Ihr veröffentlicht ein neues Release (Tag, z. B. `v0.7.0`). Die Pipeline baut es und legt es unter GitHub Releases ab.
+1. Ihr veröffentlicht ein neues Release (z. B. `v0.7.0`). Die Pipeline baut es und hängt die Dateien an das Release.
 2. Beim nächsten Start fragt jeder Launcher (sofern „Beim Start nach Updates suchen“ aktiv ist) bei GitHub die neueste Version ab.
    Das ist eine einzelne, kleine Anfrage an api.github.com; sie erscheint im Live-Protokoll der Transparenz-Seite.
 3. Ist die Version neuer als die installierte, erscheint oben auf der Spielen-Seite „Version 0.7.0 ist verfügbar“ mit dem Knopf **Herunterladen**.

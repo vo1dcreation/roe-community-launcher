@@ -1,12 +1,13 @@
-# Baut den Launcher in GitHub Actions („in der Pipeline kompilieren“) und veröffentlicht ihn als GitHub Release.
-# Auslöser: ein Tag wie v0.5.0  →  git tag v0.5.0 && git push origin v0.5.0
+# Baut den Launcher in GitHub Actions („in der Pipeline kompilieren“) und hängt ihn an ein GitHub Release.
+# Auslöser: auf GitHub unter „Releases → Draft a new release“ einen Tag wie v0.6.0 anlegen und „Publish release“ klicken.
+# (Alternativ per Kommandozeile: gh release create v0.6.0 --generate-notes)
 # Ergebnis: ZIP (Programmordner), SHA256SUMS.txt und eine Build-Bescheinigung (Provenance), die belegt,
 # aus welchem Commit die Dateien gebaut wurden. Prüfen: gh attestation verify <datei> --repo <owner>/<repo>
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +28,7 @@ jobs:
       - name: Version aus dem Tag
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}".TrimStart('v')
+          $v = "${{ github.event.release.tag_name || github.ref_name }}".TrimStart('v')
           if ($v -notmatch '^\d+\.\d+\.\d+$') { $v = '0.0.0' }
           "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
@@ -55,11 +56,19 @@ jobs:
             publish/ROECommunityLauncher/ROECommunityLauncher.exe
             publish/ROECommunityLauncher/ROECommunityLauncher.dll
 
-      - name: GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Dateien an das Release hängen
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          gh release create "${{ github.ref_name }}" "ROECommunityLauncher-$env:VERSION-win-x64.zip" SHA256SUMS.txt `
-            --title "ROE Community Launcher $env:VERSION" --generate-notes
+          gh release upload "${{ github.event.release.tag_name }}" "ROECommunityLauncher-$env:VERSION-win-x64.zip" SHA256SUMS.txt --clobber --repo "${{ github.repository }}"
+
+      - name: Build-Ergebnis bei manuellem Start aufbewahren
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROECommunityLauncher-build
+          path: |
+            ROECommunityLauncher-*.zip
+            SHA256SUMS.txt
