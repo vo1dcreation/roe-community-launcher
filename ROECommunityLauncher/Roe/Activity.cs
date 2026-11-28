@@ -117,6 +117,13 @@ public static class ServerDiagnostics
                 var info = await AccountClient.InvokeAsync(ip, folder, "INFO");
                 if (info != null && info.StartsWith("OK ")) report(Loc.T("diag_tls_ok", AccountClient.FormatInfo(info)));
                 else report(Loc.T("diag_tls_bad", AccountClient.SafeName(info ?? Loc.T("diag_none"))));
+                // Rohdaten der Regionen, z. B. "OK 1,normal,22,1,7,EU,up,training-fpp:1 …" zum Abgleich mit anderen Clients
+                var stats = await AccountClient.InvokeAsync(ip, folder, "STATS");
+                if (stats != null)
+                {
+                    var raw = new string(stats.Where(c => !char.IsControl(c)).ToArray());
+                    report(Loc.T("diag_stats_raw", raw.Length > 600 ? raw[..600] + "…" : raw));
+                }
                 var version = await AccountClient.InvokeAsync(ip, folder, "VERSION");
                 try { var n = AccountClient.VersionNotice(version); if (n != null) report("ℹ " + n); }
                 catch (InvalidOperationException ex) { report("✘ " + ex.Message); }

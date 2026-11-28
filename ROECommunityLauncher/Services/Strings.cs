@@ -405,6 +405,8 @@ internal static class Strings
         ["upd_game_running"] = "Bitte beende zuerst das Spiel. Das Update wird danach installiert.",
         ["upd_done_title"] = "Update abgeschlossen",
         ["upd_done"] = "Der Launcher wurde auf Version {0} aktualisiert.",
+        ["diag_stats_raw"] = "ℹ Rohdaten STATS: {0}",
+        ["stat_refresh"] = "Jetzt aktualisieren",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -807,6 +809,8 @@ internal static class Strings
         ["upd_game_running"] = "Please close the game first. The update can be installed afterwards.",
         ["upd_done_title"] = "Update complete",
         ["upd_done"] = "The launcher has been updated to version {0}.",
+        ["diag_stats_raw"] = "ℹ Raw STATS data: {0}",
+        ["stat_refresh"] = "Refresh now",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1209,6 +1213,8 @@ internal static class Strings
         ["upd_game_running"] = "请先关闭游戏，之后再安装更新。",
         ["upd_done_title"] = "更新完成",
         ["upd_done"] = "启动器已更新至版本 {0}。",
+        ["diag_stats_raw"] = "ℹ STATS 原始数据：{0}",
+        ["stat_refresh"] = "立即刷新",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -1611,6 +1617,8 @@ internal static class Strings
         ["upd_game_running"] = "Сначала закройте игру. После этого можно установить обновление.",
         ["upd_done_title"] = "Обновление завершено",
         ["upd_done"] = "Лаунчер обновлён до версии {0}.",
+        ["diag_stats_raw"] = "ℹ Исходные данные STATS: {0}",
+        ["stat_refresh"] = "Обновить сейчас",
     };
 
 }

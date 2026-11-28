@@ -43,7 +43,8 @@ public partial class MainWindow : Window
     private string? _serverIp, _serverAddress;
     private UpdateInfo? _update;
     private bool _installing;
-    private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromSeconds(30) };
+    // Wie im Skript von Barrufet alle 15 s (der Server-Cache im Launcher hält Antworten 10 s)
+    private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromSeconds(15) };
     private readonly DispatcherTimer _newsTimer = new() { Interval = TimeSpan.FromMinutes(15) };
     private List<NewsEntry> _news = new();
     private NewsSource _newsSource = NewsSource.Local;
@@ -342,7 +343,13 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Alle 30 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
+    private async void StatsRefresh_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) { await StatsTickAsync(); return; }
+        await RefreshServerAsync();
+    }
+
+    /// <summary>Alle 15 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
     private async Task StatsTickAsync()
     {
         if (_busy || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
