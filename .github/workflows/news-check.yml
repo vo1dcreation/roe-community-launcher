@@ -30,6 +30,14 @@ jobs:
             if ($n.type -notin 'event','patch','maintenance','info') { $errors += "${where}: type muss event, patch, maintenance oder info sein" }
             if ($n.date -notmatch '^\d{4}-\d{2}-\d{2}$') { $errors += "${where}: date im Format JJJJ-MM-TT angeben" }
             if ($n.until -and $n.until -notmatch '^\d{4}-\d{2}-\d{2}$') { $errors += "${where}: until im Format JJJJ-MM-TT angeben" }
+            foreach ($f in 'start', 'end') {
+              $v = $n.$f
+              # PowerShell wandelt Zeitangaben mit "T" selbst in Datumswerte um: die sind gültig
+              if ($v -and -not ($v -is [datetime] -or $v -is [datetimeoffset]) -and $v -notmatch '^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2})?$') {
+                $errors += "${where}: $f im Format JJJJ-MM-TT HH:MM angeben (deutsche Zeit), z. B. 2026-12-05 20:00"
+              }
+            }
+            if ($n.end -and -not $n.start) { $errors += "${where}: end ohne start" }
             if (-not $n.title -or -not ($n.title.PSObject.Properties | Where-Object { $_.Value })) { $errors += "${where}: title fehlt" }
             elseif (-not $n.title.en) { Write-Warning "${where}: kein englischer Titel (Fallback für andere Sprachen)" }
             if ($n.link -and $n.link -notmatch '^https://') { $errors += "${where}: link muss mit https:// beginnen" }

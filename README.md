@@ -1,4 +1,4 @@
-# ROE Community Launcher 0.7
+# RoE Community Launcher 0.7
 
 Windows-Launcher (WPF / .NET 11) für Ring of Elysium (Spielversion 2022-0.2.989.0).
 Entwickelt von **vo1dhaX** – https://www.void-creation.de
@@ -50,3 +50,8 @@ Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://gith
 | `serverListUrl` | Optionale Remote-Serverliste (HTTPS). |
 
 Texte: `ROECommunityLauncher\Services\Strings.cs` (je Sprache ein Wörterbuch, gleiche Schlüssel).
+
+## Lizenz
+GNU General Public License v3.0 (siehe `LICENSE`), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.
+Ring of Elysium und zugehörige Marken gehören ihren jeweiligen Rechteinhabern; dies ist ein nicht-kommerzielles Community-Projekt ohne Verbindung zu ihnen.
+

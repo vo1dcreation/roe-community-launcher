@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:loc="clr-namespace:ROECommunityLauncher.Services"
-        Title="ROE Community Launcher" Icon="/Assets/app.ico" Height="800" Width="1280"
+        Title="RoE Community Launcher" Icon="/Assets/app.ico" Height="800" Width="1280"
         ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}" Foreground="White" FontFamily="{StaticResource AppFont}"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
@@ -109,6 +109,27 @@
          </DockPanel>
          <ProgressBar x:Name="UpdateProgress" Visibility="Collapsed" Minimum="0" Maximum="100" Height="6" Margin="0,10,0,0"/>
         </StackPanel>
+       </Border>
+       <!-- Start über Steam: kurzer Countdown mit Abbrechen -->
+       <Border x:Name="SteamBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="18,10" Background="#E60E1621" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
+        <DockPanel>
+         <Button x:Name="SteamCancelButton" DockPanel.Dock="Right" Content="{loc:T steam_cancel}" Padding="14,6" FontSize="11" Click="SteamCancel_Click"/>
+         <TextBlock x:Name="SteamBannerText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        </DockPanel>
+       </Border>
+       <!-- Nächstes Event (News-Eintrag mit "start"): Countdown in Ortszeit -->
+       <Border x:Name="EventBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+        <DockPanel>
+         <Button x:Name="EventOpen" DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="EventOpen_Click"/>
+         <TextBlock x:Name="EventCountdown" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="20" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="12,0,0,0"/>
+         <Border x:Name="EventChip" Style="{StaticResource Chip}" Background="{StaticResource OrangeBrush}" VerticalAlignment="Center">
+          <TextBlock x:Name="EventChipText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
+         </Border>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="EventTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="EventWhen" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+         </StackPanel>
+        </DockPanel>
        </Border>
        <Border x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
@@ -408,6 +429,18 @@
           <Button x:Name="UpdateCheckButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_check}" Click="UpdateCheck_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
           <TextBlock x:Name="UpdateState" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
          </DockPanel>
+        </StackPanel>
+       </Border>
+
+       <Border Style="{StaticResource Card}">
+        <StackPanel>
+         <TextBlock Text="{loc:T steam_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock Text="{loc:T steam_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <DockPanel>
+          <Button DockPanel.Dock="Right" Content="{loc:T btn_copy}" Click="SteamCopy_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
+          <TextBox x:Name="SteamLineBox" IsReadOnly="True" FontFamily="Consolas" FontSize="11"/>
+         </DockPanel>
+         <TextBlock x:Name="SteamCopyNote" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,6,0,0" Visibility="Collapsed" Text="{loc:T steam_copied}"/>
         </StackPanel>
        </Border>
 

@@ -11,7 +11,7 @@ Dieselben Angaben zeigt die Seite **Transparenz** im Launcher, dort mit Pfaden, 
 | Ziel | Zweck | Quellcode |
 |---|---|---|
 | Gewählter Server, Port 8001 | Spielverbindung (durch das Spiel), Erreichbarkeitsprüfung, Namensanmeldung (`ROE-NAME`) bei Servern ohne Account-Dienst | `Roe/PlayService.cs`, `Roe/AccountClient.cs` |
-| Gewählter Server, Port 8002, TLS 1.2, festes Zertifikat | Konten, Anmeldung, Serverstatus | `Roe/AccountClient.cs` |
+| Gewählter Server, Port 8002, TLS 1.2, festes Zertifikat | Konten, Anmeldung, Serverstatus. Im Handshake wird wie in Barrufets Skript der Name `roe-os.de` genannt (Internetfilter verwerfen den früheren Namen `roe_server`); vertraut wird nur dem gespeicherten Zertifikat. | `Roe/AccountClient.cs` |
 | DNS | Namensauflösung | `Roe/PlayService.cs` |
 | Diagnose (nur auf Klick) | Ping und TCP 443 zum selben Host | `Roe/Activity.cs` |
 | api.github.com (nur wenn `updateRepo` gesetzt) | Neueste Version abfragen | `Services/UpdateService.cs` |
@@ -33,6 +33,8 @@ Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
 ## Systemänderungen
 - **Firewall-Regeln (optional):** `ROE2022-join-<ID>-…`, ausgehend, blockierend, für die Programme des Spielordners, gültig für alle Adressen außer diesem Computer und den vertrauenswürdigen Servern. Der Administrator-Schritt wird als Befehl übergeben (`-EncodedCommand`); es wird keine Skriptdatei angelegt oder ausgeführt. Entfernen: Einstellungen → Alle Regeln entfernen. (`Roe/FirewallService.cs`)
 - **Sprachchat:** Original-DLL sichern, ersetzen, nach dem Spiel wiederherstellen (nach Absturz beim nächsten Start). (`Roe/VoiceService.cs`)
+- **Start über Steam (optional, von Hand):** Der Launcher ändert keine Steam-Einstellungen. Er zeigt nur die Zeile `"<Launcher>" --steam %command%`, die man selbst in die Startoptionen einträgt; Steams Spielbefehl wird dabei ignoriert. (`MainWindow.Events.cs`)
+- **Zweiter Start:** Läuft der Launcher bereits, gibt ein zweiter Start ihm nur ein benanntes Windows-Signal (`Local\ROECommunityLauncher.*`, ohne Daten) und beendet sich. (`App.xaml.cs`)
 - **Spielstart:** `Europa_Client.exe -language=en -garena -uid=<ID> -server=<IP>:8001`
 
 ## Unabhängig prüfen
@@ -41,5 +43,5 @@ Keine Telemetrie, keine Werbung, keine weiteren Verbindungen.
 - Selbst bauen mit `build.cmd`.
 
 ## Grenzen
-- Die Sprachchat-DLL ist eine Binärdatei; ihr Quellcode liegt nicht in diesem Projekt.
+- Die Sprachchat-DLL ist eine Binärdatei; ihr Quellcode liegt im Projekt von Barrufet (https://github.com/mschnati/roe-os-client, Ordner `voice`).
 - Unterstützt wird ausschließlich die Spielversion 2022-0.2.989.0.

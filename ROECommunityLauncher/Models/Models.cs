@@ -68,6 +68,10 @@ public sealed class NewsItem
     public Dictionary<string, string> Text { get; set; } = new();
     /// <summary>Optional: Link (nur https).</summary>
     public string Link { get; set; } = "";
+    /// <summary>Optional (Events): Beginn, "yyyy-MM-dd HH:mm" in deutscher Zeit oder mit Zeitzone ("2026-12-05T20:00+01:00").</summary>
+    public string Start { get; set; } = "";
+    /// <summary>Optional (Events): Ende im selben Format; ohne Angabe 3 Stunden nach Beginn.</summary>
+    public string End { get; set; } = "";
     /// <summary>Optional: Titelbild, relativ zum Feed (z. B. "images/event.jpg"); nur JPG/PNG bis 2 MB.</summary>
     public string Image { get; set; } = "";
 }

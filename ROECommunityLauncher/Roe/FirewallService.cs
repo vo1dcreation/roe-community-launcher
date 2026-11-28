@@ -52,6 +52,9 @@ public sealed class FwPlan { public List<string> Programs = new(); public string
 
 public static class FirewallService
 {
+    /// <summary>Fenster des Launchers: Die Windows-Administratorabfrage gehört dazu und erscheint so im Vordergrund statt nur blinkend in der Taskleiste.</summary>
+    public static IntPtr OwnerWindow { get; set; }
+
     // ---------- Programme eines Spielordners ----------
     public static List<string> GamePrograms(string client)
     {
@@ -320,7 +323,7 @@ exit 0
                 UseShellExecute = !admin, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
                 Arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand " + encoded
             };
-            if (!admin) psi.Verb = "runas";
+            if (!admin) { psi.Verb = "runas"; psi.ErrorDialogParentHandle = OwnerWindow; }
             using var p = Process.Start(psi) ?? throw new InvalidOperationException("start failed");
             await p.WaitForExitAsync();
             code = p.ExitCode;

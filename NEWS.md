@@ -57,6 +57,34 @@ Nach wenigen Minuten sehen alle Spieler die Neuigkeit.
 | `title` | ja | Je Sprache `de`, `en`, `zh`, `ru`; mindestens Englisch (Fallback). Max. 120 Zeichen. |
 | `text` | nein | Wie `title`, max. 4000 Zeichen. `\n` = neue Zeile, `\n\n` = neuer Absatz. |
 | `link` | nein | Nur `https://`. Erscheint als Knopf „Mehr erfahren“. |
+| `start` | nein | Beginn eines Events, `JJJJ-MM-TT HH:MM` in deutscher Zeit (z. B. `2026-12-05 20:00`; Sommer-/Winterzeit automatisch). Der Launcher zeigt dann auf der Spielen-Seite einen Countdown – jedem Spieler in seiner eigenen Ortszeit. |
+| `end` | nein | Ende des Events im selben Format. Ohne Angabe: 3 Stunden nach `start`. Bis dahin steht dort „Läuft jetzt“, danach verschwindet die Leiste. |
+
+## Playtest ankündigen (mit Countdown)
+Vorlage für das Wochenende. `date` ist der Tag, ab dem die Ankündigung erscheint; `until` blendet sie nach dem Playtest aus.
+```json
+{
+  "id": "playtest-2026-12-05",
+  "type": "event",
+  "date": "2026-11-30",
+  "until": "2026-12-06",
+  "start": "2026-12-05 20:00",
+  "end": "2026-12-05 23:00",
+  "image": "images/playtest.jpg",
+  "title": {
+    "de": "Community-Playtest am Samstag",
+    "en": "Community playtest on Saturday",
+    "zh": "周六社区测试",
+    "ru": "Тест сообщества в субботу"
+  },
+  "text": {
+    "de": "Am Samstag ab 20:00 Uhr spielen wir gemeinsam. Treffpunkt ist der Discord.",
+    "en": "Join us on Saturday from 8:00 pm (CET). We meet on Discord."
+  },
+  "link": "https://discord.gg/4rwvTUkXY"
+},
+```
+Liegen mehrere Events in der Zukunft, zeigt der Launcher immer das nächste.
 
 ## Tipps für einen guten Blog
 - **Titel kurz halten**, die Details gehören in den Text.

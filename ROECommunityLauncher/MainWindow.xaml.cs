@@ -62,17 +62,22 @@ public partial class MainWindow : Window
         _u = SettingsService.Load();
         _s = RoeSettings.Load();
         if (string.IsNullOrEmpty(_s.Client) && RoePaths.IsClient(_u.GameFolder)) { _s.Client = _u.GameFolder; _s.Save(); }
-        SourceInitialized += (_, _) => ApplyWindowFrame();
+        SourceInitialized += (_, _) =>
+        {
+            ApplyWindowFrame();
+            FirewallService.OwnerWindow = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+        };
         Loc.Changed += OnLanguageChanged;
         Closed += (_, _) => Loc.Changed -= OnLanguageChanged;
         Closing += (_, e) =>
         {
             // Während eines Spiels nur nach Rückfrage schließen (die Sprachchat-DLL wäre sonst bis zum nächsten Start getauscht)
-            if (_busy && Dlg.Show(this, Loc.T("dlg_close_running"), "ROE Community Launcher", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+            if (_busy && Dlg.Show(this, Loc.T("dlg_close_running"), "RoE Community Launcher", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
                 e.Cancel = true;
         };
         ShowPage("play");
         RefreshAll();
+        InitEventsAndSteam();
         Loaded += async (_, _) =>
         {
             await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
@@ -99,6 +104,7 @@ public partial class MainWindow : Window
             }
             _ = Task.Run(UpdateInstaller.Cleanup);
             if (_u.CheckUpdates) await CheckUpdatesAsync(false);
+            if (Environment.GetCommandLineArgs().Contains(SteamArg)) StartSteamCountdown(closeAfterGame: true);
         };
     }
 
@@ -465,13 +471,16 @@ public partial class MainWindow : Window
         });
     }
 
-    private async void Play_Click(object sender, RoutedEventArgs e)
+    private async void Play_Click(object sender, RoutedEventArgs e) => await PlayAsync();
+
+    /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
+    private async Task<bool> PlayAsync()
     {
-        if (_busy) return;
+        if (_busy) return false;
         var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
-        if (folder == null) { Dlg.Show(this, problem, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        if (folder == null) { Dlg.Show(this, problem, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); return false; }
         var sv = SelectedServer;
-        if (sv == null) { Dlg.Show(this, Loc.T("dlg_choose_server"), Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        if (sv == null) { Dlg.Show(this, Loc.T("dlg_choose_server"), Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Information); return false; }
         var item = SelectedAccount;
 
         if (_s.Firewall == null)
@@ -480,6 +489,7 @@ public partial class MainWindow : Window
             _s.Save();
         }
 
+        var ok = false;
         _busy = true;
         PlayButton.IsEnabled = false;
         PlayButton.Content = Loc.T("play_connecting");
@@ -495,6 +505,7 @@ public partial class MainWindow : Window
                 UseVoice = VoiceBox.IsChecked == true, SkipFileCheck = _u.SkipFileCheck
             });
             AddLog(Loc.T("play_done", name));
+            ok = true;
         }
         catch (OperationCanceledException) { AddLog(Loc.T("play_cancelled")); }
         catch (Exception ex)
@@ -512,6 +523,7 @@ public partial class MainWindow : Window
             StatusText.Text = status;
             LoadAccounts();
         }
+        return ok;
     }
 
     // ---------- Updates ----------
@@ -662,7 +674,8 @@ public partial class MainWindow : Window
         NewsList.ItemsSource = _news.Select(n => new NewsVm(
             n.TitleText, n.BodyText, n.BodyText == "" ? Visibility.Collapsed : Visibility.Visible,
             Loc.T("news_type_" + n.Type), NewsBrush(n.Type),
-            Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : ""),
+            Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : "")
+                + (n.Start is { } st ? " · " + Loc.T("news_starts", EventTime(st)) : ""),
             n.Pinned ? Visibility.Visible : Visibility.Collapsed, Loc.T("news_pinned"),
             Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible,
             CoverOf(n), CoverOf(n) != null ? Visibility.Visible : Visibility.Collapsed,
@@ -693,6 +706,7 @@ public partial class MainWindow : Window
             NewsBannerImage.Source = thumb;
             NewsBannerThumb.Visibility = thumb != null ? Visibility.Visible : Visibility.Collapsed;
         }
+        RenderEvent();
     }
 
     /// <summary>Anrisstext für die Kachel: erster Absatz, höchstens 160 Zeichen.</summary>

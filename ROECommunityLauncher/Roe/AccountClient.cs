@@ -35,7 +35,9 @@ public static class AccountClient
         string pin = "";
         var options = new SslClientAuthenticationOptions
         {
-            TargetHost = "roe_server",
+            // Servername im Handshake wie im Skript von Barrufet (27.11.2026): "roe-os.de" statt "roe_server",
+            // weil Internetfilter (z. B. im Iran) Handshakes mit dem alten Namen verwerfen. Vertrauen entsteht weiterhin nur über den Pin.
+            TargetHost = "roe-os.de",
             EnabledSslProtocols = SslProtocols.Tls12,
             CertificateRevocationCheckMode = X509RevocationMode.NoCheck,
             RemoteCertificateValidationCallback = (_, cert, _, _) =>

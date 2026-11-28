@@ -1,4 +1,4 @@
-// ManifestTool - erzeugt und signiert das Release-Manifest fuer den ROE Community Launcher.
+// ManifestTool - erzeugt und signiert das Release-Manifest fuer den RoE Community Launcher.
 //
 //   dotnet run -- keygen <prefix>
 //       -> <prefix>.private.key (GEHEIM halten, nie ins Repo!) und <prefix>.public.key

@@ -14,7 +14,8 @@ public enum NewsSource { Online, Cache, Local }
 
 /// <summary>Bereinigter, anzeigefertiger News-Eintrag.</summary>
 public sealed record NewsEntry(string Id, string Type, DateTime Date, DateTime? Until, bool Pinned,
-    IReadOnlyDictionary<string, string> Title, IReadOnlyDictionary<string, string> Text, string Link, string Image)
+    IReadOnlyDictionary<string, string> Title, IReadOnlyDictionary<string, string> Text, string Link, string Image,
+    DateTimeOffset? Start = null, DateTimeOffset? End = null)
 {
     public string TitleText => Pick(Title);
     public string BodyText => Pick(Text);
@@ -107,10 +108,36 @@ public static class NewsService
             var link = (it.Link ?? "").Trim();
             if (link.Length > 300 || !(Uri.TryCreate(link, UriKind.Absolute, out var lu) && lu.Scheme == Uri.UriSchemeHttps)) link = "";
             var type = Types.Contains((it.Type ?? "").ToLowerInvariant()) ? it.Type!.ToLowerInvariant() : "info";
-            list.Add(new NewsEntry(it.Id!, type, date, until, it.Pinned, title, Clean(it.Text, 4000), link, ResolveImage(it.Image, baseUri, localDir)));
+            var start = ParseWhen(it.Start);
+            DateTimeOffset? end = start == null ? null : ParseWhen(it.End) is { } ev && ev > start ? ev : start.Value.AddHours(3);
+            list.Add(new NewsEntry(it.Id!, type, date, until, it.Pinned, title, Clean(it.Text, 4000), link, ResolveImage(it.Image, baseUri, localDir), start, end));
             if (list.Count >= MaxItems) break;
         }
         return list.OrderByDescending(n => n.Pinned).ThenByDescending(n => n.Date).ToList();
+    }
+
+    private static readonly string[] WithZone = { "yyyy-MM-dd'T'HH:mmzzz", "yyyy-MM-dd'T'HH:mm:sszzz", "yyyy-MM-dd HH:mmzzz" };
+    private static readonly string[] WithoutZone = { "yyyy-MM-dd HH:mm", "yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd'T'HH:mm:ss" };
+
+    /// <summary>
+    /// Event-Zeit: mit Zeitzone (z. B. "2026-12-05T20:00+01:00") oder ohne – dann deutsche Zeit (Sommer-/Winterzeit automatisch).
+    /// Angezeigt wird sie später in der Ortszeit des Spielers.
+    /// </summary>
+    public static DateTimeOffset? ParseWhen(string? text)
+    {
+        var t = (text ?? "").Trim();
+        if (t == "" || t.Length > 40) return null;
+        if (DateTimeOffset.TryParseExact(t, WithZone, CultureInfo.InvariantCulture, DateTimeStyles.None, out var z)) return z;
+        if (!DateTime.TryParseExact(t, WithoutZone, CultureInfo.InvariantCulture, DateTimeStyles.None, out var local)) return null;
+        var tz = GermanTime();
+        return new DateTimeOffset(local, tz.GetUtcOffset(local));
+    }
+
+    private static TimeZoneInfo GermanTime()
+    {
+        foreach (var id in new[] { "W. Europe Standard Time", "Europe/Berlin" })
+            try { return TimeZoneInfo.FindSystemTimeZoneById(id); } catch { }
+        return TimeZoneInfo.CreateCustomTimeZone("CET", TimeSpan.FromHours(1), "CET", "CET");
     }
 
     /// <summary>

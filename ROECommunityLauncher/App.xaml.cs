@@ -17,7 +17,7 @@ public partial class App : Application
         {
             Log.Write("Unhandled: " + ex.Exception);
             Dlg.Show(Loc.T("app_error", ex.Exception.Message, AppPaths.LogFile),
-                "ROE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Error);
+                "RoE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Error);
             ex.Handled = true;
         };
 
@@ -33,7 +33,10 @@ public partial class App : Application
         catch (AbandonedMutexException) { _owned = true; }
         if (!_owned)
         {
-            Dlg.Show(Loc.T("app_running"), "ROE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
+            // Läuft schon: dem offenen Launcher Bescheid geben (nach vorn holen bzw. Start über Steam), statt eine Meldung zu zeigen.
+            var steam = e.Args.Contains(MainWindow.SteamArg);
+            if (!InstanceSignal.Send(steam ? InstanceSignal.SteamPlay : InstanceSignal.Activate))
+                Dlg.Show(Loc.T("app_running"), "RoE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
         }
@@ -48,5 +51,25 @@ public partial class App : Application
         try { if (_owned) _single?.ReleaseMutex(); } catch { }
         _single?.Dispose();
         base.OnExit(e);
+    }
+}
+
+/// <summary>Benannte Signale zwischen zwei Launcher-Prozessen desselben Benutzers (nur innerhalb der Sitzung, ohne Daten).</summary>
+public static class InstanceSignal
+{
+    public const string Activate = @"Local\ROECommunityLauncher.Activate";
+    public const string SteamPlay = @"Local\ROECommunityLauncher.SteamPlay";
+
+    public static bool Send(string name)
+    {
+        try { using var h = EventWaitHandle.OpenExisting(name); return h.Set(); }
+        catch { return false; }
+    }
+
+    /// <summary>Wartet im Hintergrund auf das Signal und ruft dann <paramref name="onSignal"/> auf (Hintergrund-Thread).</summary>
+    public static void Listen(string name, Action onSignal)
+    {
+        var handle = new EventWaitHandle(false, EventResetMode.AutoReset, name);
+        new Thread(() => { while (true) { handle.WaitOne(); onSignal(); } }) { IsBackground = true, Name = "signal " + name }.Start();
     }
 }

@@ -64,16 +64,16 @@
       "date": "2026-11-28",
       "image": "images/welcome.jpg",
       "title": {
-        "de": "Willkommen im ROE Community Launcher",
-        "en": "Welcome to the ROE Community Launcher",
-        "zh": "欢迎使用 ROE Community Launcher",
-        "ru": "Добро пожаловать в ROE Community Launcher"
+        "de": "Willkommen im RoE Community Launcher",
+        "en": "Welcome to the RoE Community Launcher",
+        "zh": "欢迎使用 RoE Community Launcher",
+        "ru": "Добро пожаловать в RoE Community Launcher"
       },
       "text": {
-        "de": "Der ROE Community Launcher bringt Ring of Elysium zurück auf die Community-Server – mit einem Klick auf „Spielen“.\n\n• Erkennt eine vorhandene Steam-Installation automatisch.\n• Zeigt Spieler, Matchmaking und Matches je Region live an.\n• Verwaltet Konten, Sprachchat und optionale Firewall-Regeln.\n• Die Seite „Transparenz“ dokumentiert jede Verbindung und Systemänderung.\n\nDer Launcher ist ein unabhängiges Community-Projekt von vo1dhaX; Protokoll und Server stammen von Barrufet. Fragen, Feedback und Termine für gemeinsame Runden gibt es auf Discord.",
-        "en": "The ROE Community Launcher brings Ring of Elysium back to the community servers – with a single click on “Play”.\n\n• Detects an existing Steam installation automatically.\n• Shows players, matchmaking and matches per region live.\n• Manages accounts, voice chat and optional firewall rules.\n• The “Transparency” page documents every connection and system change.\n\nThe launcher is an independent community project by vo1dhaX; protocol and servers are provided by Barrufet. Questions, feedback and game nights are on Discord.",
-        "zh": "ROE Community Launcher 让 Ring of Elysium 重返社区服务器——只需点击“开始游戏”。\n\n• 自动检测已有的 Steam 安装。\n• 实时显示各地区的在线玩家、匹配人数和对局。\n• 管理账号、语音聊天及可选的防火墙规则。\n• “透明说明”页面记录每一次连接和系统更改。\n\n本启动器是由 vo1dhaX 开发的独立社区项目；协议与服务器由 Barrufet 提供。问题、反馈及组队活动请前往 Discord。",
-        "ru": "ROE Community Launcher возвращает Ring of Elysium на серверы сообщества – одним нажатием «Играть».\n\n• Автоматически находит существующую установку Steam.\n• Показывает игроков, поиск матчей и матчи по регионам в реальном времени.\n• Управляет аккаунтами, голосовым чатом и необязательными правилами брандмауэра.\n• Страница «Прозрачность» документирует каждое соединение и изменение в системе.\n\nЛаунчер – независимый проект сообщества от vo1dhaX; протокол и серверы предоставлены Barrufet. Вопросы, отзывы и совместные игры – в Discord."
+        "de": "Der RoE Community Launcher bringt Ring of Elysium zurück auf die Community-Server – mit einem Klick auf „Spielen“.\n\n• Erkennt eine vorhandene Steam-Installation automatisch.\n• Zeigt Spieler, Matchmaking und Matches je Region live an.\n• Verwaltet Konten, Sprachchat und optionale Firewall-Regeln.\n• Die Seite „Transparenz“ dokumentiert jede Verbindung und Systemänderung.\n\nDer Launcher ist ein unabhängiges Community-Projekt von vo1dhaX; Protokoll und Server stammen von Barrufet. Fragen, Feedback und Termine für gemeinsame Runden gibt es auf Discord.",
+        "en": "The RoE Community Launcher brings Ring of Elysium back to the community servers – with a single click on “Play”.\n\n• Detects an existing Steam installation automatically.\n• Shows players, matchmaking and matches per region live.\n• Manages accounts, voice chat and optional firewall rules.\n• The “Transparency” page documents every connection and system change.\n\nThe launcher is an independent community project by vo1dhaX; protocol and servers are provided by Barrufet. Questions, feedback and game nights are on Discord.",
+        "zh": "RoE Community Launcher 让 Ring of Elysium 重返社区服务器——只需点击“开始游戏”。\n\n• 自动检测已有的 Steam 安装。\n• 实时显示各地区的在线玩家、匹配人数和对局。\n• 管理账号、语音聊天及可选的防火墙规则。\n• “透明说明”页面记录每一次连接和系统更改。\n\n本启动器是由 vo1dhaX 开发的独立社区项目；协议与服务器由 Barrufet 提供。问题、反馈及组队活动请前往 Discord。",
+        "ru": "RoE Community Launcher возвращает Ring of Elysium на серверы сообщества – одним нажатием «Играть».\n\n• Автоматически находит существующую установку Steam.\n• Показывает игроков, поиск матчей и матчи по регионам в реальном времени.\n• Управляет аккаунтами, голосовым чатом и необязательными правилами брандмауэра.\n• Страница «Прозрачность» документирует каждое соединение и изменение в системе.\n\nЛаунчер – независимый проект сообщества от vo1dhaX; протокол и серверы предоставлены Barrufet. Вопросы, отзывы и совместные игры – в Discord."
       },
       "link": "https://discord.gg/4rwvTUkXY"
     }

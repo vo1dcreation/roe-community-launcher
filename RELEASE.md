@@ -21,7 +21,7 @@ Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul)
 1. Version in `ROECommunityLauncher\ROECommunityLauncher.csproj` (`<Version>`) erhöhen und committen (beim ersten Release: 0.6.0, bereits gesetzt).
 2. Auf GitHub im Repository: **Releases → Draft a new release**.
 3. **Choose a tag** → neuen Tag eintippen, z. B. `v0.6.0` → „Create new tag on publish“.
-4. Titel z. B. `ROE Community Launcher 0.6.0`, optional „Generate release notes“, dann **Publish release**.
+4. Titel z. B. `RoE Community Launcher 0.6.0`, optional „Generate release notes“, dann **Publish release**.
 5. Die Pipeline (`.github/workflows/release.yml`) startet automatisch (Reiter **Actions**), baut den Launcher und hängt nach einigen Minuten
    `ROECommunityLauncher-0.9.1-windows.zip` und `SHA256SUMS.txt` an das Release.
 6. Spieler mit älterer Version sehen beim nächsten Start den Hinweis „Version x ist verfügbar“.

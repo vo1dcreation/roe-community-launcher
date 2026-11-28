@@ -192,7 +192,7 @@ public static class VoiceService
             try
             {
                 File.WriteAllText(Path.Combine(Path.GetDirectoryName(original)!, "README.txt"),
-                    $"Original {VoiceFile} of the game, backed up by ROE Community Launcher before the voice chat DLL was installed.\r\nThe launcher restores it automatically after the game. Manual restore: copy this file into {client} and replace the existing file.\r\n", Encoding.ASCII);
+                    $"Original {VoiceFile} of the game, backed up by RoE Community Launcher before the voice chat DLL was installed.\r\nThe launcher restores it automatically after the game. Manual restore: copy this file into {client} and replace the existing file.\r\n", Encoding.ASCII);
             }
             catch { }
             try { WriteRecord(folder, new VoiceRecord { folder = client, original = cur, installed = expected }); } catch (Exception ex) { err = ex.Message; }
