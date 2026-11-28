@@ -27,6 +27,48 @@
       "link": "https://discord.gg/4rwvTUkXY"
     },
     {
+      "id": "launcher-0.11",
+      "type": "patch",
+      "date": "2026-11-28",
+      "image": "images/launcher-0.11.jpg",
+      "title": {
+        "de": "Launcher 0.11: Übersichtlicher, auf Arabisch und über Steam",
+        "en": "Launcher 0.11: Clearer layout, Arabic and start via Steam",
+        "zh": "启动器 0.11：更清晰的布局、阿拉伯语与通过 Steam 启动",
+        "ru": "Лаунчер 0.11: понятнее, на арабском и запуск через Steam",
+        "ar": "المشغّل 0.11: واجهة أوضح، واللغة العربية، والتشغيل عبر Steam"
+      },
+      "text": {
+        "de": "Die Spielen-Seite ist aufgeräumt, der Launcher spricht Arabisch und startet das Spiel auf Wunsch über Steam.\n\nÜbersicht\n• Serverstatus kompakt: Summen und Warteschlangen in einer Karte, jede Region in einer Zeile – ohne Scrollen.\n\nSprachen\n• Arabisch als fünfte Sprache, mit Darstellung von rechts nach links.\n\nÜber Steam starten\n• Neuer Knopf „Über Steam“ neben SPIELEN: Steam zählt die Spielzeit, das Steam-Overlay steht zur Verfügung.\n• Einmalig die Startoption unter Einstellungen → Start über Steam kopieren und in Steam eintragen; der Launcher führt durch die Schritte.\n\nLeistung\n• Protokolle sind begrenzt, bei minimiertem Fenster fragt der Launcher keine Serverdaten ab.\n\nDas Update ist per Klick verfügbar.",
+        "en": "The Play page has been tidied up, the launcher speaks Arabic and can start the game via Steam.\n\nOverview\n• Compact server status: totals and queues in one card, each region in a single row – no more scrolling.\n\nLanguages\n• Arabic as the fifth language, displayed right to left.\n\nStart via Steam\n• New “Via Steam” button next to PLAY: Steam tracks your playtime and the Steam overlay is available.\n• Copy the launch option once under Settings → Start from Steam and add it in Steam; the launcher guides you through the steps.\n\nPerformance\n• Logs are limited in size, and the launcher does not query server data while minimized.\n\nThe update is available with one click.",
+        "zh": "“开始游戏”页面更加简洁，启动器支持阿拉伯语，并可通过 Steam 启动游戏。\n\n概览\n• 精简的服务器状态：总数和匹配队列集中在一张卡片中，每个地区一行——无需滚动。\n\n语言\n• 新增第五种语言阿拉伯语，从右向左显示。\n\n通过 Steam 启动\n• “开始游戏”旁新增“通过 STEAM”按钮：Steam 会记录游戏时长，并可使用 Steam 内置界面。\n• 在“设置 → 通过 Steam 启动”中复制一次启动选项并添加到 Steam；启动器会引导你完成步骤。\n\n性能\n• 日志大小受限，窗口最小化时启动器不会查询服务器数据。\n\n可一键更新。",
+        "ru": "Страница «Играть» стала аккуратнее, лаунчер говорит по-арабски и может запускать игру через Steam.\n\nОбзор\n• Компактный статус сервера: итоги и очереди в одной карточке, каждый регион – одной строкой, без прокрутки.\n\nЯзыки\n• Арабский – пятый язык, с отображением справа налево.\n\nЗапуск через Steam\n• Новая кнопка «Через Steam» рядом с «ИГРАТЬ»: Steam учитывает время в игре, доступен оверлей Steam.\n• Один раз скопируйте параметр запуска в «Настройки → Запуск через Steam» и добавьте его в Steam; лаунчер подскажет шаги.\n\nПроизводительность\n• Размер журналов ограничен, при свёрнутом окне лаунчер не запрашивает данные сервера.\n\nОбновление доступно в один клик.",
+        "ar": "أصبحت صفحة اللعب أكثر ترتيبًا، والمشغّل يتحدث العربية ويمكنه بدء اللعبة عبر Steam.\n\nنظرة عامة\n• حالة خادم مختصرة: الإجماليات وقوائم الانتظار في بطاقة واحدة، وكل منطقة في سطر واحد – دون تمرير.\n\nاللغات\n• العربية لغةً خامسة، مع العرض من اليمين إلى اليسار.\n\nالتشغيل عبر Steam\n• زر جديد „عبر STEAM“ بجانب „العب“: يسجّل Steam وقت اللعب وتتوفر واجهة Steam.\n• انسخ خيار التشغيل مرة واحدة من الإعدادات ← التشغيل عبر Steam وأضفه في Steam؛ يرشدك المشغّل خلال الخطوات.\n\nالأداء\n• حجم السجلات محدود، ولا يستعلم المشغّل عن بيانات الخادم عندما تكون النافذة مصغّرة.\n\nالتحديث متاح بنقرة واحدة."
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+    },
+    {
+      "id": "launcher-0.10",
+      "type": "patch",
+      "date": "2026-11-28",
+      "image": "images/launcher-0.10.jpg",
+      "title": {
+        "de": "Launcher 0.9 und 0.10: Event-Countdown und aufgeräumter Ordner",
+        "en": "Launcher 0.9 and 0.10: Event countdown and a tidy folder",
+        "zh": "启动器 0.9 和 0.10：活动倒计时与整洁的文件夹",
+        "ru": "Лаунчер 0.9 и 0.10: обратный отсчёт событий и аккуратная папка",
+        "ar": "المشغّل 0.9 و0.10: عدّ تنازلي للفعاليات ومجلد مرتب"
+      },
+      "text": {
+        "de": "Playtests und Events erscheinen mit Countdown auf der Spielen-Seite, und der Programmordner ist deutlich übersichtlicher.\n\n• Event-Countdown in der Ortszeit jedes Spielers, während des Events „Läuft jetzt“.\n• Steams Spielen-Knopf kann den Launcher starten (Startoption unter Einstellungen).\n• Programmordner mit nur noch wenigen Einträgen; die .NET-Laufzeit liegt im Unterordner „runtime“.\n• Beim ersten Start auf Englisch, Sprachwahl direkt im Einrichtungsassistenten.\n• Verbindung zum Kontodienst wie im Skript von Barrufet – zuverlässiger in Netzen mit Filtern.\n• Die Administratorabfrage für die Firewall erscheint im Vordergrund.\n• Neuer Name: RoE Community Launcher. Lizenz: GPL-3.0.",
+        "en": "Playtests and events appear with a countdown on the Play page, and the program folder is much tidier.\n\n• Event countdown in each player’s local time, “Live now” during the event.\n• Steam’s Play button can start the launcher (launch option under Settings).\n• Program folder with only a few entries; the .NET runtime lives in the “runtime” subfolder.\n• English on first start, language choice right in the setup assistant.\n• Connection to the account service as in Barrufet’s script – more reliable on filtered networks.\n• The administrator prompt for the firewall appears in the foreground.\n• New name: RoE Community Launcher. License: GPL-3.0.",
+        "zh": "测试和活动会在“开始游戏”页面以倒计时显示，程序文件夹也更加整洁。\n\n• 活动倒计时按每位玩家的本地时间显示，活动期间显示“正在进行”。\n• Steam 的“开始游戏”按钮可以启动本启动器（启动选项见“设置”）。\n• 程序文件夹只剩少量条目；.NET 运行时位于“runtime”子文件夹。\n• 首次启动为英语，可在设置向导中直接选择语言。\n• 与账号服务的连接方式与 Barrufet 的脚本一致——在有网络过滤的环境中更可靠。\n• 防火墙的管理员确认窗口会显示在最前面。\n• 新名称：RoE Community Launcher。许可证：GPL-3.0。",
+        "ru": "Тесты и события отображаются с обратным отсчётом на странице «Играть», а папка программы стала заметно аккуратнее.\n\n• Обратный отсчёт по местному времени каждого игрока, во время события – «Идёт сейчас».\n• Кнопка «Играть» в Steam может запускать лаунчер (параметр запуска – в настройках).\n• В папке программы осталось всего несколько элементов; среда .NET находится в подпапке «runtime».\n• При первом запуске – английский, выбор языка прямо в мастере настройки.\n• Подключение к службе аккаунтов как в скрипте Barrufet – надёжнее в сетях с фильтрацией.\n• Запрос прав администратора для брандмауэра появляется на переднем плане.\n• Новое название: RoE Community Launcher. Лицензия: GPL-3.0.",
+        "ar": "تظهر الاختبارات والفعاليات مع عدّ تنازلي في صفحة اللعب، وأصبح مجلد البرنامج أكثر ترتيبًا بكثير.\n\n• عدّ تنازلي للفعاليات بالتوقيت المحلي لكل لاعب، و„مباشر الآن“ أثناء الفعالية.\n• يمكن لزر „العب“ في Steam تشغيل المشغّل (خيار التشغيل في الإعدادات).\n• مجلد البرنامج يضم عناصر قليلة فقط؛ وبيئة ‎.NET موجودة في المجلد الفرعي „runtime“.\n• الإنجليزية عند التشغيل الأول، واختيار اللغة مباشرة في مساعد الإعداد.\n• الاتصال بخدمة الحسابات كما في نص Barrufet – أكثر موثوقية في الشبكات المفلترة.\n• يظهر طلب إذن المسؤول لجدار الحماية في المقدمة.\n• اسم جديد: RoE Community Launcher. الترخيص: GPL-3.0."
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+    },
+    {
       "id": "launcher-0.8",
       "type": "patch",
       "date": "2026-11-28",
