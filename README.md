@@ -34,7 +34,7 @@ LICENSE.txt
 - **Update per Klick:** Download aus den GitHub-Releases, Prüfsummenkontrolle, Austausch und Neustart. Bei einem Fehler bleibt die bisherige Version unverändert.
 - **Fünf Sprachen:** Englisch (Standard beim ersten Start), Deutsch, Chinesisch, Russisch, Arabisch (von rechts nach links).
 - **Sicherheit:** optionale Firewall-Regeln (das Spiel erreicht nur vertrauenswürdige Server), Prüfung veränderter Spieldateien, festes Server-Zertifikat, Konten-Backup.
-- **Problem melden:** *Einstellungen → Hilfe → Problem melden* schickt nach Vorschau und Zustimmung einen Bericht (optional mit Protokoll und Verbindungsdiagnose) an die Support-Seite; Spieler erhalten Ticketnummer und Code für die Antwort.
+- **Problem melden:** *Einstellungen → Hilfe → Problem melden* schickt nach Vorschau und Zustimmung einen Bericht (optional mit Protokoll und Verbindungsdiagnose) an das Support-Team; Spieler erhalten Ticketnummer und Code für die Antwort.
 - **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen und alle Netzwerk-, Datei- und Systemzugriffe im Launcher und in [`TRANSPARENCY.md`](TRANSPARENCY.md).
 
 ## Neuigkeiten pflegen
@@ -43,7 +43,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 ## Versionen
 | Version | Neu |
 |---|---|
-| 0.12 | „Problem melden“ mit Support-Seite und Backend (`web/roe-support/`) |
+| 0.12 | „Problem melden“ direkt aus dem Launcher, Knopf in der Seitenleiste |
 | 0.11 | Kompakte Spielen-Seite ohne Scrollen, Arabisch, Knopf „Über Steam“, begrenzte Protokolle, keine Abfragen bei minimiertem Fenster |
 | 0.10 | Event-Countdown, Start über Steams Spielen-Knopf, TLS-Servername `roe-os.de` (wie Barrufets Skript), Firewall-Abfrage im Vordergrund, Name „RoE Community Launcher“, Lizenz GPL-3.0 |
 | 0.9 | Aufgeräumter Programmordner (.NET in `runtime\`), Starttest in der Pipeline, Englisch beim ersten Start, Sprachwahl im Assistenten |
@@ -69,9 +69,6 @@ Konfiguration in `ROECommunityLauncher\Config\launcher.json`:
 | `downloadEnabled`, `manifestUrl`, `manifestPublicKey` | Spiel-Download über signiertes Manifest. Standard: aus (erst nach Freigabe durch den Rechteinhaber). |
 | `steamAppId` | 755790 |
 | `serverListUrl` | Optionale Remote-Serverliste (HTTPS). |
-
-## Support-Seite (Webspace)
-Der Ordner [`web/roe-support/`](web/roe-support/) enthält die Support-Seite für den eigenen Webspace (PHP + MySQL): Formular „Problem melden“, Ticketstatus für Spieler, Backend mit Tickets, Antworten, Download-Zahlen und Serverstatus-Verlauf. Einrichtung: [`web/roe-support/README.md`](web/roe-support/README.md).
 
 ## Lizenz
 GNU General Public License v3.0 (siehe [`LICENSE`](LICENSE)), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.
