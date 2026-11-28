@@ -43,7 +43,8 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 ## Versionen
 | Version | Neu |
 |---|---|
-| 0.13 | Ping zum Server, Symbole in Navigation und Knöpfen, abgerundete Ecken (5 px) |
+| 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
+| 0.14 | Ping zum Server, Symbole in Navigation und Knöpfen, abgerundete Ecken (5 px) |
 | 0.12 | „Problem melden“ direkt aus dem Launcher, Knopf in der Seitenleiste |
 | 0.11 | Kompakte Spielen-Seite ohne Scrollen, Arabisch, Knopf „Über Steam“, begrenzte Protokolle, keine Abfragen bei minimiertem Fenster |
 | 0.10 | Event-Countdown, Start über Steams Spielen-Knopf, TLS-Servername `roe-os.de` (wie Barrufets Skript), Firewall-Abfrage im Vordergrund, Name „RoE Community Launcher“, Lizenz GPL-3.0 |
