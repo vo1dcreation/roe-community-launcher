@@ -407,6 +407,8 @@ internal static class Strings
         ["upd_done"] = "Der Launcher wurde auf Version {0} aktualisiert.",
         ["diag_stats_raw"] = "ℹ Rohdaten STATS: {0}",
         ["stat_refresh"] = "Jetzt aktualisieren",
+        ["news_back"] = "← ZURÜCK",
+        ["news_read"] = "Weiterlesen →",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -811,6 +813,8 @@ internal static class Strings
         ["upd_done"] = "The launcher has been updated to version {0}.",
         ["diag_stats_raw"] = "ℹ Raw STATS data: {0}",
         ["stat_refresh"] = "Refresh now",
+        ["news_back"] = "← BACK",
+        ["news_read"] = "Read more →",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1215,6 +1219,8 @@ internal static class Strings
         ["upd_done"] = "启动器已更新至版本 {0}。",
         ["diag_stats_raw"] = "ℹ STATS 原始数据：{0}",
         ["stat_refresh"] = "立即刷新",
+        ["news_back"] = "← 返回",
+        ["news_read"] = "阅读全文 →",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -1619,6 +1625,8 @@ internal static class Strings
         ["upd_done"] = "Лаунчер обновлён до версии {0}.",
         ["diag_stats_raw"] = "ℹ Исходные данные STATS: {0}",
         ["stat_refresh"] = "Обновить сейчас",
+        ["news_back"] = "← НАЗАД",
+        ["news_read"] = "Читать далее →",
     };
 
 }

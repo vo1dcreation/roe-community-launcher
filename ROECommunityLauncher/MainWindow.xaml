@@ -112,7 +112,7 @@
        </Border>
        <Border x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
-         <Button DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="NewsNav_Click"/>
+         <Button x:Name="NewsBannerOpen" DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="NewsNav_Click"/>
          <Border x:Name="NewsBannerThumb" Width="72" Height="40" Margin="0,0,12,0" ClipToBounds="True" Visibility="Collapsed">
           <Image x:Name="NewsBannerImage" Stretch="UniformToFill"/>
          </Border>
@@ -297,47 +297,70 @@
 
      <!-- ===== NEUIGKEITEN ===== -->
      <ScrollViewer x:Name="NewsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="36,0,36,30" MaxWidth="860" HorizontalAlignment="Left">
-       <DockPanel Margin="0,0,0,4">
-        <Button x:Name="NewsRefreshButton" DockPanel.Dock="Right" Content="{loc:T news_refresh}" Click="NewsRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"/>
-        <TextBlock Text="{loc:T news_title}" FontSize="34" FontWeight="Black"/>
-       </DockPanel>
-       <TextBlock Text="{loc:T news_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,4"/>
-       <TextBlock x:Name="NewsSourceText" Foreground="#718396" FontSize="11" Margin="0,0,0,18"/>
-       <TextBlock x:Name="NewsEmpty" Text="{loc:T news_empty}" Foreground="{StaticResource MutedBrush}" Visibility="Collapsed"/>
-       <ItemsControl x:Name="NewsList">
-        <ItemsControl.ItemTemplate>
-         <DataTemplate>
-          <Border Background="#B30E1621" BorderBrush="{Binding Accent}" BorderThickness="3,0,0,0" Margin="0,0,0,16" ClipToBounds="True">
-           <StackPanel>
-            <Grid Height="240" Visibility="{Binding CoverVisibility}" ClipToBounds="True">
-             <Image Source="{Binding Cover}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-             <Rectangle Height="90" VerticalAlignment="Bottom">
-              <Rectangle.Fill>
-               <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#E60E1621" Offset="1"/></LinearGradientBrush>
-              </Rectangle.Fill>
-             </Rectangle>
-            </Grid>
-            <StackPanel Margin="22,16,22,20">
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-             <Border Style="{StaticResource Chip}" Background="{Binding Accent}">
-              <TextBlock Text="{Binding TypeLabel}" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
-             </Border>
-             <Border Style="{StaticResource Chip}" Background="#26FFFFFF" Visibility="{Binding PinnedVisibility}">
-              <TextBlock Text="{Binding PinnedLabel}" FontSize="10" FontWeight="Bold"/>
-             </Border>
-             <TextBlock Text="{Binding DateLabel}" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
+      <Grid Margin="36,0,36,30" MaxWidth="920" HorizontalAlignment="Left">
+
+       <!-- Übersicht: Kacheln -->
+       <StackPanel x:Name="NewsOverview">
+        <DockPanel Margin="0,0,0,4">
+         <Button x:Name="NewsRefreshButton" DockPanel.Dock="Right" Content="{loc:T news_refresh}" Click="NewsRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"/>
+         <TextBlock Text="{loc:T news_title}" FontSize="34" FontWeight="Black"/>
+        </DockPanel>
+        <TextBlock Text="{loc:T news_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,4"/>
+        <TextBlock x:Name="NewsSourceText" Foreground="#718396" FontSize="11" Margin="0,0,0,18"/>
+        <TextBlock x:Name="NewsEmpty" Text="{loc:T news_empty}" Foreground="{StaticResource MutedBrush}" Visibility="Collapsed"/>
+        <ItemsControl x:Name="NewsList">
+         <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+         <ItemsControl.ItemTemplate>
+          <DataTemplate>
+           <Button Style="{StaticResource TileButton}" Click="NewsTile_Click" Margin="0,0,14,14">
+            <StackPanel>
+             <Border Height="3" Background="{Binding Accent}"/>
+             <Grid Height="132" ClipToBounds="True" Visibility="{Binding CoverVisibility}">
+              <Image Source="{Binding Cover}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+             </Grid>
+             <StackPanel Margin="14,12,14,14">
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+               <Border Style="{StaticResource Chip}" Background="{Binding Accent}">
+                <TextBlock Text="{Binding TypeLabel}" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
+               </Border>
+               <TextBlock Text="📌" FontSize="10" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="{Binding PinnedVisibility}" ToolTip="{Binding PinnedLabel}"/>
+               <TextBlock Text="{Binding ShortDate}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
+              </StackPanel>
+              <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="40"/>
+              <TextBlock Text="{Binding Excerpt}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="50" Margin="0,6,0,0" Visibility="{Binding BodyVisibility}"/>
+              <TextBlock Text="{Binding ReadLabel}" Foreground="{StaticResource OrangeBrush}" FontSize="11" FontWeight="SemiBold" Margin="0,10,0,0"/>
+             </StackPanel>
             </StackPanel>
-            <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" TextWrapping="Wrap"/>
-            <TextBlock Text="{Binding Body}" Foreground="#D5DEE8" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="20" Visibility="{Binding BodyVisibility}"/>
-            <Button Content="{Binding MoreLabel}" Tag="{Binding Link}" Click="NewsLink_Click" Visibility="{Binding LinkVisibility}" HorizontalAlignment="Left" Padding="12,6" FontSize="11" Margin="0,14,0,0" ToolTip="{Binding Link}"/>
-            </StackPanel>
+           </Button>
+          </DataTemplate>
+         </ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </StackPanel>
+
+       <!-- Artikel -->
+       <StackPanel x:Name="NewsArticle" Visibility="Collapsed" MaxWidth="760" HorizontalAlignment="Left">
+        <Button Content="{loc:T news_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="NewsBack_Click" HorizontalAlignment="Left" Margin="0,4,0,16"/>
+        <Border Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1">
+         <StackPanel>
+          <Border x:Name="ArticleAccent" Height="3"/>
+          <Grid x:Name="ArticleCoverBox" Height="300" ClipToBounds="True">
+           <Image x:Name="ArticleCover" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Grid>
+          <StackPanel Margin="30,22,30,28">
+           <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Border x:Name="ArticleChip" Style="{StaticResource Chip}">
+             <TextBlock x:Name="ArticleType" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
+            </Border>
+            <TextBlock x:Name="ArticleDate" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
            </StackPanel>
-          </Border>
-         </DataTemplate>
-        </ItemsControl.ItemTemplate>
-       </ItemsControl>
-      </StackPanel>
+           <TextBlock x:Name="ArticleTitle" FontSize="28" FontWeight="Black" TextWrapping="Wrap"/>
+           <TextBlock x:Name="ArticleBody" Foreground="#D5DEE8" FontSize="14" TextWrapping="Wrap" LineHeight="23" Margin="0,14,0,0"/>
+           <Button x:Name="ArticleLink" Click="NewsLink_Click" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Padding="16,8" FontSize="11" Margin="0,22,0,0"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+       </StackPanel>
+      </Grid>
      </ScrollViewer>
 
      <!-- ===== TRANSPARENZ ===== -->

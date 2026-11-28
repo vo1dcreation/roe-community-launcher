@@ -21,10 +21,10 @@ public sealed record RegionVm(string Title, string State, Brush Accent, double D
     string Queue, string QueueLabel, string Matches, string MatchesLabel,
     string ModesLabel, List<ModeChip> Modes, string NoModes, Visibility ModesVisibility, Visibility NoModesVisibility);
 
-/// <summary>Anzeige eines News-Eintrags.</summary>
+/// <summary>Anzeige eines News-Eintrags (Kachel und Artikel).</summary>
 public sealed record NewsVm(string Title, string Body, Visibility BodyVisibility, string TypeLabel, Brush Accent, string DateLabel,
     Visibility PinnedVisibility, string PinnedLabel, string MoreLabel, string Link, Visibility LinkVisibility,
-    ImageSource? Cover, Visibility CoverVisibility);
+    ImageSource? Cover, Visibility CoverVisibility, string Id, string ShortDate, string Excerpt, string ReadLabel);
 
 public partial class MainWindow : Window
 {
@@ -652,7 +652,9 @@ public partial class MainWindow : Window
             Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : ""),
             n.Pinned ? Visibility.Visible : Visibility.Collapsed, Loc.T("news_pinned"),
             Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible,
-            CoverOf(n), CoverOf(n) != null ? Visibility.Visible : Visibility.Collapsed)).ToList();
+            CoverOf(n), CoverOf(n) != null ? Visibility.Visible : Visibility.Collapsed,
+            n.Id, Date(n.Date), Excerpt(n.BodyText), Loc.T("news_read"))).ToList();
+        if (_openArticle != null) ShowArticle(_openArticle, scroll: false); // Ansicht aktualisieren, Leseposition behalten
         NewsEmpty.Visibility = _news.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         NewsSourceText.Text = _newsSource switch
         {
@@ -673,15 +675,65 @@ public partial class MainWindow : Window
             NewsBannerType.Text = Loc.T("news_type_" + top.Type);
             NewsBannerChip.Background = NewsBrush(top.Type);
             NewsBannerText.Text = top.TitleText;
+            NewsBannerText.Tag = top.Id;
             var thumb = CoverOf(top);
             NewsBannerImage.Source = thumb;
             NewsBannerThumb.Visibility = thumb != null ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
+    /// <summary>Anrisstext für die Kachel: erster Absatz, höchstens 160 Zeichen.</summary>
+    private static string Excerpt(string body)
+    {
+        var first = body.Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l != "") ?? "";
+        return first.Length > 160 ? first[..157].TrimEnd() + "…" : first;
+    }
+
+    private string? _openArticle;
+
+    private void NewsTile_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: NewsVm vm }) ShowArticle(vm.Id);
+    }
+
+    private void ShowArticle(string id, bool scroll = true)
+    {
+        var vm = (NewsList.ItemsSource as IEnumerable<NewsVm>)?.FirstOrDefault(v => v.Id == id);
+        if (vm == null) { NewsBack_Click(this, new RoutedEventArgs()); return; }
+        _openArticle = id;
+        ArticleAccent.Background = vm.Accent;
+        ArticleChip.Background = vm.Accent;
+        ArticleType.Text = vm.TypeLabel;
+        ArticleDate.Text = vm.DateLabel;
+        ArticleTitle.Text = vm.Title;
+        ArticleBody.Text = vm.Body;
+        ArticleBody.Visibility = vm.BodyVisibility;
+        ArticleCover.Source = vm.Cover;
+        ArticleCoverBox.Visibility = vm.CoverVisibility;
+        ArticleLink.Content = vm.MoreLabel;
+        ArticleLink.Tag = vm.Link;
+        ArticleLink.Visibility = vm.LinkVisibility;
+        if (NewsArticle.Visibility != Visibility.Visible) FadeIn(NewsArticle);
+        NewsOverview.Visibility = Visibility.Collapsed;
+        NewsArticle.Visibility = Visibility.Visible;
+        if (scroll) NewsPage.ScrollToTop();
+    }
+
+    private void NewsBack_Click(object sender, RoutedEventArgs e)
+    {
+        _openArticle = null;
+        NewsArticle.Visibility = Visibility.Collapsed;
+        if (NewsOverview.Visibility != Visibility.Visible) FadeIn(NewsOverview);
+        NewsOverview.Visibility = Visibility.Visible;
+    }
+
     private void NewsNav_Click(object sender, RoutedEventArgs e)
     {
+        // Klick auf die Hinweisleiste öffnet direkt den Beitrag, die Navigation die Übersicht
+        var fromBanner = sender == NewsBannerOpen;
+        var top = NewsBannerText.Tag as string;
         ShowPage("news");
+        if (fromBanner && top != null) ShowArticle(top); else NewsBack_Click(this, e);
         // Alles Angezeigte gilt als gelesen; die Liste bleibt klein (nur aktuelle IDs).
         var ids = _news.Select(n => n.Id).ToList();
         if (ids.Any(id => !_u.SeenNews.Contains(id)))
