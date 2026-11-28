@@ -45,12 +45,16 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $rt = 'publish/ROECommunityLauncher/runtime'
           Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1
-          ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 11.0 -Architecture x64 -InstallDir $rt -NoPath
+          # Basis-Laufzeit (enthält host\fxr und Microsoft.NETCore.App), dann WPF-Laufzeit in genau derselben Version
+          ./dotnet-install.ps1 -Runtime dotnet -Channel 11.0 -Architecture x64 -InstallDir $rt -NoPath
+          $ver = (Get-ChildItem "$rt/shared/Microsoft.NETCore.App" -Directory | Sort-Object Name | Select-Object -Last 1).Name
+          "Laufzeitversion: $ver"
+          ./dotnet-install.ps1 -Runtime windowsdesktop -Version $ver -Architecture x64 -InstallDir $rt -NoPath
           Remove-Item "$rt/dotnet.exe" -ErrorAction SilentlyContinue
-          foreach ($need in 'host/fxr', 'shared/Microsoft.NETCore.App', 'shared/Microsoft.WindowsDesktop.App') {
+          Get-ChildItem $rt -Recurse -Depth 2 -Directory | ForEach-Object { $_.FullName.Substring((Resolve-Path $rt).Path.Length) }
+          foreach ($need in "host/fxr/$ver/hostfxr.dll", "shared/Microsoft.NETCore.App/$ver/coreclr.dll", "shared/Microsoft.WindowsDesktop.App/$ver/PresentationFramework.dll") {
             if (-not (Test-Path "$rt/$need")) { throw "Laufzeit unvollständig: $need fehlt" }
           }
-          Get-ChildItem "$rt/shared/*" -Directory | ForEach-Object { "$($_.Parent.Name) $($_.Name)" }
 
       - name: Starttest (Launcher muss starten und laufen)
         shell: pwsh
