@@ -34,7 +34,7 @@ public partial class App : Application
         if (!_owned)
         {
             // Läuft schon: dem offenen Launcher Bescheid geben (nach vorn holen bzw. Start über Steam), statt eine Meldung zu zeigen.
-            var steam = e.Args.Contains(MainWindow.SteamArg);
+            var steam = e.Args.Contains(ROECommunityLauncher.MainWindow.SteamArg);
             if (!InstanceSignal.Send(steam ? InstanceSignal.SteamPlay : InstanceSignal.Activate))
                 Dlg.Show(Loc.T("app_running"), "RoE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
