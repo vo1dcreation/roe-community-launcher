@@ -50,7 +50,8 @@ jobs:
 
       - name: Beitrag übernehmen
         id: apply
-        run: '"$RUNNER_TEMP/venv/bin/python" -I .github/scripts/news_publish.py "$ACTION" "$ID"
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -I .github/scripts/news_publish.py "$ACTION" "$ID"
 
       - name: Feed prüfen
         shell: bash
