@@ -43,12 +43,14 @@ jobs:
 
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - name: Pillow
-        run: python3 -m pip install --quiet --disable-pip-version-check "pillow==11.3.0"
+      - name: Pillow (eigene Umgebung)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --disable-pip-version-check "pillow==11.3.0"
 
       - name: Beitrag übernehmen
         id: apply
-        run: python3 -I .github/scripts/news_publish.py "$ACTION" "$ID"
+        run: '"$RUNNER_TEMP/venv/bin/python" -I .github/scripts/news_publish.py "$ACTION" "$ID"
 
       - name: Feed prüfen
         shell: bash
