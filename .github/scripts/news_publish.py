@@ -20,7 +20,7 @@ FEED = "news/news.json"
 IMAGES = "news/images"
 LANGS = ("de", "en", "zh", "ru", "ar")
 TYPES = ("event", "patch", "maintenance", "info")
-DEFAULT_IMAGE = {"event": "images/events.jpg"}
+DEFAULT_IMAGE = {"event": "images/events.jpg", "info": "images/info.jpg", "maintenance": "images/maintenance.jpg"}
 BERLIN = ZoneInfo("Europe/Berlin")
 
 

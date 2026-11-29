@@ -90,8 +90,10 @@ Vorlage für das Wochenende. `date` ist der Tag, ab dem die Ankündigung erschei
 Liegen mehrere Events in der Zukunft, zeigt der Launcher immer das nächste.
 
 ## Fertige Titelbilder
-- `images/launcher-updates-v2.jpg` – für Update-Beiträge (`patch`, `info`)
+- `images/launcher-updates-v2.jpg` – für Updates (`patch`)
 - `images/events.jpg` – für Playtests und Events (`event`)
+- `images/info.jpg` – für Infos (`info`)
+- `images/maintenance.jpg` – für Wartungen (`maintenance`)
 
 ## Tipps für einen guten Blog
 - **Titel kurz halten**, die Details gehören in den Text.
