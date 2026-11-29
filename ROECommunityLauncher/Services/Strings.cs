@@ -485,6 +485,9 @@ internal static class Strings
         ["upd_err_sig"] = "die Signatur des Herausgebers fehlt oder ist ungültig",
         ["err_timeout"] = "Der Server ({0}) hat nicht rechtzeitig geantwortet. Möglicherweise blockiert ein Netzwerkfilter, eine Firewall oder ein VPN die Verbindung. Bitte später erneut versuchen oder unter Einstellungen die Verbindungsdiagnose ausführen.",
         ["fw_timeout"] = "Die Abfrage der Windows-Firewall hat zu lange gedauert. Die Firewall-Regeln wurden nicht geprüft.",
+        ["btn_remove_server"] = "Server aus der Liste entfernen",
+        ["dlg_remove_server"] = "Server {0} aus der Liste entfernen?\n\nDeine Konten für diesen Server bleiben gespeichert. Wenn du ihn später wieder hinzufügst, sind sie wieder da.",
+        ["log_server_removed"] = "Server {0} aus der Liste entfernt.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -967,6 +970,9 @@ internal static class Strings
         ["upd_err_sig"] = "the publisher signature is missing or invalid",
         ["err_timeout"] = "The server ({0}) did not respond in time. A network filter, firewall or VPN may be blocking the connection. Please try again later or run the connection diagnostics in Settings.",
         ["fw_timeout"] = "Reading the Windows Firewall took too long. The firewall rules were not checked.",
+        ["btn_remove_server"] = "Remove server from the list",
+        ["dlg_remove_server"] = "Remove server {0} from the list?\n\nYour accounts for this server stay saved. If you add it again later, they will be back.",
+        ["log_server_removed"] = "Server {0} removed from the list.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1449,6 +1455,9 @@ internal static class Strings
         ["upd_err_sig"] = "发布者签名缺失或无效",
         ["err_timeout"] = "服务器（{0}）未及时响应。网络过滤、防火墙或 VPN 可能阻止了连接。请稍后重试，或在设置中运行连接诊断。",
         ["fw_timeout"] = "读取 Windows 防火墙耗时过长，未检查防火墙规则。",
+        ["btn_remove_server"] = "从列表中移除服务器",
+        ["dlg_remove_server"] = "要从列表中移除服务器 {0} 吗？\n\n你在该服务器上的账号会保留。以后重新添加该服务器时，账号会恢复。",
+        ["log_server_removed"] = "已从列表中移除服务器 {0}。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -1931,6 +1940,9 @@ internal static class Strings
         ["upd_err_sig"] = "подпись издателя отсутствует или недействительна",
         ["err_timeout"] = "Сервер ({0}) не ответил вовремя. Возможно, соединение блокирует сетевой фильтр, брандмауэр или VPN. Повторите попытку позже или запустите диагностику подключения в настройках.",
         ["fw_timeout"] = "Чтение брандмауэра Windows заняло слишком много времени. Правила брандмауэра не проверены.",
+        ["btn_remove_server"] = "Удалить сервер из списка",
+        ["dlg_remove_server"] = "Удалить сервер {0} из списка?\n\nВаши аккаунты для этого сервера сохранятся. Если вы добавите его снова, они вернутся.",
+        ["log_server_removed"] = "Сервер {0} удалён из списка.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2413,6 +2425,9 @@ internal static class Strings
         ["upd_err_sig"] = "توقيع الناشر مفقود أو غير صالح",
         ["err_timeout"] = "لم يستجب الخادم ({0}) في الوقت المناسب. ربما يحظر مرشح شبكة أو جدار حماية أو VPN الاتصال. يرجى المحاولة لاحقًا أو تشغيل تشخيص الاتصال من الإعدادات.",
         ["fw_timeout"] = "استغرقت قراءة جدار حماية Windows وقتًا طويلاً. لم يتم فحص قواعد جدار الحماية.",
+        ["btn_remove_server"] = "إزالة الخادم من القائمة",
+        ["dlg_remove_server"] = "هل تريد إزالة الخادم {0} من القائمة؟\n\nستبقى حساباتك لهذا الخادم محفوظة. إذا أضفته لاحقًا مرة أخرى، ستعود.",
+        ["log_server_removed"] = "تمت إزالة الخادم {0} من القائمة.",
     };
 
 }

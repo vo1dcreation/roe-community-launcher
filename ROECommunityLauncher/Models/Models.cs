@@ -29,6 +29,8 @@ public sealed class UserSettings
     public List<string> SeenNews { get; set; } = new();
     /// <summary>Version, zu der beim Start bereits nachgefragt wurde (keine wiederholte Rückfrage).</summary>
     public string UpdatePrompted { get; set; } = "";
+    /// <summary>Zuletzt im Launcher gewählter Server (auch für den Start über Steam).</summary>
+    public string LastServer { get; set; } = "";
 }
 
 public sealed class LauncherConfig

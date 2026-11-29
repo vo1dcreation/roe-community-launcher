@@ -181,6 +181,7 @@
           <StackPanel>
            <DockPanel Margin="0,0,0,10">
             <Button DockPanel.Dock="Right" Content="{loc:T btn_add_server}" Click="AddServer_Click" Padding="10,4" FontSize="11" Margin="6,0,0,0"/>
+            <Button x:Name="RemoveServerButton" DockPanel.Dock="Right" Click="RemoveServer_Click" Padding="9,4" FontSize="11" Margin="6,0,0,0" ToolTip="{loc:T btn_remove_server}" Visibility="Collapsed"><TextBlock Text="&#xf1f8;" Style="{StaticResource Icon}" FontSize="12"/></Button>
             <Button DockPanel.Dock="Right" Click="Diagnose_Click" Padding="10,4" FontSize="11" Margin="0"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0f1;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/><TextBlock Text="{loc:T btn_diag}" VerticalAlignment="Center"/></StackPanel></Button>
             <TextBlock Text="{loc:T lbl_server}" Style="{StaticResource SectionLabel}" Margin="0" VerticalAlignment="Center"/>
            </DockPanel>

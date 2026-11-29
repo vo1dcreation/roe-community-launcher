@@ -254,15 +254,52 @@ public partial class MainWindow : Window
             if (_s.Find(c.Host) == null) list.Add(new RoeServer { Address = c.Host, Name = c.Name });
         if (list.Count == 0) list.Add(new RoeServer { Address = "roe-os.de", Name = "ROE-OS" });
 
-        var keep = select ?? SelectedServer?.Address;
+        // Auswahl: ausdrücklich gewünschter Server, sonst der bisher gewählte, sonst der zuletzt im Launcher gewählte
+        // (wichtig für den Start über Steam: die neue Instanz soll denselben Server nehmen wie die alte).
+        var keep = select ?? SelectedServer?.Address ?? (_u.LastServer != "" ? _u.LastServer : null);
+        _loadingServers = true;
         ServerBox.ItemsSource = list;
         ServerBox.SelectedItem = list.FirstOrDefault(s => keep != null && RoePaths.ServerFolderName(s.Address) == RoePaths.ServerFolderName(keep)) ?? list[0];
+        _loadingServers = false;
+        RememberServer();
+    }
+
+    private bool _loadingServers;
+
+    /// <summary>Gewählten Server merken und den Löschen-Knopf nur für selbst hinzugefügte Server zeigen.</summary>
+    private void RememberServer()
+    {
+        var sv = SelectedServer;
+        RemoveServerButton.Visibility = sv != null && IsUserServer(sv) ? Visibility.Visible : Visibility.Collapsed;
+        if (sv == null || _loadingServers || RoePaths.ServerFolderName(_u.LastServer) == RoePaths.ServerFolderName(sv.Address)) return;
+        _u.LastServer = sv.Address;
+        SettingsService.Save(_u);
+    }
+
+    /// <summary>Mitgelieferte Server (Config\servers.json) bleiben immer in der Liste.</summary>
+    private bool IsUserServer(RoeServer sv) =>
+        !ConfigServers().Any(c => RoePaths.ServerFolderName(c.Host) == RoePaths.ServerFolderName(sv.Address));
+
+    private void RemoveServer_Click(object sender, RoutedEventArgs e)
+    {
+        var sv = SelectedServer;
+        if (sv == null || _busy || !IsUserServer(sv)) return;
+        if (Dlg.Show(this, Loc.T("dlg_remove_server", sv.Label), Loc.T("dlg_server"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
+        var key = RoePaths.ServerFolderName(sv.Address);
+        _s.Servers = _s.Servers.Where(x => RoePaths.ServerFolderName(x.Address) != key).ToList();
+        _s.Save();
+        if (RoePaths.ServerFolderName(_u.LastServer) == key) { _u.LastServer = ""; SettingsService.Save(_u); }
+        AddLog(Loc.T("log_server_removed", sv.Address));
+        ServerBox.SelectedItem = null;
+        LoadServers();
     }
 
     // ---------- Server & Konten ----------
     private void ServerBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (SelectedServer == null) return;
+        RememberServer();
         LoadAccounts();
         _ = RefreshServerAsync();
     }
