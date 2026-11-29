@@ -1,0 +1,95 @@
+# Übernimmt einen freigegebenen Beitrag aus dem Support-Backend sofort in news/news.json (oder entfernt ihn).
+# Gestartet von der Support-Seite (workflow_dispatch). Die Übersetzung in die übrigen Sprachen folgt durch einen
+# geplanten Lauf; bis dahin zeigt der Launcher die Originalsprache.
+#
+# Einrichten: Secret SUPPORT_INGEST_KEY (wie für die Statistik), optional Variable SUPPORT_URL
+# (Standard https://www.void-creation.de/roe-support). Die Support-Seite braucht einen Fine-grained Token nur für
+# dieses Repository mit „Actions: Read and write“ (damit kann sie diesen Workflow starten, aber keinen Code ändern).
+name: News veröffentlichen
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: publish oder remove
+        required: true
+        default: publish
+      id:
+        description: Nummer des Beitrags im Support-Backend
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-feed
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SUPPORT_URL: ${{ vars.SUPPORT_URL || 'https://www.void-creation.de/roe-support' }}
+      SUPPORT_KEY: ${{ secrets.SUPPORT_INGEST_KEY }}
+      ACTION: ${{ inputs.action }}
+      ID: ${{ inputs.id }}
+    steps:
+      - name: Eingaben prüfen
+        run: |
+          [[ "$ACTION" =~ ^(publish|remove)$ ]] || { echo "::error::action ungültig"; exit 1; }
+          [[ "$ID" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "::error::id ungültig"; exit 1; }
+          [ -n "$SUPPORT_KEY" ] || { echo "::error::Secret SUPPORT_INGEST_KEY fehlt"; exit 1; }
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Pillow
+        run: python3 -m pip install --quiet --disable-pip-version-check "pillow==11.3.0"
+
+      - name: Beitrag übernehmen
+        id: apply
+        run: python3 -I .github/scripts/news_publish.py "$ACTION" "$ID"
+
+      - name: Feed prüfen
+        shell: bash
+        run: pwsh -NoProfile -File .github/scripts/check-news.ps1
+
+      - name: Commit und Push
+        id: push
+        env:
+          TITLE: ${{ steps.apply.outputs.title }}
+        run: |
+          git config user.name "roe-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news/news.json news/images
+          if git diff --cached --quiet; then echo "Keine Änderung."; echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$ACTION" = remove ]; then msg="News: Beitrag $ID entfernt"; else msg="News: $TITLE (Beitrag $ID)"; fi
+          git commit -q -m "$msg"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then break; fi
+            [ "$i" = 3 ] && exit 1
+            git pull -q --rebase origin main
+          done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Rückmeldung an die Support-Seite
+        if: always() && env.SUPPORT_KEY != ''
+        env:
+          OK: ${{ steps.push.outcome == 'success' }}
+          SHA: ${{ steps.push.outputs.sha }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, urllib.request
+          ok = os.environ["OK"] == "true"
+          status = ("removed" if os.environ["ACTION"] == "remove" else "published") if ok else "failed"
+          body = {"id": int(os.environ["ID"]), "status": status, "commit": os.environ.get("SHA", "")[:40], "run": os.environ["RUN"]}
+          if not ok:
+              body["error"] = "GitHub-Lauf fehlgeschlagen, Details: " + os.environ["RUN"]
+          data = json.dumps(body).encode()
+          req = urllib.request.Request(os.environ["SUPPORT_URL"].rstrip("/") + "/api/news-export.php", data=data, method="POST", headers={
+              "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["SUPPORT_KEY"],
+              "X-Ingest-Key": os.environ["SUPPORT_KEY"], "User-Agent": "roe-news-publish"})
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("Support-Seite:", r.status, r.read(200).decode("utf-8", "replace"))
+          PY
