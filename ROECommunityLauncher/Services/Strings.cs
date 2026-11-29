@@ -482,6 +482,9 @@ internal static class Strings
         ["tr_net10_h"] = "Twitch-Livestreams",
         ["tr_net10_on"] = "Alle 2½ Minuten lädt der Launcher die Liste der Livestreams und deren Vorschaubilder von {0}. Der Launcher selbst verbindet sich nicht mit Twitch; erst ein Klick auf einen Stream öffnet twitch.tv im Browser.",
         ["tr_net10_off"] = "Nicht eingerichtet: keine Abfrage.",
+        ["upd_err_sig"] = "die Signatur des Herausgebers fehlt oder ist ungültig",
+        ["err_timeout"] = "Der Server ({0}) hat nicht rechtzeitig geantwortet. Möglicherweise blockiert ein Netzwerkfilter, eine Firewall oder ein VPN die Verbindung. Bitte später erneut versuchen oder unter Einstellungen die Verbindungsdiagnose ausführen.",
+        ["fw_timeout"] = "Die Abfrage der Windows-Firewall hat zu lange gedauert. Die Firewall-Regeln wurden nicht geprüft.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -961,6 +964,9 @@ internal static class Strings
         ["tr_net10_h"] = "Twitch live streams",
         ["tr_net10_on"] = "Every 2½ minutes the launcher loads the list of live streams and their thumbnails from {0}. The launcher itself does not connect to Twitch; only clicking a stream opens twitch.tv in your browser.",
         ["tr_net10_off"] = "Not configured: no requests.",
+        ["upd_err_sig"] = "the publisher signature is missing or invalid",
+        ["err_timeout"] = "The server ({0}) did not respond in time. A network filter, firewall or VPN may be blocking the connection. Please try again later or run the connection diagnostics in Settings.",
+        ["fw_timeout"] = "Reading the Windows Firewall took too long. The firewall rules were not checked.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1440,6 +1446,9 @@ internal static class Strings
         ["tr_net10_h"] = "Twitch 直播",
         ["tr_net10_on"] = "启动器每 2.5 分钟从 {0} 加载直播列表及预览图。启动器本身不会连接 Twitch；只有点击直播时才会在浏览器中打开 twitch.tv。",
         ["tr_net10_off"] = "未配置：不会发出请求。",
+        ["upd_err_sig"] = "发布者签名缺失或无效",
+        ["err_timeout"] = "服务器（{0}）未及时响应。网络过滤、防火墙或 VPN 可能阻止了连接。请稍后重试，或在设置中运行连接诊断。",
+        ["fw_timeout"] = "读取 Windows 防火墙耗时过长，未检查防火墙规则。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -1919,6 +1928,9 @@ internal static class Strings
         ["tr_net10_h"] = "Трансляции Twitch",
         ["tr_net10_on"] = "Каждые 2,5 минуты лаунчер загружает список трансляций и превью с {0}. Сам лаунчер не подключается к Twitch; только нажатие на трансляцию открывает twitch.tv в браузере.",
         ["tr_net10_off"] = "Не настроено: запросы не отправляются.",
+        ["upd_err_sig"] = "подпись издателя отсутствует или недействительна",
+        ["err_timeout"] = "Сервер ({0}) не ответил вовремя. Возможно, соединение блокирует сетевой фильтр, брандмауэр или VPN. Повторите попытку позже или запустите диагностику подключения в настройках.",
+        ["fw_timeout"] = "Чтение брандмауэра Windows заняло слишком много времени. Правила брандмауэра не проверены.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2398,6 +2410,9 @@ internal static class Strings
         ["tr_net10_h"] = "البث المباشر على Twitch",
         ["tr_net10_on"] = "كل دقيقتين ونصف يحمّل المشغّل قائمة البث المباشر وصورها المصغّرة من {0}. لا يتصل المشغّل نفسه بـ Twitch؛ فقط النقر على بث يفتح twitch.tv في المتصفح.",
         ["tr_net10_off"] = "غير مُعد: لا توجد طلبات.",
+        ["upd_err_sig"] = "توقيع الناشر مفقود أو غير صالح",
+        ["err_timeout"] = "لم يستجب الخادم ({0}) في الوقت المناسب. ربما يحظر مرشح شبكة أو جدار حماية أو VPN الاتصال. يرجى المحاولة لاحقًا أو تشغيل تشخيص الاتصال من الإعدادات.",
+        ["fw_timeout"] = "استغرقت قراءة جدار حماية Windows وقتًا طويلاً. لم يتم فحص قواعد جدار الحماية.",
     };
 
 }

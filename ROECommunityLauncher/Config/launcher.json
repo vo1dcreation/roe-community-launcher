@@ -7,8 +7,6 @@
   "manifestPublicKey": "",
   // Steam-App-ID von Ring of Elysium
   "steamAppId": 755790,
-  // Optionale Remote-Serverliste (HTTPS). Leer = nur Config\servers.json
-  "serverListUrl": "",
   // Öffentlicher Quellcode (erscheint auf der Transparenz-Seite). Leer = noch nicht veröffentlicht.
   "sourceUrl": "https://github.com/vo1dcreation/roe-community-launcher",
   // GitHub-Repository für die Update-Prüfung ("owner/repo"). Leer = keine Update-Prüfung.

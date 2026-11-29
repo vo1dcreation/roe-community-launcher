@@ -26,12 +26,33 @@ public static class RoePaths
     /// Ordnername je Server (wie im Skript). Namen nur aus Punkten ("." oder "..") würden aus dem Kontenordner
     /// herausführen und werden deshalb ersetzt.
     /// </summary>
-    public static string ServerFolderName(string address)
+    public static string ServerFolderName(string address) => SafeName(ServerKey(address));
+
+    private static string SafeName(string key)
     {
-        var name = Regex.Replace((address ?? "").ToLowerInvariant(), "[^a-z0-9._-]", "_");
+        var name = Regex.Replace(key, "[^a-z0-9._-]", "_");
         return name == "" || name.All(c => c == '.') ? new string('_', Math.Max(1, name.Length)) : name;
     }
-    public static string AccountFolder(string server) => Path.Combine(Root, ServerFolderName(server));
+
+    /// <summary>"host" und "host:8001" sind derselbe Server (8001 ist der Standard-Port der Lobby).</summary>
+    public static string ServerKey(string? address)
+    {
+        var a = (address ?? "").Trim().ToLowerInvariant();
+        var m = Regex.Match(a, $@"^(\[[0-9a-f:.]+\]|[^:]+):{LobbyPort}$");
+        return m.Success ? m.Groups[1].Value : a;
+    }
+
+    /// <summary>
+    /// Konten- und Pin-Ordner eines Servers. Wurde der Server früher mit ":8001" eingetragen, liegen die Konten noch im
+    /// Ordner "host_8001"; der wird weiter benutzt, solange es den Ordner ohne Port nicht gibt (nichts wird verschoben).
+    /// </summary>
+    public static string AccountFolder(string server)
+    {
+        var key = ServerKey(server);
+        var folder = Path.Combine(Root, SafeName(key));
+        var legacy = Path.Combine(Root, SafeName($"{key}:{LobbyPort}"));
+        return !Directory.Exists(folder) && Directory.Exists(legacy) ? legacy : folder;
+    }
 
     /// <summary>Regel-/Backup-Kennung eines Spielordners (12 Hex-Zeichen, wie im Skript).</summary>
     public static string GroupId(string client)

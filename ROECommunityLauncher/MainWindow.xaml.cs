@@ -103,7 +103,8 @@ public partial class MainWindow : Window
                 AddLog(Loc.T("upd_done", UpdateService.Current.ToString(3)));
                 Dlg.Show(this, Loc.T("upd_done", UpdateService.Current.ToString(3)), Loc.T("upd_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
             }
-            _ = Task.Run(UpdateInstaller.Cleanup);
+            var afterUpdate = Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg);
+            _ = Task.Run(() => UpdateInstaller.Cleanup(afterUpdate));
             if (_u.CheckUpdates) await CheckUpdatesAsync(false);
             if (Environment.GetCommandLineArgs().Contains(SteamArg)) StartSteamCountdown(closeAfterGame: true);
         };

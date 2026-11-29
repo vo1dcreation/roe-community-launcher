@@ -18,7 +18,22 @@ public static class AccountClient
     public const string DefaultUrl = "https://github.com/mschnati/roe-os-client";
 
     /// <summary>Eine Anfrage; null, wenn der Dienst nicht antwortet (Server ohne Account-Dienst).</summary>
+    /// <remarks>
+    /// Antwortet der Dienst nach dem Verbindungsaufbau nicht rechtzeitig (z. B. in gefilterten Netzen), gibt es eine
+    /// <see cref="TimeoutException"/> mit verständlicher Meldung. Eine <see cref="OperationCanceledException"/> bedeutet nur noch
+    /// „vom Aufrufer abgebrochen“.
+    /// </remarks>
     public static async Task<string?> InvokeAsync(string ip, string folder, string line, CancellationToken ct = default)
+    {
+        try { return await InvokeCoreAsync(ip, folder, line, ct); }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            Services.Log.Write($"account service {ip}:{RoePaths.AccountPort}: timeout ({line.Split(' ')[0]})");
+            throw new TimeoutException(Loc.T("err_timeout", $"{ip}:{RoePaths.AccountPort}"));
+        }
+    }
+
+    private static async Task<string?> InvokeCoreAsync(string ip, string folder, string line, CancellationToken ct)
     {
         // protokolliert wird nur der Befehlsname, nie Schlüssel oder Namen
         ActivityLog.Net($"{ip}:{RoePaths.AccountPort} · TLS · command {line.Split(' ')[0]}");

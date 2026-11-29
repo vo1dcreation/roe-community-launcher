@@ -18,7 +18,6 @@ public sealed class UserSettings
 {
     /// <summary>Nur zur Übernahme aus v0.2/v0.3; der Spielordner steht jetzt in roe-join.json.</summary>
     public string GameFolder { get; set; } = "";
-    public string ServerListUrl { get; set; } = "";
     public bool SetupDone { get; set; }
     public bool SkipFileCheck { get; set; }
     /// <summary>Spieler hat bestätigt, dass die Steam-Startoption eingetragen ist (Steam speichert sie teils erst beim Beenden).</summary>
@@ -38,7 +37,6 @@ public sealed class LauncherConfig
     public string ManifestUrl { get; set; } = "";
     public string ManifestPublicKey { get; set; } = "";
     public int SteamAppId { get; set; } = 755790;
-    public string ServerListUrl { get; set; } = "";
     /// <summary>Link zum öffentlichen Quellcode (leer = noch nicht veröffentlicht).</summary>
     public string SourceUrl { get; set; } = "";
     /// <summary>GitHub-Repository für die Update-Prüfung, z. B. "owner/repo" (leer = keine Prüfung).</summary>

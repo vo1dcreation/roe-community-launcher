@@ -6,9 +6,10 @@ using ROECommunityLauncher.Roe;
 namespace ROECommunityLauncher.Services;
 
 /// <summary>Neuere Version: Release-Seite und (falls vorhanden) Download-Paket mit Prüfsummendatei.</summary>
-public sealed record UpdateInfo(Version Latest, string Url, string ZipName, string ZipUrl, long ZipSize, string SumsUrl)
+public sealed record UpdateInfo(Version Latest, string Url, string ZipName, string ZipUrl, long ZipSize, string SumsUrl, string SigUrl)
 {
-    public bool CanInstall => ZipUrl != "" && SumsUrl != "";
+    /// <summary>Per Klick nur mit Paket, Prüfsummen und – sobald ein Schlüssel eingebaut ist – Signatur der Prüfsummen.</summary>
+    public bool CanInstall => ZipUrl != "" && SumsUrl != "" && (UpdateService.ReleaseKey == "" || SigUrl != "");
 }
 
 /// <summary>
@@ -26,6 +27,13 @@ public static class UpdateService
         c.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         return c;
     }
+
+    /// <summary>
+    /// Öffentlicher Schlüssel (ECDSA P-256, SubjectPublicKeyInfo, Base64), mit dem SHA256SUMS.txt jedes Releases signiert ist.
+    /// Der private Schlüssel liegt nur beim Herausgeber, nicht auf GitHub: Wer das GitHub-Konto oder die Pipeline übernimmt,
+    /// kann damit kein Update an die Spieler verteilen. Signieren: tools/release-signing/signer.html (siehe RELEASE.md).
+    /// </summary>
+    public const string ReleaseKey = "";
 
     public static Version Current => typeof(UpdateService).Assembly.GetName().Version ?? new Version(0, 0, 0);
 
@@ -57,7 +65,7 @@ public static class UpdateService
 
         // Download-Paket und Prüfsummen nur von der Release-Download-Adresse genau dieses Repositorys
         var zipName = $"ROECommunityLauncher-{N(latest).ToString(3)}-windows.zip";
-        string zipUrl = "", sumsUrl = ""; long zipSize = 0;
+        string zipUrl = "", sumsUrl = "", sigUrl = ""; long zipSize = 0;
         var prefix = $"https://github.com/{repo}/releases/download/";
         if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
             foreach (var a in assets.EnumerateArray())
@@ -67,7 +75,8 @@ public static class UpdateService
                 if (!dl.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
                 if (name == zipName) { zipUrl = dl; if (a.TryGetProperty("size", out var sz) && sz.TryGetInt64(out var l)) zipSize = l; }
                 else if (name == "SHA256SUMS.txt") sumsUrl = dl;
+                else if (name == "SHA256SUMS.txt.sig") sigUrl = dl;
             }
-        return new UpdateInfo(N(latest), url, zipName, zipUrl, zipSize, sumsUrl);
+        return new UpdateInfo(N(latest), url, zipName, zipUrl, zipSize, sumsUrl, sigUrl);
     }
 }

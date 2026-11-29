@@ -90,7 +90,11 @@ public static class FirewallService
     }
 
     // ---------- Abfrage per PowerShell ----------
-    private static string PsQuote(string s) => "'" + s.Replace("'", "''") + "'";
+    /// <summary>
+    /// Text als PowerShell-Literal in einfachen Anführungszeichen. PowerShell behandelt neben ' auch die typografischen
+    /// Zeichen ‘ ’ ‚ ‛ als einfaches Anführungszeichen; jedes davon wird deshalb verdoppelt.
+    /// </summary>
+    private static string PsQuote(string s) => "'" + Regex.Replace(s, "['\u2018\u2019\u201A\u201B]", m => m.Value + m.Value) + "'";
 
     private static async Task<(int Code, string Out)> RunPowerShellAsync(string script, int timeoutMs = 60000)
     {
@@ -110,7 +114,7 @@ public static class FirewallService
         _ = p.StandardError.ReadToEndAsync();
         using var cts = new CancellationTokenSource(timeoutMs);
         try { await p.WaitForExitAsync(cts.Token); }
-        catch (OperationCanceledException) { try { p.Kill(true); } catch { } throw new TimeoutException("Die Firewall-Abfrage dauerte zu lange."); }
+        catch (OperationCanceledException) { try { p.Kill(true); } catch { } throw new TimeoutException(Loc.T("fw_timeout")); }
         return (p.ExitCode, await output);
     }
 

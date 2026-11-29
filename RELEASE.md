@@ -4,7 +4,7 @@
 Für den Launcher selbst reicht GitHub, ein eigener Webserver ist nicht nötig:
 - **Pipeline:** GitHub Actions baut die Dateien aus einem bestimmten Commit. Niemand baut auf dem eigenen PC, das Build-Protokoll ist öffentlich.
 - **Nachweis:** Prüfsummen (`SHA256SUMS.txt`) und eine Build-Bescheinigung belegen, dass die Dateien aus genau diesem Quellcode stammen.
-- **Updates:** Der Launcher fragt beim Start die neueste Version unter GitHub Releases ab und zeigt einen Hinweis mit Link. Er lädt nichts selbst herunter und führt nichts aus.
+- **Updates:** Der Launcher fragt beim Start die neueste Version unter GitHub Releases ab. Nach Bestätigung durch den Spieler lädt er das Paket, prüft Signatur und Prüfsumme, tauscht die Programmdateien aus und startet neu (siehe unten).
 - **Kosten:** Für öffentliche Repositories kostenlos.
 
 Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul), und auch das erst nach Freigabe durch den Rechteinhaber.
@@ -17,6 +17,16 @@ Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul)
    - `"newsUrl": "https://raw.githubusercontent.com/vo1dcreation/roe-community-launcher/main/news/news.json"`
 3. Unter Settings → Actions → General „Workflow permissions: Read and write“ erlauben.
 
+## Signatur der Updates (ab 0.17)
+Die Pipeline baut, signiert wird **nicht** auf GitHub: Der private Schlüssel liegt nur beim Herausgeber. Wer das GitHub-Konto oder die Pipeline übernimmt, kann damit kein Update an die Spieler verteilen, denn der Launcher installiert per Klick nur, wenn `SHA256SUMS.txt` mit dem eingebauten öffentlichen Schlüssel (`UpdateService.ReleaseKey`) signiert ist. Fehlt die Signatur oder stimmt sie nicht, gibt es nur den Link zur Release-Seite.
+
+Werkzeug: [`tools/release-signing/signer.html`](tools/release-signing/signer.html) lokal speichern und im Browser öffnen (läuft offline, WebCrypto, ECDSA P-256).
+- **Einmalig:** „Schlüssel erzeugen“ → `roe-release-key.json` (mit Passwort verschlüsselt) sicher aufbewahren, nie hochladen. Den angezeigten öffentlichen Schlüssel in `UpdateService.ReleaseKey` eintragen.
+- **Pro Release:** siehe Schritt 6 unten.
+- **Schlüssel verloren:** neuen Schlüssel erzeugen, eintragen, Release bauen. Spieler müssen diese eine Version von Hand installieren.
+
+Die Actions in den Workflows sind per Commit-SHA gepinnt (Version als Kommentar dahinter). Neue Versionen nur nach Prüfung übernehmen: SHA des Tags ermitteln (`git ls-remote --tags https://github.com/actions/<name>`) und beide Angaben ersetzen.
+
 ## Ein Release veröffentlichen
 1. Version in `ROECommunityLauncher\ROECommunityLauncher.csproj` (`<Version>`) erhöhen und committen (beim ersten Release: 0.6.0, bereits gesetzt).
 2. Auf GitHub im Repository: **Releases → Draft a new release**.
@@ -24,7 +34,8 @@ Ein eigener Webserver wird erst für die Spieldateien gebraucht (Download-Modul)
 4. Titel z. B. `RoE Community Launcher 0.6.0`, optional „Generate release notes“, dann **Publish release**.
 5. Die Pipeline (`.github/workflows/release.yml`) startet automatisch (Reiter **Actions**), baut den Launcher und hängt nach einigen Minuten
    `ROECommunityLauncher-0.9.1-windows.zip` und `SHA256SUMS.txt` an das Release.
-6. Spieler mit älterer Version sehen beim nächsten Start den Hinweis „Version x ist verfügbar“.
+6. **Signieren:** `SHA256SUMS.txt` vom Release laden, in `signer.html` mit der Schlüsseldatei signieren und die erzeugte `SHA256SUMS.txt.sig` an das Release hängen (Release bearbeiten → Datei hineinziehen → Update release).
+7. Spieler mit älterer Version sehen beim nächsten Start den Hinweis „Version x ist verfügbar“.
 
 Der Tag muss zur Version in der `.csproj` passen (`v0.6.0` ↔ `0.6.0`); die Pipeline setzt die Version aus dem Tag.
 
@@ -32,7 +43,7 @@ Der Tag muss zur Version in der `.csproj` passen (`v0.6.0` ↔ `0.6.0`); die Pip
 1. Ihr veröffentlicht ein neues Release (z. B. `v0.9.0`, **nicht** als Pre-release, „Set as the latest release“ angehakt). Die Pipeline hängt ZIP und `SHA256SUMS.txt` an.
 2. Beim nächsten Start fragt der Launcher bei GitHub nach der neuesten Version und fragt einmalig: „Version 0.9.0 ist verfügbar. Jetzt aktualisieren?“
 3. Zusätzlich erscheinen eine Hinweisleiste auf der Spielen-Seite und der Knopf „Update auf 0.9.0“ in der Seitenleiste, bis aktualisiert wurde.
-4. „Jetzt aktualisieren“: Download mit Fortschritt → Prüfsummenkontrolle → Austausch der Programmdateien → automatischer Neustart → Meldung „Update abgeschlossen“.
+4. „Jetzt aktualisieren“: Signaturprüfung → Download mit Fortschritt → Prüfsummenkontrolle → Austausch der Programmdateien → automatischer Neustart → Meldung „Update abgeschlossen“.
 5. Konten, Einstellungen und Neuigkeiten-Stand liegen in `%APPDATA%` und bleiben erhalten.
 
 Wichtig:
@@ -40,7 +51,7 @@ Wichtig:
 - Liegt der Launcher in einem schreibgeschützten Ordner (z. B. „Programme“), schlägt das Update mit einem Hinweis fehl; dann manuell aktualisieren oder den Launcher in einen eigenen Ordner entpacken.
 - Während das Spiel läuft, wird nicht aktualisiert.
 - Updates aus Releases vor 0.8 (z. B. 0.7) müssen einmalig von Hand installiert werden; ab 0.8 geht es per Klick.
-- **Neue Version gefahrlos testen:** Release zuerst als **Pre-release** veröffentlichen. Die Pipeline baut trotzdem, Spieler sehen es aber noch nicht (der Launcher ignoriert Pre-releases). Wenn unter **Actions** der Haken grün ist und ZIP + `SHA256SUMS.txt` am Release hängen: Release bearbeiten, „Set as a pre-release“ abwählen, „Set as the latest release“ anhaken, speichern.
+- **Neue Version gefahrlos testen:** Release zuerst als **Pre-release** veröffentlichen. Die Pipeline baut trotzdem, Spieler sehen es aber noch nicht (der Launcher ignoriert Pre-releases). Wenn unter **Actions** der Haken grün ist und ZIP + `SHA256SUMS.txt` am Release hängen: `SHA256SUMS.txt.sig` erzeugen und anhängen, dann Release bearbeiten, „Set as a pre-release“ abwählen, „Set as the latest release“ anhaken, speichern.
 
 ## Was Spieler bekommen
 `ROECommunityLauncher-<Version>-windows.zip`, lauffähig ohne installiertes .NET. Ab 0.9.1 enthält der Ordner:
@@ -57,4 +68,4 @@ Entpacken, `ROECommunityLauncher.exe` starten. Bei einem Update den Ordner erset
 
 ## Hinweise
 - Ohne Code-Signing-Zertifikat zeigt Windows SmartScreen beim ersten Start „Unbekannter Herausgeber“. Ein Zertifikat ist optional und kostenpflichtig.
-- Die Pipeline nutzt `checkout@v5`, `setup-dotnet@v5` und `attest-build-provenance@v3`; neue Hauptversionen bei Bedarf übernehmen.
+- Die Pipeline nutzt `checkout` v5.1.0, `setup-dotnet` v5.4.0 und `attest-build-provenance` v3.2.0, jeweils per Commit-SHA gepinnt.

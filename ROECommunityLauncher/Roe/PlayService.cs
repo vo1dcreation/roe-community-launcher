@@ -165,11 +165,27 @@ public sealed class PlayService
     // ---------- Firewall-Schritt eines Beitritts ----------
     private async Task UpdateFirewallAsync(string client, RoeSettings settings, string server, List<string> serverIps, List<string>? listed, bool firewallOn)
     {
+        var remoteIps = serverIps.Where(i => !i.StartsWith("127.")).ToList();
+        // Firewall-Funktion aus und bekanntermaßen keine Regeln mehr vorhanden: gar nicht erst abfragen (kein PowerShell bei jedem Beitritt).
+        if (!firewallOn && FirewallState.Read(client) == FirewallState.Clean)
+        {
+            settings.SetAddresses(server, listed, remoteIps);
+            return;
+        }
         var programs = await Task.Run(() => FirewallService.GamePrograms(client));
         var group = $"ROE2022-join-{RoePaths.GroupId(client)}";
-        var q = await FirewallService.QueryAsync(programs, group);
+        FwQuery q;
+        try { q = await FirewallService.QueryAsync(programs, group); }
+        catch (TimeoutException ex)
+        {
+            // Die Abfrage ist nur lesend. Hängt sie, darf das den Beitritt nicht stillschweigend abbrechen.
+            _log(ex.Message);
+            if (firewallOn && !await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), ex.Message + "\n\n" + Loc.T("prompt_start_anyway"), "", ""))
+                throw new OperationCanceledException();
+            if (!firewallOn) settings.SetAddresses(server, listed, remoteIps);
+            return;
+        }
         var folder = FirewallService.FolderRules(client, programs, q);
-        var remoteIps = serverIps.Where(i => !i.StartsWith("127.")).ToList();
         bool localOnly = remoteIps.Count == 0;
         bool running = FirewallService.RunningGame(programs).Count > 0;
         bool addressesDone = true;
@@ -183,13 +199,20 @@ public sealed class PlayService
             {
                 FirewallService.AssertGameClosed(programs);
                 _log(Loc.T("fw_log_leftover"));
-                try { await FirewallService.RemoveRulesAsync(folder.Own.Concat(folder.Other)); } catch (Exception ex) { _log(ex.Message); }
+                try
+                {
+                    await FirewallService.RemoveRulesAsync(folder.Own.Concat(folder.Other));
+                    if (folder.Fixed.Count == 0) FirewallState.Write(client, FirewallState.Clean);
+                }
+                catch (Exception ex) { _log(ex.Message); }
                 plan.NeedsCheck = true; plan.RulesOn = false;
             }
             else if (folder.Fixed.Count > 0) { plan.NeedsCheck = true; plan.RulesOn = false; }
+            else FirewallState.Write(client, FirewallState.Clean);
         }
         else
         {
+            FirewallState.Write(client, FirewallState.Rules);
             var trusted = FirewallService.TrustedServers(folder.Own);
             var mine = settings.Find(server);
             var wanted = FirewallService.TrustedUpdate(trusted, remoteIps, listed, mine?.Addresses ?? new(), settings.KeptAddresses(server), mine?.Ips ?? new());
@@ -313,5 +336,34 @@ public static class BackupService
         s.Servers = s.Servers.OrderByDescending(x => x.LastUsed).ToList();
         s.Save();
         return (added, updated, skipped);
+    }
+}
+
+/// <summary>
+/// Merkt sich je Spielordner, ob der Launcher Firewall-Regeln angelegt haben könnte. Nur so kann er bei ausgeschalteter
+/// Firewall-Funktion die PowerShell-Abfrage überspringen und trotzdem alte Regeln einmal aufräumen. Unbekannt = abfragen.
+/// </summary>
+public static class FirewallState
+{
+    public const string Clean = "clean", Rules = "rules";
+
+    private static string File(string client) =>
+        Path.Combine(Services.AppPaths.ConfigDir, "firewall", RoePaths.GroupId(client) + ".state");
+
+    public static string Read(string client)
+    {
+        try { return System.IO.File.Exists(File(client)) ? System.IO.File.ReadAllText(File(client)).Trim() : ""; } catch { return ""; }
+    }
+
+    public static void Write(string client, string state)
+    {
+        try
+        {
+            if (Read(client) == state) return;
+            Directory.CreateDirectory(Path.GetDirectoryName(File(client))!);
+            System.IO.File.WriteAllText(File(client), state);
+            ActivityLog.Disk($"write {File(client)} ({state})");
+        }
+        catch (Exception ex) { Services.Log.Write("firewall state: " + ex.Message); }
     }
 }

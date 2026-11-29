@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Release signieren · RoE Community Launcher</title>
+<style>
+  :root { --bg: #0b1016; --panel: #121a23; --line: #263241; --text: #e6edf3; --muted: #8b9bb0; --orange: #ff9900; --green: #7fd6a0; --red: #ff7b72; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  section { background: var(--panel); border: 1px solid var(--line); padding: 18px; margin-top: 18px; border-radius: 5px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 4px; }
+  input[type=password], input[type=file] { width: 100%; padding: 9px 10px; background: #070c12; border: 1px solid var(--line); color: var(--text); font: inherit; border-radius: 5px; }
+  button { margin-top: 14px; padding: 9px 16px; border: 0; border-radius: 5px; background: var(--orange); color: #111; font: 700 14px/1 inherit; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  button:disabled { opacity: .5; cursor: default; }
+  pre, .key { white-space: pre-wrap; word-break: break-all; background: #070c12; border: 1px solid var(--line); padding: 10px; font: 12px/1.5 Consolas, monospace; border-radius: 5px; margin: 8px 0 0; }
+  .ok { color: var(--green); } .err { color: var(--red); }
+  ol { padding-inline-start: 20px; margin: 0 0 12px; } li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Release signieren</h1>
+  <p class="muted">Läuft komplett offline in diesem Browser. Schlüssel und Passwort verlassen den Rechner nicht. Die Datei vorher lokal speichern und per Doppelklick öffnen.</p>
+
+  <section>
+    <h2>Ablauf pro Release</h2>
+    <ol>
+      <li>Release auf GitHub als <b>Pre-release</b> veröffentlichen und warten, bis die Pipeline grün ist.</li>
+      <li>Am Release die Datei <code>SHA256SUMS.txt</code> herunterladen.</li>
+      <li>Unten unter <b>2. Signieren</b> Schlüsseldatei, Passwort und <code>SHA256SUMS.txt</code> wählen.</li>
+      <li>Die erzeugte <code>SHA256SUMS.txt.sig</code> am Release hochladen (Release bearbeiten → Dateien hineinziehen → Update release).</li>
+      <li>Erst dann „Set as the latest release“. Ohne gültige Signatur bieten Launcher ab 0.17 kein Update per Klick an.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>1. Schlüssel erzeugen (nur einmal)</h2>
+    <p class="muted">Erzeugt einen ECDSA-P-256-Schlüssel. Der private Teil wird mit deinem Passwort verschlüsselt als <code>roe-release-key.json</code> gespeichert. Diese Datei sicher aufbewahren (z. B. Passwortmanager oder USB-Stick) und <b>nie</b> auf GitHub, Discord oder in den Webspace legen. Geht sie verloren, braucht es einen neuen Schlüssel und ein manuelles Update für alle Spieler.</p>
+    <label for="newPw">Passwort (mind. 12 Zeichen)</label>
+    <input id="newPw" type="password" autocomplete="new-password">
+    <label for="newPw2">Passwort wiederholen</label>
+    <input id="newPw2" type="password" autocomplete="new-password">
+    <button id="genBtn">Schlüssel erzeugen</button>
+    <p id="genMsg"></p>
+    <div id="pubBox" hidden>
+      <label>Öffentlicher Schlüssel (für den Launcher, darf jeder sehen)</label>
+      <div class="key" id="pubKey"></div>
+      <button class="secondary" id="copyBtn">Kopieren</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Signieren</h2>
+    <label for="keyFile">Schlüsseldatei (roe-release-key.json)</label>
+    <input id="keyFile" type="file" accept=".json,application/json">
+    <label for="pw">Passwort</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <label for="sums">SHA256SUMS.txt vom Release</label>
+    <input id="sums" type="file" accept=".txt,text/plain">
+    <pre id="sumsView" hidden></pre>
+    <button id="signBtn">Signieren und SHA256SUMS.txt.sig speichern</button>
+    <p id="signMsg"></p>
+    <div id="signPub" hidden>
+      <label>Öffentlicher Schlüssel dieser Schlüsseldatei (muss mit dem im Launcher übereinstimmen)</label>
+      <div class="key" id="signPubKey"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Prüfen (optional)</h2>
+    <p class="muted">Prüft eine vorhandene Signatur so, wie der Launcher es tut.</p>
+    <label for="vSums">SHA256SUMS.txt</label><input id="vSums" type="file" accept=".txt,text/plain">
+    <label for="vSig">SHA256SUMS.txt.sig</label><input id="vSig" type="file">
+    <label for="vKey">Öffentlicher Schlüssel (Base64) oder Schlüsseldatei</label><input id="vKey" type="file" accept=".json,.txt">
+    <button id="verifyBtn" class="secondary">Prüfen</button>
+    <p id="verifyMsg"></p>
+  </section>
+</main>
+<script>
+"use strict";
+const ITER = 600000;
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+const ALG = { name: "ECDSA", namedCurve: "P-256" };
+const SIG = { name: "ECDSA", hash: "SHA-256" };
+
+function say(el, text, ok) { el.textContent = text; el.className = ok ? "ok" : "err"; }
+function readFile(input) {
+  const f = input.files[0];
+  if (!f) return Promise.reject(new Error("Bitte eine Datei auswählen."));
+  if (f.size > 256 * 1024) return Promise.reject(new Error(f.name + " ist zu groß."));
+  return f.arrayBuffer();
+}
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function wrapKey(pw, salt) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: ITER }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+
+$("genBtn").onclick = async () => {
+  const msg = $("genMsg"), pw = $("newPw").value;
+  if (pw.length < 12) return say(msg, "Das Passwort muss mindestens 12 Zeichen haben.", false);
+  if (pw !== $("newPw2").value) return say(msg, "Die Passwörter stimmen nicht überein.", false);
+  $("genBtn").disabled = true; say(msg, "Erzeuge Schlüssel …", true);
+  try {
+    const kp = await crypto.subtle.generateKey(ALG, true, ["sign", "verify"]);
+    const pkcs8 = await crypto.subtle.exportKey("pkcs8", kp.privateKey);
+    const spki = b64(await crypto.subtle.exportKey("spki", kp.publicKey));
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await wrapKey(pw, salt), pkcs8);
+    const file = { format: "roe-release-key", version: 1, algorithm: "ECDSA P-256 / SHA-256",
+                   publicKey: spki, kdf: "PBKDF2-SHA256", iterations: ITER, salt: b64(salt), iv: b64(iv), privateKeyEncrypted: b64(data) };
+    download("roe-release-key.json", JSON.stringify(file, null, 2));
+    $("pubKey").textContent = spki; $("pubBox").hidden = false;
+    say(msg, "Fertig. roe-release-key.json wurde gespeichert. Den öffentlichen Schlüssel unten an den Entwickler geben.", true);
+  } catch (e) { say(msg, "Fehler: " + e.message, false); }
+  finally { $("genBtn").disabled = false; }
+};
+$("copyBtn").onclick = () => navigator.clipboard.writeText($("pubKey").textContent).then(() => say($("genMsg"), "Öffentlicher Schlüssel kopiert.", true));
+
+$("sums").onchange = async () => {
+  try {
+    const text = new TextDecoder().decode(await readFile($("sums")));
+    $("sumsView").textContent = text.trim(); $("sumsView").hidden = false;
+  } catch { $("sumsView").hidden = true; }
+};
+
+async function loadPrivate() {
+  const file = JSON.parse(new TextDecoder().decode(await readFile($("keyFile"))));
+  if (file.format !== "roe-release-key") throw new Error("Das ist keine Schlüsseldatei des Signier-Werkzeugs.");
+  let pkcs8;
+  try {
+    pkcs8 = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(file.iv) },
+      await wrapKey($("pw").value, unb64(file.salt)), unb64(file.privateKeyEncrypted));
+  } catch { throw new Error("Passwort falsch oder Schlüsseldatei beschädigt."); }
+  return { key: await crypto.subtle.importKey("pkcs8", pkcs8, ALG, false, ["sign"]), pub: file.publicKey };
+}
+
+$("signBtn").onclick = async () => {
+  const msg = $("signMsg");
+  $("signBtn").disabled = true; say(msg, "Signiere …", true);
+  try {
+    const sums = await readFile($("sums"));
+    const text = new TextDecoder().decode(sums);
+    if (!/^[0-9a-f]{64}\s+ROECommunityLauncher-\d+\.\d+\.\d+-windows\.zip\s*$/mi.test(text))
+      throw new Error("Die Datei sieht nicht wie die SHA256SUMS.txt eines Launcher-Releases aus.");
+    const { key, pub } = await loadPrivate();
+    const sig = await crypto.subtle.sign(SIG, key, sums);
+    const pubKey = await crypto.subtle.importKey("spki", unb64(pub), ALG, false, ["verify"]);
+    if (!await crypto.subtle.verify(SIG, pubKey, sig, sums)) throw new Error("Selbsttest der Signatur fehlgeschlagen.");
+    download("SHA256SUMS.txt.sig", b64(sig));
+    $("signPubKey").textContent = pub; $("signPub").hidden = false;
+    const ver = (text.match(/ROECommunityLauncher-(\d+\.\d+\.\d+)-windows\.zip/) || [])[1];
+    say(msg, "SHA256SUMS.txt.sig gespeichert (Version " + ver + "). Jetzt am Release hochladen.", true);
+  } catch (e) { say(msg, e.message, false); }
+  finally { $("signBtn").disabled = false; }
+};
+
+$("verifyBtn").onclick = async () => {
+  const msg = $("verifyMsg");
+  try {
+    const sums = await readFile($("vSums"));
+    const sig = unb64(new TextDecoder().decode(await readFile($("vSig"))));
+    let k = new TextDecoder().decode(await readFile($("vKey"))).trim();
+    if (k.startsWith("{")) k = JSON.parse(k).publicKey;
+    const pub = await crypto.subtle.importKey("spki", unb64(k), ALG, false, ["verify"]);
+    const ok = await crypto.subtle.verify(SIG, pub, sig, sums);
+    say(msg, ok ? "Signatur gültig." : "Signatur ungültig.", ok);
+  } catch (e) { say(msg, "Fehler: " + e.message, false); }
+};
+</script>
+</body>
+</html>

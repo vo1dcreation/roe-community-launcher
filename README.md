@@ -31,7 +31,7 @@ LICENSE.txt
 - **Serverstatus:** Spieler online, im Matchmaking und in Matches – gesamt und je Region, Suchende je Modus, Warteschlangen mit Wartezeit; alle 15 Sekunden aktualisiert.
 - **Neuigkeiten:** Blog mit Titelbildern für Events, Updates, Wartungen und Infos; Hinweis auf der Spielen-Seite.
 - **Event-Countdown:** Playtests und Events erscheinen als Countdown auf der Spielen-Seite, in der Ortszeit jedes Spielers.
-- **Update per Klick:** Download aus den GitHub-Releases, Prüfsummenkontrolle, Austausch und Neustart. Bei einem Fehler bleibt die bisherige Version unverändert.
+- **Update per Klick:** Download aus den GitHub-Releases, Signatur des Herausgebers und Prüfsumme werden geprüft, Austausch und Neustart. Bei einem Fehler bleibt die bisherige Version unverändert.
 - **Fünf Sprachen:** Englisch (Standard beim ersten Start), Deutsch, Chinesisch, Russisch, Arabisch (von rechts nach links).
 - **Sicherheit:** optionale Firewall-Regeln (das Spiel erreicht nur vertrauenswürdige Server), Prüfung veränderter Spieldateien, festes Server-Zertifikat, Konten-Backup.
 - **Twitch-Livestreams:** Die vier meistgesehenen Ring-of-Elysium-Streams auf der Spielen-Seite, alle auf der Seite *Streams* – ein Klick öffnet den Stream im Browser.
@@ -44,6 +44,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 ## Versionen
 | Version | Neu |
 |---|---|
+| 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
 | 0.14 | Ping zum Server, Symbole in Navigation und Knöpfen, abgerundete Ecken (5 px) |
@@ -72,7 +73,6 @@ Konfiguration in `ROECommunityLauncher\Config\launcher.json`:
 | `sourceUrl` | Link zum öffentlichen Quellcode (Transparenz-Seite). |
 | `downloadEnabled`, `manifestUrl`, `manifestPublicKey` | Spiel-Download über signiertes Manifest. Standard: aus (erst nach Freigabe durch den Rechteinhaber). |
 | `steamAppId` | 755790 |
-| `serverListUrl` | Optionale Remote-Serverliste (HTTPS). |
 
 ## Lizenz
 GNU General Public License v3.0 (siehe [`LICENSE`](LICENSE)), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.

@@ -27,6 +27,8 @@ public static class UpdateInstaller
 
     public static string AppDir => Path.GetFullPath(AppContext.BaseDirectory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
     public static string ExePath => Path.Combine(AppDir, "ROECommunityLauncher.exe");
+    /// <summary>Vom Update umbenannte Dateien (relativ zum Programmordner), die beim nächsten Start gelöscht werden.</summary>
+    private static string OldListFile => Path.Combine(AppPaths.ConfigDir, "update-old-files.txt");
     private static string WorkRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ROECommunityLauncher", "update");
 
     public sealed class UpdateFailed : Exception { public UpdateFailed(string m, Exception? inner = null) : base(m, inner) { } }
@@ -41,15 +43,21 @@ public static class UpdateInstaller
         try { if (Directory.Exists(work)) Directory.Delete(work, true); } catch { }
         Directory.CreateDirectory(work);
 
-        // 1) Prüfsummen (klein)
+        // 1) Prüfsummen (klein) und ihre Signatur: ohne gültige Signatur des Herausgebers wird nichts weiter geladen.
         ActivityLog.Net($"HTTPS github.com · {Path.GetFileName(u.SumsUrl)} (update {u.Latest.ToString(3)})");
-        string sums;
-        using (var r = await Http.GetAsync(u.SumsUrl, HttpCompletionOption.ResponseHeadersRead, ct))
+        var sumsBytes = await GetSmallAsync(u.SumsUrl, ct);
+        if (UpdateService.ReleaseKey != "")
         {
-            r.EnsureSuccessStatusCode();
-            if (r.Content.Headers.ContentLength > 64 * 1024) throw new UpdateFailed(Loc.T("upd_err_package"));
-            sums = await r.Content.ReadAsStringAsync(ct);
+            ActivityLog.Net($"HTTPS github.com · {Path.GetFileName(u.SigUrl)}");
+            var sig = System.Text.Encoding.ASCII.GetString(await GetSmallAsync(u.SigUrl, ct)).Trim();
+            if (!ManifestVerifier.Verify(sumsBytes, sig, UpdateService.ReleaseKey))
+            {
+                ActivityLog.Disk($"update {u.Latest.ToString(3)}: signature invalid");
+                throw new UpdateFailed(Loc.T("upd_err_sig"));
+            }
+            ActivityLog.Disk($"update {u.Latest.ToString(3)}: signature ok");
         }
+        var sums = System.Text.Encoding.UTF8.GetString(sumsBytes);
         var expected = sums.Split('\n')
             .Select(l => Regex.Match(l.Trim(), @"^([0-9a-fA-F]{64})\s+\*?(.+)$"))
             .Where(m => m.Success && m.Groups[2].Value.Trim() == u.ZipName)
@@ -107,6 +115,17 @@ public static class UpdateInstaller
         return staging;
     }
 
+    private static async Task<byte[]> GetSmallAsync(string url, CancellationToken ct)
+    {
+        if (url == "") throw new UpdateFailed(Loc.T("upd_err_noasset"));
+        using var r = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+        r.EnsureSuccessStatusCode();
+        if (r.Content.Headers.ContentLength > 64 * 1024) throw new UpdateFailed(Loc.T("upd_err_package"));
+        var bytes = await r.Content.ReadAsByteArrayAsync(ct);
+        if (bytes.Length > 64 * 1024) throw new UpdateFailed(Loc.T("upd_err_package"));
+        return bytes;
+    }
+
     private static bool CanWriteAppDir()
     {
         try
@@ -145,6 +164,13 @@ public static class UpdateInstaller
                 placed.Add(target);
             }
             ActivityLog.Disk($"update: {placed.Count} files replaced in {AppDir}");
+            // Beim nächsten Start nur genau diese *.old entfernen (nicht alle *.old im Ordner)
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(OldListFile)!);
+                File.AppendAllLines(OldListFile, backups.Select(t => Path.GetRelativePath(AppDir, t) + ".old"));
+            }
+            catch (Exception ex) { Log.Write("update old list: " + ex.Message); }
         }
         catch (Exception ex)
         {
@@ -162,17 +188,78 @@ public static class UpdateInstaller
         Process.Start(new ProcessStartInfo(ExePath, UpdatedArg) { UseShellExecute = false, WorkingDirectory = AppDir });
     }
 
-    /// <summary>Beim Start: Reste eines Updates entfernen (*.old im Programmordner, Arbeitsordner).</summary>
-    public static void Cleanup()
+    /// <summary>
+    /// Beim Start: Reste eines Updates entfernen. Gelöscht werden nur *.old-Dateien, die ein Update selbst umbenannt hat,
+    /// nie beliebige *.old-Dateien im Ordner (der Launcher kann z. B. direkt im Ordner „Downloads“ liegen).
+    /// </summary>
+    public static void Cleanup(bool afterUpdate = false)
     {
         try
         {
-            foreach (var f in Directory.EnumerateFiles(AppDir, "*.old", SearchOption.AllDirectories))
-                try { File.Delete(f); } catch { /* noch in Benutzung: beim nächsten Start */ }
+            var pending = new List<string>();
+            if (File.Exists(OldListFile))
+                pending.AddRange(File.ReadAllLines(OldListFile).Select(l => l.Trim()).Where(l => l != ""));
+            else if (afterUpdate)
+                pending.AddRange(LegacyOldFiles());   // Update durch eine ältere Version (ohne Liste)
+            var left = new List<string>();
+            foreach (var rel in pending.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                var f = Path.GetFullPath(Path.Combine(AppDir, rel));
+                if (!f.StartsWith(AppDir, StringComparison.OrdinalIgnoreCase) || !f.EndsWith(".old", StringComparison.OrdinalIgnoreCase)) continue;
+                try { if (File.Exists(f)) File.Delete(f); }
+                catch { left.Add(rel); /* noch in Benutzung: beim nächsten Start */ }
+            }
+            if (left.Count > 0) File.WriteAllLines(OldListFile, left);
+            else if (File.Exists(OldListFile)) File.Delete(OldListFile);
         }
-        catch { }
+        catch (Exception ex) { Log.Write("cleanup: " + ex.Message); }
         try { if (Directory.Exists(WorkRoot)) Directory.Delete(WorkRoot, true); } catch { }
         RemoveOldLayout();
+        RemoveOldRuntimes();
+    }
+
+    /// <summary>
+    /// Updates durch Launcher bis 0.16 führen keine Liste. Dann nur *.old-Dateien neben einer gleichnamigen Datei,
+    /// und nur in den Bereichen, die das Paket selbst enthält (oberste Ebene, Config\, runtime\, tools\).
+    /// </summary>
+    private static IEnumerable<string> LegacyOldFiles()
+    {
+        IEnumerable<string> Scan(string dir, SearchOption opt) =>
+            Directory.Exists(dir) ? Directory.EnumerateFiles(dir, "*.old", opt) : Enumerable.Empty<string>();
+        var candidates = Scan(AppDir, SearchOption.TopDirectoryOnly)
+            .Concat(new[] { "Config", "runtime", "tools" }.SelectMany(d => Scan(Path.Combine(AppDir, d), SearchOption.AllDirectories)));
+        foreach (var f in candidates)
+            if (File.Exists(f[..^4])) yield return Path.GetRelativePath(AppDir, f);
+    }
+
+    /// <summary>
+    /// Jedes Update mit neuer .NET-Version bringt unter runtime\ einen neuen Versionsordner mit; der alte wird nicht mehr benutzt.
+    /// Entfernt werden nur Versionsordner, die nicht zur gerade laufenden Laufzeit gehören.
+    /// </summary>
+    private static void RemoveOldRuntimes()
+    {
+        try
+        {
+            var runtimeDir = Path.Combine(AppDir, "runtime") + Path.DirectorySeparatorChar;
+            var core = Path.GetDirectoryName(Path.GetFullPath(typeof(object).Assembly.Location)) ?? "";
+            if (!core.StartsWith(runtimeDir, StringComparison.OrdinalIgnoreCase)) return;   // läuft nicht aus runtime\
+            var current = Path.GetFileName(core);
+            if (!Regex.IsMatch(current, @"^\d+\.\d+\.\d+")) return;
+            int removed = 0;
+            foreach (var parent in new[] { @"shared\Microsoft.NETCore.App", @"shared\Microsoft.WindowsDesktop.App", @"host\fxr" })
+            {
+                var dir = Path.Combine(runtimeDir, parent);
+                if (!Directory.Exists(dir) || !Directory.Exists(Path.Combine(dir, current))) continue;   // aktuelle Version muss da sein
+                foreach (var d in Directory.EnumerateDirectories(dir))
+                {
+                    var name = Path.GetFileName(d);
+                    if (name.Equals(current, StringComparison.OrdinalIgnoreCase) || !Regex.IsMatch(name, @"^\d+\.\d+\.\d+")) continue;
+                    try { Directory.Delete(d, true); removed++; } catch { /* noch in Benutzung: beim nächsten Start */ }
+                }
+            }
+            if (removed > 0) ActivityLog.Disk($"cleanup: {removed} unused .NET runtime folders removed (current {current})");
+        }
+        catch (Exception ex) { Log.Write("cleanup runtimes: " + ex.Message); }
     }
 
     /// <summary>
