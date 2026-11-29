@@ -33,7 +33,7 @@ public static class UpdateService
     /// Der private Schlüssel liegt nur beim Herausgeber, nicht auf GitHub: Wer das GitHub-Konto oder die Pipeline übernimmt,
     /// kann damit kein Update an die Spieler verteilen. Signieren: tools/release-signing/signer.html (siehe RELEASE.md).
     /// </summary>
-    public const string ReleaseKey = "";
+    public const string ReleaseKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMlPqV8jHswtxEAMJmAxHaB5zZWDLnlro2ynG+YDxvI6fUnJwcuOfvh0c0uqw1I7X/JAnCERZH7gGa21TWTxE+Q==";
 
     public static Version Current => typeof(UpdateService).Assembly.GetName().Version ?? new Version(0, 0, 0);
 

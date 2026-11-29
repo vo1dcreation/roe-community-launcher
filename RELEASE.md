@@ -23,6 +23,8 @@ Die Pipeline baut, signiert wird **nicht** auf GitHub: Der private Schlüssel li
 Werkzeug: [`tools/release-signing/signer.html`](tools/release-signing/signer.html) lokal speichern und im Browser öffnen (läuft offline, WebCrypto, ECDSA P-256).
 - **Einmalig:** „Schlüssel erzeugen“ → `roe-release-key.json` (mit Passwort verschlüsselt) sicher aufbewahren, nie hochladen. Den angezeigten öffentlichen Schlüssel in `UpdateService.ReleaseKey` eintragen.
 - **Pro Release:** siehe Schritt 6 unten.
+- **Aktueller öffentlicher Schlüssel** (ab 0.17 im Launcher eingebaut):
+  `MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMlPqV8jHswtxEAMJmAxHaB5zZWDLnlro2ynG+YDxvI6fUnJwcuOfvh0c0uqw1I7X/JAnCERZH7gGa21TWTxE+Q==`
 - **Schlüssel verloren:** neuen Schlüssel erzeugen, eintragen, Release bauen. Spieler müssen diese eine Version von Hand installieren.
 
 Die Actions in den Workflows sind per Commit-SHA gepinnt (Version als Kommentar dahinter). Neue Versionen nur nach Prüfung übernehmen: SHA des Tags ermitteln (`git ls-remote --tags https://github.com/actions/<name>`) und beide Angaben ersetzen.

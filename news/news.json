@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.17",
+      "type": "patch",
+      "date": "2026-11-29",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.17: Sicherere Updates und bessere Fehlermeldungen",
+        "en": "Launcher 0.17: Safer updates and clearer error messages",
+        "zh": "启动器 0.17：更安全的更新和更清晰的错误提示",
+        "ru": "Лаунчер 0.17: более безопасные обновления и понятные сообщения об ошибках",
+        "ar": "المشغّل 0.17: تحديثات أكثر أمانًا ورسائل أخطاء أوضح"
+      },
+      "text": {
+        "de": "Dieses Update setzt Hinweise aus einem Code-Review von Barrufet um. Danke dafür!\n\n• Updates per Klick werden nur noch installiert, wenn sie vom Herausgeber signiert sind.\n• Antwortet der Server nicht rechtzeitig, erscheint jetzt eine verständliche Meldung statt „Abgebrochen“.\n• Ist die Firewall-Funktion ausgeschaltet, entfällt die Abfrage beim Beitritt.\n• Alte .NET-Versionen werden nach einem Update aufgeräumt, eigene Dateien im Ordner bleiben unberührt.\n• Kleinere Korrekturen bei Spielpfaden mit Sonderzeichen und bei Serveradressen mit Port.",
+        "en": "This update addresses findings from a code review by Barrufet. Thank you!\n\n• One-click updates are only installed if they are signed by the publisher.\n• If the server does not respond in time, you now see a clear message instead of “Cancelled”.\n• With the firewall feature turned off, the firewall query on joining is skipped.\n• Old .NET versions are cleaned up after an update; your own files in the folder are left untouched.\n• Minor fixes for game paths with special characters and server addresses with a port.",
+        "zh": "本次更新采纳了 Barrufet 代码审查中的建议，感谢！\n\n• 一键更新仅在发布者签名后才会安装。\n• 服务器未及时响应时，现在会显示清晰的提示，而不是“已取消”。\n• 关闭防火墙功能后，加入时不再查询防火墙。\n• 更新后会清理旧的 .NET 版本，文件夹中的其他文件不受影响。\n• 修复了含特殊字符的游戏路径和带端口的服务器地址的小问题。",
+        "ru": "Это обновление учитывает замечания из ревью кода от Barrufet. Спасибо!\n\n• Обновления в один клик устанавливаются, только если они подписаны издателем.\n• Если сервер не отвечает вовремя, теперь показывается понятное сообщение вместо «Отменено».\n• При выключенной функции брандмауэра проверка при подключении больше не выполняется.\n• Старые версии .NET удаляются после обновления, ваши собственные файлы в папке не затрагиваются.\n• Небольшие исправления для путей к игре со специальными символами и адресов серверов с портом.",
+        "ar": "يتضمن هذا التحديث ملاحظات من مراجعة الشيفرة التي أجراها Barrufet. شكرًا له!\n\n• لا تُثبَّت التحديثات بنقرة واحدة إلا إذا كانت موقّعة من الناشر.\n• إذا لم يستجب الخادم في الوقت المناسب، تظهر الآن رسالة واضحة بدلاً من «تم الإلغاء».\n• عند إيقاف ميزة جدار الحماية، لا يتم فحصه عند الانضمام.\n• تُحذف إصدارات .NET القديمة بعد التحديث، وتبقى ملفاتك الأخرى في المجلد كما هي.\n• إصلاحات بسيطة لمسارات اللعبة التي تحتوي على رموز خاصة ولعناوين الخوادم مع المنفذ."
+      }
+    },
+    {
       "id": "launcher-0.16",
       "type": "patch",
       "date": "2026-11-29",
