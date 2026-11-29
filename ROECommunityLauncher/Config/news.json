@@ -2,6 +2,48 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.16",
+      "type": "patch",
+      "date": "2026-11-29",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.16: Twitch-Livestreams im Launcher",
+        "en": "Launcher 0.16: Twitch live streams in the launcher",
+        "zh": "启动器 0.16：启动器内的 Twitch 直播",
+        "ru": "Лаунчер 0.16: трансляции Twitch прямо в лаунчере",
+        "ar": "المشغّل 0.16: البث المباشر من Twitch داخل المشغّل"
+      },
+      "text": {
+        "de": "Wer streamt gerade Ring of Elysium? Der Launcher zeigt es jetzt direkt an – mit Vorschaubild und Zuschauerzahl.\n\n• Spielen-Seite: die vier Streams mit den meisten Zuschauern unter „Live auf Twitch“.\n• Neue Seite „Streams“ mit allen Livestreams der Kategorie Ring of Elysium, inklusive Titel, Sprache und Startzeit.\n• Ein roter Zähler in der Seitenleiste zeigt, wie viele gerade live sind.\n• Ein Klick öffnet den Stream im Browser. Der Launcher selbst verbindet sich dabei nicht mit Twitch.\n\nDu streamst Ring of Elysium? Wähle auf Twitch die Kategorie „Ring of Elysium“ – dein Stream erscheint automatisch im Launcher.",
+        "en": "Who is streaming Ring of Elysium right now? The launcher now shows it directly – with thumbnail and viewer count.\n\n• Play page: the four streams with the most viewers under “Live on Twitch”.\n• New “Streams” page with all live streams in the Ring of Elysium category, including title, language and start time.\n• A red counter in the sidebar shows how many are live.\n• One click opens the stream in your browser. The launcher itself does not connect to Twitch.\n\nYou stream Ring of Elysium? Choose the Twitch category “Ring of Elysium” – your stream will appear in the launcher automatically.",
+        "zh": "现在谁在直播 Ring of Elysium？启动器会直接显示——附带预览图和观众人数。\n\n• “开始游戏”页面：在“Twitch 直播中”下显示观众最多的四个直播。\n• 新增“直播”页面，列出 Ring of Elysium 分类下的所有直播，包括标题、语言和开播时间。\n• 侧边栏的红色计数显示当前直播数量。\n• 点击即可在浏览器中打开直播。启动器本身不会连接 Twitch。\n\n你在直播 Ring of Elysium？在 Twitch 上选择“Ring of Elysium”分类——你的直播会自动出现在启动器中。",
+        "ru": "Кто сейчас стримит Ring of Elysium? Теперь лаунчер показывает это сразу – с превью и числом зрителей.\n\n• Страница «Играть»: четыре трансляции с наибольшим числом зрителей в блоке «Сейчас на Twitch».\n• Новая страница «Стримы» со всеми трансляциями категории Ring of Elysium, включая название, язык и время начала.\n• Красный счётчик на боковой панели показывает, сколько трансляций идёт.\n• Нажатие открывает трансляцию в браузере. Сам лаунчер к Twitch не подключается.\n\nСтримите Ring of Elysium? Выберите на Twitch категорию «Ring of Elysium» – ваша трансляция автоматически появится в лаунчере.",
+        "ar": "من يبث Ring of Elysium الآن؟ يعرض المشغّل ذلك مباشرة – مع صورة مصغّرة وعدد المشاهدين.\n\n• صفحة اللعب: البثوث الأربعة الأكثر مشاهدة تحت „مباشر على Twitch“.\n• صفحة جديدة „البث المباشر“ بكل البثوث في فئة Ring of Elysium، مع العنوان واللغة ووقت البدء.\n• عدّاد أحمر في الشريط الجانبي يُظهر عدد البثوث المباشرة.\n• نقرة واحدة تفتح البث في المتصفح. لا يتصل المشغّل نفسه بـ Twitch.\n\nهل تبث Ring of Elysium؟ اختر فئة „Ring of Elysium“ على Twitch – وسيظهر بثك في المشغّل تلقائيًا."
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+    },
+    {
+      "id": "launcher-0.14",
+      "type": "patch",
+      "date": "2026-11-29",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.14 und 0.15: Ping, neue Symbole und Feinschliff",
+        "en": "Launcher 0.14 and 0.15: Ping, new icons and polish",
+        "zh": "启动器 0.14 和 0.15：延迟显示、新图标与细节打磨",
+        "ru": "Лаунчер 0.14 и 0.15: пинг, новые значки и доработки",
+        "ar": "المشغّل 0.14 و0.15: زمن الاستجابة ورموز جديدة وتحسينات"
+      },
+      "text": {
+        "de": "Der Launcher zeigt jetzt die Antwortzeit zum Server und hat ein überarbeitetes, ruhigeres Design bekommen.\n\n• Ping zum Spielserver unter der Serverauswahl und im Serverstatus – farbig von grün bis rot.\n• Neue Symbole in Navigation und Knöpfen, mit den Logos von Discord und Steam.\n• Sanft abgerundete Ecken bei Karten, Kacheln, Knöpfen und Eingabefeldern; Titelbilder sauber zugeschnitten.\n• „Über Steam“ als schlanker Knopf in derselben Form wie SPIELEN, ruhigerer Hover-Effekt.\n• „Problem melden“ ist dauerhaft in der Seitenleiste erreichbar.",
+        "en": "The launcher now shows the response time to the server and has a refined, calmer design.\n\n• Ping to the game server below the server selection and in the server status – coloured from green to red.\n• New icons in navigation and buttons, including the Discord and Steam logos.\n• Softly rounded corners on cards, tiles, buttons and input fields; cover images cleanly cropped.\n• “Via Steam” as a slim button in the same shape as PLAY, calmer hover effect.\n• “Report a problem” is always available in the sidebar.",
+        "zh": "启动器现在会显示到服务器的响应时间，并采用了更精致、更沉稳的设计。\n\n• 在服务器选择下方和服务器状态中显示到游戏服务器的延迟——颜色从绿到红。\n• 导航和按钮使用新图标，包括 Discord 和 Steam 标志。\n• 卡片、方块、按钮和输入框采用柔和圆角；封面图片裁剪更整齐。\n• “通过 Steam”改为与“开始游戏”同形的细长按钮，悬停效果更柔和。\n• “报告问题”始终在侧边栏中可用。",
+        "ru": "Лаунчер теперь показывает время отклика сервера и получил доработанный, более спокойный дизайн.\n\n• Пинг до игрового сервера под выбором сервера и в статусе сервера – с цветом от зелёного до красного.\n• Новые значки в навигации и на кнопках, включая логотипы Discord и Steam.\n• Мягко скруглённые углы у карточек, плиток, кнопок и полей ввода; обложки аккуратно обрезаны.\n• «Через Steam» – узкая кнопка той же формы, что и «ИГРАТЬ», более спокойный эффект наведения.\n• «Сообщить о проблеме» всегда доступно на боковой панели.",
+        "ar": "يعرض المشغّل الآن زمن الاستجابة للخادم وحصل على تصميم محسّن وأكثر هدوءًا.\n\n• زمن الاستجابة لخادم اللعبة أسفل اختيار الخادم وفي حالة الخادم – بألوان من الأخضر إلى الأحمر.\n• رموز جديدة في التنقل والأزرار، بما فيها شعارا Discord وSteam.\n• زوايا مستديرة بلطف للبطاقات والمربعات والأزرار وحقول الإدخال؛ وصور الغلاف مقصوصة بدقة.\n• „عبر Steam“ كزر نحيف بنفس شكل „العب“، وتأثير تمرير أهدأ.\n• „الإبلاغ عن مشكلة“ متاح دائمًا في الشريط الجانبي."
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+    },
+    {
       "id": "launcher-0.12",
       "type": "patch",
       "date": "2026-11-29",
