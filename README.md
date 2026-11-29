@@ -34,6 +34,7 @@ LICENSE.txt
 - **Update per Klick:** Download aus den GitHub-Releases, Prüfsummenkontrolle, Austausch und Neustart. Bei einem Fehler bleibt die bisherige Version unverändert.
 - **Fünf Sprachen:** Englisch (Standard beim ersten Start), Deutsch, Chinesisch, Russisch, Arabisch (von rechts nach links).
 - **Sicherheit:** optionale Firewall-Regeln (das Spiel erreicht nur vertrauenswürdige Server), Prüfung veränderter Spieldateien, festes Server-Zertifikat, Konten-Backup.
+- **Twitch-Livestreams:** Die vier meistgesehenen Ring-of-Elysium-Streams auf der Spielen-Seite, alle auf der Seite *Streams* – ein Klick öffnet den Stream im Browser.
 - **Problem melden:** *Einstellungen → Hilfe → Problem melden* schickt nach Vorschau und Zustimmung einen Bericht (optional mit Protokoll und Verbindungsdiagnose) an das Support-Team; Spieler erhalten Ticketnummer und Code für die Antwort.
 - **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen und alle Netzwerk-, Datei- und Systemzugriffe im Launcher und in [`TRANSPARENCY.md`](TRANSPARENCY.md).
 
@@ -43,6 +44,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 ## Versionen
 | Version | Neu |
 |---|---|
+| 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
 | 0.14 | Ping zum Server, Symbole in Navigation und Knöpfen, abgerundete Ecken (5 px) |
 | 0.12 | „Problem melden“ direkt aus dem Launcher, Knopf in der Seitenleiste |

@@ -78,6 +78,7 @@ public partial class MainWindow : Window
         ShowPage("play");
         RefreshAll();
         InitEventsAndSteam();
+        InitStreams();
         Loaded += async (_, _) =>
         {
             await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
@@ -122,7 +123,7 @@ public partial class MainWindow : Window
     // ---------- Navigation ----------
     private void ShowPage(string page)
     {
-        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("settings", SettingsPage), ("trans", TransPage) })
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("settings", SettingsPage), ("trans", TransPage) })
         {
             var show = name == page;
             if (show && el.Visibility != Visibility.Visible) FadeIn(el);
@@ -130,6 +131,7 @@ public partial class MainWindow : Window
         }
         PlayNav.IsChecked = page == "play";
         NewsNav.IsChecked = page == "news";
+        StreamsNav.IsChecked = page == "streams";
         SettingsNav.IsChecked = page == "settings";
         TransNav.IsChecked = page == "trans";
         SetupNav.IsChecked = false;
@@ -187,6 +189,7 @@ public partial class MainWindow : Window
     {
         RefreshAll();
         LoadAccounts(); // Eintrag „Neues Konto anlegen“ und Hinweise in der neuen Sprache
+        RenderStreams();
         if (_busy)
         {
             // Während Verbindung/Spiel: Knopf und Statuszeile in der neuen Sprache (die Zeile im Protokoll bleibt wie geschrieben)

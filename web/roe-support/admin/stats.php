@@ -4,6 +4,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/lib/bootstrap.php';
 require dirname(__DIR__) . '/lib/layout.php';
 require dirname(__DIR__) . '/lib/stats.php';
+require dirname(__DIR__) . '/lib/twitch.php';
 
 require_admin();
 $msg = '';
@@ -93,5 +94,20 @@ admin_head('Statistik', 'stats');
   <?php if (ingest_enabled()): ?><p class="muted">Quelle: GitHub Action (letzte Lieferung <?= e(local_time(setting('last_ingest'))) ?>).</p><?php endif; ?>
   <?php if (setting('gh_error') && !ingest_enabled()): ?><p class="error">GitHub-Abruf fehlgeschlagen: <?= e(setting('gh_error')) ?><?= ingest_enabled() ? '' : ' – Abhilfe: github_token oder ingest_key in config.php (siehe README).' ?></p><?php endif; ?>
   <?php if (!ingest_enabled()): ?><form method="post" class="inline"><?= csrf_field() ?><button class="btn small" name="action" value="downloads">Aktualisieren</button></form><?php endif; ?>
+</div>
+<div class="card">
+  <h2>Twitch</h2>
+  <?php if (!twitch_enabled()): ?>
+    <p class="muted">Nicht eingerichtet: twitch_client_id und twitch_client_secret in config.php eintragen (siehe README).</p>
+  <?php else: $tw = twitch_streams(); ?>
+    <p><?= count($tw['streams'] ?? []) ?> Livestream(s) in „<?= e((string)(cfg('twitch_game_name') ?: 'Ring of Elysium')) ?>“ · Stand <?= e($tw['updated'] ? local_time(str_replace(['T', 'Z'], [' ', ''], $tw['updated'])) : '–') ?></p>
+    <?php if (setting('twitch_error')): ?><p class="error">Letzter Fehler: <?= e(setting('twitch_error')) ?></p><?php endif; ?>
+    <?php if (!empty($tw['streams'])): ?>
+      <table><tr><th>Streamer</th><th>Titel</th><th class="num">Zuschauer</th></tr>
+      <?php foreach (array_slice($tw['streams'], 0, 20) as $s): ?>
+        <tr class="row"><td><a href="https://www.twitch.tv/<?= e($s['login']) ?>" rel="noopener"><?= e($s['name']) ?></a></td><td><?= e($s['title']) ?></td><td class="num"><?= (int)$s['viewers'] ?></td></tr>
+      <?php endforeach; ?></table>
+    <?php endif; ?>
+  <?php endif; ?>
 </div>
 <?php admin_foot();

@@ -469,6 +469,19 @@ internal static class Strings
         ["tr_net9_off"] = "Nicht eingerichtet: Es werden keine Berichte gesendet.",
         ["ping_ms"] = "{0} ms",
         ["ping_tip"] = "Antwortzeit zum Spielserver (Verbindungsaufbau zum Spielport), alle 15 Sekunden gemessen.",
+        ["nav_streams"] = "STREAMS",
+        ["streams_title"] = "LIVESTREAMS",
+        ["streams_intro"] = "Wer gerade Ring of Elysium auf Twitch streamt – mit den meisten Zuschauern zuerst. Ein Klick öffnet den Stream im Browser.",
+        ["streams_live_h"] = "LIVE AUF TWITCH",
+        ["streams_all"] = "ALLE ANZEIGEN →",
+        ["streams_viewers"] = "{0} Zuschauer",
+        ["streams_live"] = "LIVE",
+        ["streams_since"] = "seit {0}",
+        ["streams_updated"] = "Stand: {0}",
+        ["streams_none"] = "Gerade streamt niemand Ring of Elysium. Du möchtest die Community zeigen? Streame in der Twitch-Kategorie „Ring of Elysium“ – dein Stream erscheint dann automatisch hier.",
+        ["tr_net10_h"] = "Twitch-Livestreams",
+        ["tr_net10_on"] = "Alle 2½ Minuten lädt der Launcher die Liste der Livestreams und deren Vorschaubilder von {0}. Der Launcher selbst verbindet sich nicht mit Twitch; erst ein Klick auf einen Stream öffnet twitch.tv im Browser.",
+        ["tr_net10_off"] = "Nicht eingerichtet: keine Abfrage.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -935,6 +948,19 @@ internal static class Strings
         ["tr_net9_off"] = "Not configured: no reports are sent.",
         ["ping_ms"] = "{0} ms",
         ["ping_tip"] = "Response time to the game server (connection to the game port), measured every 15 seconds.",
+        ["nav_streams"] = "STREAMS",
+        ["streams_title"] = "LIVE STREAMS",
+        ["streams_intro"] = "Who is streaming Ring of Elysium on Twitch right now – most viewers first. Click to open the stream in your browser.",
+        ["streams_live_h"] = "LIVE ON TWITCH",
+        ["streams_all"] = "SHOW ALL →",
+        ["streams_viewers"] = "{0} viewers",
+        ["streams_live"] = "LIVE",
+        ["streams_since"] = "since {0}",
+        ["streams_updated"] = "Updated: {0}",
+        ["streams_none"] = "Nobody is streaming Ring of Elysium right now. Want to show the community? Stream in the Twitch category “Ring of Elysium” – your stream will then appear here automatically.",
+        ["tr_net10_h"] = "Twitch live streams",
+        ["tr_net10_on"] = "Every 2½ minutes the launcher loads the list of live streams and their thumbnails from {0}. The launcher itself does not connect to Twitch; only clicking a stream opens twitch.tv in your browser.",
+        ["tr_net10_off"] = "Not configured: no requests.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1401,6 +1427,19 @@ internal static class Strings
         ["tr_net9_off"] = "未配置：不会发送任何报告。",
         ["ping_ms"] = "{0} 毫秒",
         ["ping_tip"] = "到游戏服务器的响应时间（连接游戏端口），每 15 秒测量一次。",
+        ["nav_streams"] = "直播",
+        ["streams_title"] = "直播",
+        ["streams_intro"] = "正在 Twitch 上直播 Ring of Elysium 的主播——按观众人数排序。点击即可在浏览器中打开直播。",
+        ["streams_live_h"] = "TWITCH 直播中",
+        ["streams_all"] = "查看全部 →",
+        ["streams_viewers"] = "{0} 名观众",
+        ["streams_live"] = "直播",
+        ["streams_since"] = "自 {0} 起",
+        ["streams_updated"] = "更新于：{0}",
+        ["streams_none"] = "目前没有人在直播 Ring of Elysium。想展示社区吗？在 Twitch 的“Ring of Elysium”分类中直播——你的直播会自动显示在这里。",
+        ["tr_net10_h"] = "Twitch 直播",
+        ["tr_net10_on"] = "启动器每 2.5 分钟从 {0} 加载直播列表及预览图。启动器本身不会连接 Twitch；只有点击直播时才会在浏览器中打开 twitch.tv。",
+        ["tr_net10_off"] = "未配置：不会发出请求。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -1867,6 +1906,19 @@ internal static class Strings
         ["tr_net9_off"] = "Не настроено: отчёты не отправляются.",
         ["ping_ms"] = "{0} мс",
         ["ping_tip"] = "Время отклика игрового сервера (подключение к игровому порту), измеряется каждые 15 секунд.",
+        ["nav_streams"] = "СТРИМЫ",
+        ["streams_title"] = "ПРЯМЫЕ ТРАНСЛЯЦИИ",
+        ["streams_intro"] = "Кто сейчас стримит Ring of Elysium на Twitch – сначала самые популярные. Нажмите, чтобы открыть трансляцию в браузере.",
+        ["streams_live_h"] = "СЕЙЧАС НА TWITCH",
+        ["streams_all"] = "ПОКАЗАТЬ ВСЕ →",
+        ["streams_viewers"] = "{0} зрителей",
+        ["streams_live"] = "LIVE",
+        ["streams_since"] = "с {0}",
+        ["streams_updated"] = "Обновлено: {0}",
+        ["streams_none"] = "Сейчас никто не стримит Ring of Elysium. Хотите показать сообщество? Стримьте в категории Twitch «Ring of Elysium» – ваша трансляция автоматически появится здесь.",
+        ["tr_net10_h"] = "Трансляции Twitch",
+        ["tr_net10_on"] = "Каждые 2,5 минуты лаунчер загружает список трансляций и превью с {0}. Сам лаунчер не подключается к Twitch; только нажатие на трансляцию открывает twitch.tv в браузере.",
+        ["tr_net10_off"] = "Не настроено: запросы не отправляются.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2333,6 +2385,19 @@ internal static class Strings
         ["tr_net9_off"] = "غير مُعد: لا تُرسل أي بلاغات.",
         ["ping_ms"] = "{0} مللي ثانية",
         ["ping_tip"] = "زمن الاستجابة لخادم اللعبة (الاتصال بمنفذ اللعبة)، يُقاس كل 15 ثانية.",
+        ["nav_streams"] = "البث المباشر",
+        ["streams_title"] = "البث المباشر",
+        ["streams_intro"] = "من يبث Ring of Elysium على Twitch الآن – الأكثر مشاهدة أولًا. انقر لفتح البث في المتصفح.",
+        ["streams_live_h"] = "مباشر على TWITCH",
+        ["streams_all"] = "عرض الكل ←",
+        ["streams_viewers"] = "{0} مشاهد",
+        ["streams_live"] = "مباشر",
+        ["streams_since"] = "منذ {0}",
+        ["streams_updated"] = "آخر تحديث: {0}",
+        ["streams_none"] = "لا أحد يبث Ring of Elysium الآن. هل تريد إظهار المجتمع؟ ابدأ البث في فئة „Ring of Elysium“ على Twitch – وسيظهر بثك هنا تلقائيًا.",
+        ["tr_net10_h"] = "البث المباشر على Twitch",
+        ["tr_net10_on"] = "كل دقيقتين ونصف يحمّل المشغّل قائمة البث المباشر وصورها المصغّرة من {0}. لا يتصل المشغّل نفسه بـ Twitch؛ فقط النقر على بث يفتح twitch.tv في المتصفح.",
+        ["tr_net10_off"] = "غير مُعد: لا توجد طلبات.",
     };
 
 }

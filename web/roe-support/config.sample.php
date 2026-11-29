@@ -33,6 +33,12 @@ return [
     // Nötig, wenn der Webhoster ausgehende Verbindungen zu Port 8002 sperrt (z. B. Strato).
     'ingest_key' => '',
 
+    // Twitch: Livestreams „Ring of Elysium“ im Launcher (dev.twitch.tv → Applications → Register Your Application).
+    // Leer = keine Streams. Das Secret bleibt auf dem Webspace, der Launcher bekommt nur die fertige Liste.
+    'twitch_client_id'     => '',
+    'twitch_client_secret' => '',
+    'twitch_game_name'     => 'Ring of Elysium',
+
     // Spielserver für den Statusverlauf (Kontodienst, TLS)
     'game_server'      => 'roe-os.de',
     'game_server_port' => 8002,

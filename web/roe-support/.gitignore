@@ -1,3 +1,4 @@
 config.php
 *.sqlite
 data/sessions/
+cache/twitch/

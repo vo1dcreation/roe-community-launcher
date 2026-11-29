@@ -40,6 +40,14 @@ Strato sperrt ausgehende Verbindungen zum Spielserver (Port 8002), und GitHub be
 Hinweise: Geplante Läufe starten bei GitHub teils einige Minuten verspätet. In öffentlichen Repositories pausiert GitHub geplante Läufe nach 60 Tagen ohne Commits; dann unter *Actions* wieder aktivieren.
 Ohne `ingest_key` misst der Webspace selbst (bei Hostern ohne Portsperre), per Cronjob `cron.php?key=<cron_key>` oder bei Seitenaufrufen.
 
+### Twitch-Livestreams im Launcher
+1. Auf https://dev.twitch.tv/console mit deinem Twitch-Konto anmelden (Twitch verlangt Zwei-Faktor-Anmeldung).
+2. *Applications → Register Your Application*: Name z. B. „RoE Community Launcher“, OAuth Redirect URL `http://localhost`, Kategorie „Website Integration“, Client-Typ „Confidential“.
+3. *Manage* → **Client ID** kopieren, **New Secret** erzeugen und beides in `config.php` eintragen (`twitch_client_id`, `twitch_client_secret`).
+4. Prüfen: *Backend → Statistik → Twitch* bzw. `…/roe-support/api/streams.php` im Browser.
+
+Der Webspace fragt Twitch höchstens alle 2½ Minuten und legt die Vorschaubilder unter `cache/twitch/` ab (dieser Ordner muss beschreibbar sein). Der Launcher lädt Liste und Bilder nur von hier – Spieler verbinden sich nicht mit Twitch.
+
 ## Launcher anbinden
 In `ROECommunityLauncher\Config\launcher.json` steht bereits:
 ```json
