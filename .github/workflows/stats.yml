@@ -1,5 +1,5 @@
 # Liefert alle 15 Minuten Serverstatus (STATS vom Kontodienst roe-os.de:8002) und Download-Zahlen der Releases
-# an die Support-Seite (web/roe-support/api/ingest.php). Nötig, weil Webhoster wie Strato ausgehende Verbindungen
+# an die Support-Seite (api/ingest.php). Nötig, weil Webhoster wie Strato ausgehende Verbindungen
 # zu Port 8002 sperren und GitHub die Abrufe geteilter Hoster-Adressen begrenzt.
 #
 # Einrichten (einmalig, GitHub → Settings → Secrets and variables → Actions):
