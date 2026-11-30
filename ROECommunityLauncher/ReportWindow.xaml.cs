@@ -13,7 +13,7 @@ public partial class ReportWindow : Window
     private readonly string _supportUrl, _server, _system;
     private string? _diagnostics;   // einmal ausgeführt, dann wiederverwendet
 
-    public ReportWindow(Window owner, string supportUrl, string server, string system)
+    public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "")
     {
         InitializeComponent();
         SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
@@ -26,6 +26,7 @@ public partial class ReportWindow : Window
             });
         DiagBox.IsEnabled = server != "";
         if (server == "") DiagBox.IsChecked = false;
+        if (preset != "") { DescBox.Text = preset; DescBox.CaretIndex = DescBox.Text.Length; }
         Loaded += (_, _) => DescBox.Focus();
     }
 

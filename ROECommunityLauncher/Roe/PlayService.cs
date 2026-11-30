@@ -123,6 +123,7 @@ public sealed class PlayService
         ActivityLog.Sys($"start {Path.Combine(client, RoePaths.ClientExe)} -language=en -garena -uid=<account-id> -server={serverIp}:{RoePaths.LobbyPort}");
         bool voiceOn = false;
         if (o.UseVoice) voiceOn = await Task.Run(() => VoiceService.Install(client, VoiceService.BundledDll, _log));
+        bool chatMarker = await Task.Run(() => ChatMarker.Add(client, _log));   // Chat im Spiel mit Enter
         Process game;
         try
         {
@@ -137,6 +138,7 @@ public sealed class PlayService
         catch
         {
             if (voiceOn) await VoiceService.RestoreAsync(client, 15, _log);
+            if (chatMarker) await ChatMarker.RemoveAsync(client, 15, true, _log);
             throw;
         }
         _gameState(true);
@@ -158,6 +160,7 @@ public sealed class PlayService
         {
             _gameState(false);
             if (voiceOn) await VoiceService.RestoreAsync(client, 15, _log);
+            if (chatMarker) await ChatMarker.RemoveAsync(client, 15, true, _log);
         }
         return login.Name;
     }

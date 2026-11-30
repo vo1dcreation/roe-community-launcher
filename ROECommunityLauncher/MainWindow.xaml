@@ -66,6 +66,15 @@
          </Border>
         </DockPanel>
        </RadioButton>
+       <RadioButton x:Name="FriendsNav" GroupName="nav" Click="FriendsNav_Click" Visibility="Collapsed">
+        <DockPanel LastChildFill="False" Width="170">
+         <TextBlock Text="&#xf500;" Style="{StaticResource Icon}" Width="26"/>
+         <TextBlock Text="{loc:T nav_friends}" VerticalAlignment="Center"/>
+         <Border x:Name="FriendsBadge" DockPanel.Dock="Right" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0" VerticalAlignment="Center">
+          <TextBlock x:Name="FriendsBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         </Border>
+        </DockPanel>
+       </RadioButton>
        <RadioButton x:Name="SetupNav" GroupName="nav" Click="SetupNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf019;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_setup}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
@@ -472,6 +481,45 @@
        </ItemsControl>
       </StackPanel>
      </ScrollViewer>
+
+     <!-- ===== FREUNDE UND CHAT ===== -->
+     <Grid x:Name="FriendsPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24" MaxWidth="1100" HorizontalAlignment="Stretch">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <StackPanel Margin="0,0,0,14">
+       <TextBlock Text="{loc:T fr_title}" FontSize="34" FontWeight="Black"/>
+       <TextBlock x:Name="FriendsAs" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+       <TextBlock x:Name="FriendsProblem" Foreground="#E5A04D" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <Grid x:Name="FriendsBody" Grid.Row="1">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="330"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Border Style="{StaticResource Card}" Padding="16">
+        <DockPanel>
+         <TextBlock DockPanel.Dock="Top" Text="{loc:T fr_add_label}" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+          <Button x:Name="FriendAddButton" DockPanel.Dock="Right" Click="FriendAdd_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0" Content="{loc:T fr_add}"/>
+          <TextBox x:Name="FriendAddBox" MaxLength="32" KeyDown="FriendAddBox_KeyDown" ToolTip="{loc:T fr_add_tip}"/>
+         </DockPanel>
+         <TextBlock x:Name="FriendsStatus" DockPanel.Dock="Top" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="FriendsHost"/></ScrollViewer>
+        </DockPanel>
+       </Border>
+       <Border Grid.Column="2" Style="{StaticResource Card}" Padding="16">
+        <DockPanel>
+         <WrapPanel x:Name="ChannelHost" DockPanel.Dock="Top" Margin="0,0,0,10"/>
+         <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+          <DockPanel>
+           <Button x:Name="ChatSendButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Padding="16,8" Margin="8,0,0,0">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/><TextBlock Text="{loc:T chat_send}" VerticalAlignment="Center"/></StackPanel>
+           </Button>
+           <TextBox x:Name="ChatInput" MaxLength="300" KeyDown="ChatInput_KeyDown"/>
+          </DockPanel>
+          <TextBlock x:Name="ChatHint" Foreground="#718396" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+         </StackPanel>
+         <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ChatHost"/></ScrollViewer>
+        </DockPanel>
+       </Border>
+      </Grid>
+     </Grid>
 
      <ScrollViewer x:Name="TransPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel x:Name="TransHost" Margin="36,0,36,30" MaxWidth="860" HorizontalAlignment="Left"/>

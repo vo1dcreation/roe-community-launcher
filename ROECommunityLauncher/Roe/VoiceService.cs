@@ -42,7 +42,7 @@ public static class VoiceService
         File.Move(tmp, Path.Combine(folder, "backup.json"), true);
     }
 
-    private static bool GameRunning(string client)
+    internal static bool GameRunning(string client)
     {
         var exe = Path.Combine(client, RoePaths.ClientExe);
         foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(RoePaths.ClientExe)))

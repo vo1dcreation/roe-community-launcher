@@ -31,6 +31,8 @@ public sealed class UserSettings
     public string UpdatePrompted { get; set; } = "";
     /// <summary>Zuletzt im Launcher gewählter Server (auch für den Start über Steam).</summary>
     public string LastServer { get; set; } = "";
+    /// <summary>Im Chat ausgeblendete Spieler (nur in diesem Launcher, der Server weiß davon nichts).</summary>
+    public List<string> HiddenPlayers { get; set; } = new();
 }
 
 public sealed class LauncherConfig

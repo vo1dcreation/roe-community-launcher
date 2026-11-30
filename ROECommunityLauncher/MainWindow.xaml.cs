@@ -79,9 +79,11 @@ public partial class MainWindow : Window
         RefreshAll();
         InitEventsAndSteam();
         InitStreams();
+        InitFriends();
         Loaded += async (_, _) =>
         {
             await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
+            await ChatMarker.RemoveAllAsync();           // ebenso die Chat-Datei im Spielordner
             try { _steam = await Task.Run(() => SteamLocator.FindInstalls(_cfg.SteamAppId).FirstOrDefault()); }
             catch (Exception ex) { Services.Log.Write("steam: " + ex.Message); }
             RefreshAll();
@@ -124,7 +126,7 @@ public partial class MainWindow : Window
     // ---------- Navigation ----------
     private void ShowPage(string page)
     {
-        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("settings", SettingsPage), ("trans", TransPage) })
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage) })
         {
             var show = name == page;
             if (show && el.Visibility != Visibility.Visible) FadeIn(el);
@@ -133,10 +135,12 @@ public partial class MainWindow : Window
         PlayNav.IsChecked = page == "play";
         NewsNav.IsChecked = page == "news";
         StreamsNav.IsChecked = page == "streams";
+        FriendsNav.IsChecked = page == "friends";
         SettingsNav.IsChecked = page == "settings";
         TransNav.IsChecked = page == "trans";
         SetupNav.IsChecked = false;
         if (page == "settings") LoadSettingsPage();
+        OnFriendsPageShown(page == "friends");
         if (page == "trans") BuildTransparencyPage();
     }
 
@@ -302,6 +306,7 @@ public partial class MainWindow : Window
         RememberServer();
         LoadAccounts();
         _ = RefreshServerAsync();
+        ResetSocial();
     }
 
     private void LoadAccounts()
@@ -323,6 +328,7 @@ public partial class MainWindow : Window
         AccountHint.Text = item?.Account == null ? Loc.T("acct_new_hint") : "";
         AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
         if (item?.Account is { Token: not "" }) _ = RefreshRoleAsync(item.Account);
+        if (IsInitialized && _social?.Key != (SelectedServer?.Address + "|" + item?.Account?.Name)) ResetSocial();
     }
 
     // ---------- Serverstatus ----------
@@ -440,7 +446,13 @@ public partial class MainWindow : Window
         {
             var ips = await PlayService.ResolveIpsAsync(PlayService.ServerHost(sv.Address));
             var role = await AccountClient.RoleOfAsync(ips[0], RoePaths.AccountFolder(sv.Address), account);
-            if (token == _roleToken && role is "gm" or "admin") AdminButton.Visibility = Visibility.Visible;
+            if (token != _roleToken) return;
+            if (role is "gm" or "admin" or "editor")
+            {
+                AdminButton.Content = Loc.T(role == "editor" ? "btn_room_editor" : "btn_admin");
+                AdminButton.ToolTip = Loc.T(role == "editor" ? "btn_room_editor_tip" : "btn_admin_tip");
+                AdminButton.Visibility = Visibility.Visible;
+            }
         }
         catch { /* keine Admin-Seite anzeigen */ }
     }

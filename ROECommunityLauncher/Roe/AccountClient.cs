@@ -23,9 +23,9 @@ public static class AccountClient
     /// <see cref="TimeoutException"/> mit verständlicher Meldung. Eine <see cref="OperationCanceledException"/> bedeutet nur noch
     /// „vom Aufrufer abgebrochen“.
     /// </remarks>
-    public static async Task<string?> InvokeAsync(string ip, string folder, string line, CancellationToken ct = default)
+    public static async Task<string?> InvokeAsync(string ip, string folder, string line, CancellationToken ct = default, int maxBytes = 64 * 1024)
     {
-        try { return await InvokeCoreAsync(ip, folder, line, ct); }
+        try { return await InvokeCoreAsync(ip, folder, line, ct, maxBytes); }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             Services.Log.Write($"account service {ip}:{RoePaths.AccountPort}: timeout ({line.Split(' ')[0]})");
@@ -33,7 +33,7 @@ public static class AccountClient
         }
     }
 
-    private static async Task<string?> InvokeCoreAsync(string ip, string folder, string line, CancellationToken ct)
+    private static async Task<string?> InvokeCoreAsync(string ip, string folder, string line, CancellationToken ct, int maxBytes)
     {
         // protokolliert wird nur der Befehlsname, nie Schlüssel oder Namen
         ActivityLog.Net($"{ip}:{RoePaths.AccountPort} · TLS · command {line.Split(' ')[0]}");
@@ -80,13 +80,13 @@ public static class AccountClient
         var bytes = Encoding.UTF8.GetBytes(line + "\n");
         await ssl.WriteAsync(bytes, io.Token);
         await ssl.FlushAsync(io.Token);
-        return await ReadLineLimitedAsync(ssl, io.Token);
+        return await ReadLineLimitedAsync(ssl, io.Token, maxBytes);
     }
 
-    /// <summary>Eine Antwortzeile lesen, höchstens 64 KB (schützt vor endlosen Antworten eines fremden Servers).</summary>
-    private static async Task<string?> ReadLineLimitedAsync(Stream stream, CancellationToken ct)
+    /// <summary>Eine Antwortzeile lesen, höchstens maxBytes (Standard 64 KB; schützt vor endlosen Antworten eines fremden Servers).</summary>
+    private static async Task<string?> ReadLineLimitedAsync(Stream stream, CancellationToken ct, int maxBytes)
     {
-        const int Max = 64 * 1024;
+        int Max = Math.Clamp(maxBytes, 1024, 1024 * 1024);
         var buffer = new MemoryStream();
         var one = new byte[1024];
         while (buffer.Length < Max)
@@ -307,7 +307,8 @@ public static class AccountClient
         return found;
     }
 
-    public static string Role(string? reply) => reply switch { "OK admin" => "admin", "OK gm" => "gm", "OK player" => "player", _ => "" };
+    /// <summary>admin, gm, editor (nur Custom-Room-Editor), player; unbekannt = "" (laut API: nicht als Spieler behandeln).</summary>
+    public static string Role(string? reply) => reply switch { "OK admin" => "admin", "OK gm" => "gm", "OK editor" => "editor", "OK player" => "player", _ => "" };
 
     // ---------- Server-Kontakt ----------
     public sealed class Contact
@@ -459,7 +460,7 @@ public static class AccountClient
         return reply;
     }
 
-    /// <summary>Für ein Konto mit Schlüssel: Rolle (admin/gm/player) oder "".</summary>
+    /// <summary>Für ein Konto mit Schlüssel: Rolle (admin/gm/editor/player) oder "".</summary>
     public static async Task<string> RoleOfAsync(string ip, string folder, RoeAccount a) =>
         a.Token == "" ? "" : Role(await InvokeAsync(ip, folder, $"ROLE {a.Token}"));
 
@@ -491,7 +492,9 @@ public static class AccountClient
             if (!Regex.IsMatch(b, @"^https?://[!-~]+$") || b.Length > 200) return ("", Loc.T("adm_none"));
             b = b.TrimEnd('/');
         }
-        return ($"{b}/login?ticket={ticket}", "");
+        // Die Admin-Seite kennt en, da, de, fr, es, ru, pt; sonst Englisch
+        var lang = Loc.Lang is "de" or "ru" ? Loc.Lang : "en";
+        return ($"{b}/login?ticket={ticket}&lang={lang}", "");
     }
 
     public static async Task UpdateNamesAsync(string ip, string folder, List<RoeAccount> accounts)
