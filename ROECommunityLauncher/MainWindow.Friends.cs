@@ -187,43 +187,43 @@ public partial class MainWindow
         FriendsHost.Children.Clear();
         AddFriendButtonsEnabled(_feat.Friends);
         var list = _friends;
-        if (!_feat.Friends) { FriendsHost.Children.Add(Muted(Loc.T("fr_no_friends_feature"))); return; }
-        if (list == null) { FriendsHost.Children.Add(Muted(Loc.T("fr_loading"))); return; }
+        if (!_feat.Friends) { FriendsHost.Children.Add(FrMuted(Loc.T("fr_no_friends_feature"))); return; }
+        if (list == null) { FriendsHost.Children.Add(FrMuted(Loc.T("fr_loading"))); return; }
 
         if (list.RequestsIn.Count > 0)
         {
-            FriendsHost.Children.Add(Section(Loc.T("fr_requests_in", list.RequestsIn.Count.ToString())));
+            FriendsHost.Children.Add(FrSection(Loc.T("fr_requests_in", list.RequestsIn.Count.ToString())));
             foreach (var n in list.RequestsIn)
-                FriendsHost.Children.Add(Row(n, Loc.T("fr_wants"), Brushes.Orange,
-                    IconButton("", Loc.T("fr_accept"), async () => await FriendActionAsync("accept", n)),
-                    IconButton("", Loc.T("fr_decline"), async () => await FriendActionAsync("decline", n))));
+                FriendsHost.Children.Add(FrRow(n, Loc.T("fr_wants"), Brushes.Orange,
+                    FrIconButton("", Loc.T("fr_accept"), async () => await FriendActionAsync("accept", n)),
+                    FrIconButton("", Loc.T("fr_decline"), async () => await FriendActionAsync("decline", n))));
         }
 
-        FriendsHost.Children.Add(Section(Loc.T("fr_friends", list.Friends.Count.ToString(), list.Limit.ToString())));
-        if (list.Friends.Count == 0) FriendsHost.Children.Add(Muted(Loc.T("fr_none")));
+        FriendsHost.Children.Add(FrSection(Loc.T("fr_friends", list.Friends.Count.ToString(), list.Limit.ToString())));
+        if (list.Friends.Count == 0) FriendsHost.Children.Add(FrMuted(Loc.T("fr_none")));
         foreach (var f in list.Friends.OrderBy(f => f.State == "offline" && !f.Launcher ? 1 : 0).ThenBy(f => f.Name, StringComparer.OrdinalIgnoreCase))
         {
             var buttons = new List<UIElement>();
-            if (_feat.Chat) buttons.Add(IconButton("", Loc.T("fr_whisper"), () => { OpenChannel(f.Name); return Task.CompletedTask; }));
-            buttons.Add(IconButton("", Loc.T("fr_remove"), async () =>
+            if (_feat.Chat) buttons.Add(FrIconButton("", Loc.T("fr_whisper"), () => { OpenChannel(f.Name); return Task.CompletedTask; }));
+            buttons.Add(FrIconButton("", Loc.T("fr_remove"), async () =>
             {
                 if (Dlg.Show(this, Loc.T("fr_remove_confirm", f.Name), Loc.T("fr_title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes)
                     await FriendActionAsync("remove", f.Name);
             }));
-            FriendsHost.Children.Add(Row(f.Name, FriendState(f), StateBrush(f), buttons.ToArray()));
+            FriendsHost.Children.Add(FrRow(f.Name, FriendState(f), StateBrush(f), buttons.ToArray()));
         }
 
         if (list.RequestsOut.Count > 0)
         {
-            FriendsHost.Children.Add(Section(Loc.T("fr_requests_out")));
-            foreach (var n in list.RequestsOut) FriendsHost.Children.Add(Row(n, Loc.T("fr_waiting"), Brushes.Gray));
+            FriendsHost.Children.Add(FrSection(Loc.T("fr_requests_out")));
+            foreach (var n in list.RequestsOut) FriendsHost.Children.Add(FrRow(n, Loc.T("fr_waiting"), Brushes.Gray));
         }
         if (_u.HiddenPlayers.Count > 0)
         {
-            FriendsHost.Children.Add(Section(Loc.T("fr_hidden")));
+            FriendsHost.Children.Add(FrSection(Loc.T("fr_hidden")));
             foreach (var n in _u.HiddenPlayers.ToList())
-                FriendsHost.Children.Add(Row(n, Loc.T("fr_hidden_note"), Brushes.Gray,
-                    IconButton("", Loc.T("fr_unhide"), () => { SetHidden(n, false); return Task.CompletedTask; })));
+                FriendsHost.Children.Add(FrRow(n, Loc.T("fr_hidden_note"), Brushes.Gray,
+                    FrIconButton("", Loc.T("fr_unhide"), () => { SetHidden(n, false); return Task.CompletedTask; })));
         }
     }
 
@@ -297,17 +297,17 @@ public partial class MainWindow
         var partners = _chat.Where(l => l.Channel == "whisper").Select(l => l.Own ? l.To : l.From)
             .Where(n => n != "" && !IsHidden(n)).Reverse().Distinct(StringComparer.OrdinalIgnoreCase).Take(8).ToList();
         if (_channel != "" && !partners.Contains(_channel, StringComparer.OrdinalIgnoreCase)) partners.Insert(0, _channel);
-        ChannelHost.Children.Add(Chip(Loc.T("chat_world"), "", _channel == ""));
+        ChannelHost.Children.Add(FrChip(Loc.T("chat_world"), "", _channel == ""));
         foreach (var p in partners)
         {
             var n = _unread.GetValueOrDefault(p);
-            ChannelHost.Children.Add(Chip(n > 0 ? $"{p} ({n})" : p, p, _channel.Equals(p, StringComparison.OrdinalIgnoreCase)));
+            ChannelHost.Children.Add(FrChip(n > 0 ? $"{p} ({n})" : p, p, _channel.Equals(p, StringComparison.OrdinalIgnoreCase)));
         }
         ChatHint.Text = _channel == "" ? Loc.T("chat_hint_world") : Loc.T("chat_hint_whisper", _channel);
         ChatHint.Foreground = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96));
     }
 
-    private RadioButton Chip(string text, string channel, bool on)
+    private RadioButton FrChip(string text, string channel, bool on)
     {
         var b = new RadioButton { Content = text, GroupName = "chatch", IsChecked = on, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
         b.Click += (_, _) => OpenChannel(channel);
@@ -319,13 +319,13 @@ public partial class MainWindow
         if (!IsInitialized) return;
         bool atEnd = scrollToEnd || ChatScroll.VerticalOffset >= ChatScroll.ScrollableHeight - 4;
         ChatHost.Children.Clear();
-        if (!_feat.Chat) { ChatHost.Children.Add(Muted(Loc.T("chat_no_feature"))); return; }
-        if (_chatGap) ChatHost.Children.Add(Muted(Loc.T("chat_gap")));
+        if (!_feat.Chat) { ChatHost.Children.Add(FrMuted(Loc.T("chat_no_feature"))); return; }
+        if (_chatGap) ChatHost.Children.Add(FrMuted(Loc.T("chat_gap")));
         var lines = _chat.Where(l => _channel == ""
                 ? l.Channel == "world"
                 : l.Channel == "whisper" && (l.From.Equals(_channel, StringComparison.OrdinalIgnoreCase) || l.To.Equals(_channel, StringComparison.OrdinalIgnoreCase)))
             .Where(l => l.Own || !IsHidden(l.From)).ToList();
-        if (lines.Count == 0) ChatHost.Children.Add(Muted(_chatLoaded ? Loc.T("chat_empty") : Loc.T("fr_loading")));
+        if (lines.Count == 0) ChatHost.Children.Add(FrMuted(_chatLoaded ? Loc.T("chat_empty") : Loc.T("fr_loading")));
         foreach (var l in lines) ChatHost.Children.Add(ChatRow(l));
         if (atEnd) _ = Dispatcher.InvokeAsync(() => ChatScroll.ScrollToEnd(), DispatcherPriority.Background);
     }
@@ -402,19 +402,19 @@ public partial class MainWindow
     }
 
     // ---------- Bausteine ----------
-    private static TextBlock Section(string text) => new()
+    private static TextBlock FrSection(string text) => new()
     {
         Text = text.ToUpperInvariant(), FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 12, 0, 6),
         Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x99, 0x00))
     };
 
-    private static TextBlock Muted(string text) => new()
+    private static TextBlock FrMuted(string text) => new()
     {
         Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 2, 0, 8),
         Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB))
     };
 
-    private static FrameworkElement Row(string name, string state, Brush dot, params UIElement[] buttons)
+    private static FrameworkElement FrRow(string name, string state, Brush dot, params UIElement[] buttons)
     {
         var dock = new DockPanel { Margin = new Thickness(0, 0, 0, 8), LastChildFill = true };
         var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -431,7 +431,7 @@ public partial class MainWindow
         return dock;
     }
 
-    private Button IconButton(string glyph, string tip, Func<Task> act)
+    private Button FrIconButton(string glyph, string tip, Func<Task> act)
     {
         var b = new Button { Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(4, 0, 0, 0), ToolTip = tip, FontSize = 11 };
         b.Content = new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 11 };
