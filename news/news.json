@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.18",
+      "type": "patch",
+      "date": "2026-12-01",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.18: Freunde und Chat",
+        "en": "Launcher 0.18: Friends and chat",
+        "zh": "启动器 0.18：好友与聊天",
+        "ru": "Лаунчер 0.18: друзья и чат",
+        "ar": "المشغّل 0.18: الأصدقاء والدردشة"
+      },
+      "text": {
+        "de": "Dank Barrufets neuer Server-Schnittstelle gibt es jetzt Freunde und Chat direkt im Launcher.\n\n• Neue Seite „Freunde“: sehen, wer online ist, in der Lobby, in einem Custom-Raum oder im Match (mit Karte und Modus)\n• Freunde hinzufügen, entfernen und Anfragen annehmen, genau wie im Spiel\n• World-Chat und Flüstern: Nachrichten aus dem Launcher erscheinen im Spiel und umgekehrt\n• Spieler im Chat ausblenden und Nachrichten melden\n• Chat im Spiel: Enter öffnet jetzt das Chatfenster\n• Konten mit Editor-Rolle öffnen Barrufets Custom-Room-Editor per Knopf\n\nFreunde und Chat erscheinen, sobald der gewählte Server sie anbietet und ein Konto ausgewählt ist.",
+        "en": "Thanks to Barrufet's new server interface, friends and chat are now available right in the launcher.\n\n• New “Friends” page: see who is online, in the lobby, in a custom room or in a match (with map and mode)\n• Add and remove friends and accept requests, just like in the game\n• World chat and whispers: messages from the launcher show up in the game and the other way round\n• Hide players in chat and report messages\n• In-game chat: Enter now opens the chat window\n• Accounts with the editor role open Barrufet's custom room editor with one click\n\nFriends and chat appear as soon as the selected server offers them and an account is selected.",
+        "zh": "借助 Barrufet 的新服务器接口，现在可以直接在启动器中使用好友和聊天功能。\n\n• 新的“好友”页面：查看谁在线、在大厅、在自定义房间或在比赛中（含地图和模式）\n• 添加、删除好友并接受请求，与游戏中完全相同\n• 世界聊天和私聊：启动器中的消息会出现在游戏中，反之亦然\n• 在聊天中隐藏玩家并举报消息\n• 游戏内聊天：现在按 Enter 即可打开聊天窗口\n• 拥有编辑者角色的账号可一键打开 Barrufet 的自定义房间编辑器\n\n当所选服务器支持且已选择账号时，好友和聊天功能就会出现。",
+        "ru": "Благодаря новому серверному интерфейсу от Barrufet друзья и чат теперь доступны прямо в лаунчере.\n\n• Новая страница «Друзья»: видно, кто в сети, в лобби, в пользовательской комнате или в матче (с картой и режимом)\n• Добавляйте и удаляйте друзей, принимайте заявки, как в игре\n• Мировой чат и шёпот: сообщения из лаунчера появляются в игре и наоборот\n• Скрывайте игроков в чате и жалуйтесь на сообщения\n• Чат в игре: Enter теперь открывает окно чата\n• Аккаунты с ролью редактора открывают редактор комнат Barrufet одной кнопкой\n\nДрузья и чат появляются, как только выбранный сервер их поддерживает и выбран аккаунт.",
+        "ar": "بفضل واجهة الخادم الجديدة من Barrufet، أصبح الأصدقاء والدردشة متاحين مباشرة في المشغّل.\n\n• صفحة «الأصدقاء» الجديدة: اعرف من متصل أو في الردهة أو في غرفة مخصصة أو في مباراة (مع الخريطة والوضع)\n• أضف الأصدقاء وأزلهم واقبل الطلبات تمامًا كما في اللعبة\n• دردشة العالم والهمس: تظهر رسائل المشغّل في اللعبة والعكس\n• أخفِ اللاعبين في الدردشة وأبلغ عن الرسائل\n• الدردشة داخل اللعبة: يفتح Enter الآن نافذة الدردشة\n• تفتح الحسابات ذات دور المحرر محرر الغرف المخصصة الخاص بـ Barrufet بنقرة واحدة\n\nتظهر الأصدقاء والدردشة عندما يوفرها الخادم المختار ويكون هناك حساب محدد."
+      }
+    },
+    {
       "id": "news-1",
       "type": "event",
       "date": "2026-11-30",
