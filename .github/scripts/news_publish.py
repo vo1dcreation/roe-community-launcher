@@ -90,7 +90,14 @@ def main():
     if len(sys.argv) != 3 or sys.argv[1] not in ("publish", "remove") or not re.fullmatch(r"[1-9]\d{0,8}", sys.argv[2]):
         fail("Aufruf: news_publish.py <publish|remove> <id>")
     action, sid = sys.argv[1], int(sys.argv[2])
-    entry_id = f"news-{sid}"
+    res = request(f"?id={sid}")
+    if not res.get("ok"):
+        fail("Support-Seite gibt den Beitrag nicht frei: " + str(res.get("error", ""))[:200])
+    s = res["item"]
+    # Übernommene ältere Beiträge behalten ihre bisherige id im Feed, neue heißen news-<Nummer>
+    entry_id = str(s.get("feed_id") or f"news-{sid}")
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", entry_id):
+        fail("feed_id ungültig")
     image_file = os.path.join(IMAGES, f"sub-{sid}.jpg")
 
     with open(FEED, encoding="utf-8") as f:
@@ -105,10 +112,6 @@ def main():
             os.remove(image_file)
         title = entry_id
     else:
-        res = request(f"?id={sid}")
-        if not res.get("ok"):
-            fail("Support-Seite gibt den Beitrag nicht frei: " + str(res.get("error", ""))[:200])
-        s = res["item"]
         typ = s.get("type")
         lang = s.get("lang")
         if typ not in TYPES or lang not in LANGS:
@@ -133,7 +136,7 @@ def main():
             entry["start"] = start.strftime("%Y-%m-%d %H:%M")
             if end:
                 entry["end"] = end.strftime("%Y-%m-%d %H:%M")
-            if not until:   # nach dem Event von selbst ausblenden
+            if not until and not s.get("keep"):   # nach dem Event von selbst ausblenden
                 until = ((end or start + dt.timedelta(hours=3)).date() + dt.timedelta(days=1)).isoformat()
         if until:
             entry["until"] = until

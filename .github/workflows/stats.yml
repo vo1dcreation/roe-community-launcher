@@ -25,6 +25,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          sparse-checkout: |
+            news/news.json
+            .github/scripts/send_feed.py
+          sparse-checkout-cone-mode: false
+
+      - name: News-Feed an die Support-Seite (für die Anzeige im Backend)
+        env:
+          SUPPORT_URL: ${{ vars.SUPPORT_URL }}
+          SUPPORT_KEY: ${{ secrets.SUPPORT_INGEST_KEY }}
+        run: python3 -I .github/scripts/send_feed.py
+
       - name: Messen und an die Support-Seite senden
         env:
           INGEST_URL: ${{ vars.SUPPORT_INGEST_URL }}

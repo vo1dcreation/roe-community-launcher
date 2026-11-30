@@ -75,6 +75,12 @@ jobs:
           done
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Feed an die Support-Seite (Anzeige im Backend)
+        if: steps.push.outcome == 'success'
+        env:
+          SUPPORT_URL: ${{ vars.SUPPORT_URL || 'https://www.void-creation.de/roe-support' }}
+        run: python3 -I .github/scripts/send_feed.py
+
       - name: Rückmeldung an die Support-Seite
         if: always() && env.SUPPORT_KEY != ''
         env:

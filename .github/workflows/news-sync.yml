@@ -1,0 +1,28 @@
+# Schickt den News-Feed nach jeder Änderung an die Support-Seite (Anzeige im Backend, Reiter „News“).
+# Zusätzlich sendet „Statistik an Support-Seite“ den Feed alle 15 Minuten mit.
+name: Feed an Support-Seite
+
+on:
+  push:
+    branches: [main]
+    paths: ['news/news.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-sync
+  cancel-in-progress: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Senden
+        env:
+          SUPPORT_URL: ${{ vars.SUPPORT_URL }}
+          SUPPORT_KEY: ${{ secrets.SUPPORT_INGEST_KEY }}
+        run: python3 -I .github/scripts/send_feed.py
