@@ -11,9 +11,10 @@ using ROECommunityLauncher.Services;
 namespace ROECommunityLauncher;
 
 /// <summary>
-/// Freunde und Chat (Server mit VERSION friends=1 chat=1). Konto und Server sind die auf der Spielen-Seite gewählten.
-/// Offen: Chat alle 3 s, Freunde alle 10 s. Sonst alle 25 s, damit Flüsternachrichten den Launcher erreichen
-/// (der Server zählt einen Launcher 30 s nach der letzten Anfrage als offen). Minimiert: keine Abfragen.
+/// Freundesliste und Chat (Server mit VERSION friends=1 chat=1). Konto und Server sind die auf der Spielen-Seite gewählten.
+/// Zwei Ansichten mit gemeinsamem Stand: die Seite „Freundesliste“ und die einklappbare Freundesleiste rechts (wie im
+/// Riot-Client, auf jeder Seite erreichbar). Offen: Chat alle 3 s, Freunde alle 10 s. Sonst alle 25 s, damit
+/// Flüsternachrichten den Launcher erreichen (der Server zählt ihn 30 s nach der letzten Anfrage als offen). Minimiert: nichts.
 /// </summary>
 public partial class MainWindow
 {
@@ -30,10 +31,15 @@ public partial class MainWindow
     private bool _chatLoaded, _chatGap, _socialBusy, _chatBusy;
     private string _channel = "";   // "" = World, sonst der Name des Gesprächspartners
     private string _myName = "";
+    private string _spTab = "list";
     private DateTime _friendsAt = DateTime.MinValue;
     private readonly Dictionary<string, string> _ipCache = new();
 
-    private bool FriendsVisible => FriendsPage.Visibility == Visibility.Visible;
+    private bool PageOpen => FriendsPage.Visibility == Visibility.Visible;
+    private bool PanelOpen => SocialPanel.Visibility == Visibility.Visible;
+    private bool FriendsVisible => PageOpen || PanelOpen;
+    /// <summary>Sieht der Spieler den Chat gerade (Seite oder Leiste mit Chat-Reiter)?</summary>
+    private bool ChatOnScreen => PageOpen || (PanelOpen && _spTab == "chat");
 
     private void InitFriends()
     {
@@ -41,25 +47,67 @@ public partial class MainWindow
         _socialTimer.Tick += async (_, _) => { if (!FriendsVisible) await PollSocialAsync(false); };
         _socialTimer.Start();
         StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
-        Loc.Changed += () => { RenderFriends(); RenderChannels(); RenderChat(); };
+        Loc.Changed += RenderAllSocial;
         Loaded += async (_, _) => await PollSocialAsync(false, forceFriends: true);
     }
+
+    private void RenderAllSocial() { RenderFriends(); RenderChannels(); RenderChat(); UpdateFriendsBadge(); }
 
     private void OnFriendsPageShown(bool shown)
     {
         if (!IsInitialized) return;
-        if (shown)
+        if (shown && PanelOpen) SetPanel(false);   // nicht beides zugleich
+        OnSocialViewChanged();
+    }
+
+    private void OnSocialViewChanged()
+    {
+        if (FriendsVisible)
         {
             _chatTimer.Start();
-            if (_channel != "") _unread.Remove(_channel);
-            UpdateFriendsBadge();
-            RenderFriends(); RenderChannels(); RenderChat();
+            if (ChatOnScreen && _channel != "") _unread.Remove(_channel);
+            RenderAllSocial();
             _ = PollSocialAsync(true, forceFriends: true);
         }
         else _chatTimer.Stop();
     }
 
     private void FriendsNav_Click(object sender, RoutedEventArgs e) => ShowPage("friends");
+
+    // ---------- Freundesleiste rechts ----------
+    private void SocialPill_Click(object sender, RoutedEventArgs e) => SetPanel(!PanelOpen);
+
+    private void SetPanel(bool open)
+    {
+        SocialPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        SocialPillChevron.Text = open ? "" : "";
+        if (open && PageOpen) ShowPage("play");
+        OnSocialViewChanged();
+        if (open) (_spTab == "chat" ? (Control)SpChatInput : _spTab == "add" ? SpAddBox : SpSearch).Focus();
+    }
+
+    private void SpTab_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is RadioButton { Tag: string t }) ShowSpTab(t);
+    }
+
+    private void ShowSpTab(string tab)
+    {
+        _spTab = tab;
+        SpTabList.IsChecked = tab == "list"; SpTabChat.IsChecked = tab == "chat"; SpTabAdd.IsChecked = tab == "add";
+        SpListView.Visibility = tab == "list" ? Visibility.Visible : Visibility.Collapsed;
+        SpChatView.Visibility = tab == "chat" ? Visibility.Visible : Visibility.Collapsed;
+        SpAddView.Visibility = tab == "add" ? Visibility.Visible : Visibility.Collapsed;
+        if (tab == "chat" && _channel != "") _unread.Remove(_channel);
+        UpdateFriendsBadge();
+        if (tab == "chat") RenderChat(scrollToEnd: true);
+    }
+
+    private void SpSearch_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        SpSearchHint.Visibility = SpSearch.Text == "" ? Visibility.Visible : Visibility.Collapsed;
+        RenderPanelFriends();
+    }
 
     /// <summary>Server oder Konto gewechselt: alles für den neuen Kontext neu laden.</summary>
     private void ResetSocial()
@@ -68,7 +116,7 @@ public partial class MainWindow
         _social = null; _friends = null; _chat.Clear(); _unread.Clear();
         _chatCursor = 0; _chatLoaded = false; _chatGap = false; _channel = ""; _myName = "";
         _friendsAt = DateTime.MinValue;
-        RenderFriends(); RenderChannels(); RenderChat(); UpdateFriendsBadge();
+        RenderAllSocial();
         _ = PollSocialAsync(FriendsVisible, forceFriends: true);
     }
 
@@ -91,7 +139,7 @@ public partial class MainWindow
         return new SocialContext(sv.Address + "|" + acc.Name, ip, folder, acc.Token, acc.Name, sv.Label);
     }
 
-    /// <summary>Ein Abfrage-Takt. visible: die Seite ist offen (Chat jedes Mal, Freunde alle 10 s), sonst gedrosselt.</summary>
+    /// <summary>Ein Abfrage-Takt. visible: Seite oder Leiste offen (Chat jedes Mal, Freunde alle 10 s), sonst gedrosselt.</summary>
     private async Task PollSocialAsync(bool visible, bool forceFriends = false)
     {
         if (_socialBusy || WindowState == WindowState.Minimized) return;
@@ -104,9 +152,11 @@ public partial class MainWindow
                 _friends = null; _chat.Clear(); _unread.Clear(); _chatCursor = 0; _chatLoaded = false; _channel = "";
             }
             _social = ctx;
+            SocialPill.Visibility = ctx != null && ctx.Token != "" ? Visibility.Visible : Visibility.Collapsed;
             if (ctx == null || ctx.Token == "")
             {
-                if (ctx == null && FriendsVisible) ShowPage("play");   // dieser Server kann keine Freunde/Chat
+                if (ctx == null && PageOpen) ShowPage("play");   // dieser Server kann keine Freunde/Chat
+                if (ctx == null && PanelOpen) SetPanel(false);
                 ShowSocialProblem(ctx == null ? "" : Loc.T("fr_need_account"));
                 return;
             }
@@ -148,7 +198,7 @@ public partial class MainWindow
                     _chat.Add(l);
                     added = true;
                     // Ungelesen: eingehende Flüsternachrichten, die man gerade nicht vor sich hat
-                    if (!first && l.Channel == "whisper" && !l.Own && !IsHidden(l.From) && !(FriendsVisible && _channel.Equals(l.From, StringComparison.OrdinalIgnoreCase)))
+                    if (!first && l.Channel == "whisper" && !l.Own && !IsHidden(l.From) && !(ChatOnScreen && _channel.Equals(l.From, StringComparison.OrdinalIgnoreCase)))
                         _unread[l.From] = _unread.GetValueOrDefault(l.From) + 1;
                 }
                 _chatCursor = page.Cursor;
@@ -163,71 +213,162 @@ public partial class MainWindow
 
     private void ShowSocialProblem(string text)
     {
-        FriendsProblem.Text = text;
-        FriendsProblem.Visibility = text == "" ? Visibility.Collapsed : Visibility.Visible;
+        foreach (var t in new[] { FriendsProblem, SpProblem })
+        {
+            t.Text = text;
+            t.Visibility = text == "" ? Visibility.Collapsed : Visibility.Visible;
+        }
         FriendsBody.IsEnabled = _social?.Token is { Length: > 0 };
         if (_social == null || _social.Token == "") FriendsAs.Text = Loc.T("fr_intro");
     }
 
     private void UpdateFriendsBadge()
     {
-        var n = (_friends?.RequestsIn.Count ?? 0) + _unread.Values.Sum();
-        FriendsBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
-        FriendsBadgeText.Text = n > 99 ? "99+" : n.ToString();
+        if (!IsInitialized) return;
+        int req = _friends?.RequestsIn.Count ?? 0, unread = _unread.Values.Sum(), n = req + unread;
+        FriendsBadge.Visibility = SocialPillBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
+        FriendsBadgeText.Text = SocialPillBadgeText.Text = n > 99 ? "99+" : n.ToString();
+        SpChatBadge.Visibility = unread > 0 ? Visibility.Visible : Visibility.Collapsed;
+        SpChatBadgeText.Text = unread > 99 ? "99+" : unread.ToString();
+        SpReqBadge.Visibility = req > 0 ? Visibility.Visible : Visibility.Collapsed;
+        SpReqBadgeText.Text = req.ToString();
+        var online = _friends?.Friends.Count(f => f.State != "offline") ?? 0;
+        SocialPillCount.Text = online.ToString();
+        var name = _myName != "" ? _myName : _social?.Name ?? "";
+        SocialPillInitial.Text = SpInitial.Text = name == "" ? "?" : name[..1].ToUpperInvariant();
+        SpName.Text = name;
+        SpStatus.Text = _social == null ? "" : Loc.T("sp_me_status", _social.Server);
     }
 
     private bool IsHidden(string name) => _u.HiddenPlayers.Any(h => h.Equals(name, StringComparison.OrdinalIgnoreCase));
 
     private bool IsFriend(string name) => _friends?.Friends.Any(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) == true;
 
-    // ---------- Freundesliste ----------
+    // ---------- Freundesliste: Seite ----------
     private void RenderFriends()
     {
         if (!IsInitialized) return;
+        RenderPanelFriends();
+        RenderPanelAdd();
         FriendsHost.Children.Clear();
         AddFriendButtonsEnabled(_feat.Friends);
         var list = _friends;
         if (!_feat.Friends) { FriendsHost.Children.Add(FrMuted(Loc.T("fr_no_friends_feature"))); return; }
         if (list == null) { FriendsHost.Children.Add(FrMuted(Loc.T("fr_loading"))); return; }
 
-        if (list.RequestsIn.Count > 0)
-        {
-            FriendsHost.Children.Add(FrSection(Loc.T("fr_requests_in", list.RequestsIn.Count.ToString())));
-            foreach (var n in list.RequestsIn)
-                FriendsHost.Children.Add(FrRow(n, Loc.T("fr_wants"), Brushes.Orange,
-                    FrIconButton("", Loc.T("fr_accept"), async () => await FriendActionAsync("accept", n)),
-                    FrIconButton("", Loc.T("fr_decline"), async () => await FriendActionAsync("decline", n))));
-        }
-
+        AddRequestsIn(FriendsHost, list);
         FriendsHost.Children.Add(FrSection(Loc.T("fr_friends", list.Friends.Count.ToString(), list.Limit.ToString())));
         if (list.Friends.Count == 0) FriendsHost.Children.Add(FrMuted(Loc.T("fr_none")));
         foreach (var f in list.Friends.OrderBy(f => f.State == "offline" && !f.Launcher ? 1 : 0).ThenBy(f => f.Name, StringComparer.OrdinalIgnoreCase))
         {
             var buttons = new List<UIElement>();
             if (_feat.Chat) buttons.Add(FrIconButton("", Loc.T("fr_whisper"), () => { OpenChannel(f.Name); return Task.CompletedTask; }));
-            buttons.Add(FrIconButton("", Loc.T("fr_remove"), async () =>
-            {
-                if (Dlg.Show(this, Loc.T("fr_remove_confirm", f.Name), Loc.T("fr_title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes)
-                    await FriendActionAsync("remove", f.Name);
-            }));
+            buttons.Add(FrIconButton("", Loc.T("fr_remove"), () => ConfirmRemoveAsync(f.Name)));
             FriendsHost.Children.Add(FrRow(f.Name, FriendState(f), StateBrush(f), buttons.ToArray()));
         }
+        AddRequestsOutAndHidden(FriendsHost, list);
+    }
 
-        if (list.RequestsOut.Count > 0)
+    private void AddRequestsIn(Panel host, SocialClient.FriendList list)
+    {
+        if (list.RequestsIn.Count == 0) return;
+        host.Children.Add(FrSection(Loc.T("fr_requests_in", list.RequestsIn.Count.ToString())));
+        foreach (var n in list.RequestsIn)
+            host.Children.Add(FrRow(n, Loc.T("fr_wants"), Brushes.Orange,
+                FrIconButton("", Loc.T("fr_accept"), async () => await FriendActionAsync("accept", n)),
+                FrIconButton("", Loc.T("fr_decline"), async () => await FriendActionAsync("decline", n))));
+    }
+
+    private void AddRequestsOutAndHidden(Panel host, SocialClient.FriendList? list)
+    {
+        if (list?.RequestsOut.Count > 0)
         {
-            FriendsHost.Children.Add(FrSection(Loc.T("fr_requests_out")));
-            foreach (var n in list.RequestsOut) FriendsHost.Children.Add(FrRow(n, Loc.T("fr_waiting"), Brushes.Gray));
+            host.Children.Add(FrSection(Loc.T("fr_requests_out")));
+            foreach (var n in list.RequestsOut) host.Children.Add(FrRow(n, Loc.T("fr_waiting"), Brushes.Gray));
         }
         if (_u.HiddenPlayers.Count > 0)
         {
-            FriendsHost.Children.Add(FrSection(Loc.T("fr_hidden")));
+            host.Children.Add(FrSection(Loc.T("fr_hidden")));
             foreach (var n in _u.HiddenPlayers.ToList())
-                FriendsHost.Children.Add(FrRow(n, Loc.T("fr_hidden_note"), Brushes.Gray,
+                host.Children.Add(FrRow(n, Loc.T("fr_hidden_note"), Brushes.Gray,
                     FrIconButton("", Loc.T("fr_unhide"), () => { SetHidden(n, false); return Task.CompletedTask; })));
         }
     }
 
-    private void AddFriendButtonsEnabled(bool on) { FriendAddBox.IsEnabled = on; FriendAddButton.IsEnabled = on; }
+    private async Task ConfirmRemoveAsync(string name)
+    {
+        if (Dlg.Show(this, Loc.T("fr_remove_confirm", name), Loc.T("fr_title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes)
+            await FriendActionAsync("remove", name);
+    }
+
+    // ---------- Freundesleiste: Freunde nach Status gruppiert, mit Suche ----------
+    private static readonly string[] Groups = { "match", "room", "searching", "lobby", "launcher", "offline" };
+
+    private static string GroupOf(SocialClient.Friend f) => f.State == "offline" ? (f.Launcher ? "launcher" : "offline") : f.State;
+
+    private void RenderPanelFriends()
+    {
+        if (!IsInitialized) return;
+        SpFriendsHost.Children.Clear();
+        var list = _friends;
+        if (!_feat.Friends) { SpFriendsHost.Children.Add(FrMuted(Loc.T("fr_no_friends_feature"))); return; }
+        if (list == null) { SpFriendsHost.Children.Add(FrMuted(Loc.T("fr_loading"))); return; }
+        var q = SpSearch.Text.Trim();
+        if (q == "") AddRequestsIn(SpFriendsHost, list);
+        var shown = list.Friends.Where(f => q == "" || f.Name.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (list.Friends.Count == 0) { SpFriendsHost.Children.Add(FrMuted(Loc.T("fr_none"))); return; }
+        if (shown.Count == 0) { SpFriendsHost.Children.Add(FrMuted(Loc.T("sp_no_match", q))); return; }
+        foreach (var g in Groups)
+        {
+            var members = shown.Where(f => GroupOf(f) == g).OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToList();
+            if (members.Count == 0) continue;
+            SpFriendsHost.Children.Add(FrSection(Loc.T("sp_group_" + g) + "  " + members.Count));
+            foreach (var f in members) SpFriendsHost.Children.Add(PanelFriendRow(f));
+        }
+    }
+
+    private Button PanelFriendRow(SocialClient.Friend f)
+    {
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.Children.Add(Avatar(f.Name, StateBrush(f), 32));
+        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+        text.Children.Add(new TextBlock { Text = f.Name, FontWeight = FontWeights.Bold, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis,
+                                          Foreground = f.State == "offline" && !f.Launcher ? new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB)) : Brushes.White });
+        text.Children.Add(new TextBlock { Text = FriendState(f), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB)) });
+        Grid.SetColumn(text, 1);
+        grid.Children.Add(text);
+        var b = new Button { Content = grid, Style = (Style)FindResource("SpRow"), Margin = new Thickness(0, 0, 0, 2), ToolTip = Loc.T(_feat.Chat ? "sp_row_tip" : "sp_row_tip_nochat") };
+        System.Windows.Automation.AutomationProperties.SetName(b, f.Name + ", " + FriendState(f));
+        if (_feat.Chat) b.Click += (_, _) => OpenChannel(f.Name);
+        var menu = new ContextMenu();
+        if (_feat.Chat) { var w = new MenuItem { Header = Loc.T("fr_whisper") }; w.Click += (_, _) => OpenChannel(f.Name); menu.Items.Add(w); }
+        var r = new MenuItem { Header = Loc.T("fr_remove") }; r.Click += async (_, _) => await ConfirmRemoveAsync(f.Name); menu.Items.Add(r);
+        b.ContextMenu = menu;
+        return b;
+    }
+
+    private static Grid Avatar(string name, Brush dot, double size)
+    {
+        var g = new Grid { Width = size, Height = size, VerticalAlignment = VerticalAlignment.Center };
+        g.Children.Add(new Ellipse { Fill = new SolidColorBrush(Color.FromRgb(0x2A, 0x37, 0x46)) });
+        g.Children.Add(new TextBlock { Text = name == "" ? "?" : name[..1].ToUpperInvariant(), FontWeight = FontWeights.Black, FontSize = size * 0.42,
+                                       HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+        g.Children.Add(new Ellipse { Width = size * 0.32, Height = size * 0.32, Fill = dot, Stroke = new SolidColorBrush(Color.FromRgb(0x0B, 0x11, 0x18)), StrokeThickness = 2,
+                                     HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom });
+        return g;
+    }
+
+    private void RenderPanelAdd()
+    {
+        if (!IsInitialized) return;
+        SpAddHost.Children.Clear();
+        if (_friends != null) AddRequestsIn(SpAddHost, _friends);
+        AddRequestsOutAndHidden(SpAddHost, _friends);
+    }
+
+    private void AddFriendButtonsEnabled(bool on) { FriendAddBox.IsEnabled = on; FriendAddButton.IsEnabled = on; SpAddBox.IsEnabled = on; }
 
     private static string FriendState(SocialClient.Friend f)
     {
@@ -255,61 +396,66 @@ public partial class MainWindow
     {
         var ctx = _social;
         if (ctx == null || ctx.Token == "") return;
-        FriendsStatus.Text = "";
+        FriendsStatus.Text = SpAddStatus.Text = "";
         try
         {
             var r = await SocialClient.FriendAsync(ctx.Ip, ctx.Folder, ctx.Token, action, name);
             if (r.Ok && r.List != null) { _friends = r.List; _friendsAt = DateTime.UtcNow; RenderFriends(); UpdateFriendsBadge(); }
-            FriendsStatus.Text = r.Ok ? Loc.T("fr_done_" + action, name) : r.Message;
+            FriendsStatus.Text = SpAddStatus.Text = r.Ok ? Loc.T("fr_done_" + action, name) : r.Message;
             if (r.Ok) AddLog(Loc.T("fr_done_" + action, name));
         }
-        catch (Exception ex) { FriendsStatus.Text = ex.Message; }
+        catch (Exception ex) { FriendsStatus.Text = SpAddStatus.Text = ex.Message; }
     }
 
     private async void FriendAdd_Click(object sender, RoutedEventArgs e)
     {
-        var name = FriendAddBox.Text.Trim();
+        var box = (sender as FrameworkElement)?.Tag as string == "panel" ? SpAddBox : FriendAddBox;
+        var name = box.Text.Trim();
         if (name == "") return;
-        if (_myName != "" && name.Equals(_myName, StringComparison.OrdinalIgnoreCase)) { FriendsStatus.Text = Loc.T("fr_err_you"); return; }
+        if (_myName != "" && name.Equals(_myName, StringComparison.OrdinalIgnoreCase)) { FriendsStatus.Text = SpAddStatus.Text = Loc.T("fr_err_you"); return; }
         FriendAddButton.IsEnabled = false;
-        try { await FriendActionAsync("add", name); FriendAddBox.Clear(); }
+        try { await FriendActionAsync("add", name); box.Clear(); }
         finally { FriendAddButton.IsEnabled = _feat.Friends; }
     }
 
     private void FriendAddBox_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) FriendAdd_Click(sender, e); }
 
-    // ---------- Chat ----------
+    // ---------- Chat (Seite und Leiste) ----------
     private void OpenChannel(string name)
     {
         _channel = name;
         _unread.Remove(name);
+        if (PanelOpen && _spTab != "chat") ShowSpTab("chat");
         UpdateFriendsBadge();
         RenderChannels();
         RenderChat(scrollToEnd: true);
-        ChatInput.Focus();
+        (PanelOpen ? SpChatInput : ChatInput).Focus();
     }
 
     private void RenderChannels()
     {
         if (!IsInitialized) return;
-        ChannelHost.Children.Clear();
-        if (!_feat.Chat) return;
         var partners = _chat.Where(l => l.Channel == "whisper").Select(l => l.Own ? l.To : l.From)
             .Where(n => n != "" && !IsHidden(n)).Reverse().Distinct(StringComparer.OrdinalIgnoreCase).Take(8).ToList();
         if (_channel != "" && !partners.Contains(_channel, StringComparer.OrdinalIgnoreCase)) partners.Insert(0, _channel);
-        ChannelHost.Children.Add(FrChip(Loc.T("chat_world"), "", _channel == ""));
-        foreach (var p in partners)
+        foreach (var (host, group) in new[] { (ChannelHost, "chatch"), (SpChannelHost, "spchatch") })
         {
-            var n = _unread.GetValueOrDefault(p);
-            ChannelHost.Children.Add(FrChip(n > 0 ? $"{p} ({n})" : p, p, _channel.Equals(p, StringComparison.OrdinalIgnoreCase)));
+            host.Children.Clear();
+            if (!_feat.Chat) continue;
+            host.Children.Add(FrChip(Loc.T("chat_world"), "", _channel == "", group));
+            foreach (var p in partners)
+            {
+                var n = _unread.GetValueOrDefault(p);
+                host.Children.Add(FrChip(n > 0 ? $"{p} ({n})" : p, p, _channel.Equals(p, StringComparison.OrdinalIgnoreCase), group));
+            }
         }
-        ChatHint.Text = _channel == "" ? Loc.T("chat_hint_world") : Loc.T("chat_hint_whisper", _channel);
-        ChatHint.Foreground = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96));
+        var hint = _channel == "" ? Loc.T("chat_hint_world") : Loc.T("chat_hint_whisper", _channel);
+        foreach (var h in new[] { ChatHint, SpChatHint }) { h.Text = hint; h.Foreground = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96)); }
     }
 
-    private RadioButton FrChip(string text, string channel, bool on)
+    private RadioButton FrChip(string text, string channel, bool on, string group)
     {
-        var b = new RadioButton { Content = text, GroupName = "chatch", IsChecked = on, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
+        var b = new RadioButton { Content = text, GroupName = group, IsChecked = on, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
         b.Click += (_, _) => OpenChannel(channel);
         return b;
     }
@@ -317,17 +463,21 @@ public partial class MainWindow
     private void RenderChat(bool scrollToEnd = false)
     {
         if (!IsInitialized) return;
-        bool atEnd = scrollToEnd || ChatScroll.VerticalOffset >= ChatScroll.ScrollableHeight - 4;
-        ChatHost.Children.Clear();
-        if (!_feat.Chat) { ChatHost.Children.Add(FrMuted(Loc.T("chat_no_feature"))); return; }
-        if (_chatGap) ChatHost.Children.Add(FrMuted(Loc.T("chat_gap")));
         var lines = _chat.Where(l => _channel == ""
                 ? l.Channel == "world"
                 : l.Channel == "whisper" && (l.From.Equals(_channel, StringComparison.OrdinalIgnoreCase) || l.To.Equals(_channel, StringComparison.OrdinalIgnoreCase)))
             .Where(l => l.Own || !IsHidden(l.From)).ToList();
-        if (lines.Count == 0) ChatHost.Children.Add(FrMuted(_chatLoaded ? Loc.T("chat_empty") : Loc.T("fr_loading")));
-        foreach (var l in lines) ChatHost.Children.Add(ChatRow(l));
-        if (atEnd) _ = Dispatcher.InvokeAsync(() => ChatScroll.ScrollToEnd(), DispatcherPriority.Background);
+        foreach (var (host, scroll) in new[] { (ChatHost, ChatScroll), (SpChatHost, SpChatScroll) })
+        {
+            bool atEnd = scrollToEnd || scroll.VerticalOffset >= scroll.ScrollableHeight - 4;
+            host.Children.Clear();
+            if (!_feat.Chat) { host.Children.Add(FrMuted(Loc.T("chat_no_feature"))); continue; }
+            if (_chatGap) host.Children.Add(FrMuted(Loc.T("chat_gap")));
+            if (lines.Count == 0) host.Children.Add(FrMuted(_chatLoaded ? Loc.T("chat_empty") : Loc.T("fr_loading")));
+            foreach (var l in lines) host.Children.Add(ChatRow(l));
+            var sc = scroll;
+            if (atEnd) _ = Dispatcher.InvokeAsync(() => sc.ScrollToEnd(), DispatcherPriority.Background);
+        }
     }
 
     private FrameworkElement ChatRow(SocialClient.ChatLine l)
@@ -360,9 +510,8 @@ public partial class MainWindow
         SettingsService.Save(_u);
         if (hide && _channel.Equals(name, StringComparison.OrdinalIgnoreCase)) _channel = "";
         _unread.Remove(name);
-        UpdateFriendsBadge();
-        RenderFriends(); RenderChannels(); RenderChat();
-        FriendsStatus.Text = Loc.T(hide ? "chat_hidden_done" : "chat_unhidden_done", name);
+        RenderAllSocial();
+        FriendsStatus.Text = SpAddStatus.Text = Loc.T(hide ? "chat_hidden_done" : "chat_unhidden_done", name);
     }
 
     private void ReportChatLine(SocialClient.ChatLine l)
@@ -377,23 +526,25 @@ public partial class MainWindow
 
     private async void ChatSend_Click(object sender, RoutedEventArgs e)
     {
+        var input = (sender as FrameworkElement)?.Tag as string == "panel" ? SpChatInput : ChatInput;
+        var hints = new[] { ChatHint, SpChatHint };
         var ctx = _social;
-        var text = ChatInput.Text.Trim();
+        var text = input.Text.Trim();
         if (ctx == null || ctx.Token == "" || text == "" || !_feat.Chat) return;
-        ChatSendButton.IsEnabled = false;
+        if (sender is Button sb) sb.IsEnabled = false;
         try
         {
             var r = await SocialClient.SayAsync(ctx.Ip, ctx.Folder, ctx.Token, _channel, text);
             if (r.Ok)
             {
-                ChatInput.Clear();
+                input.Clear();
                 await PollChatAsync(ctx);
                 RenderChat(scrollToEnd: true);
             }
-            else { ChatHint.Text = r.Message; ChatHint.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)); }
+            else foreach (var h in hints) { h.Text = r.Message; h.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)); }
         }
-        catch (Exception ex) { ChatHint.Text = ex.Message; ChatHint.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)); }
-        finally { ChatSendButton.IsEnabled = true; ChatInput.Focus(); }
+        catch (Exception ex) { foreach (var h in hints) { h.Text = ex.Message; h.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)); } }
+        finally { if (sender is Button b2) b2.IsEnabled = true; input.Focus(); }
     }
 
     private void ChatInput_KeyDown(object sender, KeyEventArgs e)
@@ -435,11 +586,8 @@ public partial class MainWindow
     {
         var b = new Button { Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(4, 0, 0, 0), ToolTip = tip, FontSize = 11 };
         b.Content = new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 11 };
-        AutomationPropertiesHelper(b, tip);
+        System.Windows.Automation.AutomationProperties.SetName(b, tip);
         b.Click += async (_, _) => { b.IsEnabled = false; try { await act(); } finally { b.IsEnabled = true; } };
         return b;
     }
-
-    private static void AutomationPropertiesHelper(Button b, string name) =>
-        System.Windows.Automation.AutomationProperties.SetName(b, name);
 }

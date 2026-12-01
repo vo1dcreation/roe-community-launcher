@@ -80,6 +80,7 @@ public partial class MainWindow : Window
         InitEventsAndSteam();
         InitStreams();
         InitFriends();
+        FitToScreen();
         Loaded += async (_, _) =>
         {
             await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
@@ -964,5 +965,13 @@ public partial class MainWindow : Window
     {
         try { Directory.CreateDirectory(path); Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
         catch (Exception ex) { Services.Log.Write("open folder: " + ex.Message); }
+    }
+
+    /// <summary>Standard 1440 × 860 wie der Riot-Client; auf kleineren Bildschirmen so groß, wie der Arbeitsbereich erlaubt.</summary>
+    private void FitToScreen()
+    {
+        var wa = SystemParameters.WorkArea;
+        Width = Math.Max(1100, Math.Min(Width, wa.Width - 24));
+        Height = Math.Max(700, Math.Min(Height, wa.Height - 24));
     }
 }

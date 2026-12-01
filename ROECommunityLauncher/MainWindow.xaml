@@ -4,7 +4,7 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:loc="clr-namespace:ROECommunityLauncher.Services"
         xmlns:ui="clr-namespace:ROECommunityLauncher"
-        Title="RoE Community Launcher" Icon="/Assets/app.ico" Height="800" Width="1280"
+        Title="RoE Community Launcher" Icon="/Assets/app.ico" Height="860" Width="1440"
         ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}" Foreground="White" FontFamily="{StaticResource AppFont}"
         UseLayoutRounding="True" SnapsToDevicePixels="True" FlowDirection="{Binding Flow, Source={x:Static loc:Loc.I}}">
@@ -110,10 +110,111 @@
      <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
      <!-- Titelleiste -->
-     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="11">
+      <!-- Freundesleiste öffnen (wie im Riot-Client): Freunde online, eigenes Profil -->
+      <Button x:Name="SocialPill" Visibility="Collapsed" Click="SocialPill_Click" Margin="0,4,10,0" Padding="10,3" Height="30" Cursor="Hand"
+              shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:T sp_open_tip}" AutomationProperties.Name="{loc:T sp_open_tip}">
+       <Button.Template>
+        <ControlTemplate TargetType="Button">
+         <Border x:Name="Bd" Background="#CC0E151D" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+          <ContentPresenter VerticalAlignment="Center"/>
+         </Border>
+         <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource OrangeBrush}"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Button.Template>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xf500;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center"/>
+        <TextBlock x:Name="SocialPillCount" Text="0" FontWeight="Black" FontSize="12" Margin="6,0,10,0" VerticalAlignment="Center"/>
+        <Grid Width="22" Height="22" VerticalAlignment="Center">
+         <Ellipse Fill="#2A3746"/>
+         <TextBlock x:Name="SocialPillInitial" FontSize="11" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         <Ellipse Width="8" Height="8" Fill="#7FD6A0" Stroke="#0E151D" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+        </Grid>
+        <Border x:Name="SocialPillBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="8" MinWidth="16" Height="16" Padding="4,0" Margin="6,0,0,0" VerticalAlignment="Center">
+         <TextBlock x:Name="SocialPillBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock x:Name="SocialPillChevron" Text="&#xf053;" Style="{StaticResource Icon}" FontSize="10" Margin="10,0,0,0" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+       </StackPanel>
+      </Button>
       <Button Content="—" Style="{StaticResource WindowButton}" Click="Minimize_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
       <Button Content="✕" Style="{StaticResource WindowButton}" Click="Close_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
      </StackPanel>
+
+
+     <!-- ===== FREUNDESLEISTE (rechts, über allen Seiten) ===== -->
+     <Border x:Name="SocialPanel" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed" Panel.ZIndex="10" HorizontalAlignment="Right" VerticalAlignment="Stretch"
+             Width="350" Margin="0,42,14,14" Background="#F20B1118" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Padding="0">
+      <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.55" Color="Black"/></Border.Effect>
+      <DockPanel Margin="16,14,16,14">
+       <!-- Kopf: eigenes Profil -->
+       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+        <Button DockPanel.Dock="Right" Click="SocialPill_Click" Padding="8,5" VerticalAlignment="Top" ToolTip="{loc:T sp_close}" AutomationProperties.Name="{loc:T sp_close}">
+         <TextBlock Text="&#xf054;" Style="{StaticResource Icon}" FontSize="11"/>
+        </Button>
+        <Grid Width="38" Height="38" Margin="0,0,10,0">
+         <Ellipse Fill="#2A3746"/>
+         <TextBlock x:Name="SpInitial" FontSize="16" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         <Ellipse Width="11" Height="11" Fill="#7FD6A0" Stroke="#0B1118" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+        </Grid>
+        <StackPanel VerticalAlignment="Center">
+         <TextBlock x:Name="SpName" FontWeight="Black" FontSize="14" TextTrimming="CharacterEllipsis"/>
+         <TextBlock x:Name="SpStatus" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+       </DockPanel>
+       <!-- Reiter -->
+       <Border DockPanel.Dock="Top" Background="#14FFFFFF" CornerRadius="6" Padding="4" Margin="0,0,0,12">
+        <UniformGrid Columns="3">
+         <RadioButton x:Name="SpTabList" GroupName="sptab" IsChecked="True" Click="SpTab_Click" Tag="list" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_list}" AutomationProperties.Name="{loc:T sp_tab_list}"><TextBlock Text="&#xf0ca;" Style="{StaticResource Icon}" FontSize="14"/></RadioButton>
+         <RadioButton x:Name="SpTabChat" GroupName="sptab" Click="SpTab_Click" Tag="chat" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_chat}" AutomationProperties.Name="{loc:T sp_tab_chat}">
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf086;" Style="{StaticResource Icon}" FontSize="14"/>
+           <Border x:Name="SpChatBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpChatBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          </StackPanel>
+         </RadioButton>
+         <RadioButton x:Name="SpTabAdd" GroupName="sptab" Click="SpTab_Click" Tag="add" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_add}" AutomationProperties.Name="{loc:T sp_tab_add}">
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}" FontSize="14"/>
+           <Border x:Name="SpReqBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpReqBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          </StackPanel>
+         </RadioButton>
+        </UniformGrid>
+       </Border>
+       <TextBlock x:Name="SpProblem" DockPanel.Dock="Top" Foreground="#E5A04D" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+       <Grid>
+        <!-- Freunde -->
+        <DockPanel x:Name="SpListView">
+         <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+          <TextBox x:Name="SpSearch" Padding="30,8,10,8" TextChanged="SpSearch_TextChanged" AutomationProperties.Name="{loc:T sp_search}"/>
+          <TextBlock Text="&#xf002;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          <TextBlock x:Name="SpSearchHint" Text="{loc:T sp_search}" Foreground="#5C6B7A" FontSize="12" Margin="30,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+         </Grid>
+         <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SpFriendsHost"/></ScrollViewer>
+        </DockPanel>
+        <!-- Chat -->
+        <DockPanel x:Name="SpChatView" Visibility="Collapsed">
+         <WrapPanel x:Name="SpChannelHost" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+          <DockPanel>
+           <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Tag="panel" Padding="12,8" Margin="6,0,0,0" ToolTip="{loc:T chat_send}" AutomationProperties.Name="{loc:T chat_send}"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+           <TextBox x:Name="SpChatInput" MaxLength="300" KeyDown="ChatInput_KeyDown" Tag="panel"/>
+          </DockPanel>
+          <TextBlock x:Name="SpChatHint" Foreground="#718396" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+         </StackPanel>
+         <ScrollViewer x:Name="SpChatScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SpChatHost"/></ScrollViewer>
+        </DockPanel>
+        <!-- Hinzufügen -->
+        <ScrollViewer x:Name="SpAddView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+         <StackPanel>
+          <TextBlock Text="{loc:T fr_add_label}" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+          <DockPanel Margin="0,0,0,6">
+           <Button DockPanel.Dock="Right" Click="FriendAdd_Click" Tag="panel" Padding="12,6" FontSize="11" Margin="8,0,0,0" Content="{loc:T fr_add}"/>
+           <TextBox x:Name="SpAddBox" MaxLength="32" KeyDown="FriendAddBox_KeyDown" Tag="panel" ToolTip="{loc:T fr_add_tip}"/>
+          </DockPanel>
+          <TextBlock x:Name="SpAddStatus" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
+          <StackPanel x:Name="SpAddHost"/>
+         </StackPanel>
+        </ScrollViewer>
+       </Grid>
+      </DockPanel>
+     </Border>
 
      <!-- ===== SPIELEN ===== -->
      <Grid x:Name="PlayPage" Grid.Row="1">

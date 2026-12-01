@@ -9,7 +9,7 @@ namespace ROECommunityLauncher.Services;
 /// <summary>„Problem melden“: Bericht zusammenstellen (vollständig in der Vorschau sichtbar) und an die Support-Seite senden.</summary>
 public static class ReportService
 {
-    public static readonly string[] Categories = { "start", "connection", "voice", "launcher", "account", "other" };
+    public static readonly string[] Categories = { "start", "connection", "voice", "launcher", "account", "feedback", "other" };
     private const int LogLines = 300;
 
     private static readonly HttpClient Http = CreateClient();
