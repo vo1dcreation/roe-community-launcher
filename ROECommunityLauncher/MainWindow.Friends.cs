@@ -12,8 +12,8 @@ namespace ROECommunityLauncher;
 
 /// <summary>
 /// Freundesliste und Chat (Server mit VERSION friends=1 chat=1). Konto und Server sind die auf der Spielen-Seite gewählten.
-/// Zwei Ansichten mit gemeinsamem Stand: die Seite „Freundesliste“ und die einklappbare Freundesleiste rechts (wie im
-/// Riot-Client, auf jeder Seite erreichbar). Offen: Chat alle 3 s, Freunde alle 10 s. Sonst alle 25 s, damit
+/// Zwei Ansichten mit gemeinsamem Stand: die Seite „Freunde“ und die einklappbare Freundesleiste rechts
+/// (auf jeder Seite erreichbar). Offen: Chat alle 3 s, Freunde alle 10 s. Sonst alle 25 s, damit
 /// Flüsternachrichten den Launcher erreichen (der Server zählt ihn 30 s nach der letzten Anfrage als offen). Minimiert: nichts.
 /// </summary>
 public partial class MainWindow
