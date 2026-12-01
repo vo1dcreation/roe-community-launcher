@@ -666,6 +666,7 @@
           <Button x:Name="UpdateCheckButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_check}" Click="UpdateCheck_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
           <TextBlock x:Name="UpdateState" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
          </DockPanel>
+         <ProgressBar x:Name="SetUpdateProgress" Visibility="Collapsed" Minimum="0" Maximum="100" Height="6" Margin="0,10,0,0"/>
         </StackPanel>
        </Border>
 

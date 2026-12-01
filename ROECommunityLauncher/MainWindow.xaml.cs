@@ -624,7 +624,7 @@ public partial class MainWindow : Window
             Services.Log.Write("update check: " + ex.Message);
             if (manual) UpdateState.Text = Loc.T("upd_failed", ex.Message);
         }
-        finally { if (manual) UpdateCheckButton.IsEnabled = true; }
+        finally { if (manual && !_installing) UpdateCheckButton.IsEnabled = true; }
     }
 
     /// <summary>Hinweise auf eine neue Version: Leiste auf der Spielen-Seite und Knopf in der Seitenleiste.</summary>
@@ -660,14 +660,22 @@ public partial class MainWindow : Window
         if (_busy) { Dlg.Show(this, Loc.T("upd_game_running"), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
         _installing = true;
         UpdateNowButton.IsEnabled = SideUpdateButton.IsEnabled = PlayButton.IsEnabled = false;
-        UpdateProgress.Visibility = Visibility.Visible;
-        UpdateProgress.Value = 0;
+        // Der Balken steht auf der Spielen-Seite und in den Einstellungen, egal von wo aus das Update gestartet wurde.
+        UpdateBanner.Visibility = Visibility.Visible;
+        UpdateNowButton.Visibility = Visibility.Collapsed;
+        UpdateProgress.Visibility = SetUpdateProgress.Visibility = Visibility.Visible;
+        UpdateProgress.Value = SetUpdateProgress.Value = 0;
+        UpdateCheckButton.IsEnabled = false;
         try
         {
-            var progress = new Progress<(string Stage, int Percent)>(p => { UpdateText.Text = p.Stage; UpdateProgress.Value = p.Percent; });
+            var progress = new Progress<(string Stage, int Percent)>(p =>
+            {
+                UpdateText.Text = UpdateState.Text = p.Stage;
+                UpdateProgress.Value = SetUpdateProgress.Value = p.Percent;
+            });
             var staging = await UpdateInstaller.PrepareAsync(_update, progress, CancellationToken.None);
             await Task.Run(() => UpdateInstaller.Apply(staging));
-            UpdateText.Text = Loc.T("upd_restart");
+            UpdateText.Text = UpdateState.Text = Loc.T("upd_restart");
             AddLog(Loc.T("upd_restart"));
             UpdateInstaller.Restart();
             Application.Current.Shutdown();
@@ -676,8 +684,9 @@ public partial class MainWindow : Window
         {
             Services.Log.Write("update: " + ex);
             _installing = false;
-            UpdateProgress.Visibility = Visibility.Collapsed;
-            UpdateNowButton.IsEnabled = SideUpdateButton.IsEnabled = true;
+            UpdateProgress.Visibility = SetUpdateProgress.Visibility = Visibility.Collapsed;
+            UpdateNowButton.IsEnabled = SideUpdateButton.IsEnabled = UpdateCheckButton.IsEnabled = true;
+            UpdateState.Text = Loc.T("upd_err", ex.Message);
             PlayButton.IsEnabled = HasGame && !_busy;
             ShowUpdate();
             Dlg.Show(this, Loc.T("upd_err", ex.Message), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Warning);
