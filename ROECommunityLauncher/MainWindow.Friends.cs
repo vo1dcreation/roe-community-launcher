@@ -81,7 +81,6 @@ public partial class MainWindow
     {
         SocialPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
         SocialPillChevron.Text = open ? "" : "";
-        if (open && PageOpen) ShowPage("play");
         OnSocialViewChanged();
         if (open) (_spTab == "chat" ? (Control)SpChatInput : _spTab == "add" ? SpAddBox : SpSearch).Focus();
     }

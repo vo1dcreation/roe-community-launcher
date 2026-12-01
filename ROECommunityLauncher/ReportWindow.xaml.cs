@@ -22,7 +22,8 @@ public partial class ReportWindow : Window
         foreach (var c in ReportService.Categories)
             CategoryPanel.Children.Add(new RadioButton
             {
-                Content = Loc.T("rep_cat_" + c), Tag = c, GroupName = "repcat", Style = (Style)FindResource("LangChip"), IsChecked = c == "other"
+                Content = Loc.T("rep_cat_" + c), Tag = c, GroupName = "repcat", Style = (Style)FindResource("LangChip"), IsChecked = c == "other",
+                Margin = new Thickness(0, 0, 8, 8), HorizontalAlignment = HorizontalAlignment.Stretch
             });
         DiagBox.IsEnabled = server != "";
         if (server == "") DiagBox.IsChecked = false;
