@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.20",
+      "type": "patch",
+      "date": "2026-12-03",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.20: Übersichtlicherer Chat",
+        "en": "Launcher 0.20: A clearer chat",
+        "zh": "启动器 0.20：更清晰的聊天",
+        "ru": "Лаунчер 0.20: более понятный чат",
+        "ar": "المشغّل 0.20: دردشة أوضح"
+      },
+      "text": {
+        "de": "Der Chat im Launcher ist jetzt deutlich übersichtlicher.\n\n• Nachrichten als Sprechblasen: deine eigenen rechts mit „Du“, die der anderen links mit Namen\n• Hinweis auf neue Nachrichten im World-Chat\n• Kommt eine Flüsternachricht, blinkt der Launcher in der Taskleiste (ohne Ton), auch wenn er minimiert ist\n• Flüsternachrichten bleiben nach einem Neustart erhalten: Sie werden nur auf deinem PC gespeichert, höchstens 30 Tage\n\nAlles lässt sich unter Einstellungen → Chat ein- und ausschalten, der Verlauf kann dort auch gelöscht werden.",
+        "en": "The chat in the launcher is now much clearer.\n\n• Messages as chat bubbles: yours on the right marked “You”, everyone else's on the left with their name\n• A hint for new messages in world chat\n• When a whisper arrives, the launcher flashes in the taskbar (no sound), even when minimized\n• Whispers are kept after a restart: they are stored only on your PC, for at most 30 days\n\nEverything can be turned on and off under Settings → Chat, where you can also delete the history.",
+        "zh": "启动器中的聊天现在清晰多了。\n\n• 消息以气泡显示：你自己的在右侧并标为“你”，其他人的在左侧并显示名字\n• 世界聊天有新消息时会显示提示\n• 收到私聊时，启动器会在任务栏闪烁（无声音），即使已最小化\n• 重启后私聊仍会保留：只保存在你的电脑上，最多 30 天\n\n所有功能都可以在“设置 → 聊天”中开启或关闭，也可以在那里删除记录。",
+        "ru": "Чат в лаунчере стал гораздо понятнее.\n\n• Сообщения в виде облачков: ваши справа с пометкой «Вы», чужие слева с именем\n• Отметка о новых сообщениях в мировом чате\n• При новом шёпоте лаунчер мигает на панели задач (без звука), даже свёрнутый\n• Шёпот сохраняется после перезапуска: только на вашем ПК и не дольше 30 дней\n\nВсё это включается и выключается в «Настройки → Чат», там же можно удалить историю.",
+        "ar": "أصبحت الدردشة في المشغّل أوضح بكثير.\n\n• الرسائل على شكل فقاعات: رسائلك على اليمين بعلامة «أنت»، ورسائل الآخرين على اليسار مع أسمائهم\n• تنبيه للرسائل الجديدة في الدردشة العامة\n• عند وصول همسة يومض المشغّل في شريط المهام (بدون صوت)، حتى وهو مصغّر\n• تبقى الهمسات بعد إعادة التشغيل: تُحفظ على حاسوبك فقط ولمدة 30 يومًا كحد أقصى\n\nيمكن تشغيل كل ذلك وإيقافه من الإعدادات ← الدردشة، ويمكن حذف السجل من هناك أيضًا."
+      }
+    },
+    {
       "id": "launcher-0.19",
       "type": "patch",
       "date": "2026-12-02",

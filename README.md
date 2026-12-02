@@ -49,6 +49,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 |---|---|
 | 0.18 | Freunde und Chat (World und Flüstern), Chat im Spiel mit Enter, Knopf für Barrufets Raum-Editor, Admin-Seite in der Launcher-Sprache |
 | 0.19 | Freundesleiste (von jeder Seite erreichbar, nach Status gruppiert, Suche), Seite heißt jetzt Freunde, größeres Fenster mit voller Breite für News/Streams/Einstellungen, Feedback-Kategorie in Problem melden, Update-Fortschritt auch in den Einstellungen |
+| 0.20 | Chat als Sprechblasen (eigene rechts mit „Du“), Hinweis bei neuen World-Nachrichten, Taskleiste blinkt bei Flüsternachrichten (ohne Ton), Flüsterverlauf lokal gespeichert (30 Tage, abschaltbar) |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
