@@ -578,6 +578,18 @@ internal static class Strings
         ["sp_row_tip"] = "Klick: flüstern · Rechtsklick: weitere Aktionen",
         ["sp_row_tip_nochat"] = "Rechtsklick: weitere Aktionen",
         ["rep_cat_feedback"] = "Feedback / Vorschlag",
+        ["chat_you"] = "Du",
+        ["chat_world_new"] = "Neue Nachrichten im World-Chat",
+        ["set_chat_h"] = "Chat",
+        ["set_chat_flash"] = "Taskleiste blinken lassen, wenn eine Flüsternachricht kommt (ohne Ton)",
+        ["set_chat_world"] = "Hinweis bei neuen Nachrichten im World-Chat",
+        ["set_chat_store"] = "Flüsternachrichten auf diesem PC speichern (30 Tage)",
+        ["set_chat_d"] = "Der Verlauf liegt nur auf diesem PC und wird nirgendwohin gesendet.",
+        ["btn_chat_clear"] = "Verlauf löschen",
+        ["chat_clear_q"] = "Gespeicherte Flüsternachrichten auf diesem PC löschen?",
+        ["chat_cleared"] = "Gespeicherter Verlauf gelöscht.",
+        ["tr_f5_on"] = "Flüsterverlauf (je Server und Konto, höchstens 30 Tage). Abschaltbar und löschbar unter Einstellungen → Chat.",
+        ["tr_f5_off"] = "Flüsterverlauf: ausgeschaltet, es wird nichts gespeichert.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1153,6 +1165,18 @@ internal static class Strings
         ["sp_row_tip"] = "Click: whisper · right-click: more actions",
         ["sp_row_tip_nochat"] = "Right-click: more actions",
         ["rep_cat_feedback"] = "Feedback / suggestion",
+        ["chat_you"] = "You",
+        ["chat_world_new"] = "New messages in world chat",
+        ["set_chat_h"] = "Chat",
+        ["set_chat_flash"] = "Flash the taskbar when a whisper arrives (no sound)",
+        ["set_chat_world"] = "Show a hint for new messages in world chat",
+        ["set_chat_store"] = "Keep whispers on this PC (30 days)",
+        ["set_chat_d"] = "The history stays on this PC and is not sent anywhere.",
+        ["btn_chat_clear"] = "Delete history",
+        ["chat_clear_q"] = "Delete the whispers stored on this PC?",
+        ["chat_cleared"] = "Stored history deleted.",
+        ["tr_f5_on"] = "Whisper history (per server and account, at most 30 days). Can be turned off and deleted under Settings → Chat.",
+        ["tr_f5_off"] = "Whisper history: turned off, nothing is stored.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1728,6 +1752,18 @@ internal static class Strings
         ["sp_row_tip"] = "单击：私聊 · 右键：更多操作",
         ["sp_row_tip_nochat"] = "右键：更多操作",
         ["rep_cat_feedback"] = "反馈 / 建议",
+        ["chat_you"] = "你",
+        ["chat_world_new"] = "世界聊天有新消息",
+        ["set_chat_h"] = "聊天",
+        ["set_chat_flash"] = "收到私聊时任务栏闪烁（无声音）",
+        ["set_chat_world"] = "世界聊天有新消息时显示提示",
+        ["set_chat_store"] = "在此电脑上保存私聊（30 天）",
+        ["set_chat_d"] = "聊天记录只保存在此电脑上，不会发送到任何地方。",
+        ["btn_chat_clear"] = "删除记录",
+        ["chat_clear_q"] = "删除此电脑上保存的私聊吗？",
+        ["chat_cleared"] = "已删除保存的记录。",
+        ["tr_f5_on"] = "私聊记录（按服务器和账号，最多 30 天）。可在“设置 → 聊天”中关闭和删除。",
+        ["tr_f5_off"] = "私聊记录：已关闭，不保存任何内容。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2303,6 +2339,18 @@ internal static class Strings
         ["sp_row_tip"] = "Клик: шёпот · правый клик: другие действия",
         ["sp_row_tip_nochat"] = "Правый клик: другие действия",
         ["rep_cat_feedback"] = "Отзыв / предложение",
+        ["chat_you"] = "Вы",
+        ["chat_world_new"] = "Новые сообщения в мировом чате",
+        ["set_chat_h"] = "Чат",
+        ["set_chat_flash"] = "Мигать на панели задач при новом шёпоте (без звука)",
+        ["set_chat_world"] = "Показывать отметку о новых сообщениях в мировом чате",
+        ["set_chat_store"] = "Сохранять шёпот на этом ПК (30 дней)",
+        ["set_chat_d"] = "История хранится только на этом ПК и никуда не отправляется.",
+        ["btn_chat_clear"] = "Удалить историю",
+        ["chat_clear_q"] = "Удалить сохранённый на этом ПК шёпот?",
+        ["chat_cleared"] = "Сохранённая история удалена.",
+        ["tr_f5_on"] = "История шёпота (по серверу и аккаунту, не более 30 дней). Отключается и удаляется в «Настройки → Чат».",
+        ["tr_f5_off"] = "История шёпота: выключена, ничего не сохраняется.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2878,6 +2926,18 @@ internal static class Strings
         ["sp_row_tip"] = "نقرة: همس · نقرة يمين: إجراءات أخرى",
         ["sp_row_tip_nochat"] = "نقرة يمين: إجراءات أخرى",
         ["rep_cat_feedback"] = "ملاحظات / اقتراح",
+        ["chat_you"] = "أنت",
+        ["chat_world_new"] = "رسائل جديدة في الدردشة العامة",
+        ["set_chat_h"] = "الدردشة",
+        ["set_chat_flash"] = "وميض شريط المهام عند وصول همسة (بدون صوت)",
+        ["set_chat_world"] = "إظهار تنبيه للرسائل الجديدة في الدردشة العامة",
+        ["set_chat_store"] = "حفظ الهمسات على هذا الحاسوب (30 يومًا)",
+        ["set_chat_d"] = "يبقى السجل على هذا الحاسوب فقط ولا يُرسل إلى أي مكان.",
+        ["btn_chat_clear"] = "حذف السجل",
+        ["chat_clear_q"] = "حذف الهمسات المحفوظة على هذا الحاسوب؟",
+        ["chat_cleared"] = "تم حذف السجل المحفوظ.",
+        ["tr_f5_on"] = "سجل الهمسات (لكل خادم وحساب، 30 يومًا كحد أقصى). يمكن إيقافه وحذفه من الإعدادات ← الدردشة.",
+        ["tr_f5_off"] = "سجل الهمسات: متوقف، لا يُحفظ شيء.",
     };
 
 }

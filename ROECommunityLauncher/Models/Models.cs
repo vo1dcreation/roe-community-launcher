@@ -33,6 +33,12 @@ public sealed class UserSettings
     public string LastServer { get; set; } = "";
     /// <summary>Im Chat ausgeblendete Spieler (nur in diesem Launcher, der Server weiß davon nichts).</summary>
     public List<string> HiddenPlayers { get; set; } = new();
+    /// <summary>Taskleiste blinkt bei einer neuen Flüsternachricht (ohne Ton).</summary>
+    public bool ChatFlash { get; set; } = true;
+    /// <summary>Hinweis (Punkt) bei neuen Zeilen im World-Chat.</summary>
+    public bool ChatWorldHint { get; set; } = true;
+    /// <summary>Flüsterverlauf auf diesem PC speichern (30 Tage).</summary>
+    public bool ChatStore { get; set; } = true;
 }
 
 public sealed class LauncherConfig

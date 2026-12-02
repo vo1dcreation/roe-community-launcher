@@ -13,8 +13,9 @@ namespace ROECommunityLauncher;
 /// <summary>
 /// Freundesliste und Chat (Server mit VERSION friends=1 chat=1). Konto und Server sind die auf der Spielen-Seite gewählten.
 /// Zwei Ansichten mit gemeinsamem Stand: die Seite „Freunde“ und die einklappbare Freundesleiste rechts
-/// (auf jeder Seite erreichbar). Offen: Chat alle 3 s, Freunde alle 10 s. Sonst alle 25 s, damit
-/// Flüsternachrichten den Launcher erreichen (der Server zählt ihn 30 s nach der letzten Anfrage als offen). Minimiert: nichts.
+/// (auf jeder Seite erreichbar). Offen: Chat alle 3 s, Freunde alle 10 s. Sonst (auch minimiert) alle 25 s, damit
+/// Flüsternachrichten den Launcher erreichen (der Server zählt ihn 30 s nach der letzten Anfrage als offen) und die
+/// Taskleiste blinken kann. Flüsterverlauf wahlweise lokal gespeichert (ChatHistory).
 /// </summary>
 public partial class MainWindow
 {
@@ -27,6 +28,8 @@ public partial class MainWindow
     private SocialClient.FriendList? _friends;
     private readonly List<SocialClient.ChatLine> _chat = new();
     private readonly Dictionary<string, int> _unread = new(StringComparer.OrdinalIgnoreCase);
+    private int _worldUnread;
+    private string _historyKey = "";
     private long _chatCursor;
     private bool _chatLoaded, _chatGap, _socialBusy, _chatBusy;
     private string _channel = "";   // "" = World, sonst der Name des Gesprächspartners
@@ -43,11 +46,13 @@ public partial class MainWindow
 
     private void InitFriends()
     {
-        _chatTimer.Tick += async (_, _) => await PollSocialAsync(FriendsVisible);
-        _socialTimer.Tick += async (_, _) => { if (!FriendsVisible) await PollSocialAsync(false); };
+        _chatTimer.Tick += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
+        _socialTimer.Tick += async (_, _) => { if (!FriendsVisible || WindowState == WindowState.Minimized) await PollSocialAsync(false); };
         _socialTimer.Start();
         StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
         Loc.Changed += RenderAllSocial;
+        // Zurück im Launcher: das sichtbare Gespräch ist jetzt gelesen
+        Activated += (_, _) => { if (!IsInitialized) return; MarkChannelRead(); RenderChannels(); UpdateFriendsBadge(); };
         Loaded += async (_, _) => await PollSocialAsync(false, forceFriends: true);
     }
 
@@ -65,7 +70,7 @@ public partial class MainWindow
         if (FriendsVisible)
         {
             _chatTimer.Start();
-            if (ChatOnScreen && _channel != "") _unread.Remove(_channel);
+            MarkChannelRead();
             RenderAllSocial();
             _ = PollSocialAsync(true, forceFriends: true);
         }
@@ -97,7 +102,7 @@ public partial class MainWindow
         SpListView.Visibility = tab == "list" ? Visibility.Visible : Visibility.Collapsed;
         SpChatView.Visibility = tab == "chat" ? Visibility.Visible : Visibility.Collapsed;
         SpAddView.Visibility = tab == "add" ? Visibility.Visible : Visibility.Collapsed;
-        if (tab == "chat" && _channel != "") _unread.Remove(_channel);
+        MarkChannelRead();
         UpdateFriendsBadge();
         if (tab == "chat") RenderChat(scrollToEnd: true);
     }
@@ -112,7 +117,7 @@ public partial class MainWindow
     private void ResetSocial()
     {
         if (!IsInitialized) return;
-        _social = null; _friends = null; _chat.Clear(); _unread.Clear();
+        _social = null; _friends = null; _chat.Clear(); _unread.Clear(); _worldUnread = 0; _historyKey = "";
         _chatCursor = 0; _chatLoaded = false; _chatGap = false; _channel = ""; _myName = "";
         _friendsAt = DateTime.MinValue;
         RenderAllSocial();
@@ -141,14 +146,14 @@ public partial class MainWindow
     /// <summary>Ein Abfrage-Takt. visible: Seite oder Leiste offen (Chat jedes Mal, Freunde alle 10 s), sonst gedrosselt.</summary>
     private async Task PollSocialAsync(bool visible, bool forceFriends = false)
     {
-        if (_socialBusy || WindowState == WindowState.Minimized) return;
+        if (_socialBusy) return;
         _socialBusy = true;
         try
         {
             var ctx = await SocialContextAsync();
             if (ctx?.Key != _social?.Key && _social != null)
             {
-                _friends = null; _chat.Clear(); _unread.Clear(); _chatCursor = 0; _chatLoaded = false; _channel = "";
+                _friends = null; _chat.Clear(); _unread.Clear(); _worldUnread = 0; _historyKey = ""; _chatCursor = 0; _chatLoaded = false; _channel = "";
             }
             _social = ctx;
             SocialPill.Visibility = ctx != null && ctx.Token != "" ? Visibility.Visible : Visibility.Collapsed;
@@ -161,7 +166,7 @@ public partial class MainWindow
             }
             FriendsAs.Text = Loc.T("fr_as", ctx.Name, ctx.Server);
             var friendsDue = forceFriends || DateTime.UtcNow - _friendsAt > TimeSpan.FromSeconds(visible ? 10 : 60);
-            if (_feat.Friends && friendsDue)
+            if (_feat.Friends && friendsDue && WindowState != WindowState.Minimized)
             {
                 _friends = await SocialClient.FriendsAsync(ctx.Ip, ctx.Folder, ctx.Token);
                 _friendsAt = DateTime.UtcNow;
@@ -185,7 +190,13 @@ public partial class MainWindow
         _chatBusy = true;
         try
         {
-            bool first = !_chatLoaded, added = false;
+            bool first = !_chatLoaded, added = false, whisperIn = false, whisperAny = false;
+            if (first && _historyKey != ctx.Key)
+            {
+                // Gespeicherten Flüsterverlauf zuerst einlesen; der Server liefert danach nur die neuesten Zeilen
+                _historyKey = ctx.Key;
+                if (_u.ChatStore) { _chat.AddRange(ChatHistory.Load(ctx.Key).Where(h => _chat.All(c => c.Id != h.Id))); added = true; }
+            }
             for (int i = 0; i < 5; i++)
             {
                 var page = await SocialClient.ChatAsync(ctx.Ip, ctx.Folder, ctx.Token, _chatCursor);
@@ -196,18 +207,48 @@ public partial class MainWindow
                 {
                     _chat.Add(l);
                     added = true;
-                    // Ungelesen: eingehende Flüsternachrichten, die man gerade nicht vor sich hat
-                    if (!first && l.Channel == "whisper" && !l.Own && !IsHidden(l.From) && !(ChatOnScreen && _channel.Equals(l.From, StringComparison.OrdinalIgnoreCase)))
+                    if (l.Channel == "whisper") whisperAny = true;
+                    if (first || l.Own || IsHidden(l.From)) continue;
+                    // Ungelesen: eingehende Nachrichten, die man gerade nicht vor sich hat
+                    if (l.Channel == "whisper" && !(ChatOnScreen && IsActive && _channel.Equals(l.From, StringComparison.OrdinalIgnoreCase)))
+                    {
                         _unread[l.From] = _unread.GetValueOrDefault(l.From) + 1;
+                        whisperIn = true;
+                    }
+                    else if (l.Channel == "world" && !(ChatOnScreen && _channel == ""))
+                        _worldUnread++;
                 }
                 _chatCursor = page.Cursor;
                 _chatLoaded = true;
                 if (!page.More) break;
             }
-            if (_chat.Count > 600) _chat.RemoveRange(0, _chat.Count - 600);
-            if (added || first) { RenderChannels(); RenderChat(); }
+            TrimChat();
+            if (whisperAny && _u.ChatStore) ChatHistory.Save(ctx.Key, _chat);
+            if (whisperIn && _u.ChatFlash) TaskbarFlash.Start(this);
+            if (added || first) { RenderChannels(); RenderChat(); UpdateFriendsBadge(); }
         }
         finally { _chatBusy = false; }
+    }
+
+    /// <summary>Nach Id sortieren (wächst auch über Server-Neustarts), World höchstens 300, Flüstern höchstens 1000 Zeilen.</summary>
+    private void TrimChat()
+    {
+        _chat.Sort((a, b) => a.Id.CompareTo(b.Id));
+        void Cap(string channel, int max)
+        {
+            var n = _chat.Count(l => l.Channel == channel) - max;
+            for (int i = 0; i < _chat.Count && n > 0; i++)
+                if (_chat[i].Channel == channel) { _chat.RemoveAt(i--); n--; }
+        }
+        Cap("world", 300);
+        Cap("whisper", 1000);
+    }
+
+    /// <summary>Das gerade sichtbare Gespräch gilt als gelesen.</summary>
+    private void MarkChannelRead()
+    {
+        if (!ChatOnScreen) return;
+        if (_channel == "") _worldUnread = 0; else _unread.Remove(_channel);
     }
 
     private void ShowSocialProblem(string text)
@@ -229,6 +270,10 @@ public partial class MainWindow
         FriendsBadgeText.Text = SocialPillBadgeText.Text = n > 99 ? "99+" : n.ToString();
         SpChatBadge.Visibility = unread > 0 ? Visibility.Visible : Visibility.Collapsed;
         SpChatBadgeText.Text = unread > 99 ? "99+" : unread.ToString();
+        // World-Chat: nur ein Punkt, keine Zahl (sonst stünde dort ständig etwas)
+        var worldDot = _u.ChatWorldHint && _worldUnread > 0 && unread == 0 ? Visibility.Visible : Visibility.Collapsed;
+        SpChatDot.Visibility = worldDot;
+        SocialPillDot.Visibility = worldDot == Visibility.Visible && n == 0 ? Visibility.Visible : Visibility.Collapsed;
         SpReqBadge.Visibility = req > 0 ? Visibility.Visible : Visibility.Collapsed;
         SpReqBadgeText.Text = req.ToString();
         var online = _friends?.Friends.Count(f => f.State != "offline") ?? 0;
@@ -423,7 +468,7 @@ public partial class MainWindow
     private void OpenChannel(string name)
     {
         _channel = name;
-        _unread.Remove(name);
+        if (name == "") _worldUnread = 0; else _unread.Remove(name);
         if (PanelOpen && _spTab != "chat") ShowSpTab("chat");
         UpdateFriendsBadge();
         RenderChannels();
@@ -441,7 +486,8 @@ public partial class MainWindow
         {
             host.Children.Clear();
             if (!_feat.Chat) continue;
-            host.Children.Add(FrChip(Loc.T("chat_world"), "", _channel == "", group));
+            var w = _u.ChatWorldHint && _worldUnread > 0 && _channel != "" ? $" ({(_worldUnread > 99 ? "99+" : _worldUnread.ToString())})" : "";
+            host.Children.Add(FrChip(Loc.T("chat_world") + w, "", _channel == "", group));
             foreach (var p in partners)
             {
                 var n = _unread.GetValueOrDefault(p);
@@ -473,22 +519,49 @@ public partial class MainWindow
             if (!_feat.Chat) { host.Children.Add(FrMuted(Loc.T("chat_no_feature"))); continue; }
             if (_chatGap) host.Children.Add(FrMuted(Loc.T("chat_gap")));
             if (lines.Count == 0) host.Children.Add(FrMuted(_chatLoaded ? Loc.T("chat_empty") : Loc.T("fr_loading")));
-            foreach (var l in lines) host.Children.Add(ChatRow(l));
+            SocialClient.ChatLine? prev = null;
+            foreach (var l in lines) { host.Children.Add(ChatRow(l, prev)); prev = l; }
             var sc = scroll;
             if (atEnd) _ = Dispatcher.InvokeAsync(() => sc.ScrollToEnd(), DispatcherPriority.Background);
         }
     }
 
-    private FrameworkElement ChatRow(SocialClient.ChatLine l)
+    /// <summary>
+    /// Eine Chatzeile als Sprechblase: eigene rechts (orange, „Du“), andere links mit Namen. Folgen mehrere Zeilen
+    /// desselben Absenders innerhalb von 2 Minuten, steht der Kopf (Name, Uhrzeit) nur über der ersten.
+    /// </summary>
+    private FrameworkElement ChatRow(SocialClient.ChatLine l, SocialClient.ChatLine? prev)
     {
-        var tb = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6), FontSize = 13 };
-        var time = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime.ToString("t") : "";
-        tb.Inlines.Add(new Run(time + "  ") { Foreground = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96)), FontSize = 11 });
-        var who = l.Channel == "whisper" && l.Own ? "→ " + l.To : l.From;
-        tb.Inlines.Add(new Run(who) { FontWeight = FontWeights.Bold, Foreground = l.Own ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromRgb(0x8F, 0xB8, 0xE8)) });
-        if (l.Launcher) tb.Inlines.Add(new Run(" ◆") { FontSize = 9, Foreground = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96)), ToolTip = Loc.T("chat_from_launcher") });
-        tb.Inlines.Add(new Run(": " + l.Text));
-        if (!l.Own && l.From != "")
+        var muted = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96));
+        bool own = l.Own;
+        bool grouped = prev != null && prev.Own == own && prev.From.Equals(l.From, StringComparison.OrdinalIgnoreCase)
+                       && prev.Channel == l.Channel && l.At - prev.At < 120;
+        var box = new StackPanel { Margin = new Thickness(own ? 48 : 0, grouped ? 2 : 10, own ? 0 : 48, 0) };
+        if (!grouped)
+        {
+            var head = new TextBlock { FontSize = 11, Margin = new Thickness(4, 0, 4, 3), HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left };
+            head.Inlines.Add(new Run(own ? Loc.T("chat_you") : l.From)
+            {
+                FontWeight = FontWeights.Bold,
+                Foreground = own ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromRgb(0x8F, 0xB8, 0xE8))
+            });
+            if (l.Launcher) head.Inlines.Add(new Run(" ◆") { FontSize = 9, Foreground = muted, ToolTip = Loc.T("chat_from_launcher") });
+            var time = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime : DateTime.MinValue;
+            if (time != DateTime.MinValue)
+                head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? time.ToString("t") : time.ToString("g"))) { Foreground = muted });
+            box.Children.Add(head);
+        }
+        var bubble = new Border
+        {
+            CornerRadius = own ? new CornerRadius(12, 12, 3, 12) : new CornerRadius(12, 12, 12, 3),
+            Background = own ? new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = own ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
+            BorderThickness = new Thickness(1), Padding = new Thickness(11, 7, 11, 7),
+            HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left,
+            Child = new TextBlock { Text = l.Text, TextWrapping = TextWrapping.Wrap, FontSize = 13 }
+        };
+        box.Children.Add(bubble);
+        if (!own && l.From != "")
         {
             var menu = new ContextMenu();
             void Item(string key, Action act) { var mi = new MenuItem { Header = Loc.T(key) }; mi.Click += (_, _) => act(); menu.Items.Add(mi); }
@@ -496,10 +569,10 @@ public partial class MainWindow
             if (_feat.Friends && !IsFriend(l.From)) Item("fr_add_this", async () => await FriendActionAsync("add", l.From));
             Item("chat_hide", () => SetHidden(l.From, true));
             Item("chat_report", () => ReportChatLine(l));
-            tb.ContextMenu = menu;
-            tb.ToolTip = Loc.T("chat_rightclick");
+            bubble.ContextMenu = menu;
+            bubble.ToolTip = Loc.T("chat_rightclick");
         }
-        return tb;
+        return box;
     }
 
     private void SetHidden(string name, bool hide)

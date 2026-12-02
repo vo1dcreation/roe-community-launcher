@@ -700,6 +700,31 @@ public partial class MainWindow : Window
 
     private async void UpdateCheck_Click(object sender, RoutedEventArgs e) => await CheckUpdatesAsync(true);
 
+    private void ChatOption_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _u.ChatFlash = ChatFlashBox.IsChecked == true;
+        _u.ChatWorldHint = ChatWorldBox.IsChecked == true;
+        var store = ChatStoreBox.IsChecked == true;
+        if (!store && _u.ChatStore) { ChatHistory.Clear(); ChatStoreState.Text = Loc.T("chat_cleared"); }
+        else if (store && !_u.ChatStore && _social != null && _social.Key != "") ChatHistory.Save(_social.Key, _chat);
+        _u.ChatStore = store;
+        SettingsService.Save(_u);
+        UpdateFriendsBadge();
+        RenderChannels();
+    }
+
+    private void ChatClear_Click(object sender, RoutedEventArgs e)
+    {
+        if (Dlg.Show(this, Loc.T("chat_clear_q"), Loc.T("set_chat_h"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        ChatHistory.Clear();
+        _chat.RemoveAll(l => l.Channel == "whisper");
+        _unread.Clear();
+        if (_channel != "") _channel = "";
+        RenderAllSocial();
+        ChatStoreState.Text = Loc.T("chat_cleared");
+    }
+
     private void UpdateBox_Changed(object sender, RoutedEventArgs e)
     {
         if (_updating) return;
@@ -870,6 +895,9 @@ public partial class MainWindow : Window
             FirewallBox.IsChecked = _s.Firewall == true;
             FileCheckBox.IsChecked = !_u.SkipFileCheck;
             UpdateBox.IsChecked = _u.CheckUpdates;
+            ChatFlashBox.IsChecked = _u.ChatFlash;
+            ChatWorldBox.IsChecked = _u.ChatWorldHint;
+            ChatStoreBox.IsChecked = _u.ChatStore;
             UpdateState.Text = UpdateService.Configured(_cfg.UpdateRepo) ? Loc.T("upd_current", UpdateService.Current.ToString(3)) : Loc.T("upd_off");
 
             LangPanel.Children.Clear();

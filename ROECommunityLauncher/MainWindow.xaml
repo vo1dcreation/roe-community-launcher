@@ -131,6 +131,7 @@
          <TextBlock x:Name="SocialPillInitial" FontSize="13" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          <Ellipse Width="10" Height="10" Fill="#7FD6A0" Stroke="#0E151D" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         </Grid>
+        <Ellipse x:Name="SocialPillDot" Visibility="Collapsed" Width="8" Height="8" Fill="{StaticResource OrangeBrush}" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{loc:T chat_world_new}"/>
         <Border x:Name="SocialPillBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="8" MinWidth="16" Height="16" Padding="4,0" Margin="6,0,0,0" VerticalAlignment="Center">
          <TextBlock x:Name="SocialPillBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
@@ -168,6 +169,7 @@
          <RadioButton x:Name="SpTabList" GroupName="sptab" IsChecked="True" Click="SpTab_Click" Tag="list" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_list}" AutomationProperties.Name="{loc:T sp_tab_list}"><TextBlock Text="&#xf0ca;" Style="{StaticResource Icon}" FontSize="14"/></RadioButton>
          <RadioButton x:Name="SpTabChat" GroupName="sptab" Click="SpTab_Click" Tag="chat" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_chat}" AutomationProperties.Name="{loc:T sp_tab_chat}">
           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf086;" Style="{StaticResource Icon}" FontSize="14"/>
+           <Ellipse x:Name="SpChatDot" Visibility="Collapsed" Width="7" Height="7" Fill="{StaticResource OrangeBrush}" Margin="5,0,0,0" VerticalAlignment="Center" ToolTip="{loc:T chat_world_new}"/>
            <Border x:Name="SpChatBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpChatBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
           </StackPanel>
          </RadioButton>
@@ -656,6 +658,19 @@
           <Button Content="{loc:T btn_fw_reset}" Click="FirewallReset_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
          </WrapPanel>
          <CheckBox x:Name="FileCheckBox" Content="{loc:T set_filecheck}" Checked="FileCheck_Changed" Unchecked="FileCheck_Changed"/>
+        </StackPanel>
+       </Border>
+
+       <Border Style="{StaticResource Card}">
+        <StackPanel>
+         <TextBlock Text="{loc:T set_chat_h}" Style="{StaticResource SectionLabel}"/>
+         <CheckBox x:Name="ChatFlashBox" Content="{loc:T set_chat_flash}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="ChatWorldBox" Content="{loc:T set_chat_world}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="ChatStoreBox" Content="{loc:T set_chat_store}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,10"/>
+         <DockPanel>
+          <Button DockPanel.Dock="Right" Content="{loc:T btn_chat_clear}" Click="ChatClear_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
+          <TextBlock x:Name="ChatStoreState" Text="{loc:T set_chat_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+         </DockPanel>
         </StackPanel>
        </Border>
 

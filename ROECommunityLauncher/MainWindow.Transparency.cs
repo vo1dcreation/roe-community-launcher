@@ -111,6 +111,7 @@ public partial class MainWindow
             Item(RoePaths.SettingsFile, Loc.T("tr_f2_d")),
             Item(AppPaths.ConfigDir, Loc.T("tr_f3_d")),
             Item(Loc.T("tr_f4_h"), Loc.T("tr_f4_d", VoiceService.VoiceFile, VoiceService.BackupName)),
+            Item(ChatHistory.Dir, Loc.T(_u.ChatStore ? "tr_f5_on" : "tr_f5_off")),
             Row(Btn(Loc.T("tr_open_roe"), (_, _) => OpenFolder(RoePaths.Root)),
                 Btn(Loc.T("tr_open_launcher"), (_, _) => OpenFolder(AppPaths.ConfigDir)))));
 
