@@ -201,6 +201,8 @@ public partial class MainWindow
             {
                 var page = await SocialClient.ChatAsync(ctx.Ip, ctx.Folder, ctx.Token, _chatCursor);
                 if (page.Name != "") _myName = page.Name;
+                if (first && i == 0)
+                    Services.Log.Write($"chat: first load {page.Lines.Count} lines (world {page.Lines.Count(l => l.Channel == "world")}, whisper {page.Lines.Count(l => l.Channel == "whisper")}), more={page.More}, gap={page.Gap}");
                 if (page.Gap && _chatLoaded) _chatGap = true;
                 var known = new HashSet<long>(_chat.Select(l => l.Id));
                 foreach (var l in page.Lines.Where(l => !known.Contains(l.Id)))
