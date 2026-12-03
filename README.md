@@ -52,7 +52,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.20 | Chat als Sprechblasen (eigene rechts mit „Du“), Hinweis bei neuen World-Nachrichten, Taskleiste blinkt bei Flüsternachrichten (ohne Ton), Flüsterverlauf lokal gespeichert (30 Tage, abschaltbar) |
 | 0.20.1 | Verständliche Meldung bei nicht gefundener Serveradresse (in allen Sprachen), Hinweis auf eigene Launcher anderer Communitys, Prüfung beim Hinzufügen eines Servers, keine Dauer-Abfrage unbekannter Namen |
 | 0.21 | Antworten auf eigene Meldungen erscheinen im Launcher (Hinweis in der Seitenleiste, Abfrage mit Ticketnummer und Code) |
-| 0.21.1 | Antworten kommen schneller an: Abfrage alle 10 Minuten und beim Zurückkehren ins Fenster statt stündlich |
+| 0.21.1 | Antworten kommen schneller an: Abfrage alle 5 Minuten und beim Zurückkehren ins Fenster statt stündlich |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |

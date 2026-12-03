@@ -7,14 +7,14 @@ using ROECommunityLauncher.Services;
 namespace ROECommunityLauncher;
 
 /// <summary>
-/// Antworten auf eigene Meldungen: Der Launcher merkt sich Ticketnummer und Code und fragt beim Start, alle 10 Minuten
+/// Antworten auf eigene Meldungen: Der Launcher merkt sich Ticketnummer und Code und fragt beim Start, alle 5 Minuten
 /// und beim Zurückkehren ins Fenster (frühestens 2 Minuten nach der letzten Abfrage) nach, solange ein Ticket offen ist.
 /// Neue Antwort → Knopf in der Seitenleiste.
 /// Tickets fallen nach 60 Tagen oder nach gelesener Antwort auf ein geschlossenes Ticket aus der Liste.
 /// </summary>
 public partial class MainWindow
 {
-    private readonly DispatcherTimer _ticketTimer = new() { Interval = TimeSpan.FromMinutes(10) };
+    private readonly DispatcherTimer _ticketTimer = new() { Interval = TimeSpan.FromMinutes(5) };
     private DateTime _ticketAt = DateTime.MinValue;
     private readonly Dictionary<string, ReportService.TicketState> _ticketNew = new();
     private bool _ticketBusy;

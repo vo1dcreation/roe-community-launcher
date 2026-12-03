@@ -596,7 +596,7 @@ internal static class Strings
         ["tk_title"] = "Antwort vom Support",
         ["tk_answer"] = "Ticket {0} · {1}\n\n{2}\n\nStatusseite im Browser öffnen?",
         ["tr_net11_h"] = "Antworten auf eigene Meldungen",
-        ["tr_net11_d"] = "Nur wenn du über „Problem melden“ etwas gesendet hast: beim Start, alle 10 Minuten und beim Zurückkehren ins Fenster (höchstens alle 2 Minuten) Ticketnummer und Zugangscode an die Support-Seite, Antwort: Status und Antworttext. Nach 60 Tagen oder gelesener Antwort auf ein geschlossenes Ticket endet die Abfrage.",
+        ["tr_net11_d"] = "Nur wenn du über „Problem melden“ etwas gesendet hast: beim Start, alle 5 Minuten und beim Zurückkehren ins Fenster (höchstens alle 2 Minuten) Ticketnummer und Zugangscode an die Support-Seite, Antwort: Status und Antworttext. Nach 60 Tagen oder gelesener Antwort auf ein geschlossenes Ticket endet die Abfrage.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1190,7 +1190,7 @@ internal static class Strings
         ["tk_title"] = "Reply from support",
         ["tk_answer"] = "Ticket {0} · {1}\n\n{2}\n\nOpen the status page in your browser?",
         ["tr_net11_h"] = "Replies to your own reports",
-        ["tr_net11_d"] = "Only if you sent something via “Report a problem”: at start, every 10 minutes and when you return to the window (at most every 2 minutes), ticket number and access code to the support site; reply: status and answer text. Stops after 60 days or once the answer to a closed ticket has been read.",
+        ["tr_net11_d"] = "Only if you sent something via “Report a problem”: at start, every 5 minutes and when you return to the window (at most every 2 minutes), ticket number and access code to the support site; reply: status and answer text. Stops after 60 days or once the answer to a closed ticket has been read.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1784,7 +1784,7 @@ internal static class Strings
         ["tk_title"] = "支持团队的回复",
         ["tk_answer"] = "工单 {0} · {1}\n\n{2}\n\n在浏览器中打开状态页面吗？",
         ["tr_net11_h"] = "你的报告的回复",
-        ["tr_net11_d"] = "仅当你通过“报告问题”发送过内容时：启动时、每 10 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
+        ["tr_net11_d"] = "仅当你通过“报告问题”发送过内容时：启动时、每 5 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2378,7 +2378,7 @@ internal static class Strings
         ["tk_title"] = "Ответ поддержки",
         ["tk_answer"] = "Тикет {0} · {1}\n\n{2}\n\nОткрыть страницу статуса в браузере?",
         ["tr_net11_h"] = "Ответы на ваши сообщения",
-        ["tr_net11_d"] = "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 10 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
+        ["tr_net11_d"] = "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 5 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2972,7 +2972,7 @@ internal static class Strings
         ["tk_title"] = "رد من الدعم",
         ["tk_answer"] = "التذكرة {0} · {1}\n\n{2}\n\nهل تريد فتح صفحة الحالة في المتصفح؟",
         ["tr_net11_h"] = "الردود على بلاغاتك",
-        ["tr_net11_d"] = "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 10 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة.",
+        ["tr_net11_d"] = "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 5 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة.",
     };
 
 }
