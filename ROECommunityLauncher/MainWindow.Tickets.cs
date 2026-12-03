@@ -7,13 +7,15 @@ using ROECommunityLauncher.Services;
 namespace ROECommunityLauncher;
 
 /// <summary>
-/// Antworten auf eigene Meldungen: Der Launcher merkt sich Ticketnummer und Code und fragt beim Start und dann
-/// stündlich nach, solange ein Ticket offen ist. Neue Antwort → Knopf in der Seitenleiste.
+/// Antworten auf eigene Meldungen: Der Launcher merkt sich Ticketnummer und Code und fragt beim Start, alle 10 Minuten
+/// und beim Zurückkehren ins Fenster (frühestens 2 Minuten nach der letzten Abfrage) nach, solange ein Ticket offen ist.
+/// Neue Antwort → Knopf in der Seitenleiste.
 /// Tickets fallen nach 60 Tagen oder nach gelesener Antwort auf ein geschlossenes Ticket aus der Liste.
 /// </summary>
 public partial class MainWindow
 {
-    private readonly DispatcherTimer _ticketTimer = new() { Interval = TimeSpan.FromHours(1) };
+    private readonly DispatcherTimer _ticketTimer = new() { Interval = TimeSpan.FromMinutes(10) };
+    private DateTime _ticketAt = DateTime.MinValue;
     private readonly Dictionary<string, ReportService.TicketState> _ticketNew = new();
     private bool _ticketBusy;
 
@@ -22,6 +24,7 @@ public partial class MainWindow
         _ticketTimer.Tick += async (_, _) => await CheckTicketsAsync();
         _ticketTimer.Start();
         Loaded += async (_, _) => { await Task.Delay(TimeSpan.FromSeconds(6)); await CheckTicketsAsync(); };
+        Activated += async (_, _) => { if (DateTime.UtcNow - _ticketAt > TimeSpan.FromMinutes(2)) await CheckTicketsAsync(); };
         Loc.Changed += ShowTicketButton;
     }
 
@@ -48,6 +51,7 @@ public partial class MainWindow
         var ask = _u.Tickets.Where(t => t.Status != "closed").ToList();
         if (ask.Count == 0) return;
         _ticketBusy = true;
+        _ticketAt = DateTime.UtcNow;
         try
         {
             var states = await ReportService.TicketStatesAsync(_cfg.SupportUrl, ask);
