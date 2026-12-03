@@ -92,6 +92,9 @@
        <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,8" Padding="12,10" FontSize="11" Background="#335865F2" BorderBrush="#995865F2" ToolTip="Discord">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf392;" Style="{StaticResource BrandIcon}" FontSize="14"/><TextBlock Text="{loc:T btn_discord}" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel>
        </Button>
+       <Button x:Name="SideTicketButton" Visibility="Collapsed" Click="SideTicket_Click" HorizontalContentAlignment="Left" Margin="0,0,0,8" Padding="12,10" FontSize="11" Style="{StaticResource PrimaryButton}">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock x:Name="SideTicketText" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" MaxWidth="150"/></StackPanel>
+       </Button>
        <Button x:Name="SideReportButton" Click="Report_Click" HorizontalContentAlignment="Center" Margin="0,0,0,18" Padding="12,10" FontSize="11" Background="#26FF9900" BorderBrush="#80FF9900" ToolTip="{loc:T rep_intro}">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf188;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T btn_report}" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel>
        </Button>

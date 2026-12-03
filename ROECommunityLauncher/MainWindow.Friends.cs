@@ -591,9 +591,7 @@ public partial class MainWindow
         var when = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime.ToString("g") : "";
         var channel = l.Channel == "world" ? "World" : "Whisper";
         var preset = Loc.T("chat_report_preset", when, l.From, channel, l.Text, _social?.Server ?? "");
-        var server = SelectedServer?.Address ?? "";
-        var system = ReportService.SystemInfo(server, Dx12Box.IsChecked == true, VoiceBox.IsChecked == true, _s.Firewall);
-        new ReportWindow(this, _cfg.SupportUrl, server, system, preset).ShowDialog();
+        OpenReport(preset);
     }
 
     private async void ChatSend_Click(object sender, RoutedEventArgs e)

@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.21",
+      "type": "patch",
+      "date": "2026-12-04",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.21: Support-Antworten im Launcher",
+        "en": "Launcher 0.21: Support replies in the launcher",
+        "zh": "启动器 0.21：在启动器中查看支持回复",
+        "ru": "Лаунчер 0.21: ответы поддержки в лаунчере",
+        "ar": "المشغّل 0.21: ردود الدعم داخل المشغّل"
+      },
+      "text": {
+        "de": "Wer über „Problem melden“ etwas schickt, sieht die Antwort jetzt direkt im Launcher.\n\n• Kommt eine Antwort auf dein Ticket, erscheint links ein Hinweis „Antwort auf dein Ticket …“, ein Klick zeigt sie an\n• Keine E-Mail-Adresse nötig, und du musst nicht mehr selbst auf der Statusseite nachsehen\n• Verständliche Meldung, wenn eine Serveradresse nicht gefunden wird, mit Hinweis, dass Server anderer Communitys eventuell deren eigenen Launcher brauchen\n• Beim Hinzufügen eines Servers wird die Adresse sofort geprüft",
+        "en": "If you send something via “Report a problem”, you now see the reply right in the launcher.\n\n• When your ticket gets a reply, a “Reply to your ticket …” notice appears on the left; one click shows it\n• No email address needed, and no more checking the status page yourself\n• A clear message when a server address can't be found, noting that servers of other communities may need their own launcher\n• The address is checked right away when you add a server",
+        "zh": "通过“报告问题”发送内容后，现在可以直接在启动器中看到回复。\n\n• 工单有回复时，左侧会出现“你的工单 … 有回复”的提示，点击即可查看\n• 无需提供电子邮件地址，也不必再自己查看状态页面\n• 找不到服务器地址时会显示清晰的提示，并说明其他社区的服务器可能需要其自己的启动器\n• 添加服务器时会立即检查地址",
+        "ru": "Если вы отправили что-то через «Сообщить о проблеме», ответ теперь виден прямо в лаунчере.\n\n• Когда на тикет приходит ответ, слева появляется отметка «Ответ на ваш тикет …», один клик открывает его\n• Адрес электронной почты не нужен, и больше не нужно самому проверять страницу статуса\n• Понятное сообщение, если адрес сервера не найден, с пояснением, что серверам других сообществ может требоваться их собственный лаунчер\n• При добавлении сервера адрес сразу проверяется",
+        "ar": "إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»، سترى الرد الآن داخل المشغّل مباشرة.\n\n• عند وصول رد على تذكرتك يظهر تنبيه «رد على تذكرتك …» على اليسار، ونقرة واحدة تعرضه\n• لا حاجة إلى بريد إلكتروني، ولا داعي لفحص صفحة الحالة بنفسك\n• رسالة واضحة عندما لا يُعثر على عنوان خادم، مع توضيح أن خوادم المجتمعات الأخرى قد تحتاج إلى مشغّلها الخاص\n• يتم التحقق من العنوان فورًا عند إضافة خادم"
+      }
+    },
+    {
       "id": "launcher-0.20",
       "type": "patch",
       "date": "2026-12-03",

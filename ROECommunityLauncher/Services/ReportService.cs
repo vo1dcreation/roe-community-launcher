@@ -73,6 +73,36 @@ public static class ReportService
 
     public sealed record Result(string Ticket, string Code, string StatusUrl);
 
+    public sealed record TicketState(string Ticket, string Status, string Answered, string Answer);
+
+    /// <summary>Stand eigener Tickets abfragen (nur Nummer und Code werden gesendet; Antwort: Status und Antworttext).</summary>
+    public static async Task<List<TicketState>> TicketStatesAsync(string supportUrl, IEnumerable<Models.TicketRef> tickets)
+    {
+        var list = tickets.Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
+        var result = new List<TicketState>();
+        if (list.Count == 0) return result;
+        var url = supportUrl.TrimEnd('/') + "/api/ticket-status.php";
+        ActivityLog.Net($"HTTPS {new Uri(url).Host} · ticket status ({list.Count})");
+        using var content = new StringContent(JsonSerializer.Serialize(new { tickets = list }), Encoding.UTF8, "application/json");
+        using var resp = await Http.PostAsync(url, content);
+        if (!resp.IsSuccessStatusCode) throw new InvalidOperationException($"HTTP {(int)resp.StatusCode}");
+        var text = await resp.Content.ReadAsStringAsync();
+        if (text.Length > 256 * 1024) throw new InvalidOperationException("response too large");
+        using var doc = JsonDocument.Parse(text);
+        if (!doc.RootElement.TryGetProperty("tickets", out var arr) || arr.ValueKind != JsonValueKind.Array) return result;
+        foreach (var el in arr.EnumerateArray())
+        {
+            string S(string k) => el.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
+            var ticket = S("ticket");
+            if (!Regex.IsMatch(ticket, "^RoE-[A-Z0-9]{6}$")) continue;
+            result.Add(new TicketState(ticket, S("status"), S("answered"), S("answer")));
+        }
+        return result;
+    }
+
+    public static string StatusUrl(string supportUrl, string ticket) =>
+        supportUrl.TrimEnd('/') + "/status.php?lang=" + Uri.EscapeDataString(Loc.Lang) + "&t=" + Uri.EscapeDataString(ticket);
+
     public static async Task<Result> SendAsync(string supportUrl, Report r)
     {
         var url = supportUrl.TrimEnd('/') + "/api/report.php";

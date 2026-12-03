@@ -39,6 +39,18 @@ public sealed class UserSettings
     public bool ChatWorldHint { get; set; } = true;
     /// <summary>Flüsterverlauf auf diesem PC speichern (30 Tage).</summary>
     public bool ChatStore { get; set; } = true;
+    /// <summary>Eigene Meldungen (Ticketnummer und Zugangscode), damit der Launcher Antworten anzeigen kann.</summary>
+    public List<TicketRef> Tickets { get; set; } = new();
+}
+
+public sealed class TicketRef
+{
+    public string Ticket { get; set; } = "";
+    public string Code { get; set; } = "";
+    public DateTime Created { get; set; }
+    /// <summary>Zeitpunkt der zuletzt gezeigten Antwort (UTC, wie vom Server); leer = noch keine gesehen.</summary>
+    public string Seen { get; set; } = "";
+    public string Status { get; set; } = "";
 }
 
 public sealed class LauncherConfig

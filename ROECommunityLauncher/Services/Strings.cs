@@ -590,8 +590,13 @@ internal static class Strings
         ["chat_cleared"] = "Gespeicherter Verlauf gelöscht.",
         ["tr_f5_on"] = "Flüsterverlauf (je Server und Konto, höchstens 30 Tage). Abschaltbar und löschbar unter Einstellungen → Chat.",
         ["tr_f5_off"] = "Flüsterverlauf: ausgeschaltet, es wird nichts gespeichert.",
-        ["pf_nohost"] = "Die Serveradresse „{0}“ wurde nicht gefunden. Bitte die Adresse prüfen (z. B. roe-os.de oder eine IP-Adresse wie 1.2.3.4).",
+        ["pf_nohost"] = "Die Serveradresse „{0}“ wurde nicht gefunden. Bitte die Adresse prüfen (z. B. roe-os.de oder eine IP-Adresse wie 1.2.3.4). Server anderer Communitys funktionieren eventuell nur mit deren eigenem Launcher.",
         ["dlg_add_anyway"] = "Trotzdem hinzufügen?",
+        ["tk_new"] = "Antwort auf dein Ticket {0}",
+        ["tk_title"] = "Antwort vom Support",
+        ["tk_answer"] = "Ticket {0} · {1}\n\n{2}\n\nStatusseite im Browser öffnen?",
+        ["tr_net11_h"] = "Antworten auf eigene Meldungen",
+        ["tr_net11_d"] = "Nur wenn du über „Problem melden“ etwas gesendet hast: beim Start und dann stündlich Ticketnummer und Zugangscode an die Support-Seite, Antwort: Status und Antworttext. Nach 60 Tagen oder gelesener Antwort auf ein geschlossenes Ticket endet die Abfrage.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1179,8 +1184,13 @@ internal static class Strings
         ["chat_cleared"] = "Stored history deleted.",
         ["tr_f5_on"] = "Whisper history (per server and account, at most 30 days). Can be turned off and deleted under Settings → Chat.",
         ["tr_f5_off"] = "Whisper history: turned off, nothing is stored.",
-        ["pf_nohost"] = "The server address “{0}” could not be found. Please check the address (for example roe-os.de or an IP address like 1.2.3.4).",
+        ["pf_nohost"] = "The server address “{0}” could not be found. Please check the address (for example roe-os.de or an IP address like 1.2.3.4). Servers of other communities may only work with their own launcher.",
         ["dlg_add_anyway"] = "Add it anyway?",
+        ["tk_new"] = "Reply to your ticket {0}",
+        ["tk_title"] = "Reply from support",
+        ["tk_answer"] = "Ticket {0} · {1}\n\n{2}\n\nOpen the status page in your browser?",
+        ["tr_net11_h"] = "Replies to your own reports",
+        ["tr_net11_d"] = "Only if you sent something via “Report a problem”: at start and then hourly, ticket number and access code to the support site; reply: status and answer text. Stops after 60 days or once the answer to a closed ticket has been read.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1768,8 +1778,13 @@ internal static class Strings
         ["chat_cleared"] = "已删除保存的记录。",
         ["tr_f5_on"] = "私聊记录（按服务器和账号，最多 30 天）。可在“设置 → 聊天”中关闭和删除。",
         ["tr_f5_off"] = "私聊记录：已关闭，不保存任何内容。",
-        ["pf_nohost"] = "找不到服务器地址“{0}”。请检查地址（例如 roe-os.de 或 1.2.3.4 这样的 IP 地址）。",
+        ["pf_nohost"] = "找不到服务器地址“{0}”。请检查地址（例如 roe-os.de 或 1.2.3.4 这样的 IP 地址）。其他社区的服务器可能只能使用其自己的启动器。",
         ["dlg_add_anyway"] = "仍然添加吗？",
+        ["tk_new"] = "你的工单 {0} 有回复",
+        ["tk_title"] = "支持团队的回复",
+        ["tk_answer"] = "工单 {0} · {1}\n\n{2}\n\n在浏览器中打开状态页面吗？",
+        ["tr_net11_h"] = "你的报告的回复",
+        ["tr_net11_d"] = "仅当你通过“报告问题”发送过内容时：启动时及之后每小时向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2357,8 +2372,13 @@ internal static class Strings
         ["chat_cleared"] = "Сохранённая история удалена.",
         ["tr_f5_on"] = "История шёпота (по серверу и аккаунту, не более 30 дней). Отключается и удаляется в «Настройки → Чат».",
         ["tr_f5_off"] = "История шёпота: выключена, ничего не сохраняется.",
-        ["pf_nohost"] = "Адрес сервера «{0}» не найден. Проверьте адрес (например, roe-os.de или IP-адрес вида 1.2.3.4).",
+        ["pf_nohost"] = "Адрес сервера «{0}» не найден. Проверьте адрес (например, roe-os.de или IP-адрес вида 1.2.3.4). Серверы других сообществ могут работать только с их собственным лаунчером.",
         ["dlg_add_anyway"] = "Всё равно добавить?",
+        ["tk_new"] = "Ответ на ваш тикет {0}",
+        ["tk_title"] = "Ответ поддержки",
+        ["tk_answer"] = "Тикет {0} · {1}\n\n{2}\n\nОткрыть страницу статуса в браузере?",
+        ["tr_net11_h"] = "Ответы на ваши сообщения",
+        ["tr_net11_d"] = "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске и затем раз в час номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2946,8 +2966,13 @@ internal static class Strings
         ["chat_cleared"] = "تم حذف السجل المحفوظ.",
         ["tr_f5_on"] = "سجل الهمسات (لكل خادم وحساب، 30 يومًا كحد أقصى). يمكن إيقافه وحذفه من الإعدادات ← الدردشة.",
         ["tr_f5_off"] = "سجل الهمسات: متوقف، لا يُحفظ شيء.",
-        ["pf_nohost"] = "لم يتم العثور على عنوان الخادم «{0}». يرجى التحقق من العنوان (مثل roe-os.de أو عنوان IP مثل 1.2.3.4).",
+        ["pf_nohost"] = "لم يتم العثور على عنوان الخادم «{0}». يرجى التحقق من العنوان (مثل roe-os.de أو عنوان IP مثل 1.2.3.4). قد تعمل خوادم المجتمعات الأخرى فقط مع المشغّل الخاص بها.",
         ["dlg_add_anyway"] = "هل تريد إضافته على أي حال؟",
+        ["tk_new"] = "رد على تذكرتك {0}",
+        ["tk_title"] = "رد من الدعم",
+        ["tk_answer"] = "التذكرة {0} · {1}\n\n{2}\n\nهل تريد فتح صفحة الحالة في المتصفح؟",
+        ["tr_net11_h"] = "الردود على بلاغاتك",
+        ["tr_net11_d"] = "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل ثم كل ساعة يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة.",
     };
 
 }

@@ -79,7 +79,7 @@ public partial class MainWindow : Window
         RefreshAll();
         InitEventsAndSteam();
         InitStreams();
-        InitFriends();
+        InitFriends(); InitTickets();
         FitToScreen();
         Loaded += async (_, _) =>
         {

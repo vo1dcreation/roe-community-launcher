@@ -31,6 +31,9 @@ public partial class ReportWindow : Window
         Loaded += (_, _) => DescBox.Focus();
     }
 
+    /// <summary>Nach erfolgreichem Senden: Ticketnummer und Code (für Antworten im Launcher).</summary>
+    public ReportService.Result? Sent { get; private set; }
+
     private string Category => CategoryPanel.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true)?.Tag as string ?? "other";
 
     private void State(string text)
@@ -85,6 +88,7 @@ public partial class ReportWindow : Window
             if (r == null) return;
             State(Loc.T("rep_sending"));
             var res = await ReportService.SendAsync(_supportUrl, r);
+            Sent = res;
             try { Clipboard.SetText($"{res.Ticket}  {res.Code}"); } catch { }
             State("");
             if (Dlg.Show(this, Loc.T("rep_done", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
