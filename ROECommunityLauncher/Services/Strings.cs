@@ -590,6 +590,8 @@ internal static class Strings
         ["chat_cleared"] = "Gespeicherter Verlauf gelöscht.",
         ["tr_f5_on"] = "Flüsterverlauf (je Server und Konto, höchstens 30 Tage). Abschaltbar und löschbar unter Einstellungen → Chat.",
         ["tr_f5_off"] = "Flüsterverlauf: ausgeschaltet, es wird nichts gespeichert.",
+        ["pf_nohost"] = "Die Serveradresse „{0}“ wurde nicht gefunden. Bitte die Adresse prüfen (z. B. roe-os.de oder eine IP-Adresse wie 1.2.3.4).",
+        ["dlg_add_anyway"] = "Trotzdem hinzufügen?",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1177,6 +1179,8 @@ internal static class Strings
         ["chat_cleared"] = "Stored history deleted.",
         ["tr_f5_on"] = "Whisper history (per server and account, at most 30 days). Can be turned off and deleted under Settings → Chat.",
         ["tr_f5_off"] = "Whisper history: turned off, nothing is stored.",
+        ["pf_nohost"] = "The server address “{0}” could not be found. Please check the address (for example roe-os.de or an IP address like 1.2.3.4).",
+        ["dlg_add_anyway"] = "Add it anyway?",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1764,6 +1768,8 @@ internal static class Strings
         ["chat_cleared"] = "已删除保存的记录。",
         ["tr_f5_on"] = "私聊记录（按服务器和账号，最多 30 天）。可在“设置 → 聊天”中关闭和删除。",
         ["tr_f5_off"] = "私聊记录：已关闭，不保存任何内容。",
+        ["pf_nohost"] = "找不到服务器地址“{0}”。请检查地址（例如 roe-os.de 或 1.2.3.4 这样的 IP 地址）。",
+        ["dlg_add_anyway"] = "仍然添加吗？",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2351,6 +2357,8 @@ internal static class Strings
         ["chat_cleared"] = "Сохранённая история удалена.",
         ["tr_f5_on"] = "История шёпота (по серверу и аккаунту, не более 30 дней). Отключается и удаляется в «Настройки → Чат».",
         ["tr_f5_off"] = "История шёпота: выключена, ничего не сохраняется.",
+        ["pf_nohost"] = "Адрес сервера «{0}» не найден. Проверьте адрес (например, roe-os.de или IP-адрес вида 1.2.3.4).",
+        ["dlg_add_anyway"] = "Всё равно добавить?",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -2938,6 +2946,8 @@ internal static class Strings
         ["chat_cleared"] = "تم حذف السجل المحفوظ.",
         ["tr_f5_on"] = "سجل الهمسات (لكل خادم وحساب، 30 يومًا كحد أقصى). يمكن إيقافه وحذفه من الإعدادات ← الدردشة.",
         ["tr_f5_off"] = "سجل الهمسات: متوقف، لا يُحفظ شيء.",
+        ["pf_nohost"] = "لم يتم العثور على عنوان الخادم «{0}». يرجى التحقق من العنوان (مثل roe-os.de أو عنوان IP مثل 1.2.3.4).",
+        ["dlg_add_anyway"] = "هل تريد إضافته على أي حال؟",
     };
 
 }

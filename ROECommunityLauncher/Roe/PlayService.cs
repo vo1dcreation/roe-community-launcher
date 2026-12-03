@@ -49,11 +49,28 @@ public sealed class PlayService
         return server;
     }
 
+    private static readonly Dictionary<string, DateTime> DnsFailed = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Beim Hinzufügen eines Servers: Merker für fehlgeschlagene Auflösung vergessen, damit sofort neu geprüft wird.</summary>
+    public static void ForgetDnsFailure(string host) { lock (DnsFailed) DnsFailed.Remove(host); }
+
     public static async Task<List<string>> ResolveIpsAsync(string host)
     {
         if (IPAddress.TryParse(host, out var ip) && ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) return new List<string> { ip.ToString() };
+        // Nicht auflösbare Namen nicht bei jedem Takt erneut nachschlagen (5 min Pause)
+        lock (DnsFailed)
+            if (DnsFailed.TryGetValue(host, out var failedAt) && DateTime.UtcNow - failedAt < TimeSpan.FromMinutes(5))
+                throw new InvalidOperationException(Loc.T("pf_nohost", host));
         ActivityLog.Net($"DNS lookup {host}");
-        var ips = (await Dns.GetHostAddressesAsync(host)).Where(a => a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork).Select(a => a.ToString()).ToList();
+        IPAddress[] found;
+        try { found = await Dns.GetHostAddressesAsync(host); }
+        catch (System.Net.Sockets.SocketException ex) when (ex.SocketErrorCode is System.Net.Sockets.SocketError.HostNotFound or System.Net.Sockets.SocketError.NoData)
+        {
+            lock (DnsFailed) DnsFailed[host] = DateTime.UtcNow;
+            throw new InvalidOperationException(Loc.T("pf_nohost", host));
+        }
+        lock (DnsFailed) DnsFailed.Remove(host);
+        var ips = found.Where(a => a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork).Select(a => a.ToString()).ToList();
         if (ips.Count == 0) throw new InvalidOperationException(Loc.T("pf_noipv4", host));
         return ips;
     }

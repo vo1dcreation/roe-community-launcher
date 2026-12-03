@@ -458,7 +458,7 @@ public partial class MainWindow : Window
         catch { /* keine Admin-Seite anzeigen */ }
     }
 
-    private void AddServer_Click(object sender, RoutedEventArgs e)
+    private async void AddServer_Click(object sender, RoutedEventArgs e)
     {
         var input = InputDialog.Ask(this, Loc.T("dlg_add_server"));
         if (input == null) return;
@@ -469,6 +469,17 @@ public partial class MainWindow : Window
             PlayService.ServerHost(address);
         }
         catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        // Name prüfen, bevor er gespeichert wird (z. B. „BB-ROE“ statt einer Adresse)
+        try
+        {
+            var host = PlayService.ServerHost(address);
+            PlayService.ForgetDnsFailure(host);
+            await PlayService.ResolveIpsAsync(host);
+        }
+        catch (Exception ex)
+        {
+            if (Dlg.Show(this, ex.Message + "\n\n" + Loc.T("dlg_add_anyway"), Loc.T("dlg_server"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        }
         _s.AddUse(address);
         _s.Save();
         LoadServers(address);
