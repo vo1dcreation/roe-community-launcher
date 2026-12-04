@@ -975,6 +975,8 @@ public partial class MainWindow : Window
     {
         if (_updating) return;
         _s.Firewall = FirewallBox.IsChecked == true;
+        if (_s.Firewall == true && _s.Client != "")
+            foreach (var f in new[] { _s.Client, System.IO.Path.Combine(_s.Client, "XVersion") }) FirewallState.ClearFailed(f);
         _s.Save();
     }
 

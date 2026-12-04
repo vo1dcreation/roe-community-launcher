@@ -71,11 +71,14 @@ public partial class DialogWindow : Window
 public static class Dlg
 {
     public static MessageBoxResult Show(Window? owner, string text, string title, MessageBoxButton buttons = MessageBoxButton.OK,
-        MessageBoxImage image = MessageBoxImage.Information, MessageBoxResult defaultResult = MessageBoxResult.None)
+        MessageBoxImage image = MessageBoxImage.Information, MessageBoxResult defaultResult = MessageBoxResult.None,
+        string? yesText = null, string? noText = null)
     {
         try
         {
             var d = new DialogWindow(owner, text, title, buttons, image, defaultResult);
+            if (!string.IsNullOrEmpty(yesText)) d.PrimaryButton.Content = yesText;
+            if (!string.IsNullOrEmpty(noText)) d.SecondaryButton.Content = noText;
             d.ShowDialog();
             return d.Result;
         }

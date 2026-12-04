@@ -674,6 +674,12 @@ internal static class Strings
         ["tr_net13_d"] = "Support-Seite (api/avatar.php): Abruf, welchen Avatar die angezeigten Spieler gewählt haben (Servername und Spielernamen). Beim Ändern des eigenen Avatars zusätzlich die Avatar-ID und ein Fingerabdruck (SHA-256 aus Server und Kontoschlüssel); der Kontoschlüssel selbst wird nie gesendet. Die Bilder sind im Launcher enthalten.",
         ["tr_net14_h"] = "Discord-Bilder (optional)",
         ["tr_net14_d"] = "Nur wenn jemand sein Discord-Bild als Avatar nutzt: Laden des Bildes von cdn.discordapp.com. Die Verknüpfung selbst läuft im Browser über discord.com und die Support-Seite; gespeichert werden nur Discord-ID und Bildkennung, kein Zugangsschlüssel.",
+        ["fw_failed_head"] = "Die optionalen Firewall-Regeln konnten nicht angelegt werden (die Windows-Abfrage wurde abgelehnt oder ein Sicherheitsprogramm hat es verhindert). Das Spiel funktioniert auch ohne sie.",
+        ["fw_failed_choice"] = "Firewall-Regeln ausschalten? Dann fragt der Launcher nicht mehr. Bei „Später“ startet das Spiel jetzt und der Launcher fragt erst in 7 Tagen wieder.",
+        ["fw_btn_off"] = "Ausschalten",
+        ["fw_btn_later"] = "Später",
+        ["fw_log_turned_off"] = "Firewall-Regeln ausgeschaltet (einschalten jederzeit unter Einstellungen).",
+        ["fw_log_skip_failed"] = "Firewall-Regeln: Das Anlegen hat beim letzten Mal nicht geklappt, der Launcher fragt erst in ein paar Tagen wieder. Neu versuchen: Firewall-Regeln in den Einstellungen aus- und wieder einschalten.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1345,6 +1351,12 @@ internal static class Strings
         ["tr_net13_d"] = "Support site (api/avatar.php): which avatar the displayed players chose (server name and player names). When you change your own avatar, also the avatar ID and a fingerprint (SHA-256 of server and account key); the account key itself is never sent. The pictures are part of the launcher.",
         ["tr_net14_h"] = "Discord pictures (optional)",
         ["tr_net14_d"] = "Only if someone uses their Discord picture as avatar: the picture is loaded from cdn.discordapp.com. Linking itself happens in the browser via discord.com and the support site; only the Discord ID and picture ID are stored, no access token.",
+        ["fw_failed_head"] = "The optional firewall rules could not be created (the Windows prompt was declined or a security program blocked it). The game works without them too.",
+        ["fw_failed_choice"] = "Turn off the firewall rules? Then the launcher won't ask again. With \"Later\" the game starts now and the launcher asks again in 7 days.",
+        ["fw_btn_off"] = "Turn off",
+        ["fw_btn_later"] = "Later",
+        ["fw_log_turned_off"] = "Firewall rules turned off (turn them on again any time in the settings).",
+        ["fw_log_skip_failed"] = "Firewall rules: creating them failed last time, the launcher will ask again in a few days. To retry: turn the firewall rules off and on again in the settings.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2016,6 +2028,12 @@ internal static class Strings
         ["tr_net13_d"] = "支持网站（api/avatar.php）：查询所显示玩家选择的头像（服务器名和玩家名）。更改自己的头像时，还会发送头像 ID 和一个指纹（由服务器和账号密钥计算的 SHA-256）；账号密钥本身从不发送。图片包含在启动器中。",
         ["tr_net14_h"] = "Discord 头像（可选）",
         ["tr_net14_d"] = "仅当有人使用 Discord 头像时：从 cdn.discordapp.com 加载图片。关联过程在浏览器中通过 discord.com 和支持网站完成；只保存 Discord ID 和图片标识，不保存访问令牌。",
+        ["fw_failed_head"] = "无法创建可选的防火墙规则（Windows 提示被拒绝，或被安全软件阻止）。没有这些规则游戏也能正常运行。",
+        ["fw_failed_choice"] = "关闭防火墙规则？关闭后启动器将不再询问。选择“稍后”则游戏现在启动，启动器 7 天后再询问。",
+        ["fw_btn_off"] = "关闭",
+        ["fw_btn_later"] = "稍后",
+        ["fw_log_turned_off"] = "防火墙规则已关闭（可随时在设置中重新开启）。",
+        ["fw_log_skip_failed"] = "防火墙规则：上次创建失败，启动器几天后才会再次询问。若要重试：在设置中关闭再重新开启防火墙规则。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2687,6 +2705,12 @@ internal static class Strings
         ["tr_net13_d"] = "Сайт поддержки (api/avatar.php): какой аватар выбрали показанные игроки (имя сервера и имена игроков). При смене своего аватара также ID аватара и отпечаток (SHA-256 из сервера и ключа аккаунта); сам ключ аккаунта никогда не отправляется. Картинки входят в лаунчер.",
         ["tr_net14_h"] = "Картинки Discord (необязательно)",
         ["tr_net14_d"] = "Только если кто-то использует картинку Discord как аватар: она загружается с cdn.discordapp.com. Сама привязка проходит в браузере через discord.com и сайт поддержки; хранятся только Discord-ID и идентификатор картинки, без токена доступа.",
+        ["fw_failed_head"] = "Не удалось создать необязательные правила файрвола (запрос Windows был отклонён или их заблокировала защитная программа). Игра работает и без них.",
+        ["fw_failed_choice"] = "Отключить правила файрвола? Тогда лаунчер больше не будет спрашивать. При «Позже» игра запустится сейчас, а лаунчер спросит снова через 7 дней.",
+        ["fw_btn_off"] = "Отключить",
+        ["fw_btn_later"] = "Позже",
+        ["fw_log_turned_off"] = "Правила файрвола отключены (включить снова можно в настройках).",
+        ["fw_log_skip_failed"] = "Правила файрвола: в прошлый раз создать их не удалось, лаунчер спросит снова через несколько дней. Чтобы повторить: выключите и снова включите правила файрвола в настройках.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3358,6 +3382,12 @@ internal static class Strings
         ["tr_net13_d"] = "موقع الدعم (api/avatar.php): أي صورة رمزية اختارها اللاعبون المعروضون (اسم الخادم وأسماء اللاعبين). عند تغيير صورتك الرمزية يُرسل أيضًا معرّف الصورة وبصمة (SHA-256 من الخادم ومفتاح الحساب)؛ ولا يُرسل مفتاح الحساب نفسه أبدًا. الصور مضمّنة في المشغّل.",
         ["tr_net14_h"] = "صور Discord (اختياري)",
         ["tr_net14_d"] = "فقط إذا استخدم أحدهم صورة Discord كصورة رمزية: تُحمَّل الصورة من cdn.discordapp.com. يتم الربط نفسه في المتصفح عبر discord.com وموقع الدعم؛ ولا يُحفظ سوى معرّف Discord ومعرّف الصورة، دون رمز وصول.",
+        ["fw_failed_head"] = "تعذّر إنشاء قواعد جدار الحماية الاختيارية (تم رفض طلب Windows أو منعه برنامج أمان). اللعبة تعمل بدونها أيضًا.",
+        ["fw_failed_choice"] = "هل تريد إيقاف قواعد جدار الحماية؟ عندها لن يسأل المشغّل مجددًا. مع «لاحقًا» تبدأ اللعبة الآن وسيسأل المشغّل مرة أخرى بعد 7 أيام.",
+        ["fw_btn_off"] = "إيقاف",
+        ["fw_btn_later"] = "لاحقًا",
+        ["fw_log_turned_off"] = "تم إيقاف قواعد جدار الحماية (يمكن تشغيلها مجددًا في أي وقت من الإعدادات).",
+        ["fw_log_skip_failed"] = "قواعد جدار الحماية: فشل إنشاؤها في المرة السابقة، وسيسأل المشغّل مجددًا بعد بضعة أيام. لإعادة المحاولة: أوقف قواعد جدار الحماية ثم شغّلها مجددًا من الإعدادات.",
     };
 
 }

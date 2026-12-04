@@ -16,5 +16,5 @@ public sealed class WpfPrompt : IPrompt
 
     public Task<bool> ConfirmAsync(string title, string text, string yes, string no) =>
         _owner.Dispatcher.InvokeAsync(() =>
-            Dlg.Show(_owner, text, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes).Task;
+            Dlg.Show(_owner, text, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No, yes, no) == MessageBoxResult.Yes).Task;
 }

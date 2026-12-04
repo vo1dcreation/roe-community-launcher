@@ -243,7 +243,15 @@ public sealed class PlayService
             var needed = remoteIps.Concat(listed ?? new List<string>()).ToList();
             bool reachable = FirewallService.ServerReachable(folder, needed, out var unreachableWhy);
             bool current = hasRules && reachable;
-            if (!current)
+            // Hat das Anlegen kürzlich nicht geklappt (Abfrage abgelehnt, PowerShell blockiert …) und gibt es keine Regeln,
+            // die den Server sperren könnten: nicht bei jedem Start erneut fragen, sondern 7 Tage Ruhe.
+            if (!current && !hasRules && FirewallState.FailedRecently(client))
+            {
+                _log(Loc.T("fw_log_skip_failed"));
+                Services.Log.Write("firewall: skipped, last attempt failed " + FirewallState.FailedAt(client)?.ToString("u"));
+                current = true;
+            }
+            else if (!current)
                 Services.Log.Write("firewall: rules need an update: " + (!hasRules ? "no rules yet" : unreachableWhy));
             else if (!FirewallService.RulesCurrent(folder.Own, programs.Count, wanted) || folder.Other.Count > 0)
                 Services.Log.Write("firewall: server reachable, extras differ (kept as they are): " + FirewallService.OutdatedReason(folder.Own, programs.Count, wanted, folder.Other));
@@ -293,8 +301,22 @@ public sealed class PlayService
                 text += "\n" + string.Join("\n", check.Problems.Take(5).Select(p => "• " + p));
                 if (check.Problems.Count > 5) text += "\n• " + Loc.T("fw_prompt_more", check.Problems.Count - 5);
                 text += "\n\n" + FirewallService.Advice(check) + "\n\n" + Loc.T("prompt_start_anyway");
+                if (plan.Step != null && !check.Problems.Any(p => p.StartsWith(Loc.T("fw_where_policy"), StringComparison.Ordinal)))
+                {
+                    // Das Anlegen hat nicht geklappt: einmal klar fragen, dann 7 Tage nicht mehr
+                    FirewallState.MarkFailed(client);
+                    text = Loc.T("fw_failed_head") + "\n\n" + string.Join("\n", check.Problems.Take(3).Select(p => "• " + p)) + "\n\n" + Loc.T("fw_failed_choice");
+                    if (await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), text, Loc.T("fw_btn_off"), Loc.T("fw_btn_later")))
+                    {
+                        settings.Firewall = false;
+                        settings.Save();
+                        _log(Loc.T("fw_log_turned_off"));
+                    }
+                    return;
+                }
                 if (!await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), text, "", "")) throw new OperationCanceledException();
             }
+            else if (plan.Step != null) FirewallState.ClearFailed(client);
         }
     }
 }
@@ -388,6 +410,35 @@ public static class FirewallState
     public static string Read(string client)
     {
         try { return System.IO.File.Exists(File(client)) ? System.IO.File.ReadAllText(File(client)).Trim() : ""; } catch { return ""; }
+    }
+
+    private static string FailFile(string client) =>
+        Path.Combine(Services.AppPaths.ConfigDir, "firewall", RoePaths.GroupId(client) + ".failed");
+
+    /// <summary>Zeitpunkt des letzten fehlgeschlagenen Anlegens der Regeln (oder null).</summary>
+    public static DateTime? FailedAt(string client)
+    {
+        try { return System.IO.File.Exists(FailFile(client)) && long.TryParse(System.IO.File.ReadAllText(FailFile(client)).Trim(), out var t) ? DateTimeOffset.FromUnixTimeSeconds(t).UtcDateTime : null; }
+        catch { return null; }
+    }
+
+    public static bool FailedRecently(string client) => FailedAt(client) is { } t && DateTime.UtcNow - t < TimeSpan.FromDays(7);
+
+    public static void MarkFailed(string client)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(FailFile(client))!);
+            System.IO.File.WriteAllText(FailFile(client), DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString());
+            ActivityLog.Disk($"write {FailFile(client)}");
+        }
+        catch (Exception ex) { Services.Log.Write("firewall state: " + ex.Message); }
+    }
+
+    /// <summary>Nach erfolgreichem Anlegen oder wenn der Spieler die Firewall-Funktion neu einschaltet.</summary>
+    public static void ClearFailed(string client)
+    {
+        try { if (System.IO.File.Exists(FailFile(client))) System.IO.File.Delete(FailFile(client)); } catch { }
     }
 
     public static void Write(string client, string state)

@@ -4667,5 +4667,47 @@
   "zh": "仅当有人使用 Discord 头像时：从 cdn.discordapp.com 加载图片。关联过程在浏览器中通过 discord.com 和支持网站完成；只保存 Discord ID 和图片标识，不保存访问令牌。",
   "ru": "Только если кто-то использует картинку Discord как аватар: она загружается с cdn.discordapp.com. Сама привязка проходит в браузере через discord.com и сайт поддержки; хранятся только Discord-ID и идентификатор картинки, без токена доступа.",
   "ar": "فقط إذا استخدم أحدهم صورة Discord كصورة رمزية: تُحمَّل الصورة من cdn.discordapp.com. يتم الربط نفسه في المتصفح عبر discord.com وموقع الدعم؛ ولا يُحفظ سوى معرّف Discord ومعرّف الصورة، دون رمز وصول."
+ },
+ "fw_failed_head": {
+  "de": "Die optionalen Firewall-Regeln konnten nicht angelegt werden (die Windows-Abfrage wurde abgelehnt oder ein Sicherheitsprogramm hat es verhindert). Das Spiel funktioniert auch ohne sie.",
+  "en": "The optional firewall rules could not be created (the Windows prompt was declined or a security program blocked it). The game works without them too.",
+  "zh": "无法创建可选的防火墙规则（Windows 提示被拒绝，或被安全软件阻止）。没有这些规则游戏也能正常运行。",
+  "ru": "Не удалось создать необязательные правила файрвола (запрос Windows был отклонён или их заблокировала защитная программа). Игра работает и без них.",
+  "ar": "تعذّر إنشاء قواعد جدار الحماية الاختيارية (تم رفض طلب Windows أو منعه برنامج أمان). اللعبة تعمل بدونها أيضًا."
+ },
+ "fw_failed_choice": {
+  "de": "Firewall-Regeln ausschalten? Dann fragt der Launcher nicht mehr. Bei „Später“ startet das Spiel jetzt und der Launcher fragt erst in 7 Tagen wieder.",
+  "en": "Turn off the firewall rules? Then the launcher won't ask again. With \"Later\" the game starts now and the launcher asks again in 7 days.",
+  "zh": "关闭防火墙规则？关闭后启动器将不再询问。选择“稍后”则游戏现在启动，启动器 7 天后再询问。",
+  "ru": "Отключить правила файрвола? Тогда лаунчер больше не будет спрашивать. При «Позже» игра запустится сейчас, а лаунчер спросит снова через 7 дней.",
+  "ar": "هل تريد إيقاف قواعد جدار الحماية؟ عندها لن يسأل المشغّل مجددًا. مع «لاحقًا» تبدأ اللعبة الآن وسيسأل المشغّل مرة أخرى بعد 7 أيام."
+ },
+ "fw_btn_off": {
+  "de": "Ausschalten",
+  "en": "Turn off",
+  "zh": "关闭",
+  "ru": "Отключить",
+  "ar": "إيقاف"
+ },
+ "fw_btn_later": {
+  "de": "Später",
+  "en": "Later",
+  "zh": "稍后",
+  "ru": "Позже",
+  "ar": "لاحقًا"
+ },
+ "fw_log_turned_off": {
+  "de": "Firewall-Regeln ausgeschaltet (einschalten jederzeit unter Einstellungen).",
+  "en": "Firewall rules turned off (turn them on again any time in the settings).",
+  "zh": "防火墙规则已关闭（可随时在设置中重新开启）。",
+  "ru": "Правила файрвола отключены (включить снова можно в настройках).",
+  "ar": "تم إيقاف قواعد جدار الحماية (يمكن تشغيلها مجددًا في أي وقت من الإعدادات)."
+ },
+ "fw_log_skip_failed": {
+  "de": "Firewall-Regeln: Das Anlegen hat beim letzten Mal nicht geklappt, der Launcher fragt erst in ein paar Tagen wieder. Neu versuchen: Firewall-Regeln in den Einstellungen aus- und wieder einschalten.",
+  "en": "Firewall rules: creating them failed last time, the launcher will ask again in a few days. To retry: turn the firewall rules off and on again in the settings.",
+  "zh": "防火墙规则：上次创建失败，启动器几天后才会再次询问。若要重试：在设置中关闭再重新开启防火墙规则。",
+  "ru": "Правила файрвола: в прошлый раз создать их не удалось, лаунчер спросит снова через несколько дней. Чтобы повторить: выключите и снова включите правила файрвола в настройках.",
+  "ar": "قواعد جدار الحماية: فشل إنشاؤها في المرة السابقة، وسيسأل المشغّل مجددًا بعد بضعة أيام. لإعادة المحاولة: أوقف قواعد جدار الحماية ثم شغّلها مجددًا من الإعدادات."
  }
 }
