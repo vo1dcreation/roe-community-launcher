@@ -259,6 +259,24 @@ $others=@(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallPro
             .Where(a => a != "" && !drop.Contains(a) && !a.StartsWith("127.") && a != "::1").Distinct().OrderBy(a => a, StringComparer.Ordinal).ToArray();
     }
 
+    /// <summary>Warum die Regeln neu angelegt werden müssen (für das Protokoll; leer = aktuell).</summary>
+    public static string OutdatedReason(List<FwRule> own, int programCount, IEnumerable<string> desired, List<FwRule> other)
+    {
+        var why = new List<string>();
+        if (own.Count == 0) why.Add("no rules of this folder");
+        else
+        {
+            if (own.Count != programCount) why.Add($"rule count {own.Count} != programs {programCount}");
+            if (own.Any(r => !r.Enabled)) why.Add("disabled rule");
+            var have = TrustedServers(own).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+            var want = desired.Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+            if (have.Count == 0 && own.Count > 0) why.Add("description not readable: " + string.Join(" | ", own.Select(r => r.Description).Distinct().Take(2)));
+            else if (!have.SequenceEqual(want)) why.Add($"servers [{string.Join(" ", have)}] -> [{string.Join(" ", want)}]");
+        }
+        if (other.Count > 0) why.Add("other rules for the game: " + string.Join(", ", other.Select(r => $"{r.DisplayName} ({r.Group})").Take(5)));
+        return string.Join("; ", why);
+    }
+
     public static bool RulesCurrent(List<FwRule> own, int programCount, IEnumerable<string> desired)
     {
         if (own.Count == 0 || own.Count != programCount || own.Any(r => !r.Enabled)) return false;

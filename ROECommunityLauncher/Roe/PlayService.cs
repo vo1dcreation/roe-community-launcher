@@ -237,6 +237,8 @@ public sealed class PlayService
             var mine = settings.Find(server);
             var wanted = FirewallService.TrustedUpdate(trusted, remoteIps, listed, mine?.Addresses ?? new(), settings.KeptAddresses(server), mine?.Ips ?? new());
             bool current = FirewallService.RulesCurrent(folder.Own, programs.Count, wanted);
+            if (!current || folder.Other.Count > 0)
+                Services.Log.Write("firewall: rules need an update: " + FirewallService.OutdatedReason(folder.Own, programs.Count, wanted, folder.Other));
             StepResult? step = null;
             if ((!current || folder.Other.Count > 0) && localOnly && running)
             {
