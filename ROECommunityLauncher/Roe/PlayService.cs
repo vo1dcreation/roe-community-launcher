@@ -144,13 +144,12 @@ public sealed class PlayService
         Process game;
         try
         {
-            var psi = new ProcessStartInfo(Path.Combine(client, RoePaths.ClientExe))
-            {
-                WorkingDirectory = client,
-                UseShellExecute = true,
-                Arguments = $"-language=en -garena -uid={uid} -server={serverIp}:{RoePaths.LobbyPort}"
-            };
-            game = Process.Start(psi) ?? throw new InvalidOperationException(Loc.T("dlg_play_failed"));
+            var args = $"-language=en -garena -uid={uid} -server={serverIp}:{RoePaths.LobbyPort}";
+            game = SteamOverlay.Active && SteamOverlay.CanHop(client, args)
+                ? await SteamOverlay.StartWithoutAsync(client, args)
+                : Process.Start(new ProcessStartInfo(Path.Combine(client, RoePaths.ClientExe))
+                    { WorkingDirectory = client, UseShellExecute = true, Arguments = args })
+                  ?? throw new InvalidOperationException(Loc.T("dlg_play_failed"));
         }
         catch
         {
