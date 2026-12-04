@@ -1,0 +1,19 @@
+# Prüft, dass Strings.cs zu tools/i18n/texts.json passt (alle 5 Sprachen vorhanden, gleiche Platzhalter).
+name: Texte prüfen
+
+on:
+  push:
+    paths: ['tools/i18n/**', 'ROECommunityLauncher/Services/Strings.cs']
+  pull_request:
+    paths: ['tools/i18n/**', 'ROECommunityLauncher/Services/Strings.cs']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: texts.json und Strings.cs prüfen
+        run: python3 tools/i18n/gen.py --check

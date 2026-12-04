@@ -1,0 +1,4132 @@
+{
+ "nav_play": {
+  "de": "SPIELEN",
+  "en": "PLAY",
+  "zh": "开始游戏",
+  "ru": "ИГРАТЬ",
+  "ar": "اللعب"
+ },
+ "nav_setup": {
+  "de": "INSTALLATION",
+  "en": "SETUP",
+  "zh": "安装设置",
+  "ru": "УСТАНОВКА",
+  "ar": "الإعداد"
+ },
+ "nav_settings": {
+  "de": "EINSTELLUNGEN",
+  "en": "SETTINGS",
+  "zh": "设置",
+  "ru": "НАСТРОЙКИ",
+  "ar": "الإعدادات"
+ },
+ "nav_trans": {
+  "de": "TRANSPARENZ",
+  "en": "TRANSPARENCY",
+  "zh": "透明说明",
+  "ru": "ПРОЗРАЧНОСТЬ",
+  "ar": "الشفافية"
+ },
+ "side_version": {
+  "de": "VERSION {0}",
+  "en": "VERSION {0}",
+  "zh": "版本 {0}",
+  "ru": "ВЕРСИЯ {0}",
+  "ar": "الإصدار {0}"
+ },
+ "side_credit": {
+  "de": "ENTWICKELT VON",
+  "en": "DEVELOPED BY",
+  "zh": "开发者",
+  "ru": "РАЗРАБОТЧИК",
+  "ar": "تطوير"
+ },
+ "side_tech": {
+  "de": "TECHNOLOGIE & SERVER",
+  "en": "TECHNOLOGY & SERVERS",
+  "zh": "技术与服务器",
+  "ru": "ТЕХНОЛОГИИ И СЕРВЕРЫ",
+  "ar": "التقنية والخوادم"
+ },
+ "play_title": {
+  "de": "SPIELEN",
+  "en": "PLAY",
+  "zh": "开始游戏",
+  "ru": "ИГРАТЬ",
+  "ar": "اللعب"
+ },
+ "btn_play": {
+  "de": "SPIELEN",
+  "en": "PLAY",
+  "zh": "开始游戏",
+  "ru": "ИГРАТЬ",
+  "ar": "العب"
+ },
+ "play_connecting": {
+  "de": "VERBINDE …",
+  "en": "CONNECTING …",
+  "zh": "正在连接…",
+  "ru": "ПОДКЛЮЧЕНИЕ …",
+  "ar": "جارٍ الاتصال …"
+ },
+ "play_running": {
+  "de": "SPIEL LÄUFT",
+  "en": "GAME RUNNING",
+  "zh": "游戏运行中",
+  "ru": "ИГРА ЗАПУЩЕНА",
+  "ar": "اللعبة قيد التشغيل"
+ },
+ "ready_ok": {
+  "de": "Bereit. Wähle einen Server und ein Konto, um das Spiel zu starten.",
+  "en": "Ready. Select a server and an account to start the game.",
+  "zh": "准备就绪。请选择服务器和账号以启动游戏。",
+  "ru": "Всё готово. Выберите сервер и аккаунт, чтобы запустить игру.",
+  "ar": "جاهز. اختر خادمًا وحسابًا لبدء اللعبة."
+ },
+ "ready_no": {
+  "de": "Die Installation ist noch nicht abgeschlossen.",
+  "en": "Setup is not complete yet.",
+  "zh": "尚未完成安装设置。",
+  "ru": "Установка ещё не завершена.",
+  "ar": "لم يكتمل الإعداد بعد."
+ },
+ "ready_line": {
+  "de": "Bereit zum Start",
+  "en": "Ready to launch",
+  "zh": "准备启动",
+  "ru": "Готово к запуску",
+  "ar": "جاهز للتشغيل"
+ },
+ "banner_steam": {
+  "de": "Ring of Elysium wurde in deiner Steam-Bibliothek gefunden:\n{0}",
+  "en": "Ring of Elysium was found in your Steam library:\n{0}",
+  "zh": "已在你的 Steam 库中找到 Ring of Elysium：\n{0}",
+  "ru": "Ring of Elysium найден в вашей библиотеке Steam:\n{0}",
+  "ar": "تم العثور على Ring of Elysium في مكتبة Steam:\n{0}"
+ },
+ "banner_setup": {
+  "de": "Der Assistent führt Schritt für Schritt durch die Installation.",
+  "en": "The assistant guides you through the installation step by step.",
+  "zh": "向导将一步步引导你完成安装。",
+  "ru": "Мастер шаг за шагом проведёт вас через установку.",
+  "ar": "يرشدك المساعد خلال التثبيت خطوة بخطوة."
+ },
+ "btn_adopt": {
+  "de": "STEAM-INSTALLATION VERWENDEN",
+  "en": "USE STEAM INSTALLATION",
+  "zh": "使用 STEAM 安装",
+  "ru": "ИСПОЛЬЗОВАТЬ УСТАНОВКУ STEAM",
+  "ar": "استخدام تثبيت STEAM"
+ },
+ "btn_setup_start": {
+  "de": "ASSISTENT STARTEN",
+  "en": "START ASSISTANT",
+  "zh": "启动向导",
+  "ru": "ЗАПУСТИТЬ МАСТЕР",
+  "ar": "بدء المساعد"
+ },
+ "lbl_server": {
+  "de": "SERVER",
+  "en": "SERVER",
+  "zh": "服务器",
+  "ru": "СЕРВЕР",
+  "ar": "الخادم"
+ },
+ "btn_add_server": {
+  "de": "＋ SERVER",
+  "en": "＋ SERVER",
+  "zh": "＋ 服务器",
+  "ru": "＋ СЕРВЕР",
+  "ar": "＋ خادم"
+ },
+ "btn_diag": {
+  "de": "DIAGNOSE",
+  "en": "DIAGNOSTICS",
+  "zh": "诊断",
+  "ru": "ДИАГНОСТИКА",
+  "ar": "التشخيص"
+ },
+ "lbl_account": {
+  "de": "KONTO",
+  "en": "ACCOUNT",
+  "zh": "账号",
+  "ru": "АККАУНТ",
+  "ar": "الحساب"
+ },
+ "btn_admin": {
+  "de": "ADMIN-SEITE",
+  "en": "ADMIN PAGE",
+  "zh": "管理页面",
+  "ru": "СТРАНИЦА АДМИНА",
+  "ar": "صفحة الإدارة"
+ },
+ "acct_new": {
+  "de": "＋ Neues Konto anlegen",
+  "en": "＋ Create new account",
+  "zh": "＋ 创建新账号",
+  "ru": "＋ Создать новый аккаунт",
+  "ar": "＋ إنشاء حساب جديد"
+ },
+ "acct_nokey": {
+  "de": "{0} (ohne Schlüssel)",
+  "en": "{0} (no key)",
+  "zh": "{0}（无密钥）",
+  "ru": "{0} (без ключа)",
+  "ar": "{0} (بدون مفتاح)"
+ },
+ "acct_new_hint": {
+  "de": "Beim Start wird ein neues Konto angelegt.",
+  "en": "A new account is created when you start the game.",
+  "zh": "启动游戏时将创建新账号。",
+  "ru": "При запуске игры будет создан новый аккаунт.",
+  "ar": "سيتم إنشاء حساب جديد عند بدء اللعبة."
+ },
+ "opt_voice": {
+  "de": "Sprachchat",
+  "en": "Voice chat",
+  "zh": "语音聊天",
+  "ru": "Голосовой чат",
+  "ar": "الدردشة الصوتية"
+ },
+ "opt_dx12": {
+  "de": "DirectX 12",
+  "en": "DirectX 12",
+  "zh": "DirectX 12",
+  "ru": "DirectX 12",
+  "ar": "DirectX 12"
+ },
+ "log_show": {
+  "de": "PROTOKOLL ANZEIGEN",
+  "en": "SHOW LOG",
+  "zh": "显示日志",
+  "ru": "ПОКАЗАТЬ ЖУРНАЛ",
+  "ar": "عرض السجل"
+ },
+ "log_hide": {
+  "de": "PROTOKOLL AUSBLENDEN",
+  "en": "HIDE LOG",
+  "zh": "隐藏日志",
+  "ru": "СКРЫТЬ ЖУРНАЛ",
+  "ar": "إخفاء السجل"
+ },
+ "play_done": {
+  "de": "Spiel beendet ({0}).",
+  "en": "Game closed ({0}).",
+  "zh": "游戏已退出（{0}）。",
+  "ru": "Игра закрыта ({0}).",
+  "ar": "تم إغلاق اللعبة ({0})."
+ },
+ "play_cancelled": {
+  "de": "Abgebrochen.",
+  "en": "Cancelled.",
+  "zh": "已取消。",
+  "ru": "Отменено.",
+  "ar": "تم الإلغاء."
+ },
+ "play_error": {
+  "de": "Fehler: {0}",
+  "en": "Error: {0}",
+  "zh": "错误：{0}",
+  "ru": "Ошибка: {0}",
+  "ar": "خطأ: {0}"
+ },
+ "stat_title": {
+  "de": "SERVERSTATUS",
+  "en": "SERVER STATUS",
+  "zh": "服务器状态",
+  "ru": "СТАТУС СЕРВЕРА",
+  "ar": "حالة الخادم"
+ },
+ "stat_total": {
+  "de": "SPIELER ONLINE",
+  "en": "PLAYERS ONLINE",
+  "zh": "在线玩家",
+  "ru": "ИГРОКОВ ОНЛАЙН",
+  "ar": "لاعب متصل"
+ },
+ "stat_queue": {
+  "de": "IM MATCHMAKING",
+  "en": "IN QUEUE",
+  "zh": "匹配中",
+  "ru": "В ПОИСКЕ",
+  "ar": "في الانتظار"
+ },
+ "stat_matches": {
+  "de": "MATCHES",
+  "en": "MATCHES",
+  "zh": "对局",
+  "ru": "МАТЧИ",
+  "ar": "مباريات"
+ },
+ "stat_online": {
+  "de": "ONLINE",
+  "en": "ONLINE",
+  "zh": "在线",
+  "ru": "ОНЛАЙН",
+  "ar": "متصل"
+ },
+ "stat_offline": {
+  "de": "OFFLINE",
+  "en": "OFFLINE",
+  "zh": "离线",
+  "ru": "ОФФЛАЙН",
+  "ar": "غير متصل"
+ },
+ "stat_updated": {
+  "de": "Aktualisiert {0}",
+  "en": "Updated {0}",
+  "zh": "更新于 {0}",
+  "ru": "Обновлено {0}",
+  "ar": "آخر تحديث {0}"
+ },
+ "stat_nodata": {
+  "de": "Für diesen Server liegen keine Statusdaten vor.",
+  "en": "No status data is available for this server.",
+  "zh": "此服务器暂无状态数据。",
+  "ru": "Для этого сервера нет данных о статусе.",
+  "ar": "لا تتوفر بيانات حالة لهذا الخادم."
+ },
+ "stat_connecting": {
+  "de": "Verbinde …",
+  "en": "Connecting …",
+  "zh": "正在连接…",
+  "ru": "Подключение …",
+  "ar": "جارٍ الاتصال …"
+ },
+ "stat_noreply": {
+  "de": "Keine Antwort vom Account-Dienst. Die Diagnose zeigt die Ursache.",
+  "en": "No response from the account service. Diagnostics shows the cause.",
+  "zh": "账号服务无响应。诊断功能可显示原因。",
+  "ru": "Нет ответа от сервиса аккаунтов. Диагностика покажет причину.",
+  "ar": "لا يوجد رد من خدمة الحسابات. يُظهر التشخيص السبب."
+ },
+ "stat_unreachable": {
+  "de": "Nicht erreichbar: {0}",
+  "en": "Not reachable: {0}",
+  "zh": "无法连接：{0}",
+  "ru": "Недоступен: {0}",
+  "ar": "تعذّر الوصول: {0}"
+ },
+ "stat_reachable": {
+  "de": "Server erreichbar",
+  "en": "Server reachable",
+  "zh": "服务器可连接",
+  "ru": "Сервер доступен",
+  "ar": "الخادم متاح"
+ },
+ "mode_solo": {
+  "de": "Solo",
+  "en": "Solo",
+  "zh": "单人",
+  "ru": "Соло",
+  "ar": "فردي"
+ },
+ "mode_duo": {
+  "de": "Duo",
+  "en": "Duo",
+  "zh": "双人",
+  "ru": "Дуэт",
+  "ar": "ثنائي"
+ },
+ "mode_squad": {
+  "de": "Squad",
+  "en": "Squad",
+  "zh": "小队",
+  "ru": "Отряд",
+  "ar": "فريق"
+ },
+ "mode_training": {
+  "de": "Training",
+  "en": "Training",
+  "zh": "训练",
+  "ru": "Тренировка",
+  "ar": "تدريب"
+ },
+ "info_line": {
+  "de": "{0} Spieler online · {1} Matches · {2} im Matchmaking",
+  "en": "{0} players online · {1} matches · {2} in queue",
+  "zh": "{0} 名玩家在线 · {1} 场对局 · {2} 人匹配中",
+  "ru": "{0} игроков онлайн · {1} матчей · {2} в поиске",
+  "ar": "{0} لاعب متصل · {1} مباراة · {2} في الانتظار"
+ },
+ "info_restart": {
+  "de": "Der Server wird in Kürze für ein Update neu gestartet; neue Suchen werden bis dahin abgelehnt.",
+  "en": "The server will restart shortly for an update; new searches are declined until then.",
+  "zh": "服务器即将重启以进行更新，在此之前将拒绝新的匹配。",
+  "ru": "Сервер скоро перезапустится для обновления; до этого новые поиски отклоняются.",
+  "ar": "سيُعاد تشغيل الخادم قريبًا لإجراء تحديث؛ وحتى ذلك الحين تُرفض عمليات البحث الجديدة."
+ },
+ "upd_available": {
+  "de": "Version {0} ist verfügbar.",
+  "en": "Version {0} is available.",
+  "zh": "新版本 {0} 已发布。",
+  "ru": "Доступна версия {0}.",
+  "ar": "الإصدار {0} متاح."
+ },
+ "btn_upd_open": {
+  "de": "HERUNTERLADEN",
+  "en": "DOWNLOAD",
+  "zh": "下载",
+  "ru": "СКАЧАТЬ",
+  "ar": "تنزيل"
+ },
+ "set_updates_h": {
+  "de": "UPDATES",
+  "en": "UPDATES",
+  "zh": "更新",
+  "ru": "ОБНОВЛЕНИЯ",
+  "ar": "التحديثات"
+ },
+ "set_updates": {
+  "de": "Beim Start nach Updates suchen",
+  "en": "Check for updates on startup",
+  "zh": "启动时检查更新",
+  "ru": "Проверять обновления при запуске",
+  "ar": "البحث عن تحديثات عند بدء التشغيل"
+ },
+ "btn_upd_check": {
+  "de": "JETZT PRÜFEN",
+  "en": "CHECK NOW",
+  "zh": "立即检查",
+  "ru": "ПРОВЕРИТЬ",
+  "ar": "تحقق الآن"
+ },
+ "upd_uptodate": {
+  "de": "Die installierte Version ({0}) ist aktuell.",
+  "en": "The installed version ({0}) is up to date.",
+  "zh": "已安装的版本（{0}）为最新版本。",
+  "ru": "Установленная версия ({0}) актуальна.",
+  "ar": "الإصدار المثبت ({0}) هو الأحدث."
+ },
+ "upd_off": {
+  "de": "Die Update-Prüfung ist nicht konfiguriert.",
+  "en": "Update checking is not configured.",
+  "zh": "尚未配置更新检查。",
+  "ru": "Проверка обновлений не настроена.",
+  "ar": "لم يتم إعداد البحث عن التحديثات."
+ },
+ "upd_failed": {
+  "de": "Die Update-Prüfung ist fehlgeschlagen: {0}",
+  "en": "Update check failed: {0}",
+  "zh": "检查更新失败：{0}",
+  "ru": "Не удалось проверить обновления: {0}",
+  "ar": "فشل البحث عن التحديثات: {0}"
+ },
+ "upd_current": {
+  "de": "Installierte Version: {0}",
+  "en": "Installed version: {0}",
+  "zh": "已安装版本：{0}",
+  "ru": "Установленная версия: {0}",
+  "ar": "الإصدار المثبت: {0}"
+ },
+ "set_title": {
+  "de": "EINSTELLUNGEN",
+  "en": "SETTINGS",
+  "zh": "设置",
+  "ru": "НАСТРОЙКИ",
+  "ar": "الإعدادات"
+ },
+ "set_language": {
+  "de": "SPRACHE",
+  "en": "LANGUAGE",
+  "zh": "语言",
+  "ru": "ЯЗЫК",
+  "ar": "اللغة"
+ },
+ "set_folder": {
+  "de": "SPIELORDNER",
+  "en": "GAME FOLDER",
+  "zh": "游戏目录",
+  "ru": "ПАПКА ИГРЫ",
+  "ar": "مجلد اللعبة"
+ },
+ "btn_change": {
+  "de": "ÄNDERN …",
+  "en": "CHANGE …",
+  "zh": "更改…",
+  "ru": "ИЗМЕНИТЬ …",
+  "ar": "تغيير …"
+ },
+ "folder_ok": {
+  "de": "Unterstützte Spielversion (2022-0.2.989.0).",
+  "en": "Supported game version (2022-0.2.989.0).",
+  "zh": "受支持的游戏版本（2022-0.2.989.0）。",
+  "ru": "Поддерживаемая версия игры (2022-0.2.989.0).",
+  "ar": "إصدار لعبة مدعوم (2022-0.2.989.0)."
+ },
+ "set_security": {
+  "de": "SICHERHEIT",
+  "en": "SECURITY",
+  "zh": "安全",
+  "ru": "БЕЗОПАСНОСТЬ",
+  "ar": "الأمان"
+ },
+ "set_fw": {
+  "de": "Firewall-Regeln: Das Spiel kommuniziert nur mit vertrauenswürdigen Servern",
+  "en": "Firewall rules: the game only communicates with trusted servers",
+  "zh": "防火墙规则：游戏仅与受信任的服务器通信",
+  "ru": "Правила брандмауэра: игра взаимодействует только с доверенными серверами",
+  "ar": "قواعد جدار الحماية: تتواصل اللعبة مع الخوادم الموثوقة فقط"
+ },
+ "btn_fw_status": {
+  "de": "STATUS ANZEIGEN",
+  "en": "SHOW STATUS",
+  "zh": "查看状态",
+  "ru": "ПОКАЗАТЬ СТАТУС",
+  "ar": "عرض الحالة"
+ },
+ "btn_fw_reset": {
+  "de": "ALLE REGELN ENTFERNEN",
+  "en": "REMOVE ALL RULES",
+  "zh": "删除所有规则",
+  "ru": "УДАЛИТЬ ВСЕ ПРАВИЛА",
+  "ar": "إزالة جميع القواعد"
+ },
+ "set_filecheck": {
+  "de": "Spieldateien vor dem Start auf Änderungen prüfen",
+  "en": "Check game files for modifications before starting",
+  "zh": "启动前检查游戏文件是否被修改",
+  "ru": "Проверять файлы игры на изменения перед запуском",
+  "ar": "فحص ملفات اللعبة بحثًا عن تعديلات قبل البدء"
+ },
+ "set_accounts": {
+  "de": "KONTEN",
+  "en": "ACCOUNTS",
+  "zh": "账号",
+  "ru": "АККАУНТЫ",
+  "ar": "الحسابات"
+ },
+ "set_backup_note": {
+  "de": "Ein Backup enthält die Zugangsschlüssel deiner Konten. Bewahre die Datei vertraulich auf.",
+  "en": "A backup contains the access keys of your accounts. Keep the file confidential.",
+  "zh": "备份文件包含你账号的访问密钥，请妥善保管。",
+  "ru": "Резервная копия содержит ключи доступа к вашим аккаунтам. Храните файл в тайне.",
+  "ar": "تحتوي النسخة الاحتياطية على مفاتيح الوصول إلى حساباتك. احتفظ بالملف بسرية."
+ },
+ "btn_export": {
+  "de": "BACKUP EXPORTIEREN",
+  "en": "EXPORT BACKUP",
+  "zh": "导出备份",
+  "ru": "ЭКСПОРТ КОПИИ",
+  "ar": "تصدير نسخة احتياطية"
+ },
+ "btn_import": {
+  "de": "BACKUP IMPORTIEREN",
+  "en": "IMPORT BACKUP",
+  "zh": "导入备份",
+  "ru": "ИМПОРТ КОПИИ",
+  "ar": "استيراد نسخة احتياطية"
+ },
+ "set_help": {
+  "de": "HILFE",
+  "en": "HELP",
+  "zh": "帮助",
+  "ru": "ПОМОЩЬ",
+  "ar": "المساعدة"
+ },
+ "btn_wizard": {
+  "de": "INSTALLATIONSASSISTENT",
+  "en": "SETUP ASSISTANT",
+  "zh": "安装向导",
+  "ru": "МАСТЕР УСТАНОВКИ",
+  "ar": "مساعد الإعداد"
+ },
+ "btn_openlog": {
+  "de": "PROTOKOLLORDNER ÖFFNEN",
+  "en": "OPEN LOG FOLDER",
+  "zh": "打开日志文件夹",
+  "ru": "ОТКРЫТЬ ПАПКУ ЖУРНАЛОВ",
+  "ar": "فتح مجلد السجل"
+ },
+ "dlg_folder_title": {
+  "de": "Ring-of-Elysium-Ordner wählen (enthält Europa_Client.exe)",
+  "en": "Select the Ring of Elysium folder (contains Europa_Client.exe)",
+  "zh": "选择 Ring of Elysium 文件夹（包含 Europa_Client.exe）",
+  "ru": "Выберите папку Ring of Elysium (содержит Europa_Client.exe)",
+  "ar": "اختر مجلد Ring of Elysium (يحتوي على Europa_Client.exe)"
+ },
+ "dlg_noexe": {
+  "de": "In diesem Ordner befindet sich keine Europa_Client.exe.",
+  "en": "This folder does not contain Europa_Client.exe.",
+  "zh": "此文件夹中没有 Europa_Client.exe。",
+  "ru": "В этой папке нет Europa_Client.exe.",
+  "ar": "لا يحتوي هذا المجلد على Europa_Client.exe."
+ },
+ "dlg_invalid_folder": {
+  "de": "Ungültiger Ordner",
+  "en": "Invalid folder",
+  "zh": "无效的文件夹",
+  "ru": "Недопустимая папка",
+  "ar": "مجلد غير صالح"
+ },
+ "dlg_gamefolder": {
+  "de": "Spielordner",
+  "en": "Game folder",
+  "zh": "游戏目录",
+  "ru": "Папка игры",
+  "ar": "مجلد اللعبة"
+ },
+ "dlg_choose_server": {
+  "de": "Bitte wähle zuerst einen Server.",
+  "en": "Please select a server first.",
+  "zh": "请先选择服务器。",
+  "ru": "Сначала выберите сервер.",
+  "ar": "يُرجى اختيار خادم أولًا."
+ },
+ "dlg_server": {
+  "de": "Server",
+  "en": "Server",
+  "zh": "服务器",
+  "ru": "Сервер",
+  "ar": "الخادم"
+ },
+ "dlg_add_server": {
+  "de": "Adresse des Servers (IP oder Domain, ohne Port):",
+  "en": "Server address (IP or domain, without port):",
+  "zh": "服务器地址（IP 或域名，不含端口）：",
+  "ru": "Адрес сервера (IP или домен, без порта):",
+  "ar": "عنوان الخادم (IP أو نطاق، بدون منفذ):"
+ },
+ "dlg_bad_chars": {
+  "de": "Die Adresse enthält ungültige Zeichen.",
+  "en": "The address contains invalid characters.",
+  "zh": "地址包含无效字符。",
+  "ru": "Адрес содержит недопустимые символы.",
+  "ar": "يحتوي العنوان على أحرف غير صالحة."
+ },
+ "dlg_play_failed": {
+  "de": "Das Spiel konnte nicht gestartet werden",
+  "en": "The game could not be started",
+  "zh": "无法启动游戏",
+  "ru": "Не удалось запустить игру",
+  "ar": "تعذّر بدء اللعبة"
+ },
+ "dlg_admin": {
+  "de": "Admin-Seite",
+  "en": "Admin page",
+  "zh": "管理页面",
+  "ru": "Страница администратора",
+  "ar": "صفحة الإدارة"
+ },
+ "dlg_admin_confirm": {
+  "de": "Die Admin-Seite wird im Browser geöffnet:\n{0}\n\nFortfahren?",
+  "en": "The admin page will open in your browser:\n{0}\n\nContinue?",
+  "zh": "将在浏览器中打开管理页面：\n{0}\n\n是否继续？",
+  "ru": "Страница администратора откроется в браузере:\n{0}\n\nПродолжить?",
+  "ar": "ستُفتح صفحة الإدارة في متصفحك:\n{0}\n\nهل تريد المتابعة؟"
+ },
+ "dlg_steam": {
+  "de": "Steam-Installation",
+  "en": "Steam installation",
+  "zh": "Steam 安装",
+  "ru": "Установка Steam",
+  "ar": "تثبيت Steam"
+ },
+ "dlg_firewall": {
+  "de": "Firewall",
+  "en": "Firewall",
+  "zh": "防火墙",
+  "ru": "Брандмауэр",
+  "ar": "جدار الحماية"
+ },
+ "dlg_fw_ask": {
+  "de": "Sollen Firewall-Regeln angelegt werden?\n\nDas Spiel kommuniziert dann nur mit diesem Computer und den Servern, denen du vertraust (empfohlen). Windows fragt dafür einmalig nach Administratorrechten. Die Einstellung kann jederzeit geändert werden.",
+  "en": "Create firewall rules?\n\nThe game will then only communicate with this computer and the servers you trust (recommended). Windows asks for administrator permission once. This setting can be changed at any time.",
+  "zh": "是否创建防火墙规则？\n\n启用后，游戏仅与本机及你信任的服务器通信（推荐）。Windows 会请求一次管理员权限。此设置可随时更改。",
+  "ru": "Создать правила брандмауэра?\n\nТогда игра будет взаимодействовать только с этим компьютером и серверами, которым вы доверяете (рекомендуется). Windows однократно запросит права администратора. Настройку можно изменить в любое время.",
+  "ar": "هل تريد إنشاء قواعد جدار الحماية؟\n\nستتواصل اللعبة عندها فقط مع هذا الكمبيوتر والخوادم التي تثق بها (موصى به). يطلب Windows إذن المسؤول مرة واحدة. يمكن تغيير هذا الإعداد في أي وقت."
+ },
+ "dlg_fw_status": {
+  "de": "Firewall-Status",
+  "en": "Firewall status",
+  "zh": "防火墙状态",
+  "ru": "Состояние брандмауэра",
+  "ar": "حالة جدار الحماية"
+ },
+ "dlg_fw_reset_ask": {
+  "de": "Alle Firewall-Regeln dieses Launchers (für alle Spielordner) entfernen?\n\nBeim nächsten Start werden neue Regeln angelegt, die nur dem jeweiligen Server vertrauen.",
+  "en": "Remove all firewall rules created by this launcher (for all game folders)?\n\nThe next start creates new rules that only trust the respective server.",
+  "zh": "删除此启动器创建的所有防火墙规则（适用于所有游戏目录）？\n\n下次启动时将重新创建仅信任对应服务器的规则。",
+  "ru": "Удалить все правила брандмауэра, созданные этим лаунчером (для всех папок игры)?\n\nПри следующем запуске будут созданы новые правила, доверяющие только соответствующему серверу.",
+  "ar": "هل تريد إزالة جميع قواعد جدار الحماية التي أنشأها هذا المشغّل (لجميع مجلدات اللعبة)؟\n\nعند التشغيل التالي تُنشأ قواعد جديدة لا تثق إلا بالخادم المعني."
+ },
+ "dlg_fw_reset_title": {
+  "de": "Regeln entfernen",
+  "en": "Remove rules",
+  "zh": "删除规则",
+  "ru": "Удаление правил",
+  "ar": "إزالة القواعد"
+ },
+ "dlg_fw_reset_done": {
+  "de": "Die Regeln wurden entfernt.",
+  "en": "The rules have been removed.",
+  "zh": "规则已删除。",
+  "ru": "Правила удалены.",
+  "ar": "تمت إزالة القواعد."
+ },
+ "dlg_backup": {
+  "de": "Backup",
+  "en": "Backup",
+  "zh": "备份",
+  "ru": "Резервная копия",
+  "ar": "نسخة احتياطية"
+ },
+ "dlg_export_title": {
+  "de": "Konten-Backup speichern",
+  "en": "Save account backup",
+  "zh": "保存账号备份",
+  "ru": "Сохранить резервную копию аккаунтов",
+  "ar": "حفظ نسخة احتياطية للحسابات"
+ },
+ "dlg_import_title": {
+  "de": "Konten-Backup auswählen",
+  "en": "Select account backup",
+  "zh": "选择账号备份",
+  "ru": "Выберите резервную копию аккаунтов",
+  "ar": "اختيار نسخة احتياطية للحسابات"
+ },
+ "dlg_export_done": {
+  "de": "{0} Konto/Konten von {1} Server(n) gespeichert.\n\nDie Datei enthält die Zugangsschlüssel deiner Konten. Bewahre sie vertraulich auf.",
+  "en": "{0} account(s) from {1} server(s) saved.\n\nThe file contains the access keys of your accounts. Keep it confidential.",
+  "zh": "已保存 {1} 个服务器的 {0} 个账号。\n\n该文件包含你账号的访问密钥，请妥善保管。",
+  "ru": "Сохранено аккаунтов: {0} (серверов: {1}).\n\nФайл содержит ключи доступа к вашим аккаунтам. Храните его в тайне.",
+  "ar": "تم حفظ {0} حساب من {1} خادم.\n\nيحتوي الملف على مفاتيح الوصول إلى حساباتك. احتفظ به بسرية."
+ },
+ "dlg_import_done": {
+  "de": "{0} Konto/Konten hinzugefügt, {1} aktualisiert.",
+  "en": "{0} account(s) added, {1} updated.",
+  "zh": "已添加 {0} 个账号，更新 {1} 个。",
+  "ru": "Добавлено аккаунтов: {0}, обновлено: {1}.",
+  "ar": "تمت إضافة {0} حساب وتحديث {1}."
+ },
+ "dlg_import_skipped": {
+  "de": "\nÜbersprungen: {0}",
+  "en": "\nSkipped: {0}",
+  "zh": "\n已跳过：{0}",
+  "ru": "\nПропущено: {0}",
+  "ar": "\nتم التخطي: {0}"
+ },
+ "file_json": {
+  "de": "JSON (*.json)|*.json",
+  "en": "JSON (*.json)|*.json",
+  "zh": "JSON (*.json)|*.json",
+  "ru": "JSON (*.json)|*.json",
+  "ar": "JSON (*.json)|*.json"
+ },
+ "file_json_all": {
+  "de": "JSON (*.json)|*.json|Alle Dateien (*.*)|*.*",
+  "en": "JSON (*.json)|*.json|All files (*.*)|*.*",
+  "zh": "JSON (*.json)|*.json|所有文件 (*.*)|*.*",
+  "ru": "JSON (*.json)|*.json|Все файлы (*.*)|*.*",
+  "ar": "JSON (*.json)|*.json|كل الملفات (*.*)|*.*"
+ },
+ "app_error": {
+  "de": "Ein unerwarteter Fehler ist aufgetreten:\n{0}\n\nDetails: {1}",
+  "en": "An unexpected error occurred:\n{0}\n\nDetails: {1}",
+  "zh": "发生意外错误：\n{0}\n\n详情：{1}",
+  "ru": "Произошла непредвиденная ошибка:\n{0}\n\nПодробности: {1}",
+  "ar": "حدث خطأ غير متوقع:\n{0}\n\nالتفاصيل: {1}"
+ },
+ "app_running": {
+  "de": "Der Launcher wird bereits ausgeführt.",
+  "en": "The launcher is already running.",
+  "zh": "启动器已在运行。",
+  "ru": "Лаунчер уже запущен.",
+  "ar": "المشغّل قيد التشغيل بالفعل."
+ },
+ "btn_ok": {
+  "de": "OK",
+  "en": "OK",
+  "zh": "确定",
+  "ru": "OK",
+  "ar": "موافق"
+ },
+ "btn_cancel": {
+  "de": "ABBRECHEN",
+  "en": "CANCEL",
+  "zh": "取消",
+  "ru": "ОТМЕНА",
+  "ar": "إلغاء"
+ },
+ "btn_next": {
+  "de": "WEITER",
+  "en": "NEXT",
+  "zh": "下一步",
+  "ru": "ДАЛЕЕ",
+  "ar": "التالي"
+ },
+ "btn_back": {
+  "de": "ZURÜCK",
+  "en": "BACK",
+  "zh": "上一步",
+  "ru": "НАЗАД",
+  "ar": "رجوع"
+ },
+ "btn_finish": {
+  "de": "FERTIG",
+  "en": "FINISH",
+  "zh": "完成",
+  "ru": "ГОТОВО",
+  "ar": "إنهاء"
+ },
+ "ask_name": {
+  "de": "Wähle einen Namen für dein neues Konto auf diesem Server.",
+  "en": "Choose a name for your new account on this server.",
+  "zh": "请为你在此服务器上的新账号选择一个名称。",
+  "ru": "Выберите имя для нового аккаунта на этом сервере.",
+  "ar": "اختر اسمًا لحسابك الجديد على هذا الخادم."
+ },
+ "ask_name_taken": {
+  "de": "Der Name „{0}“ ist auf diesem Server vergeben oder nicht zulässig.",
+  "en": "The name “{0}” is taken or not allowed on this server.",
+  "zh": "名称“{0}”在此服务器上已被占用或不允许使用。",
+  "ru": "Имя «{0}» занято или не разрешено на этом сервере.",
+  "ar": "الاسم „{0}“ مستخدم أو غير مسموح به على هذا الخادم."
+ },
+ "prompt_files_title": {
+  "de": "Spieldateien verändert",
+  "en": "Game files modified",
+  "zh": "游戏文件已被修改",
+  "ru": "Файлы игры изменены",
+  "ar": "تم تعديل ملفات اللعبة"
+ },
+ "prompt_start_anyway": {
+  "de": "Trotzdem starten?",
+  "en": "Start anyway?",
+  "zh": "仍要启动吗？",
+  "ru": "Всё равно запустить?",
+  "ar": "هل تريد البدء على أي حال؟"
+ },
+ "prompt_admin_title": {
+  "de": "Administratorrechte",
+  "en": "Administrator permission",
+  "zh": "管理员权限",
+  "ru": "Права администратора",
+  "ar": "إذن المسؤول"
+ },
+ "prompt_retry": {
+  "de": "Erneut versuchen?",
+  "en": "Try again?",
+  "zh": "重试？",
+  "ru": "Повторить?",
+  "ar": "هل تريد المحاولة مرة أخرى؟"
+ },
+ "prompt_cert_title": {
+  "de": "Abweichendes Server-Zertifikat",
+  "en": "Different server certificate",
+  "zh": "服务器证书不同",
+  "ru": "Другой сертификат сервера",
+  "ar": "شهادة خادم مختلفة"
+ },
+ "prompt_cert": {
+  "de": "Das Backup enthält für {0} ein anderes Server-Zertifikat als dieser Computer.\nErsetze es nur, wenn der Server neu eingerichtet wurde. Andernfalls könnte die Verbindung manipuliert sein.\n\nZertifikat und Konten aus dem Backup für {0} übernehmen?",
+  "en": "The backup contains a different server certificate for {0} than this computer.\nReplace it only if the server was set up again. Otherwise the connection may have been tampered with.\n\nUse the certificate and accounts from the backup for {0}?",
+  "zh": "备份中 {0} 的服务器证书与本机保存的不同。\n仅在服务器重新部署时才应替换，否则连接可能已被篡改。\n\n是否使用备份中 {0} 的证书和账号？",
+  "ru": "В резервной копии для {0} указан другой сертификат сервера, чем на этом компьютере.\nЗаменяйте его, только если сервер был развёрнут заново. Иначе соединение может быть скомпрометировано.\n\nИспользовать сертификат и аккаунты из копии для {0}?",
+  "ar": "تحتوي النسخة الاحتياطية على شهادة خادم لـ {0} تختلف عن الموجودة على هذا الكمبيوتر.\nاستبدلها فقط إذا أُعيد إعداد الخادم. وإلا فربما تم التلاعب بالاتصال.\n\nهل تريد استخدام الشهادة والحسابات من النسخة الاحتياطية لـ {0}؟"
+ },
+ "su_title": {
+  "de": "Installation",
+  "en": "Setup",
+  "zh": "安装设置",
+  "ru": "Установка",
+  "ar": "الإعداد"
+ },
+ "su_step_welcome": {
+  "de": "INSTALLATION",
+  "en": "SETUP",
+  "zh": "安装设置",
+  "ru": "УСТАНОВКА",
+  "ar": "الإعداد"
+ },
+ "su_t_welcome": {
+  "de": "Willkommen",
+  "en": "Welcome",
+  "zh": "欢迎",
+  "ru": "Добро пожаловать",
+  "ar": "مرحبًا"
+ },
+ "su_step_exist": {
+  "de": "VORHANDENE INSTALLATION",
+  "en": "EXISTING INSTALLATION",
+  "zh": "现有安装",
+  "ru": "СУЩЕСТВУЮЩАЯ УСТАНОВКА",
+  "ar": "تثبيت موجود"
+ },
+ "su_t_exist": {
+  "de": "Installation verwenden",
+  "en": "Use existing installation",
+  "zh": "使用现有安装",
+  "ru": "Использовать существующую установку",
+  "ar": "استخدام تثبيت موجود"
+ },
+ "su_step_new": {
+  "de": "NEUINSTALLATION",
+  "en": "NEW INSTALLATION",
+  "zh": "全新安装",
+  "ru": "НОВАЯ УСТАНОВКА",
+  "ar": "تثبيت جديد"
+ },
+ "su_t_new": {
+  "de": "Ring of Elysium installieren",
+  "en": "Install Ring of Elysium",
+  "zh": "安装 Ring of Elysium",
+  "ru": "Установка Ring of Elysium",
+  "ar": "تثبيت Ring of Elysium"
+ },
+ "su_step_done": {
+  "de": "ABSCHLUSS",
+  "en": "FINISH",
+  "zh": "完成",
+  "ru": "ЗАВЕРШЕНИЕ",
+  "ar": "الإنهاء"
+ },
+ "su_t_done": {
+  "de": "Fast geschafft",
+  "en": "Almost done",
+  "zh": "即将完成",
+  "ru": "Почти готово",
+  "ar": "اقتربنا من الانتهاء"
+ },
+ "su_howto": {
+  "de": "Wie möchtest du fortfahren?",
+  "en": "How would you like to continue?",
+  "zh": "你想如何继续？",
+  "ru": "Как вы хотите продолжить?",
+  "ar": "كيف تريد المتابعة؟"
+ },
+ "su_has": {
+  "de": "Ring of Elysium ist bereits installiert",
+  "en": "Ring of Elysium is already installed",
+  "zh": "已安装 Ring of Elysium",
+  "ru": "Ring of Elysium уже установлен",
+  "ar": "Ring of Elysium مثبتة بالفعل"
+ },
+ "su_has_d": {
+  "de": "Steam-Installation automatisch erkennen oder einen vorhandenen Ordner auswählen.",
+  "en": "Detect the Steam installation automatically or select an existing folder.",
+  "zh": "自动检测 Steam 安装，或选择现有文件夹。",
+  "ru": "Автоматически найти установку Steam или выбрать существующую папку.",
+  "ar": "اكتشاف تثبيت Steam تلقائيًا أو اختيار مجلد موجود."
+ },
+ "su_new": {
+  "de": "Ring of Elysium neu installieren",
+  "en": "Install Ring of Elysium",
+  "zh": "安装 Ring of Elysium",
+  "ru": "Установить Ring of Elysium",
+  "ar": "تثبيت Ring of Elysium"
+ },
+ "su_new_d": {
+  "de": "Über Steam, sofern das Spiel in deiner Bibliothek ist, oder über den Launcher-Download, sobald dieser verfügbar ist.",
+  "en": "Via Steam if the game is in your library, or via the launcher download once available.",
+  "zh": "如果游戏在你的 Steam 库中，可通过 Steam 安装；或在可用时通过启动器下载。",
+  "ru": "Через Steam, если игра есть в вашей библиотеке, или через загрузку лаунчера, когда она станет доступна.",
+  "ar": "عبر Steam إذا كانت اللعبة في مكتبتك، أو عبر تنزيل المشغّل عند توفره."
+ },
+ "su_scan_found": {
+  "de": "{0} Installation(en) in deinen Steam-Bibliotheken gefunden. Bitte auswählen:",
+  "en": "{0} installation(s) found in your Steam libraries. Please select one:",
+  "zh": "在你的 Steam 库中找到 {0} 个安装。请选择：",
+  "ru": "Найдено установок в библиотеках Steam: {0}. Выберите одну:",
+  "ar": "تم العثور على {0} تثبيت في مكتبات Steam. يُرجى اختيار واحد:"
+ },
+ "su_scan_none": {
+  "de": "Keine Steam-Installation gefunden. Du kannst einen Ordner manuell auswählen.",
+  "en": "No Steam installation found. You can select a folder manually.",
+  "zh": "未找到 Steam 安装。你可以手动选择文件夹。",
+  "ru": "Установка Steam не найдена. Вы можете выбрать папку вручную.",
+  "ar": "لم يُعثر على تثبيت Steam. يمكنك اختيار مجلد يدويًا."
+ },
+ "su_pick": {
+  "de": "ANDEREN ORDNER WÄHLEN …",
+  "en": "SELECT ANOTHER FOLDER …",
+  "zh": "选择其他文件夹…",
+  "ru": "ВЫБРАТЬ ДРУГУЮ ПАПКУ …",
+  "ar": "اختيار مجلد آخر …"
+ },
+ "su_rescan": {
+  "de": "ERNEUT SUCHEN",
+  "en": "SEARCH AGAIN",
+  "zh": "重新搜索",
+  "ru": "ИСКАТЬ СНОВА",
+  "ar": "البحث مرة أخرى"
+ },
+ "su_disp_steam": {
+  "de": "{0}    [Steam-Bibliothek: {1}]",
+  "en": "{0}    [Steam library: {1}]",
+  "zh": "{0}    [Steam 库：{1}]",
+  "ru": "{0}    [Библиотека Steam: {1}]",
+  "ar": "{0}    [مكتبة Steam: {1}]"
+ },
+ "su_disp_manual": {
+  "de": "{0}    [manuell gewählt]",
+  "en": "{0}    [selected manually]",
+  "zh": "{0}    [手动选择]",
+  "ru": "{0}    [выбрано вручную]",
+  "ar": "{0}    [تم اختياره يدويًا]"
+ },
+ "su_optA": {
+  "de": "OPTION A · ÜBER STEAM",
+  "en": "OPTION A · VIA STEAM",
+  "zh": "方案 A · 通过 STEAM",
+  "ru": "ВАРИАНТ A · ЧЕРЕЗ STEAM",
+  "ar": "الخيار أ · عبر STEAM"
+ },
+ "su_optA_d": {
+  "de": "Ist Ring of Elysium in deiner Steam-Bibliothek, installiere es dort und klicke anschließend auf „Installation suchen“.",
+  "en": "If Ring of Elysium is in your Steam library, install it there and then click “Find installation”.",
+  "zh": "如果 Ring of Elysium 在你的 Steam 库中，请在 Steam 中安装，然后点击“查找安装”。",
+  "ru": "Если Ring of Elysium есть в вашей библиотеке Steam, установите его там, затем нажмите «Найти установку».",
+  "ar": "إذا كانت Ring of Elysium في مكتبة Steam، فثبّتها هناك ثم انقر „البحث عن التثبيت“."
+ },
+ "su_steam_install": {
+  "de": "ÜBER STEAM INSTALLIEREN",
+  "en": "INSTALL VIA STEAM",
+  "zh": "通过 STEAM 安装",
+  "ru": "УСТАНОВИТЬ ЧЕРЕЗ STEAM",
+  "ar": "التثبيت عبر STEAM"
+ },
+ "su_steam_find": {
+  "de": "INSTALLATION SUCHEN",
+  "en": "FIND INSTALLATION",
+  "zh": "查找安装",
+  "ru": "НАЙТИ УСТАНОВКУ",
+  "ar": "البحث عن التثبيت"
+ },
+ "su_steam_opened": {
+  "de": "Steam wurde geöffnet. Starte dort die Installation und klicke anschließend auf „Installation suchen“.",
+  "en": "Steam has been opened. Start the installation there and then click “Find installation”.",
+  "zh": "已打开 Steam。请在其中开始安装，然后点击“查找安装”。",
+  "ru": "Steam открыт. Запустите установку там, затем нажмите «Найти установку».",
+  "ar": "تم فتح Steam. ابدأ التثبيت هناك ثم انقر „البحث عن التثبيت“."
+ },
+ "su_steam_err": {
+  "de": "Steam konnte nicht geöffnet werden: {0}",
+  "en": "Steam could not be opened: {0}",
+  "zh": "无法打开 Steam：{0}",
+  "ru": "Не удалось открыть Steam: {0}",
+  "ar": "تعذّر فتح Steam: {0}"
+ },
+ "su_found": {
+  "de": "✔ Gefunden: {0}",
+  "en": "✔ Found: {0}",
+  "zh": "✔ 已找到：{0}",
+  "ru": "✔ Найдено: {0}",
+  "ar": "✔ تم العثور: {0}"
+ },
+ "su_notfound": {
+  "de": "Noch keine vollständige Installation gefunden (Steam lädt eventuell noch).",
+  "en": "No complete installation found yet (Steam may still be downloading).",
+  "zh": "尚未找到完整的安装（Steam 可能仍在下载）。",
+  "ru": "Полная установка пока не найдена (возможно, Steam ещё загружает).",
+  "ar": "لم يُعثر على تثبيت كامل بعد (ربما لا يزال Steam يقوم بالتنزيل)."
+ },
+ "su_optB": {
+  "de": "OPTION B · DOWNLOAD",
+  "en": "OPTION B · DOWNLOAD",
+  "zh": "方案 B · 下载",
+  "ru": "ВАРИАНТ B · ЗАГРУЗКА",
+  "ar": "الخيار ب · التنزيل"
+ },
+ "su_dl_off": {
+  "de": "Der Download über den Launcher ist derzeit nicht verfügbar.",
+  "en": "Downloading through the launcher is currently not available.",
+  "zh": "目前无法通过启动器下载。",
+  "ru": "Загрузка через лаунчер сейчас недоступна.",
+  "ar": "التنزيل عبر المشغّل غير متاح حاليًا."
+ },
+ "su_dl_on": {
+  "de": "Das Spiel wird aus der konfigurierten Quelle geladen (signiertes Manifest, SHA-256-geprüft, fortsetzbar).",
+  "en": "The game is downloaded from the configured source (signed manifest, SHA-256 verified, resumable).",
+  "zh": "游戏将从配置的来源下载（签名清单、SHA-256 校验、支持断点续传）。",
+  "ru": "Игра загружается из настроенного источника (подписанный манифест, проверка SHA-256, докачка).",
+  "ar": "يتم تنزيل اللعبة من المصدر المحدد (بيان موقّع، تحقق SHA-256، قابل للاستئناف)."
+ },
+ "su_target": {
+  "de": "Zielordner",
+  "en": "Target folder",
+  "zh": "目标文件夹",
+  "ru": "Папка назначения",
+  "ar": "المجلد الهدف"
+ },
+ "su_dl_start": {
+  "de": "DOWNLOAD STARTEN",
+  "en": "START DOWNLOAD",
+  "zh": "开始下载",
+  "ru": "НАЧАТЬ ЗАГРУЗКУ",
+  "ar": "بدء التنزيل"
+ },
+ "su_dl_manifest": {
+  "de": "Manifest wird geladen und Signatur geprüft …",
+  "en": "Loading manifest and verifying signature …",
+  "zh": "正在加载清单并验证签名…",
+  "ru": "Загрузка манифеста и проверка подписи …",
+  "ar": "جارٍ تحميل البيان والتحقق من التوقيع …"
+ },
+ "su_dl_confirm": {
+  "de": "Version {0}\n{1} Dateien · {2:F1} GB\nQuelle: {3}\nZiel: {4}\n\nDownload starten?",
+  "en": "Version {0}\n{1} files · {2:F1} GB\nSource: {3}\nTarget: {4}\n\nStart download?",
+  "zh": "版本 {0}\n{1} 个文件 · {2:F1} GB\n来源：{3}\n目标：{4}\n\n开始下载？",
+  "ru": "Версия {0}\n{1} файлов · {2:F1} ГБ\nИсточник: {3}\nНазначение: {4}\n\nНачать загрузку?",
+  "ar": "الإصدار {0}\n{1} ملف · {2:F1} غيغابايت\nالمصدر: {3}\nالهدف: {4}\n\nهل تريد بدء التنزيل؟"
+ },
+ "su_dl_confirm_title": {
+  "de": "Download bestätigen",
+  "en": "Confirm download",
+  "zh": "确认下载",
+  "ru": "Подтверждение загрузки",
+  "ar": "تأكيد التنزيل"
+ },
+ "su_dl_paused": {
+  "de": "Abgebrochen. Bereits geladene Teile bleiben erhalten und werden beim nächsten Mal fortgesetzt.",
+  "en": "Cancelled. Parts already downloaded are kept and resumed next time.",
+  "zh": "已取消。已下载的部分会保留，下次继续。",
+  "ru": "Отменено. Уже загруженные части сохраняются и будут докачаны в следующий раз.",
+  "ar": "تم الإلغاء. تُحفظ الأجزاء التي تم تنزيلها ويُستأنف التنزيل في المرة القادمة."
+ },
+ "su_dl_done": {
+  "de": "✔ Installation abgeschlossen.",
+  "en": "✔ Installation complete.",
+  "zh": "✔ 安装完成。",
+  "ru": "✔ Установка завершена.",
+  "ar": "✔ اكتمل التثبيت."
+ },
+ "su_dl_failed": {
+  "de": "Download fehlgeschlagen",
+  "en": "Download failed",
+  "zh": "下载失败",
+  "ru": "Ошибка загрузки",
+  "ar": "فشل التنزيل"
+ },
+ "su_dl_progress": {
+  "de": "Datei {0}/{1}: {2}\n{3} / {4} MB · {5:F1} MB/s",
+  "en": "File {0}/{1}: {2}\n{3} / {4} MB · {5:F1} MB/s",
+  "zh": "文件 {0}/{1}：{2}\n{3} / {4} MB · {5:F1} MB/s",
+  "ru": "Файл {0}/{1}: {2}\n{3} / {4} МБ · {5:F1} МБ/с",
+  "ar": "الملف {0}/{1}: {2}\n{3} / {4} ميغابايت · {5:F1} ميغابايت/ث"
+ },
+ "su_dl_eta": {
+  "de": " · noch ca. {0} min",
+  "en": " · approx. {0} min left",
+  "zh": " · 约剩 {0} 分钟",
+  "ru": " · осталось ≈ {0} мин",
+  "ar": " · متبقٍ حوالي {0} دقيقة"
+ },
+ "su_dl_abs": {
+  "de": "Bitte einen gültigen, absoluten Zielordner angeben.",
+  "en": "Please enter a valid, absolute target folder.",
+  "zh": "请输入有效的绝对路径作为目标文件夹。",
+  "ru": "Укажите корректный абсолютный путь к папке назначения.",
+  "ar": "يُرجى إدخال مجلد هدف صالح ومطلق."
+ },
+ "su_dl_noexe": {
+  "de": "Nach dem Download wurde keine {0} gefunden.",
+  "en": "No {0} was found after the download.",
+  "zh": "下载完成后未找到 {0}。",
+  "ru": "После загрузки {0} не найден.",
+  "ar": "لم يُعثر على {0} بعد التنزيل."
+ },
+ "su_dl_running": {
+  "de": "Der Download läuft noch. Wirklich abbrechen? Er kann später fortgesetzt werden.",
+  "en": "The download is still running. Cancel anyway? It can be resumed later.",
+  "zh": "下载仍在进行。确定要取消吗？之后可以继续。",
+  "ru": "Загрузка ещё идёт. Отменить? Её можно будет продолжить позже.",
+  "ar": "التنزيل لا يزال جاريًا. هل تريد الإلغاء على أي حال؟ يمكن استئنافه لاحقًا."
+ },
+ "su_dl_running_title": {
+  "de": "Download läuft",
+  "en": "Download in progress",
+  "zh": "正在下载",
+  "ru": "Идёт загрузка",
+  "ar": "التنزيل قيد التقدم"
+ },
+ "su_summary": {
+  "de": "SPIELORDNER",
+  "en": "GAME FOLDER",
+  "zh": "游戏目录",
+  "ru": "ПАПКА ИГРЫ",
+  "ar": "مجلد اللعبة"
+ },
+ "su_none": {
+  "de": "(kein Ordner gewählt)",
+  "en": "(no folder selected)",
+  "zh": "（未选择文件夹）",
+  "ru": "(папка не выбрана)",
+  "ar": "(لم يتم اختيار مجلد)"
+ },
+ "su_voice_title": {
+  "de": "SPRACHCHAT",
+  "en": "VOICE CHAT",
+  "zh": "语音聊天",
+  "ru": "ГОЛОСОВОЙ ЧАТ",
+  "ar": "الدردشة الصوتية"
+ },
+ "su_voice_d": {
+  "de": "Für den Sprachchat wird während des Spiels eine DLL im Spielordner ersetzt. Das Original wird danach automatisch wiederhergestellt.",
+  "en": "For voice chat, a DLL in the game folder is replaced while the game runs. The original is restored automatically afterwards.",
+  "zh": "使用语音聊天时，游戏运行期间会替换游戏目录中的一个 DLL，之后会自动恢复原文件。",
+  "ru": "Для голосового чата во время игры заменяется DLL в папке игры. После этого оригинал автоматически восстанавливается.",
+  "ar": "للدردشة الصوتية يُستبدل ملف DLL في مجلد اللعبة أثناء تشغيلها. وتتم استعادة الأصلي تلقائيًا بعد ذلك."
+ },
+ "su_voice_cb": {
+  "de": "Sprachchat verwenden (jederzeit änderbar)",
+  "en": "Use voice chat (can be changed at any time)",
+  "zh": "使用语音聊天（可随时更改）",
+  "ru": "Использовать голосовой чат (можно изменить в любое время)",
+  "ar": "استخدام الدردشة الصوتية (يمكن تغييره في أي وقت)"
+ },
+ "su_version_title": {
+  "de": "Spielversion",
+  "en": "Game version",
+  "zh": "游戏版本",
+  "ru": "Версия игры",
+  "ar": "إصدار اللعبة"
+ },
+ "su_manual": {
+  "de": "manuell gewählt",
+  "en": "selected manually",
+  "zh": "手动选择",
+  "ru": "выбрано вручную",
+  "ar": "تم اختياره يدويًا"
+ },
+ "gf_noexe": {
+  "de": "In diesem Ordner befindet sich keine Europa_Client.exe: {0}",
+  "en": "No Europa_Client.exe in this folder: {0}",
+  "zh": "此文件夹中没有 Europa_Client.exe：{0}",
+  "ru": "В этой папке нет Europa_Client.exe: {0}",
+  "ar": "لا يوجد Europa_Client.exe في هذا المجلد: {0}"
+ },
+ "gf_wrongver": {
+  "de": "Diese Spielversion wird nicht unterstützt. Benötigt wird 2022-0.2.989.0 x64 (Europa_Client.exe im Hauptordner oder in XVersion). Bitte installiere das Spiel über Steam.",
+  "en": "This game version is not supported. Version 2022-0.2.989.0 x64 is required (Europa_Client.exe in the main folder or in XVersion). Please install the game via Steam.",
+  "zh": "不支持此游戏版本。需要 2022-0.2.989.0 x64（主目录或 XVersion 中的 Europa_Client.exe）。请通过 Steam 安装游戏。",
+  "ru": "Эта версия игры не поддерживается. Требуется 2022-0.2.989.0 x64 (Europa_Client.exe в основной папке или в XVersion). Установите игру через Steam.",
+  "ar": "إصدار اللعبة هذا غير مدعوم. المطلوب هو الإصدار 2022-0.2.989.0 x64 (‏Europa_Client.exe في المجلد الرئيسي أو في XVersion). يُرجى تثبيت اللعبة عبر Steam."
+ },
+ "gf_choose_none": {
+  "de": "Bitte wähle den Ring-of-Elysium-Ordner.",
+  "en": "Please select the Ring of Elysium folder.",
+  "zh": "请选择 Ring of Elysium 文件夹。",
+  "ru": "Выберите папку Ring of Elysium.",
+  "ar": "يُرجى اختيار مجلد Ring of Elysium."
+ },
+ "gf_no_dx12": {
+  "de": "Keine DirectX-12-Version gefunden (XVersion\\Europa_Client.exe fehlt). Bitte DirectX 12 deaktivieren.",
+  "en": "No DirectX 12 version found (XVersion\\Europa_Client.exe is missing). Please turn off DirectX 12.",
+  "zh": "未找到 DirectX 12 版本（缺少 XVersion\\Europa_Client.exe）。请取消勾选 DirectX 12。",
+  "ru": "Версия DirectX 12 не найдена (отсутствует XVersion\\Europa_Client.exe). Отключите DirectX 12.",
+  "ar": "لم يُعثر على إصدار DirectX 12 (‏XVersion\\Europa_Client.exe مفقود). يُرجى إيقاف DirectX 12."
+ },
+ "gf_no_dx11": {
+  "de": "Keine DirectX-11-Version gefunden. Bitte DirectX 12 aktivieren, um XVersion zu starten.",
+  "en": "No DirectX 11 version found. Please enable DirectX 12 to start XVersion.",
+  "zh": "未找到 DirectX 11 版本。请勾选 DirectX 12 以启动 XVersion。",
+  "ru": "Версия DirectX 11 не найдена. Включите DirectX 12 для запуска XVersion.",
+  "ar": "لم يُعثر على إصدار DirectX 11. يُرجى تفعيل DirectX 12 لتشغيل XVersion."
+ },
+ "gf_no_exe": {
+  "de": "Keine Europa_Client.exe gefunden. Bitte wähle den Ring-of-Elysium-Ordner.",
+  "en": "Europa_Client.exe not found. Please select the Ring of Elysium folder.",
+  "zh": "未找到 Europa_Client.exe。请选择 Ring of Elysium 文件夹。",
+  "ru": "Europa_Client.exe не найден. Выберите папку Ring of Elysium.",
+  "ar": "لم يُعثر على Europa_Client.exe. يُرجى اختيار مجلد Ring of Elysium."
+ },
+ "gf_changed": {
+  "de": "Die Spieldateien wurden von einem anderen Programm verändert ({0}). Das Spiel funktioniert mit diesem Server möglicherweise nicht.",
+  "en": "The game files were modified by another program ({0}). The game may not work with this server.",
+  "zh": "游戏文件已被其他程序修改（{0}）。游戏可能无法在此服务器上正常运行。",
+  "ru": "Файлы игры были изменены другой программой ({0}). Игра может не работать с этим сервером.",
+  "ar": "تم تعديل ملفات اللعبة بواسطة برنامج آخر ({0}). قد لا تعمل اللعبة مع هذا الخادم."
+ },
+ "gf_more": {
+  "de": " und {0} weitere",
+  "en": " and {0} more",
+  "zh": " 等另外 {0} 项",
+  "ru": " и ещё {0}",
+  "ar": " و{0} أخرى"
+ },
+ "gf_kind_missing": {
+  "de": "fehlt",
+  "en": "missing",
+  "zh": "缺失",
+  "ru": "отсутствует",
+  "ar": "مفقود"
+ },
+ "gf_kind_changed": {
+  "de": "geändert",
+  "en": "modified",
+  "zh": "已修改",
+  "ru": "изменён",
+  "ar": "معدّل"
+ },
+ "gf_kind_added": {
+  "de": "hinzugefügt",
+  "en": "added",
+  "zh": "新增",
+  "ru": "добавлен",
+  "ar": "مُضاف"
+ },
+ "gf_verify": {
+  "de": "Prüfe die Dateien in Steam: {0}",
+  "en": "Verify the files in Steam: {0}",
+  "zh": "请在 Steam 中验证文件：{0}",
+  "ru": "Проверьте файлы в Steam: {0}",
+  "ar": "تحقق من الملفات في Steam: {0}"
+ },
+ "gf_added": {
+  "de": "Entferne {0} aus {1} (nicht Teil des Spiels; die Steam-Prüfung entfernt diese Datei nicht).",
+  "en": "Remove {0} from {1} (not part of the game; Steam verification does not remove this file).",
+  "zh": "请从 {1} 中删除 {0}（不属于游戏；Steam 验证不会删除该文件）。",
+  "ru": "Удалите {0} из {1} (не является частью игры; проверка Steam этот файл не удаляет).",
+  "ar": "احذف {0} من {1} (ليس جزءًا من اللعبة؛ تحقق Steam لا يحذف هذا الملف)."
+ },
+ "verify_hint": {
+  "de": "Steam: Ring of Elysium → Eigenschaften → Installierte Dateien → Spieldateien auf Fehler überprüfen",
+  "en": "Steam: Ring of Elysium → Properties → Installed Files → Verify integrity of game files",
+  "zh": "Steam：Ring of Elysium → 属性 → 已安装文件 → 验证游戏文件的完整性",
+  "ru": "Steam: Ring of Elysium → Свойства → Установленные файлы → Проверить целостность файлов игры",
+  "ar": "Steam: ‏Ring of Elysium ← الخصائص ← الملفات المثبتة ← التحقق من سلامة ملفات اللعبة"
+ },
+ "pf_files": {
+  "de": "Spieldateien werden geprüft …",
+  "en": "Checking game files …",
+  "zh": "正在检查游戏文件…",
+  "ru": "Проверка файлов игры …",
+  "ar": "جارٍ فحص ملفات اللعبة …"
+ },
+ "pf_contact": {
+  "de": "Verbindung zu {0} wird hergestellt …",
+  "en": "Connecting to {0} …",
+  "zh": "正在连接 {0} …",
+  "ru": "Подключение к {0} …",
+  "ar": "جارٍ الاتصال بـ {0} …"
+ },
+ "pf_account_missing": {
+  "de": "Dieses Konto ist für den Server nicht mehr gespeichert. Bitte wähle ein anderes oder lege ein neues an.",
+  "en": "This account is no longer stored for the server. Please select another one or create a new account.",
+  "zh": "此账号已不再保存于该服务器。请选择其他账号或创建新账号。",
+  "ru": "Этот аккаунт больше не сохранён для сервера. Выберите другой или создайте новый.",
+  "ar": "لم يعد هذا الحساب محفوظًا لهذا الخادم. يُرجى اختيار حساب آخر أو إنشاء حساب جديد."
+ },
+ "pf_name_ok": {
+  "de": "Name registriert: {0}",
+  "en": "Name registered: {0}",
+  "zh": "已登记名称：{0}",
+  "ru": "Имя зарегистрировано: {0}",
+  "ar": "تم تسجيل الاسم: {0}"
+ },
+ "pf_name_rejected": {
+  "de": "Der Server hat den Namen nicht akzeptiert ({0}). Es wird der Standardname verwendet.",
+  "en": "The server did not accept the name ({0}). The default name is used.",
+  "zh": "服务器未接受该名称（{0}）。将使用默认名称。",
+  "ru": "Сервер не принял имя ({0}). Используется имя по умолчанию.",
+  "ar": "لم يقبل الخادم الاسم ({0}). سيُستخدم الاسم الافتراضي."
+ },
+ "pf_name_none": {
+  "de": "Dieser Server unterstützt keine eigenen Namen. Es wird der Standardname verwendet.",
+  "en": "This server does not support custom names. The default name is used.",
+  "zh": "此服务器不支持自定义名称。将使用默认名称。",
+  "ru": "Этот сервер не поддерживает собственные имена. Используется имя по умолчанию.",
+  "ar": "هذا الخادم لا يدعم الأسماء المخصصة. سيُستخدم الاسم الافتراضي."
+ },
+ "pf_logged": {
+  "de": "Angemeldet als {0}",
+  "en": "Signed in as {0}",
+  "zh": "已登录为 {0}",
+  "ru": "Вход выполнен как {0}",
+  "ar": "تم تسجيل الدخول باسم {0}"
+ },
+ "pf_starting": {
+  "de": "Spiel wird gestartet …",
+  "en": "Starting the game …",
+  "zh": "正在启动游戏…",
+  "ru": "Запуск игры …",
+  "ar": "جارٍ بدء اللعبة …"
+ },
+ "pf_port": {
+  "de": "Das Spiel verbindet sich ausschließlich über Port {0}. Bitte gib die Serveradresse ohne :{1} ein.",
+  "en": "The game only connects via port {0}. Please enter the server address without :{1}.",
+  "zh": "游戏仅通过端口 {0} 连接。请输入不带 :{1} 的服务器地址。",
+  "ru": "Игра подключается только через порт {0}. Введите адрес сервера без :{1}.",
+  "ar": "تتصل اللعبة عبر المنفذ {0} فقط. يُرجى إدخال عنوان الخادم بدون ‎:{1}."
+ },
+ "pf_noipv4": {
+  "de": "{0} kann nicht in eine IPv4-Adresse aufgelöst werden.",
+  "en": "{0} cannot be resolved to an IPv4 address.",
+  "zh": "无法将 {0} 解析为 IPv4 地址。",
+  "ru": "{0} не удаётся преобразовать в адрес IPv4.",
+  "ar": "لا يمكن تحويل {0} إلى عنوان IPv4."
+ },
+ "fw_log_allowed": {
+  "de": "Firewall: Das Spiel darf nur diesen Computer und {0} erreichen.",
+  "en": "Firewall: the game may only reach this computer and {0}.",
+  "zh": "防火墙：游戏只能访问本机和 {0}。",
+  "ru": "Брандмауэр: игра может обращаться только к этому компьютеру и {0}.",
+  "ar": "جدار الحماية: يُسمح للعبة بالوصول إلى هذا الكمبيوتر و{0} فقط."
+ },
+ "fw_log_removed_addr": {
+  "de": "Vom Server nicht mehr gelistet: {0}.",
+  "en": "No longer listed by the server: {0}.",
+  "zh": "服务器已不再列出：{0}。",
+  "ru": "Сервер больше не указывает: {0}.",
+  "ar": "لم يعد مدرجًا لدى الخادم: {0}."
+ },
+ "fw_log_others": {
+  "de": "Blockierende Regeln anderer Programme für dieses Spiel werden entfernt: {0}",
+  "en": "Blocking rules of other programs for this game are being removed: {0}",
+  "zh": "正在移除其他程序针对此游戏的阻止规则：{0}",
+  "ru": "Удаляются блокирующие правила других программ для этой игры: {0}",
+  "ar": "تتم إزالة قواعد الحظر الخاصة ببرامج أخرى لهذه اللعبة: {0}"
+ },
+ "fw_log_admin_running": {
+  "de": "Firewall-Regeln werden angewendet.",
+  "en": "Applying firewall rules.",
+  "zh": "正在应用防火墙规则。",
+  "ru": "Применение правил брандмауэра.",
+  "ar": "جارٍ تطبيق قواعد جدار الحماية."
+ },
+ "fw_log_admin_needed": {
+  "de": "Windows fragt nach Administratorrechten.",
+  "en": "Windows asks for administrator permission.",
+  "zh": "Windows 将请求管理员权限。",
+  "ru": "Windows запрашивает права администратора.",
+  "ar": "يطلب Windows إذن المسؤول."
+ },
+ "fw_log_running_keep": {
+  "de": "Das Spiel läuft bereits; die Firewall-Regeln bleiben unverändert.",
+  "en": "The game is already running; the firewall rules remain unchanged.",
+  "zh": "游戏已在运行；防火墙规则保持不变。",
+  "ru": "Игра уже запущена; правила брандмауэра не изменяются.",
+  "ar": "اللعبة قيد التشغيل بالفعل؛ تبقى قواعد جدار الحماية دون تغيير."
+ },
+ "fw_log_leftover": {
+  "de": "Firewall-Regeln sind deaktiviert; verbliebene Regeln für diesen Spielordner werden entfernt.",
+  "en": "Firewall rules are disabled; remaining rules for this game folder are being removed.",
+  "zh": "防火墙规则已禁用；正在移除此游戏目录的残留规则。",
+  "ru": "Правила брандмауэра отключены; оставшиеся правила для этой папки игры удаляются.",
+  "ar": "قواعد جدار الحماية معطّلة؛ تتم إزالة القواعد المتبقية لمجلد اللعبة هذا."
+ },
+ "fw_log_otherfw": {
+  "de": "{0} verwaltet die Firewall. Falls das Spiel keine Verbindung herstellt, gib es dort für {1} frei.",
+  "en": "{0} manages the firewall. If the game cannot connect, allow it there for {1}.",
+  "zh": "{0} 正在管理防火墙。如果游戏无法连接，请在其中为 {1} 放行。",
+  "ru": "Брандмауэром управляет {0}. Если игра не подключается, разрешите её там для {1}.",
+  "ar": "يدير {0} جدار الحماية. إذا تعذّر على اللعبة الاتصال، فاسمح لها هناك بالوصول إلى {1}."
+ },
+ "fw_prompt_head": {
+  "de": "Die Firewall-Regeln entsprechen nicht dem erwarteten Zustand. Das Spiel erreicht den Server möglicherweise nicht:",
+  "en": "The firewall rules are not in the expected state. The game may not reach the server:",
+  "zh": "防火墙规则与预期状态不符，游戏可能无法连接服务器：",
+  "ru": "Правила брандмауэра не соответствуют ожидаемому состоянию. Игра может не подключиться к серверу:",
+  "ar": "قواعد جدار الحماية ليست في الحالة المتوقعة. قد لا تصل اللعبة إلى الخادم:"
+ },
+ "fw_prompt_more": {
+  "de": "… und {0} weitere",
+  "en": "… and {0} more",
+  "zh": "… 以及另外 {0} 项",
+  "ru": "… и ещё {0}",
+  "ar": "… و{0} أخرى"
+ },
+ "fw_note_declined": {
+  "de": "Die Administratorrechte wurden nicht erteilt. Starte den Launcher per Rechtsklick → „Als Administrator ausführen“ oder bestätige die Windows-Abfrage (ggf. über das blinkende Symbol in der Taskleiste).",
+  "en": "Administrator permission was not granted. Start the launcher via right-click → “Run as administrator”, or confirm the Windows prompt (possibly via the flashing icon in the taskbar).",
+  "zh": "未获得管理员权限。请右键点击启动器 → “以管理员身份运行”，或确认 Windows 的提示（可能需要点击任务栏中闪烁的图标）。",
+  "ru": "Права администратора не предоставлены. Запустите лаунчер через правый клик → «Запуск от имени администратора» или подтвердите запрос Windows (возможно, через мигающий значок на панели задач).",
+  "ar": "لم يتم منح إذن المسؤول. شغّل المشغّل بالنقر بزر الماوس الأيمن ← „تشغيل كمسؤول“، أو أكّد طلب Windows (ربما عبر الأيقونة الوامضة في شريط المهام)."
+ },
+ "fw_note_failed": {
+  "de": "Die Firewall-Regeln konnten nicht geändert werden. Starte den Launcher per Rechtsklick → „Als Administrator ausführen“ und versuche es erneut.",
+  "en": "The firewall rules could not be changed. Start the launcher via right-click → “Run as administrator” and try again.",
+  "zh": "无法更改防火墙规则。请右键点击启动器 → “以管理员身份运行”后重试。",
+  "ru": "Не удалось изменить правила брандмауэра. Запустите лаунчер через правый клик → «Запуск от имени администратора» и повторите попытку.",
+  "ar": "تعذّر تغيير قواعد جدار الحماية. شغّل المشغّل بالنقر بزر الماوس الأيمن ← „تشغيل كمسؤول“ ثم حاول مرة أخرى."
+ },
+ "fw_adv_policy": {
+  "de": "Entferne oder deaktiviere diese Regeln an ihrer Quelle oder wende dich an den Administrator dieses Computers.",
+  "en": "Remove or disable these rules at their source, or contact the administrator of this computer.",
+  "zh": "请在规则来源处删除或禁用这些规则，或联系此电脑的管理员。",
+  "ru": "Удалите или отключите эти правила в их источнике либо обратитесь к администратору компьютера.",
+  "ar": "أزل هذه القواعد أو عطّلها من مصدرها، أو تواصل مع مسؤول هذا الكمبيوتر."
+ },
+ "fw_adv_admin_start": {
+  "de": "Starte den Launcher per Rechtsklick → „Als Administrator ausführen“.",
+  "en": "Start the launcher via right-click → “Run as administrator”.",
+  "zh": "请右键点击启动器 → “以管理员身份运行”。",
+  "ru": "Запустите лаунчер через правый клик → «Запуск от имени администратора».",
+  "ar": "شغّل المشغّل بالنقر بزر الماوس الأيمن ← „تشغيل كمسؤول“."
+ },
+ "fw_adv_admin_running": {
+  "de": "Details unter Einstellungen → Sicherheit → Status anzeigen.",
+  "en": "See Settings → Security → Show status for details.",
+  "zh": "详情请见 设置 → 安全 → 查看状态。",
+  "ru": "Подробности: Настройки → Безопасность → Показать статус.",
+  "ar": "راجع الإعدادات ← الأمان ← عرض الحالة للتفاصيل."
+ },
+ "fw_adv_off": {
+  "de": "Alternativ können die Firewall-Regeln in den Einstellungen deaktiviert werden.",
+  "en": "Alternatively, the firewall rules can be disabled in the settings.",
+  "zh": "也可以在设置中禁用防火墙规则。",
+  "ru": "Также правила брандмауэра можно отключить в настройках.",
+  "ar": "بدلًا من ذلك، يمكن تعطيل قواعد جدار الحماية في الإعدادات."
+ },
+ "fw_prob_missing": {
+  "de": "Für {0} von {1} Spielprogrammen fehlt die Regel.",
+  "en": "The rule is missing for {0} of {1} game programs.",
+  "zh": "{1} 个游戏程序中有 {0} 个缺少规则。",
+  "ru": "Для {0} из {1} программ игры отсутствует правило.",
+  "ar": "القاعدة مفقودة لـ {0} من {1} من برامج اللعبة."
+ },
+ "fw_prob_off": {
+  "de": "Die Regel ist für {0} Spielprogramme deaktiviert.",
+  "en": "The rule is disabled for {0} game programs.",
+  "zh": "有 {0} 个游戏程序的规则已禁用。",
+  "ru": "Правило отключено для программ игры: {0}.",
+  "ar": "القاعدة معطّلة لـ {0} من برامج اللعبة."
+ },
+ "fw_prob_stale": {
+  "de": "Die Regeln von {0} Spielprogrammen vertrauen anderen Servern als {1}.",
+  "en": "The rules of {0} game programs trust servers other than {1}.",
+  "zh": "有 {0} 个游戏程序的规则信任 {1} 以外的服务器。",
+  "ru": "Правила {0} программ игры доверяют серверам, отличным от {1}.",
+  "ar": "قواعد {0} من برامج اللعبة تثق بخوادم غير {1}."
+ },
+ "fw_prob_block": {
+  "de": "{0} blockiert {1} ({2}): „{3}“",
+  "en": "{0} blocks {1} ({2}): “{3}”",
+  "zh": "{0} 阻止了 {1}（{2}）：“{3}”",
+  "ru": "{0} блокирует {1} ({2}): «{3}»",
+  "ar": "{0} تحظر {1} ({2}): „{3}“"
+ },
+ "fw_where_local": {
+  "de": "Eine lokale Regel",
+  "en": "A local rule",
+  "zh": "一条本地规则",
+  "ru": "Локальное правило",
+  "ar": "قاعدة محلية"
+ },
+ "fw_where_policy": {
+  "de": "Eine Regel einer Richtlinie oder Sicherheitssoftware",
+  "en": "A rule from a policy or security software",
+  "zh": "一条来自策略或安全软件的规则",
+  "ru": "Правило политики или защитного ПО",
+  "ar": "قاعدة من سياسة أو برنامج أمان"
+ },
+ "fw_game": {
+  "de": "das Spiel",
+  "en": "the game",
+  "zh": "游戏",
+  "ru": "игру",
+  "ar": "اللعبة"
+ },
+ "fw_q_svc": {
+  "de": "Der Windows-Firewall-Dienst wird nicht ausgeführt.",
+  "en": "The Windows Firewall service is not running.",
+  "zh": "Windows 防火墙服务未运行。",
+  "ru": "Служба брандмауэра Windows не запущена.",
+  "ar": "خدمة جدار حماية Windows لا تعمل."
+ },
+ "fw_q_off": {
+  "de": "Hinweis: Die Windows-Firewall ist für die Netzwerkprofile {0} ausgeschaltet. Die Regeln wurden angelegt, greifen aber erst, wenn die Firewall eingeschaltet wird. Das Spiel funktioniert trotzdem.",
+  "en": "Note: Windows Firewall is turned off for the network profiles {0}. The rules were created but only take effect once the firewall is turned on. The game works regardless.",
+  "zh": "提示：以下网络配置文件的 Windows 防火墙已关闭：{0}。规则已创建，但需在防火墙开启后才会生效。游戏不受影响。",
+  "ru": "Примечание: брандмауэр Windows отключён для сетевых профилей {0}. Правила созданы, но вступят в силу только после включения брандмауэра. Игра работает в любом случае.",
+  "ar": "ملاحظة: جدار حماية Windows متوقف لملفات تعريف الشبكة {0}. تم إنشاء القواعد لكنها لا تسري إلا بعد تشغيل جدار الحماية. اللعبة تعمل في كل الأحوال."
+ },
+ "fw_q_nolocal": {
+  "de": "Hinweis: Eine Gruppenrichtlinie ignoriert lokale Firewall-Regeln im Profil {0}.",
+  "en": "Note: a group policy ignores local firewall rules in the profile {0}.",
+  "zh": "提示：组策略忽略了配置文件 {0} 中的本地防火墙规则。",
+  "ru": "Примечание: групповая политика игнорирует локальные правила брандмауэра в профиле {0}.",
+  "ar": "ملاحظة: تتجاهل نهج المجموعة قواعد جدار الحماية المحلية في ملف التعريف {0}."
+ },
+ "fw_st_ok": {
+  "de": "Die Windows-Firewall ist aktiv und wendet lokale Regeln an.",
+  "en": "Windows Firewall is active and applies local rules.",
+  "zh": "Windows 防火墙已启用并应用本地规则。",
+  "ru": "Брандмауэр Windows активен и применяет локальные правила.",
+  "ar": "جدار حماية Windows نشط ويطبّق القواعد المحلية."
+ },
+ "fw_st_rules": {
+  "de": "Regeln des Launchers: {0} für {1} Spielordner.",
+  "en": "Launcher rules: {0} for {1} game folder(s).",
+  "zh": "启动器规则：{0} 条，涉及 {1} 个游戏目录。",
+  "ru": "Правила лаунчера: {0} для папок игры: {1}.",
+  "ar": "قواعد المشغّل: {0} لـ {1} مجلد لعبة."
+ },
+ "fw_st_folder": {
+  "de": "Dieser Spielordner: {0} Regeln für {1} Programme. Vertrauenswürdige Server: {2}.",
+  "en": "This game folder: {0} rules for {1} programs. Trusted servers: {2}.",
+  "zh": "此游戏目录：{1} 个程序共 {0} 条规则。受信任的服务器：{2}。",
+  "ru": "Эта папка игры: правил {0} для программ: {1}. Доверенные серверы: {2}.",
+  "ar": "مجلد اللعبة هذا: {0} قاعدة لـ {1} برنامج. الخوادم الموثوقة: {2}."
+ },
+ "fw_st_none": {
+  "de": "keine",
+  "en": "none",
+  "zh": "无",
+  "ru": "нет",
+  "ar": "لا شيء"
+ },
+ "fw_st_other": {
+  "de": "{0} weitere Regeln blockieren Programme dieses Ordners; sie werden beim nächsten Start entfernt.",
+  "en": "{0} other rules block programs of this folder; they are removed on the next start.",
+  "zh": "另有 {0} 条规则阻止此目录中的程序；将在下次启动时移除。",
+  "ru": "Ещё {0} правил блокируют программы из этой папки; они будут удалены при следующем запуске.",
+  "ar": "{0} قاعدة أخرى تحظر برامج هذا المجلد؛ ستُزال عند التشغيل التالي."
+ },
+ "fw_st_policy": {
+  "de": "Eine Regel einer Richtlinie oder Sicherheitssoftware blockiert {0}: „{1}“.",
+  "en": "A rule from a policy or security software blocks {0}: “{1}”.",
+  "zh": "来自策略或安全软件的规则阻止了 {0}：“{1}”。",
+  "ru": "Правило политики или защитного ПО блокирует {0}: «{1}».",
+  "ar": "قاعدة من سياسة أو برنامج أمان تحظر {0}: „{1}“."
+ },
+ "fw_st_otherfw": {
+  "de": "{0} verwaltet die Firewall: Gib das Spiel dort ebenfalls frei.",
+  "en": "{0} manages the firewall: allow the game there as well.",
+  "zh": "{0} 正在管理防火墙：请同样在其中放行游戏。",
+  "ru": "Брандмауэром управляет {0}: разрешите игру и там.",
+  "ar": "يدير {0} جدار الحماية: اسمح للعبة هناك أيضًا."
+ },
+ "fw_game_running": {
+  "de": "Das Spiel wird noch ausgeführt. Bitte schließe es zuerst, da eine Änderung der Regeln die Verbindung trennen könnte.",
+  "en": "The game is still running. Please close it first, as changing the rules could disconnect it.",
+  "zh": "游戏仍在运行。请先关闭，因为更改规则可能导致断开连接。",
+  "ru": "Игра ещё запущена. Сначала закройте её: изменение правил может разорвать соединение.",
+  "ar": "اللعبة لا تزال قيد التشغيل. يُرجى إغلاقها أولًا، فتغيير القواعد قد يقطع اتصالها."
+ },
+ "fw_remove_failed": {
+  "de": "Die Firewall-Regeln wurden nicht entfernt. {0}",
+  "en": "The firewall rules were not removed. {0}",
+  "zh": "未能移除防火墙规则。{0}",
+  "ru": "Правила брандмауэра не удалены. {0}",
+  "ar": "لم تتم إزالة قواعد جدار الحماية. {0}"
+ },
+ "v_on": {
+  "de": "Sprachchat aktiv. Die Original-DLL ist gesichert und wird nach dem Spiel wiederhergestellt.",
+  "en": "Voice chat active. The original DLL is backed up and restored after the game.",
+  "zh": "语音聊天已启用。原始 DLL 已备份，游戏结束后将恢复。",
+  "ru": "Голосовой чат активен. Оригинальная DLL сохранена и будет восстановлена после игры.",
+  "ar": "الدردشة الصوتية مفعّلة. تم حفظ نسخة من ملف DLL الأصلي وستتم استعادته بعد اللعبة."
+ },
+ "v_on_nobackup": {
+  "de": "Sprachchat aktiv. Eine Sicherung der Original-DLL ist nicht vorhanden; zur Wiederherstellung: {0}",
+  "en": "Voice chat active. No backup of the original DLL exists; to restore it: {0}",
+  "zh": "语音聊天已启用。原始 DLL 没有备份；如需恢复：{0}",
+  "ru": "Голосовой чат активен. Резервной копии оригинальной DLL нет; для восстановления: {0}",
+  "ar": "الدردشة الصوتية مفعّلة. لا توجد نسخة احتياطية من ملف DLL الأصلي؛ لاستعادته: {0}"
+ },
+ "v_off": {
+  "de": "Sprachchat nicht verfügbar ({0}). Das Spiel startet ohne Sprachchat.",
+  "en": "Voice chat unavailable ({0}). The game starts without voice chat.",
+  "zh": "语音聊天不可用（{0}）。游戏将在无语音聊天的情况下启动。",
+  "ru": "Голосовой чат недоступен ({0}). Игра запускается без голосового чата.",
+  "ar": "الدردشة الصوتية غير متاحة ({0}). ستبدأ اللعبة بدون دردشة صوتية."
+ },
+ "v_running": {
+  "de": "Das Spiel wird bereits ausgeführt; die Sprachchat-DLL bleibt unverändert.",
+  "en": "The game is already running; the voice chat DLL stays unchanged.",
+  "zh": "游戏已在运行；语音聊天 DLL 保持不变。",
+  "ru": "Игра уже запущена; DLL голосового чата не изменяется.",
+  "ar": "اللعبة قيد التشغيل بالفعل؛ يبقى ملف DLL للدردشة الصوتية دون تغيير."
+ },
+ "v_restored": {
+  "de": "Die Original-DLL wurde wiederhergestellt.",
+  "en": "The original DLL has been restored.",
+  "zh": "已恢复原始 DLL。",
+  "ru": "Оригинальная DLL восстановлена.",
+  "ar": "تمت استعادة ملف DLL الأصلي."
+ },
+ "v_restore_fail": {
+  "de": "Die Original-DLL konnte nicht wiederhergestellt werden ({0}). Schließe das Spiel und starte den Launcher neu, oder: {1}",
+  "en": "The original DLL could not be restored ({0}). Close the game and restart the launcher, or: {1}",
+  "zh": "无法恢复原始 DLL（{0}）。请关闭游戏并重新启动启动器，或：{1}",
+  "ru": "Не удалось восстановить оригинальную DLL ({0}). Закройте игру и перезапустите лаунчер, либо: {1}",
+  "ar": "تعذّرت استعادة ملف DLL الأصلي ({0}). أغلق اللعبة وأعد تشغيل المشغّل، أو: {1}"
+ },
+ "v_restore_later": {
+  "de": "Das Spiel läuft noch; die Original-DLL wird beim nächsten Start wiederhergestellt.",
+  "en": "The game is still running; the original DLL is restored on the next start.",
+  "zh": "游戏仍在运行；原始 DLL 将在下次启动时恢复。",
+  "ru": "Игра ещё запущена; оригинальная DLL будет восстановлена при следующем запуске.",
+  "ar": "اللعبة لا تزال قيد التشغيل؛ ستتم استعادة ملف DLL الأصلي عند التشغيل التالي."
+ },
+ "v_reason_missing": {
+  "de": "DLL nicht gefunden",
+  "en": "DLL not found",
+  "zh": "未找到 DLL",
+  "ru": "DLL не найдена",
+  "ar": "لم يُعثر على ملف DLL"
+ },
+ "v_reason_invalid": {
+  "de": "DLL ungültig",
+  "en": "DLL invalid",
+  "zh": "DLL 无效",
+  "ru": "DLL недействительна",
+  "ar": "ملف DLL غير صالح"
+ },
+ "v_reason_copy": {
+  "de": "Datei konnte nicht kopiert werden",
+  "en": "file could not be copied",
+  "zh": "无法复制文件",
+  "ru": "не удалось скопировать файл",
+  "ar": "تعذّر نسخ الملف"
+ },
+ "v_reason_backup": {
+  "de": "Sicherung nicht möglich",
+  "en": "backup not possible",
+  "zh": "无法备份",
+  "ru": "резервное копирование невозможно",
+  "ar": "تعذّر إنشاء نسخة احتياطية"
+ },
+ "v_reason_nobackup": {
+  "de": "Sicherung fehlt oder ist beschädigt",
+  "en": "backup missing or damaged",
+  "zh": "备份缺失或已损坏",
+  "ru": "резервная копия отсутствует или повреждена",
+  "ar": "النسخة الاحتياطية مفقودة أو تالفة"
+ },
+ "err_pin": {
+  "de": "Das Zertifikat des Servers stimmt nicht mit dem beim ersten Kontakt gespeicherten überein. Die Verbindung wurde aus Sicherheitsgründen abgebrochen. Wurde der Server nachweislich neu eingerichtet, lösche die Datei {0} und versuche es erneut.",
+  "en": "The server certificate does not match the one stored at first contact. The connection was aborted for security reasons. If the server has verifiably been set up again, delete the file {0} and try again.",
+  "zh": "服务器证书与首次连接时保存的不一致。出于安全原因已中止连接。如确认服务器已重新部署，请删除文件 {0} 后重试。",
+  "ru": "Сертификат сервера не совпадает с сохранённым при первом подключении. Соединение прервано из соображений безопасности. Если сервер действительно был развёрнут заново, удалите файл {0} и повторите попытку.",
+  "ar": "شهادة الخادم لا تطابق الشهادة المحفوظة عند أول اتصال. تم إيقاف الاتصال لأسباب أمنية. إذا ثبت أن الخادم أُعيد إعداده، فاحذف الملف {0} وحاول مرة أخرى."
+ },
+ "err_nocert": {
+  "de": "Der Server hat kein gültiges Zertifikat übermittelt.",
+  "en": "The server did not provide a valid certificate.",
+  "zh": "服务器未提供有效证书。",
+  "ru": "Сервер не предоставил действительный сертификат.",
+  "ar": "لم يقدّم الخادم شهادة صالحة."
+ },
+ "err_old": {
+  "de": "Diese Launcher-Version wird vom Server nicht mehr unterstützt (Protokoll {0}, benötigt {1} oder neuer). Bitte aktualisiere den Launcher: {2}",
+  "en": "This launcher version is no longer supported by the server (protocol {0}, requires {1} or newer). Please update the launcher: {2}",
+  "zh": "服务器已不再支持此启动器版本（协议 {0}，需要 {1} 或更高）。请更新启动器：{2}",
+  "ru": "Эта версия лаунчера больше не поддерживается сервером (протокол {0}, требуется {1} или новее). Обновите лаунчер: {2}",
+  "ar": "لم يعد الخادم يدعم إصدار المشغّل هذا (البروتوكول {0}، المطلوب {1} أو أحدث). يُرجى تحديث المشغّل: {2}"
+ },
+ "notice_new": {
+  "de": "Eine neuere Protokollversion ({0}) ist verfügbar: {1}. Die aktuelle Version funktioniert weiterhin.",
+  "en": "A newer protocol version ({0}) is available: {1}. The current version keeps working.",
+  "zh": "有更新的协议版本（{0}）：{1}。当前版本仍可继续使用。",
+  "ru": "Доступна новая версия протокола ({0}): {1}. Текущая версия продолжает работать.",
+  "ar": "يتوفر إصدار أحدث من البروتوكول ({0}): {1}. يستمر الإصدار الحالي في العمل."
+ },
+ "err_limit": {
+  "de": "Zu viele Versuche von dieser Adresse. Bitte versuche es in einigen Minuten erneut.",
+  "en": "Too many attempts from this address. Please try again in a few minutes.",
+  "zh": "此地址的尝试次数过多。请几分钟后重试。",
+  "ru": "Слишком много попыток с этого адреса. Повторите через несколько минут.",
+  "ar": "محاولات كثيرة جدًا من هذا العنوان. يُرجى المحاولة مرة أخرى بعد بضع دقائق."
+ },
+ "err_banned": {
+  "de": "Der Name {0} oder deine Adresse ist auf diesem Server gesperrt. Wende dich an den Server-Administrator, falls es sich um einen Irrtum handelt.",
+  "en": "The name {0} or your address is banned on this server. Contact the server administrator if this is a mistake.",
+  "zh": "名称 {0} 或你的地址已被此服务器封禁。如有误，请联系服务器管理员。",
+  "ru": "Имя {0} или ваш адрес заблокированы на этом сервере. Если это ошибка, обратитесь к администратору сервера.",
+  "ar": "الاسم {0} أو عنوانك محظور على هذا الخادم. تواصل مع مسؤول الخادم إذا كان هذا خطأ."
+ },
+ "err_banned_addr": {
+  "de": "Deine Adresse ist auf diesem Server gesperrt. Wende dich an den Server-Administrator, falls es sich um einen Irrtum handelt.",
+  "en": "Your address is banned on this server. Contact the server administrator if this is a mistake.",
+  "zh": "你的地址已被此服务器封禁。如有误，请联系服务器管理员。",
+  "ru": "Ваш адрес заблокирован на этом сервере. Если это ошибка, обратитесь к администратору сервера.",
+  "ar": "عنوانك محظور على هذا الخادم. تواصل مع مسؤول الخادم إذا كان هذا خطأ."
+ },
+ "err_reply": {
+  "de": "Unerwartete Antwort des Account-Dienstes: {0}",
+  "en": "Unexpected reply from the account service: {0}",
+  "zh": "账号服务返回意外响应：{0}",
+  "ru": "Неожиданный ответ сервиса аккаунтов: {0}",
+  "ar": "رد غير متوقع من خدمة الحسابات: {0}"
+ },
+ "err_denied": {
+  "de": "Der Server akzeptiert den gespeicherten Schlüssel für {0} nicht. Bitte wende dich an den Server-Administrator (roe_server account reset \"{0}\").",
+  "en": "The server does not accept the stored key for {0}. Please contact the server administrator (roe_server account reset \"{0}\").",
+  "zh": "服务器不接受为 {0} 保存的密钥。请联系服务器管理员（roe_server account reset \"{0}\"）。",
+  "ru": "Сервер не принимает сохранённый ключ для {0}. Обратитесь к администратору сервера (roe_server account reset \"{0}\").",
+  "ar": "لا يقبل الخادم المفتاح المحفوظ لـ {0}. يُرجى التواصل مع مسؤول الخادم (roe_server account reset \"{0}\")."
+ },
+ "err_nolobby": {
+  "de": "Unter {0}:{1} antwortet kein Server. Bitte prüfe die Adresse oder führe die Diagnose aus.",
+  "en": "No server responds at {0}:{1}. Please check the address or run diagnostics.",
+  "zh": "{0}:{1} 没有服务器响应。请检查地址或运行诊断。",
+  "ru": "По адресу {0}:{1} сервер не отвечает. Проверьте адрес или запустите диагностику.",
+  "ar": "لا يستجيب أي خادم على {0}:{1}. يُرجى التحقق من العنوان أو تشغيل التشخيص."
+ },
+ "adm_choose": {
+  "de": "Bitte wähle ein gespeichertes Konto dieses Servers (mit Schlüssel).",
+  "en": "Please select a saved account for this server (with a key).",
+  "zh": "请选择此服务器上已保存且带密钥的账号。",
+  "ru": "Выберите сохранённый аккаунт этого сервера (с ключом).",
+  "ar": "يُرجى اختيار حساب محفوظ لهذا الخادم (مع مفتاح)."
+ },
+ "adm_nogm": {
+  "de": "Dieses Konto hat auf diesem Server keine GM-Rechte.",
+  "en": "This account has no GM rights on this server.",
+  "zh": "此账号在该服务器上没有 GM 权限。",
+  "ru": "У этого аккаунта нет прав GM на этом сервере.",
+  "ar": "ليس لهذا الحساب صلاحيات GM على هذا الخادم."
+ },
+ "adm_none": {
+  "de": "Dieser Server stellt keine Admin-Seite bereit.",
+  "en": "This server does not provide an admin page.",
+  "zh": "此服务器未提供管理页面。",
+  "ru": "Этот сервер не предоставляет страницу администратора.",
+  "ar": "هذا الخادم لا يوفر صفحة إدارة."
+ },
+ "adm_limit": {
+  "de": "Zu viele Versuche. Bitte versuche es in einer Minute erneut.",
+  "en": "Too many attempts. Please try again in a minute.",
+  "zh": "尝试次数过多。请一分钟后重试。",
+  "ru": "Слишком много попыток. Повторите через минуту.",
+  "ar": "محاولات كثيرة جدًا. يُرجى المحاولة مرة أخرى بعد دقيقة."
+ },
+ "diag_server": {
+  "de": "Server: {0}",
+  "en": "Server: {0}",
+  "zh": "服务器：{0}",
+  "ru": "Сервер: {0}",
+  "ar": "الخادم: {0}"
+ },
+ "diag_dns_ok": {
+  "de": "✔ DNS: {0} → {1}",
+  "en": "✔ DNS: {0} → {1}",
+  "zh": "✔ DNS：{0} → {1}",
+  "ru": "✔ DNS: {0} → {1}",
+  "ar": "✔ DNS: ‏{0} ← {1}"
+ },
+ "diag_dns_fail": {
+  "de": "✘ DNS: {0} konnte nicht aufgelöst werden ({1}). Mögliche Ursachen: Tippfehler, fehlender DNS-Eintrag oder eine Blockade im Netzwerk. Prüfung: nslookup {0}",
+  "en": "✘ DNS: {0} could not be resolved ({1}). Possible causes: typo, missing DNS record or a block in the network. Check: nslookup {0}",
+  "zh": "✘ DNS：无法解析 {0}（{1}）。可能原因：拼写错误、缺少 DNS 记录或网络阻止。检查：nslookup {0}",
+  "ru": "✘ DNS: не удалось разрешить {0} ({1}). Возможные причины: опечатка, отсутствие DNS-записи или блокировка в сети. Проверка: nslookup {0}",
+  "ar": "✘ DNS: تعذّر تحليل {0} ({1}). الأسباب المحتملة: خطأ إملائي، أو سجل DNS مفقود، أو حظر في الشبكة. للتحقق: nslookup {0}"
+ },
+ "diag_dns_timeout": {
+  "de": "✘ DNS: keine Antwort innerhalb von 6 Sekunden für {0}.",
+  "en": "✘ DNS: no answer within 6 seconds for {0}.",
+  "zh": "✘ DNS：6 秒内未收到 {0} 的响应。",
+  "ru": "✘ DNS: нет ответа в течение 6 секунд для {0}.",
+  "ar": "✘ DNS: لا رد خلال 6 ثوانٍ لـ {0}."
+ },
+ "diag_ipv6": {
+  "de": "✘ Es sind nur IPv6-Adressen vorhanden. Das Spiel benötigt eine IPv4-Adresse.",
+  "en": "✘ Only IPv6 addresses are available. The game requires an IPv4 address.",
+  "zh": "✘ 仅有 IPv6 地址。游戏需要 IPv4 地址。",
+  "ru": "✘ Доступны только адреса IPv6. Игре нужен адрес IPv4.",
+  "ar": "✘ تتوفر عناوين IPv6 فقط. تتطلب اللعبة عنوان IPv4."
+ },
+ "diag_ping_ok": {
+  "de": "✔ Ping {0}: {1} ms (bestätigt nur, dass der Host erreichbar ist)",
+  "en": "✔ Ping {0}: {1} ms (only confirms that the host is reachable)",
+  "zh": "✔ Ping {0}：{1} ms（仅表示主机可达）",
+  "ru": "✔ Ping {0}: {1} мс (подтверждает лишь доступность хоста)",
+  "ar": "✔ Ping ‏{0}: ‏{1} مللي ثانية (يؤكد فقط أن المضيف متاح)"
+ },
+ "diag_ping_fail": {
+  "de": "✘ Ping {0}: {1} (ICMP wird von manchen Servern bewusst blockiert)",
+  "en": "✘ Ping {0}: {1} (some servers block ICMP on purpose)",
+  "zh": "✘ Ping {0}：{1}（部分服务器会有意屏蔽 ICMP）",
+  "ru": "✘ Ping {0}: {1} (некоторые серверы намеренно блокируют ICMP)",
+  "ar": "✘ Ping ‏{0}: ‏{1} (بعض الخوادم تحظر ICMP عمدًا)"
+ },
+ "diag_lobby": {
+  "de": "Spielserver",
+  "en": "Game server",
+  "zh": "游戏服务器",
+  "ru": "Игровой сервер",
+  "ar": "خادم اللعبة"
+ },
+ "diag_account": {
+  "de": "Account-Dienst",
+  "en": "Account service",
+  "zh": "账号服务",
+  "ru": "Сервис аккаунтов",
+  "ar": "خدمة الحسابات"
+ },
+ "diag_tcp_ok": {
+  "de": "✔ {0} {1}:{2} erreichbar ({3} ms)",
+  "en": "✔ {0} {1}:{2} reachable ({3} ms)",
+  "zh": "✔ {0} {1}:{2} 可连接（{3} ms）",
+  "ru": "✔ {0} {1}:{2} доступен ({3} мс)",
+  "ar": "✔ {0} ‏{1}:{2} متاح ({3} مللي ثانية)"
+ },
+ "diag_tcp_fail": {
+  "de": "✘ {0} {1}:{2}: {3}",
+  "en": "✘ {0} {1}:{2}: {3}",
+  "zh": "✘ {0} {1}:{2}：{3}",
+  "ru": "✘ {0} {1}:{2}: {3}",
+  "ar": "✘ {0} ‏{1}:{2}: ‏{3}"
+ },
+ "diag_e_timeout": {
+  "de": "Zeitüberschreitung",
+  "en": "timeout",
+  "zh": "超时",
+  "ru": "тайм-аут",
+  "ar": "انتهت المهلة"
+ },
+ "diag_e_refused": {
+  "de": "Verbindung abgelehnt",
+  "en": "connection refused",
+  "zh": "连接被拒绝",
+  "ru": "соединение отклонено",
+  "ar": "تم رفض الاتصال"
+ },
+ "diag_e_unreach": {
+  "de": "Host nicht erreichbar",
+  "en": "host unreachable",
+  "zh": "主机不可达",
+  "ru": "хост недоступен",
+  "ar": "المضيف غير متاح"
+ },
+ "diag_tls_ok": {
+  "de": "✔ Account-Dienst antwortet (TLS). {0}",
+  "en": "✔ Account service responds (TLS). {0}",
+  "zh": "✔ 账号服务有响应（TLS）。{0}",
+  "ru": "✔ Сервис аккаунтов отвечает (TLS). {0}",
+  "ar": "✔ خدمة الحسابات تستجيب (TLS). {0}"
+ },
+ "diag_tls_bad": {
+  "de": "✘ Der Port antwortet, aber nicht als Account-Dienst (Antwort: {0}).",
+  "en": "✘ The port responds, but not as an account service (reply: {0}).",
+  "zh": "✘ 端口有响应，但不是账号服务（响应：{0}）。",
+  "ru": "✘ Порт отвечает, но не как сервис аккаунтов (ответ: {0}).",
+  "ar": "✘ المنفذ يستجيب، لكن ليس كخدمة حسابات (الرد: {0})."
+ },
+ "diag_none": {
+  "de": "keine",
+  "en": "none",
+  "zh": "无",
+  "ru": "нет",
+  "ar": "لا شيء"
+ },
+ "diag_tls_err": {
+  "de": "✘ Account-Dienst: {0}",
+  "en": "✘ Account service: {0}",
+  "zh": "✘ 账号服务：{0}",
+  "ru": "✘ Сервис аккаунтов: {0}",
+  "ar": "✘ خدمة الحسابات: {0}"
+ },
+ "diag_control_ok": {
+  "de": "ℹ Vergleichstest Port 443: erreichbar. TCP-Verbindungen zu diesem Host funktionieren grundsätzlich.",
+  "en": "ℹ Control test port 443: reachable. TCP connections to this host work in general.",
+  "zh": "ℹ 对照测试端口 443：可连接。到该主机的 TCP 连接总体正常。",
+  "ru": "ℹ Контрольная проверка порта 443: доступен. TCP-соединения с этим хостом в целом работают.",
+  "ar": "ℹ اختبار التحكم على المنفذ 443: متاح. اتصالات TCP بهذا المضيف تعمل بشكل عام."
+ },
+ "diag_control_fail": {
+  "de": "ℹ Vergleichstest Port 443: {0}",
+  "en": "ℹ Control test port 443: {0}",
+  "zh": "ℹ 对照测试端口 443：{0}",
+  "ru": "ℹ Контрольная проверка порта 443: {0}",
+  "ar": "ℹ اختبار التحكم على المنفذ 443: {0}"
+ },
+ "diag_eval": {
+  "de": "Ergebnis:",
+  "en": "Result:",
+  "zh": "结果：",
+  "ru": "Результат:",
+  "ar": "النتيجة:"
+ },
+ "diag_refused": {
+  "de": "→ Der Host lehnt die Verbindung ab. Der Spieldienst ist dort nicht aktiv.",
+  "en": "→ The host refuses the connection. The game service is not active there.",
+  "zh": "→ 主机拒绝连接。游戏服务未在该主机上运行。",
+  "ru": "→ Хост отклоняет соединение. Игровая служба на нём не активна.",
+  "ar": "← يرفض المضيف الاتصال. خدمة اللعبة غير نشطة هناك."
+ },
+ "diag_server_side": {
+  "de": "→ Der Host ist erreichbar, nur die Spielports antworten nicht. Die Ursache liegt sehr wahrscheinlich beim Server (Dienst inaktiv oder Ports 8001/8002 nicht freigegeben).",
+  "en": "→ The host is reachable, only the game ports do not respond. The cause is most likely on the server side (service inactive or ports 8001/8002 not open).",
+  "zh": "→ 主机可达，仅游戏端口无响应。原因很可能在服务器端（服务未运行或未开放 8001/8002 端口）。",
+  "ru": "→ Хост доступен, не отвечают только игровые порты. Скорее всего, причина на стороне сервера (служба неактивна или порты 8001/8002 закрыты).",
+  "ar": "← المضيف متاح، لكن منافذ اللعبة لا تستجيب. السبب على الأرجح من جهة الخادم (الخدمة غير نشطة أو المنفذان 8001/8002 غير مفتوحين)."
+ },
+ "diag_tcp_dropped": {
+  "de": "→ Ping funktioniert, TCP-Verbindungen werden jedoch verworfen. Ursache ist der Server oder eine Blockade in deinem Netzwerk, Router oder Sicherheitsprogramm. Test über ein anderes Netzwerk (z. B. Mobil-Hotspot) empfohlen.",
+  "en": "→ Ping works, but TCP connections are dropped. The cause is the server or a block in your network, router or security software. Testing via another network (e.g. a mobile hotspot) is recommended.",
+  "zh": "→ Ping 正常，但 TCP 连接被丢弃。原因在于服务器，或你的网络、路由器、安全软件阻止了连接。建议通过其他网络（如手机热点）测试。",
+  "ru": "→ Ping работает, но TCP-соединения отбрасываются. Причина — сервер либо блокировка в вашей сети, роутере или защитном ПО. Рекомендуется проверить через другую сеть (например, мобильную точку доступа).",
+  "ar": "← Ping يعمل، لكن اتصالات TCP تُسقط. السبب هو الخادم أو حظر في شبكتك أو جهاز التوجيه أو برنامج الأمان. يُنصح بالاختبار عبر شبكة أخرى (مثل نقطة اتصال الهاتف)."
+ },
+ "diag_nothing": {
+  "de": "→ Weder Ping noch TCP antworten. Der Server ist offline oder das Netzwerk blockiert die Verbindung.",
+  "en": "→ Neither ping nor TCP respond. The server is offline or the network blocks the connection.",
+  "zh": "→ Ping 和 TCP 均无响应。服务器离线或网络阻止了连接。",
+  "ru": "→ Ни ping, ни TCP не отвечают. Сервер выключен, либо сеть блокирует соединение.",
+  "ar": "← لا يستجيب Ping ولا TCP. الخادم غير متصل أو الشبكة تحظر الاتصال."
+ },
+ "diag_cmp": {
+  "de": "Gegenprobe ohne Launcher: Test-NetConnection {0} -Port {1}",
+  "en": "Cross-check without the launcher: Test-NetConnection {0} -Port {1}",
+  "zh": "不使用启动器的对照测试：Test-NetConnection {0} -Port {1}",
+  "ru": "Проверка без лаунчера: Test-NetConnection {0} -Port {1}",
+  "ar": "تحقق مستقل بدون المشغّل: Test-NetConnection {0} -Port {1}"
+ },
+ "diag_all_ok": {
+  "de": "Alle Prüfungen erfolgreich: Der Server ist von diesem Computer aus erreichbar.",
+  "en": "All checks passed: the server is reachable from this computer.",
+  "zh": "所有检查均通过：可从此电脑访问服务器。",
+  "ru": "Все проверки пройдены: сервер доступен с этого компьютера.",
+  "ar": "نجحت جميع الفحوصات: الخادم متاح من هذا الكمبيوتر."
+ },
+ "tr_title": {
+  "de": "TRANSPARENZ",
+  "en": "TRANSPARENCY",
+  "zh": "透明说明",
+  "ru": "ПРОЗРАЧНОСТЬ",
+  "ar": "الشفافية"
+ },
+ "tr_intro": {
+  "de": "Diese Seite dokumentiert, welche Verbindungen der Launcher aufbaut, welche Dateien er verändert und welche Änderungen er am System vornimmt. Pfade, Prüfsummen und das Protokoll werden direkt aus dem laufenden Programm gelesen.",
+  "en": "This page documents which connections the launcher makes, which files it changes and which changes it makes to the system. Paths, checksums and the log are read directly from the running program.",
+  "zh": "本页说明启动器建立的连接、修改的文件以及对系统所做的更改。路径、校验值和日志均直接读取自正在运行的程序。",
+  "ru": "На этой странице описано, какие соединения устанавливает лаунчер, какие файлы изменяет и какие изменения вносит в систему. Пути, контрольные суммы и журнал считываются непосредственно из работающей программы.",
+  "ar": "توثّق هذه الصفحة الاتصالات التي يجريها المشغّل، والملفات التي يغيّرها، والتغييرات التي يجريها على النظام. تُقرأ المسارات والمجاميع الاختبارية والسجل مباشرة من البرنامج قيد التشغيل."
+ },
+ "tr_log_h": {
+  "de": "LIVE-PROTOKOLL",
+  "en": "LIVE LOG",
+  "zh": "实时日志",
+  "ru": "ЖУРНАЛ В РЕАЛЬНОМ ВРЕМЕНИ",
+  "ar": "السجل المباشر"
+ },
+ "tr_log_d": {
+  "de": "Jede Netzwerkverbindung, Dateiänderung und Systemaktion dieser Sitzung. Zugangsschlüssel werden nicht protokolliert.",
+  "en": "Every network connection, file change and system action of this session. Access keys are not logged.",
+  "zh": "本次会话中的每个网络连接、文件更改和系统操作。访问密钥不会被记录。",
+  "ru": "Каждое сетевое соединение, изменение файла и системное действие в этом сеансе. Ключи доступа не записываются.",
+  "ar": "كل اتصال شبكة وتغيير ملف وإجراء نظام في هذه الجلسة. لا تُسجَّل مفاتيح الوصول."
+ },
+ "tr_log_copy": {
+  "de": "KOPIEREN",
+  "en": "COPY",
+  "zh": "复制",
+  "ru": "КОПИРОВАТЬ",
+  "ar": "نسخ"
+ },
+ "tr_diag_h": {
+  "de": "VERBINDUNGSDIAGNOSE",
+  "en": "CONNECTION DIAGNOSTICS",
+  "zh": "连接诊断",
+  "ru": "ДИАГНОСТИКА СОЕДИНЕНИЯ",
+  "ar": "تشخيص الاتصال"
+ },
+ "tr_diag_d": {
+  "de": "Prüft den ausgewählten Server: Namensauflösung (DNS), Ping, Spielserver-Port 8001, Account-Port 8002 und Account-Dienst (TLS).",
+  "en": "Checks the selected server: name resolution (DNS), ping, game server port 8001, account port 8002 and account service (TLS).",
+  "zh": "检查所选服务器：域名解析（DNS）、Ping、游戏服务器端口 8001、账号端口 8002 及账号服务（TLS）。",
+  "ru": "Проверяет выбранный сервер: разрешение имён (DNS), ping, порт игрового сервера 8001, порт аккаунтов 8002 и сервис аккаунтов (TLS).",
+  "ar": "يفحص الخادم المحدد: تحليل الاسم (DNS)، وPing، ومنفذ خادم اللعبة 8001، ومنفذ الحسابات 8002، وخدمة الحسابات (TLS)."
+ },
+ "tr_diag_btn": {
+  "de": "SERVER PRÜFEN",
+  "en": "CHECK SERVER",
+  "zh": "检查服务器",
+  "ru": "ПРОВЕРИТЬ СЕРВЕР",
+  "ar": "فحص الخادم"
+ },
+ "tr_net_h": {
+  "de": "NETZWERKVERBINDUNGEN",
+  "en": "NETWORK CONNECTIONS",
+  "zh": "网络连接",
+  "ru": "СЕТЕВЫЕ СОЕДИНЕНИЯ",
+  "ar": "اتصالات الشبكة"
+ },
+ "tr_net1_h": {
+  "de": "Spielserver (Port {0})",
+  "en": "Game server (port {0})",
+  "zh": "游戏服务器（端口 {0}）",
+  "ru": "Игровой сервер (порт {0})",
+  "ar": "خادم اللعبة (المنفذ {0})"
+ },
+ "tr_net1_d": {
+  "de": "Das Spiel verbindet sich selbst mit dem Server; der Launcher prüft nur die Erreichbarkeit. Ausgewählter Server: {0}",
+  "en": "The game connects to the server itself; the launcher only checks reachability. Selected server: {0}",
+  "zh": "游戏自行连接服务器；启动器仅检查可达性。所选服务器：{0}",
+  "ru": "Игра подключается к серверу самостоятельно; лаунчер лишь проверяет доступность. Выбранный сервер: {0}",
+  "ar": "تتصل اللعبة بالخادم بنفسها؛ يتحقق المشغّل فقط من إمكانية الوصول. الخادم المحدد: {0}"
+ },
+ "tr_net2_h": {
+  "de": "Account-Dienst (Port {0}, TLS 1.2, festes Zertifikat)",
+  "en": "Account service (port {0}, TLS 1.2, pinned certificate)",
+  "zh": "账号服务（端口 {0}，TLS 1.2，固定证书）",
+  "ru": "Сервис аккаунтов (порт {0}, TLS 1.2, закреплённый сертификат)",
+  "ar": "خدمة الحسابات (المنفذ {0}، ‏TLS 1.2، شهادة مثبّتة)"
+ },
+ "tr_net2_d": {
+  "de": "Konten, Anmeldung und Serverstatus. Zugangsschlüssel werden ausschließlich an den hinterlegten Server gesendet; bei abweichendem Zertifikat wird die Verbindung abgebrochen.",
+  "en": "Accounts, sign-in and server status. Access keys are only sent to the pinned server; the connection is aborted if the certificate differs.",
+  "zh": "账号、登录和服务器状态。访问密钥仅发送至已固定的服务器；证书不一致时将中止连接。",
+  "ru": "Аккаунты, вход и статус сервера. Ключи доступа отправляются только на закреплённый сервер; при несовпадении сертификата соединение прерывается.",
+  "ar": "الحسابات وتسجيل الدخول وحالة الخادم. تُرسل مفاتيح الوصول إلى الخادم المثبّت فقط؛ ويُقطع الاتصال إذا اختلفت الشهادة."
+ },
+ "tr_net3_h": {
+  "de": "DNS und Diagnose",
+  "en": "DNS and diagnostics",
+  "zh": "DNS 与诊断",
+  "ru": "DNS и диагностика",
+  "ar": "DNS والتشخيص"
+ },
+ "tr_net3_d": {
+  "de": "Namensauflösung der Serveradresse. Die Diagnose sendet zusätzlich einen Ping und prüft Port 443 desselben Hosts.",
+  "en": "Name resolution of the server address. Diagnostics additionally send a ping and test port 443 of the same host.",
+  "zh": "解析服务器地址。诊断功能还会发送 Ping 并检测同一主机的 443 端口。",
+  "ru": "Разрешение имени сервера. Диагностика дополнительно отправляет ping и проверяет порт 443 того же хоста.",
+  "ar": "تحليل اسم عنوان الخادم. يرسل التشخيص أيضًا Ping ويختبر المنفذ 443 على المضيف نفسه."
+ },
+ "tr_net4_h": {
+  "de": "Update-Prüfung",
+  "en": "Update check",
+  "zh": "更新检查",
+  "ru": "Проверка обновлений",
+  "ar": "البحث عن التحديثات"
+ },
+ "tr_net4_on": {
+  "de": "Beim Start wird die neueste veröffentlichte Version abgefragt (GitHub Releases: {0}). Ein Update wird nur nach Bestätigung geladen, per Prüfsumme kontrolliert und installiert.",
+  "en": "On startup the latest published version is queried (GitHub Releases: {0}). An update is only downloaded after confirmation, verified by checksum and then installed.",
+  "zh": "启动时会查询最新发布的版本（GitHub Releases：{0}）。仅在确认后才会下载更新，经校验后安装。",
+  "ru": "При запуске запрашивается последняя опубликованная версия (GitHub Releases: {0}). Обновление загружается только после подтверждения, проверяется по контрольной сумме и устанавливается.",
+  "ar": "عند بدء التشغيل يُستعلم عن أحدث إصدار منشور (GitHub Releases: ‏{0}). لا يُنزَّل التحديث إلا بعد التأكيد، ويُتحقق منه بالمجموع الاختباري ثم يُثبَّت."
+ },
+ "tr_net4_off": {
+  "de": "Es finden keine Update-Abfragen statt.",
+  "en": "No update requests are made.",
+  "zh": "不会发出更新请求。",
+  "ru": "Запросы обновлений не выполняются.",
+  "ar": "لا تُرسل طلبات تحديث."
+ },
+ "tr_net5_h": {
+  "de": "Browser und Steam (nur auf Klick)",
+  "en": "Browser and Steam (on click only)",
+  "zh": "浏览器与 Steam（仅在点击时）",
+  "ru": "Браузер и Steam (только по клику)",
+  "ar": "المتصفح وSteam (عند النقر فقط)"
+ },
+ "tr_net5_d": {
+  "de": "Admin-Seite für GM-Konten, Links zu Websites sowie steam://-Links zum Installieren und Prüfen des Spiels.",
+  "en": "Admin page for GM accounts, website links and steam:// links to install and verify the game.",
+  "zh": "GM 账号的管理页面、网站链接，以及用于安装和验证游戏的 steam:// 链接。",
+  "ru": "Страница администратора для аккаунтов GM, ссылки на сайты и ссылки steam:// для установки и проверки игры.",
+  "ar": "صفحة الإدارة لحسابات GM، وروابط المواقع، وروابط steam:// لتثبيت اللعبة والتحقق منها."
+ },
+ "tr_net6_h": {
+  "de": "Spiel-Download",
+  "en": "Game download",
+  "zh": "游戏下载",
+  "ru": "Загрузка игры",
+  "ar": "تنزيل اللعبة"
+ },
+ "tr_net6_on": {
+  "de": "Aktiv: ausschließlich {0}, signiertes Manifest, Prüfsummen.",
+  "en": "Active: {0} only, signed manifest, checksums.",
+  "zh": "已启用：仅 {0}，签名清单，校验值。",
+  "ru": "Включена: только {0}, подписанный манифест, контрольные суммы.",
+  "ar": "نشط: ‏{0} فقط، بيان موقّع، مجاميع اختبارية."
+ },
+ "tr_net6_off": {
+  "de": "Inaktiv: Es findet kein Download statt.",
+  "en": "Inactive: no download takes place.",
+  "zh": "未启用：不会进行下载。",
+  "ru": "Отключена: загрузка не выполняется.",
+  "ar": "غير نشط: لا يتم أي تنزيل."
+ },
+ "tr_net7_h": {
+  "de": "Nicht enthalten",
+  "en": "Not included",
+  "zh": "不包含",
+  "ru": "Не используется",
+  "ar": "غير مضمَّن"
+ },
+ "tr_net7_d": {
+  "de": "Keine Telemetrie, keine Werbung, keine Verbindungen zu weiteren Servern.",
+  "en": "No telemetry, no advertising, no connections to other servers.",
+  "zh": "无遥测、无广告、不连接其他服务器。",
+  "ru": "Нет телеметрии, рекламы и соединений с другими серверами.",
+  "ar": "لا قياس عن بُعد، ولا إعلانات، ولا اتصالات بخوادم أخرى."
+ },
+ "tr_files_h": {
+  "de": "DATEIEN UND ORDNER",
+  "en": "FILES AND FOLDERS",
+  "zh": "文件与文件夹",
+  "ru": "ФАЙЛЫ И ПАПКИ",
+  "ar": "الملفات والمجلدات"
+ },
+ "tr_f1_d": {
+  "de": "Konten, Zertifikat je Server, Sicherungen der Sprachchat-DLL, Zwischenspeicher der Dateiprüfung.",
+  "en": "Accounts, certificate per server, backups of the voice chat DLL, file check cache.",
+  "zh": "账号、每个服务器的证书、语音聊天 DLL 备份、文件检查缓存。",
+  "ru": "Аккаунты, сертификат для каждого сервера, резервные копии DLL голосового чата, кэш проверки файлов.",
+  "ar": "الحسابات، وشهادة لكل خادم، ونسخ احتياطية لملف DLL للدردشة الصوتية، وذاكرة مؤقتة لفحص الملفات."
+ },
+ "tr_f2_d": {
+  "de": "Einstellungen: Spielordner, Firewall- und Sprachchat-Auswahl, Serverliste.",
+  "en": "Settings: game folder, firewall and voice chat choice, server list.",
+  "zh": "设置：游戏目录、防火墙和语音聊天选项、服务器列表。",
+  "ru": "Настройки: папка игры, выбор брандмауэра и голосового чата, список серверов.",
+  "ar": "الإعدادات: مجلد اللعبة، واختيار جدار الحماية والدردشة الصوتية، وقائمة الخوادم."
+ },
+ "tr_f3_d": {
+  "de": "Launcher-Einstellungen und Protokolldatei (launcher.log).",
+  "en": "Launcher settings and log file (launcher.log).",
+  "zh": "启动器设置和日志文件（launcher.log）。",
+  "ru": "Настройки лаунчера и файл журнала (launcher.log).",
+  "ar": "إعدادات المشغّل وملف السجل (launcher.log)."
+ },
+ "tr_f4_h": {
+  "de": "Im Spielordner",
+  "en": "In the game folder",
+  "zh": "在游戏目录中",
+  "ru": "В папке игры",
+  "ar": "في مجلد اللعبة"
+ },
+ "tr_f4_d": {
+  "de": "Nur {0} (während des Spiels ersetzt) und der Ordner {1} (Sicherung des Originals). Alle übrigen Spieldateien werden ausschließlich gelesen.",
+  "en": "Only {0} (replaced while the game runs) and the folder {1} (backup of the original). All other game files are read only.",
+  "zh": "仅 {0}（游戏运行期间替换）和文件夹 {1}（原文件备份）。其余游戏文件仅读取。",
+  "ru": "Только {0} (заменяется во время игры) и папка {1} (резервная копия оригинала). Остальные файлы игры только читаются.",
+  "ar": "فقط {0} (يُستبدل أثناء تشغيل اللعبة) والمجلد {1} (نسخة احتياطية من الأصلي). جميع ملفات اللعبة الأخرى تُقرأ فقط."
+ },
+ "tr_open_roe": {
+  "de": "KONTEN-ORDNER ÖFFNEN",
+  "en": "OPEN ACCOUNTS FOLDER",
+  "zh": "打开账号文件夹",
+  "ru": "ОТКРЫТЬ ПАПКУ АККАУНТОВ",
+  "ar": "فتح مجلد الحسابات"
+ },
+ "tr_open_launcher": {
+  "de": "LAUNCHER-ORDNER ÖFFNEN",
+  "en": "OPEN LAUNCHER FOLDER",
+  "zh": "打开启动器文件夹",
+  "ru": "ОТКРЫТЬ ПАПКУ ЛАУНЧЕРА",
+  "ar": "فتح مجلد المشغّل"
+ },
+ "tr_sys_h": {
+  "de": "SYSTEMÄNDERUNGEN",
+  "en": "SYSTEM CHANGES",
+  "zh": "系统更改",
+  "ru": "ИЗМЕНЕНИЯ В СИСТЕМЕ",
+  "ar": "تغييرات النظام"
+ },
+ "tr_s1_h": {
+  "de": "Firewall-Regeln (optional)",
+  "en": "Firewall rules (optional)",
+  "zh": "防火墙规则（可选）",
+  "ru": "Правила брандмауэра (необязательно)",
+  "ar": "قواعد جدار الحماية (اختيارية)"
+ },
+ "tr_s1_d": {
+  "de": "Name ROE2022-join-{0}-…: ausgehend, blockierend, für alle .exe-Dateien des Spielordners, gültig für alle Adressen außer diesem Computer und den vertrauenswürdigen Servern. Erfordert Administratorrechte; entfernbar in den Einstellungen.",
+  "en": "Name ROE2022-join-{0}-…: outbound, blocking, for all .exe files of the game folder, applying to all addresses except this computer and the trusted servers. Requires administrator permission; removable in the settings.",
+  "zh": "名称 ROE2022-join-{0}-…：出站、阻止，适用于游戏目录中所有 .exe 文件，针对本机和受信任服务器以外的所有地址。需要管理员权限；可在设置中删除。",
+  "ru": "Имя ROE2022-join-{0}-…: исходящие, блокирующие, для всех .exe-файлов папки игры, действуют для всех адресов, кроме этого компьютера и доверенных серверов. Требуются права администратора; удаляются в настройках.",
+  "ar": "الاسم ROE2022-join-{0}-…: صادرة، حاظرة، لجميع ملفات ‎.exe في مجلد اللعبة، وتسري على جميع العناوين باستثناء هذا الكمبيوتر والخوادم الموثوقة. تتطلب إذن المسؤول؛ ويمكن إزالتها من الإعدادات."
+ },
+ "tr_s1_b": {
+  "de": "Der Administrator-Schritt wird direkt als Befehl übergeben. Es werden keine Skriptdateien angelegt oder ausgeführt.",
+  "en": "The administrator step is passed directly as a command. No script files are created or executed.",
+  "zh": "管理员步骤以命令形式直接传递，不会创建或执行脚本文件。",
+  "ru": "Шаг с правами администратора передаётся напрямую как команда. Файлы скриптов не создаются и не выполняются.",
+  "ar": "تُمرَّر خطوة المسؤول مباشرة كأمر. لا يتم إنشاء ملفات نصية برمجية أو تنفيذها."
+ },
+ "tr_s2_h": {
+  "de": "Sprachchat",
+  "en": "Voice chat",
+  "zh": "语音聊天",
+  "ru": "Голосовой чат",
+  "ar": "الدردشة الصوتية"
+ },
+ "tr_s2_d": {
+  "de": "Die mitgelieferte {0} ersetzt während des Spiels die Datei im Spielordner. Das Original wird vorher gesichert und danach wiederhergestellt, nach einem Absturz beim nächsten Start.",
+  "en": "The bundled {0} replaces the file in the game folder while the game runs. The original is backed up first and restored afterwards, or on the next start after a crash.",
+  "zh": "随附的 {0} 会在游戏运行期间替换游戏目录中的文件。原文件会先备份，之后恢复；若发生崩溃，则在下次启动时恢复。",
+  "ru": "Входящая в комплект {0} заменяет файл в папке игры на время игры. Оригинал предварительно сохраняется и затем восстанавливается, а после сбоя — при следующем запуске.",
+  "ar": "يستبدل الملف المرفق {0} الملف الموجود في مجلد اللعبة أثناء تشغيلها. يُحفظ الأصلي أولًا ثم يُستعاد بعد ذلك، أو عند التشغيل التالي بعد أي تعطل."
+ },
+ "tr_s3_h": {
+  "de": "PowerShell",
+  "en": "PowerShell",
+  "zh": "PowerShell",
+  "ru": "PowerShell",
+  "ar": "PowerShell"
+ },
+ "tr_s3_d": {
+  "de": "Wird zum Lesen der Firewall-Regeln und für den Administrator-Schritt gestartet. Die Befehle sind im Quellcode einsehbar (FirewallService.cs).",
+  "en": "Started to read firewall rules and for the administrator step. The commands can be reviewed in the source code (FirewallService.cs).",
+  "zh": "用于读取防火墙规则和执行管理员步骤。命令可在源代码中查看（FirewallService.cs）。",
+  "ru": "Запускается для чтения правил брандмауэра и шага с правами администратора. Команды можно просмотреть в исходном коде (FirewallService.cs).",
+  "ar": "يُشغَّل لقراءة قواعد جدار الحماية ولخطوة المسؤول. يمكن مراجعة الأوامر في الشيفرة المصدرية (FirewallService.cs)."
+ },
+ "tr_s4_h": {
+  "de": "Spielstart",
+  "en": "Game start",
+  "zh": "启动游戏",
+  "ru": "Запуск игры",
+  "ar": "بدء اللعبة"
+ },
+ "tr_orig_h": {
+  "de": "HERKUNFT UND PRÜFSUMMEN",
+  "en": "ORIGIN AND CHECKSUMS",
+  "zh": "来源与校验值",
+  "ru": "ПРОИСХОЖДЕНИЕ И КОНТРОЛЬНЫЕ СУММЫ",
+  "ar": "المصدر والمجاميع الاختبارية"
+ },
+ "tr_o1_h": {
+  "de": "RoE Community Launcher {0}",
+  "en": "RoE Community Launcher {0}",
+  "zh": "RoE Community Launcher {0}",
+  "ru": "RoE Community Launcher {0}",
+  "ar": "RoE Community Launcher {0}"
+ },
+ "tr_o1_d": {
+  "de": "Entwickelt von vo1dhaX (void-creation.de). Unabhängiges Community-Projekt, nicht mit Tencent oder den Entwicklern des Spiels verbunden.",
+  "en": "Developed by vo1dhaX (void-creation.de). Independent community project, not affiliated with Tencent or the game’s developers.",
+  "zh": "由 vo1dhaX（void-creation.de）开发。独立社区项目，与腾讯及游戏开发商无关。",
+  "ru": "Разработчик: vo1dhaX (void-creation.de). Независимый проект сообщества, не связанный с Tencent и разработчиками игры.",
+  "ar": "من تطوير vo1dhaX ‏(void-creation.de). مشروع مجتمعي مستقل، غير تابع لـ Tencent أو لمطوري اللعبة."
+ },
+ "tr_o2_h": {
+  "de": "Technologie und Server",
+  "en": "Technology and servers",
+  "zh": "技术与服务器",
+  "ru": "Технологии и серверы",
+  "ar": "التقنية والخوادم"
+ },
+ "tr_o2_d": {
+  "de": "Protokoll, Beitrittslogik und Server stammen von Barrufet (GitHub: mschnati). Der Launcher bildet sie in einer grafischen Oberfläche ab.",
+  "en": "Protocol, join logic and servers are provided by Barrufet (GitHub: mschnati). The launcher presents them in a graphical interface.",
+  "zh": "协议、加入逻辑和服务器均由 Barrufet（GitHub：mschnati）提供。启动器为其提供图形界面。",
+  "ru": "Протокол, логика подключения и серверы предоставлены Barrufet (GitHub: mschnati). Лаунчер представляет их в графическом интерфейсе.",
+  "ar": "يوفّر Barrufet ‏(GitHub: mschnati) البروتوكول ومنطق الانضمام والخوادم. ويعرضها المشغّل في واجهة رسومية."
+ },
+ "tr_o3_h": {
+  "de": "Sprachchat-DLL ({0})",
+  "en": "Voice chat DLL ({0})",
+  "zh": "语音聊天 DLL（{0}）",
+  "ru": "DLL голосового чата ({0})",
+  "ar": "ملف DLL للدردشة الصوتية ({0})"
+ },
+ "tr_o3_d": {
+  "de": "Bestandteil des Projekts von Barrufet, unverändert mitgeliefert. Nicht die Originaldatei des Spiels.",
+  "en": "Part of Barrufet’s project, bundled unchanged. Not the game’s original file.",
+  "zh": "属于 Barrufet 的项目，原样随附。并非游戏的原始文件。",
+  "ru": "Часть проекта Barrufet, поставляется без изменений. Это не оригинальный файл игры.",
+  "ar": "جزء من مشروع Barrufet، مرفق دون تغيير. ليس الملف الأصلي للعبة."
+ },
+ "tr_hash_calc": {
+  "de": "wird berechnet …",
+  "en": "calculating …",
+  "zh": "计算中…",
+  "ru": "вычисление …",
+  "ar": "جارٍ الحساب …"
+ },
+ "tr_hash_ok": {
+  "de": "✔ entspricht der veröffentlichten Prüfsumme",
+  "en": "✔ matches the published checksum",
+  "zh": "✔ 与已发布的校验值一致",
+  "ru": "✔ совпадает с опубликованной контрольной суммой",
+  "ar": "✔ يطابق المجموع الاختباري المنشور"
+ },
+ "tr_hash_bad": {
+  "de": "✘ weicht von der veröffentlichten Prüfsumme ab ({0})",
+  "en": "✘ differs from the published checksum ({0})",
+  "zh": "✘ 与已发布的校验值不一致（{0}）",
+  "ru": "✘ отличается от опубликованной контрольной суммы ({0})",
+  "ar": "✘ يختلف عن المجموع الاختباري المنشور ({0})"
+ },
+ "tr_hash_missing": {
+  "de": "Datei nicht gefunden: {0}",
+  "en": "File not found: {0}",
+  "zh": "未找到文件：{0}",
+  "ru": "Файл не найден: {0}",
+  "ar": "لم يُعثر على الملف: {0}"
+ },
+ "tr_hash_unreadable": {
+  "de": "nicht lesbar: {0}",
+  "en": "not readable: {0}",
+  "zh": "无法读取：{0}",
+  "ru": "не удалось прочитать: {0}",
+  "ar": "غير قابل للقراءة: {0}"
+ },
+ "tr_src_open": {
+  "de": "QUELLCODE",
+  "en": "SOURCE CODE",
+  "zh": "源代码",
+  "ru": "ИСХОДНЫЙ КОД",
+  "ar": "الشيفرة المصدرية"
+ },
+ "tr_src_none": {
+  "de": "Der Quellcode ist noch nicht veröffentlicht.",
+  "en": "The source code has not been published yet.",
+  "zh": "源代码尚未公开。",
+  "ru": "Исходный код ещё не опубликован.",
+  "ar": "لم تُنشر الشيفرة المصدرية بعد."
+ },
+ "tr_btn_tech": {
+  "de": "BARRUFET AUF GITHUB",
+  "en": "BARRUFET ON GITHUB",
+  "zh": "GITHUB 上的 BARRUFET",
+  "ru": "BARRUFET НА GITHUB",
+  "ar": "BARRUFET على GITHUB"
+ },
+ "tr_btn_creator": {
+  "de": "VOID-CREATION.DE",
+  "en": "VOID-CREATION.DE",
+  "zh": "VOID-CREATION.DE",
+  "ru": "VOID-CREATION.DE",
+  "ar": "VOID-CREATION.DE"
+ },
+ "tr_dec_h": {
+  "de": "GRUNDSÄTZE UND GRENZEN",
+  "en": "PRINCIPLES AND LIMITS",
+  "zh": "原则与限制",
+  "ru": "ПРИНЦИПЫ И ОГРАНИЧЕНИЯ",
+  "ar": "المبادئ والحدود"
+ },
+ "tr_dec1": {
+  "de": "Kein Peer-to-Peer: Der Launcher verbindet sich ausschließlich mit dem ausgewählten Server.",
+  "en": "No peer-to-peer: the launcher only connects to the selected server.",
+  "zh": "不使用点对点：启动器仅连接所选服务器。",
+  "ru": "Без peer-to-peer: лаунчер подключается только к выбранному серверу.",
+  "ar": "لا اتصال نظير إلى نظير: يتصل المشغّل بالخادم المحدد فقط."
+ },
+ "tr_dec2": {
+  "de": "Der Launcher enthält keine Spieldateien. Das Spiel wird über Steam oder eine konfigurierte Download-Quelle bezogen.",
+  "en": "The launcher contains no game files. The game is obtained via Steam or a configured download source.",
+  "zh": "启动器不包含游戏文件。游戏通过 Steam 或已配置的下载来源获取。",
+  "ru": "Лаунчер не содержит файлов игры. Игра загружается через Steam или настроенный источник.",
+  "ar": "لا يحتوي المشغّل على ملفات اللعبة. يتم الحصول على اللعبة عبر Steam أو مصدر تنزيل مُعدّ."
+ },
+ "tr_dec3": {
+  "de": "Unterstützt wird ausschließlich die Spielversion 2022-0.2.989.0.",
+  "en": "Only game version 2022-0.2.989.0 is supported.",
+  "zh": "仅支持游戏版本 2022-0.2.989.0。",
+  "ru": "Поддерживается только версия игры 2022-0.2.989.0.",
+  "ar": "يُدعم إصدار اللعبة 2022-0.2.989.0 فقط."
+ },
+ "tr_dec4": {
+  "de": "Firewall-Regeln, Dateiprüfung und Update-Prüfung sind in den Einstellungen abschaltbar; der Sprachchat ist bei jedem Start wählbar.",
+  "en": "Firewall rules, file checks and update checks can be disabled in the settings; voice chat can be chosen at every start.",
+  "zh": "防火墙规则、文件检查和更新检查可在设置中禁用；语音聊天可在每次启动时选择。",
+  "ru": "Правила брандмауэра, проверку файлов и проверку обновлений можно отключить в настройках; голосовой чат выбирается при каждом запуске.",
+  "ar": "يمكن تعطيل قواعد جدار الحماية وفحص الملفات والبحث عن التحديثات من الإعدادات؛ ويمكن اختيار الدردشة الصوتية عند كل تشغيل."
+ },
+ "tr_dec5": {
+  "de": "Updates werden nur nach Bestätigung installiert: ausschließlich aus den GitHub-Releases dieses Projekts, mit Prüfsummenkontrolle; die vorherige Version wird beim Neustart entfernt.",
+  "en": "Updates are only installed after confirmation: exclusively from this project's GitHub releases, with checksum verification; the previous version is removed on restart.",
+  "zh": "更新仅在确认后安装：仅来自本项目的 GitHub Releases，并经过校验；旧版本会在重新启动时删除。",
+  "ru": "Обновления устанавливаются только после подтверждения: исключительно из релизов GitHub этого проекта, с проверкой контрольной суммы; предыдущая версия удаляется при перезапуске.",
+  "ar": "لا تُثبَّت التحديثات إلا بعد التأكيد: حصريًا من إصدارات GitHub لهذا المشروع، مع التحقق بالمجموع الاختباري؛ ويُزال الإصدار السابق عند إعادة التشغيل."
+ },
+ "dl_disabled": {
+  "de": "Der Download über den Launcher ist derzeit nicht verfügbar.",
+  "en": "Downloading through the launcher is currently not available.",
+  "zh": "目前无法通过启动器下载。",
+  "ru": "Загрузка через лаунчер сейчас недоступна.",
+  "ar": "التنزيل عبر المشغّل غير متاح حاليًا."
+ },
+ "dl_err_signature": {
+  "de": "Die Signatur des Manifests ist ungültig. Der Download wurde abgebrochen.",
+  "en": "The manifest signature is invalid. The download was cancelled.",
+  "zh": "清单签名无效，下载已取消。",
+  "ru": "Подпись манифеста недействительна. Загрузка отменена.",
+  "ar": "توقيع البيان غير صالح. تم إلغاء التنزيل."
+ },
+ "dl_err_manifest": {
+  "de": "Das Manifest ist ungültig: {0}",
+  "en": "The manifest is invalid: {0}",
+  "zh": "清单无效：{0}",
+  "ru": "Манифест недействителен: {0}",
+  "ar": "البيان غير صالح: {0}"
+ },
+ "dl_err_space": {
+  "de": "Nicht genügend Speicherplatz auf {0}: benötigt werden ca. {1:F1} GB.",
+  "en": "Not enough disk space on {0}: approx. {1:F1} GB required.",
+  "zh": "{0} 磁盘空间不足：约需 {1:F1} GB。",
+  "ru": "Недостаточно места на {0}: требуется около {1:F1} ГБ.",
+  "ar": "لا توجد مساحة كافية على {0}: المطلوب حوالي {1:F1} غيغابايت."
+ },
+ "dl_err_hash": {
+  "de": "Prüfsumme stimmt nicht überein: {0}. Die Datei wurde verworfen.",
+  "en": "Checksum mismatch: {0}. The file was discarded.",
+  "zh": "校验值不匹配：{0}。文件已丢弃。",
+  "ru": "Контрольная сумма не совпадает: {0}. Файл отброшен.",
+  "ar": "عدم تطابق المجموع الاختباري: {0}. تم تجاهل الملف."
+ },
+ "nav_news": {
+  "de": "NEUIGKEITEN",
+  "en": "NEWS",
+  "zh": "新闻",
+  "ru": "НОВОСТИ",
+  "ar": "الأخبار"
+ },
+ "news_title": {
+  "de": "NEUIGKEITEN",
+  "en": "NEWS",
+  "zh": "新闻",
+  "ru": "НОВОСТИ",
+  "ar": "الأخبار"
+ },
+ "news_intro": {
+  "de": "Ankündigungen, Events, Updates und Wartungsarbeiten.",
+  "en": "Announcements, events, updates and maintenance.",
+  "zh": "公告、活动、更新与维护。",
+  "ru": "Объявления, события, обновления и техническое обслуживание.",
+  "ar": "الإعلانات والفعاليات والتحديثات والصيانة."
+ },
+ "news_empty": {
+  "de": "Derzeit liegen keine Neuigkeiten vor.",
+  "en": "There is no news at the moment.",
+  "zh": "目前暂无新闻。",
+  "ru": "Сейчас новостей нет.",
+  "ar": "لا توجد أخبار حاليًا."
+ },
+ "news_more": {
+  "de": "MEHR ERFAHREN",
+  "en": "LEARN MORE",
+  "zh": "了解更多",
+  "ru": "ПОДРОБНЕЕ",
+  "ar": "اعرف المزيد"
+ },
+ "news_refresh": {
+  "de": "AKTUALISIEREN",
+  "en": "REFRESH",
+  "zh": "刷新",
+  "ru": "ОБНОВИТЬ",
+  "ar": "تحديث"
+ },
+ "news_open": {
+  "de": "ANSEHEN",
+  "en": "VIEW",
+  "zh": "查看",
+  "ru": "СМОТРЕТЬ",
+  "ar": "عرض"
+ },
+ "news_src_online": {
+  "de": "Stand: {0}",
+  "en": "As of {0}",
+  "zh": "截至 {0}",
+  "ru": "По состоянию на {0}",
+  "ar": "حتى {0}"
+ },
+ "news_src_cache": {
+  "de": "Offline – zuletzt geladen: {0}",
+  "en": "Offline – last loaded: {0}",
+  "zh": "离线 – 上次加载：{0}",
+  "ru": "Офлайн – последняя загрузка: {0}",
+  "ar": "غير متصل – آخر تحميل: {0}"
+ },
+ "news_src_local": {
+  "de": "Lokale Neuigkeiten (kein Online-Feed konfiguriert).",
+  "en": "Local news (no online feed configured).",
+  "zh": "本地新闻（未配置在线源）。",
+  "ru": "Локальные новости (онлайн-лента не настроена).",
+  "ar": "أخبار محلية (لم يتم إعداد موجز عبر الإنترنت)."
+ },
+ "news_type_event": {
+  "de": "EVENT",
+  "en": "EVENT",
+  "zh": "活动",
+  "ru": "СОБЫТИЕ",
+  "ar": "فعالية"
+ },
+ "news_type_patch": {
+  "de": "UPDATE",
+  "en": "UPDATE",
+  "zh": "更新",
+  "ru": "ОБНОВЛЕНИЕ",
+  "ar": "تحديث"
+ },
+ "news_type_maintenance": {
+  "de": "WARTUNG",
+  "en": "MAINTENANCE",
+  "zh": "维护",
+  "ru": "ОБСЛУЖИВАНИЕ",
+  "ar": "صيانة"
+ },
+ "news_type_info": {
+  "de": "INFO",
+  "en": "INFO",
+  "zh": "资讯",
+  "ru": "ИНФО",
+  "ar": "معلومات"
+ },
+ "news_until": {
+  "de": "bis {0}",
+  "en": "until {0}",
+  "zh": "至 {0}",
+  "ru": "до {0}",
+  "ar": "حتى {0}"
+ },
+ "news_pinned": {
+  "de": "ANGEHEFTET",
+  "en": "PINNED",
+  "zh": "置顶",
+  "ru": "ЗАКРЕПЛЕНО",
+  "ar": "مثبّت"
+ },
+ "side_community": {
+  "de": "COMMUNITY",
+  "en": "COMMUNITY",
+  "zh": "社区",
+  "ru": "СООБЩЕСТВО",
+  "ar": "المجتمع"
+ },
+ "btn_discord": {
+  "de": "DISCORD BEITRETEN",
+  "en": "JOIN DISCORD",
+  "zh": "加入 DISCORD",
+  "ru": "ВОЙТИ В DISCORD",
+  "ar": "انضم إلى DISCORD"
+ },
+ "dlg_yes": {
+  "de": "JA",
+  "en": "YES",
+  "zh": "是",
+  "ru": "ДА",
+  "ar": "نعم"
+ },
+ "dlg_no": {
+  "de": "NEIN",
+  "en": "NO",
+  "zh": "否",
+  "ru": "НЕТ",
+  "ar": "لا"
+ },
+ "btn_close": {
+  "de": "SCHLIESSEN",
+  "en": "CLOSE",
+  "zh": "关闭",
+  "ru": "ЗАКРЫТЬ",
+  "ar": "إغلاق"
+ },
+ "tr_net8_h": {
+  "de": "Neuigkeiten",
+  "en": "News",
+  "zh": "新闻",
+  "ru": "Новости",
+  "ar": "الأخبار"
+ },
+ "tr_net8_on": {
+  "de": "Beim Start und alle 15 Minuten wird der News-Feed von {0} geladen. Erlaubt sind nur Text und Titelbilder (JPG/PNG, max. 2 MB) aus demselben Ordner wie der Feed; keine Skripte.",
+  "en": "On startup and every 15 minutes the news feed is loaded from {0}. Only text and cover images (JPG/PNG, max. 2 MB) from the same folder as the feed are allowed; no scripts.",
+  "zh": "启动时及每 15 分钟会从 {0} 加载新闻源。仅允许文本以及与新闻源同一文件夹中的封面图片（JPG/PNG，最大 2 MB）；不含脚本。",
+  "ru": "При запуске и каждые 15 минут лента новостей загружается с {0}. Допускаются только текст и обложки (JPG/PNG, до 2 МБ) из той же папки, что и лента; без скриптов.",
+  "ar": "عند بدء التشغيل وكل 15 دقيقة يُحمَّل موجز الأخبار من {0}. يُسمح فقط بالنص وصور الغلاف (JPG/PNG، بحد أقصى 2 ميغابايت) من مجلد الموجز نفسه؛ دون أي نصوص برمجية."
+ },
+ "tr_net8_off": {
+  "de": "Es wird kein Online-Feed abgefragt; angezeigt werden nur mitgelieferte Neuigkeiten.",
+  "en": "No online feed is requested; only bundled news is shown.",
+  "zh": "不会请求在线新闻源；仅显示随附的新闻。",
+  "ru": "Онлайн-лента не запрашивается; показываются только встроенные новости.",
+  "ar": "لا يُطلب أي موجز عبر الإنترنت؛ تُعرض الأخبار المرفقة فقط."
+ },
+ "dlg_close_running": {
+  "de": "Das Spiel läuft noch. Wird der Launcher jetzt geschlossen, wird die Original-Sprachchat-DLL erst beim nächsten Start wiederhergestellt.\n\nLauncher trotzdem schließen?",
+  "en": "The game is still running. If the launcher is closed now, the original voice chat DLL is only restored on the next start.\n\nClose the launcher anyway?",
+  "zh": "游戏仍在运行。如果现在关闭启动器，原始语音聊天 DLL 将在下次启动时才会恢复。\n\n仍要关闭启动器吗？",
+  "ru": "Игра ещё запущена. Если закрыть лаунчер сейчас, оригинальная DLL голосового чата будет восстановлена только при следующем запуске.\n\nВсё равно закрыть лаунчер?",
+  "ar": "اللعبة لا تزال قيد التشغيل. إذا أُغلق المشغّل الآن، فلن تتم استعادة ملف DLL الأصلي للدردشة الصوتية إلا عند التشغيل التالي.\n\nهل تريد إغلاق المشغّل على أي حال؟"
+ },
+ "stat_modes": {
+  "de": "SUCHE NACH MODUS",
+  "en": "SEARCHING BY MODE",
+  "zh": "按模式匹配",
+  "ru": "ПОИСК ПО РЕЖИМАМ",
+  "ar": "البحث حسب الوضع"
+ },
+ "stat_nosearch": {
+  "de": "Derzeit sucht niemand ein Match.",
+  "en": "Nobody is searching for a match right now.",
+  "zh": "目前没有人在匹配。",
+  "ru": "Сейчас никто не ищет матч.",
+  "ar": "لا أحد يبحث عن مباراة حاليًا."
+ },
+ "stat_wait": {
+  "de": "≤ {0} s",
+  "en": "≤ {0} s",
+  "zh": "≤ {0} 秒",
+  "ru": "≤ {0} с",
+  "ar": "≤ {0} ث"
+ },
+ "stat_queues": {
+  "de": "WARTESCHLANGEN",
+  "en": "QUEUES",
+  "zh": "匹配队列",
+  "ru": "ОЧЕРЕДИ",
+  "ar": "قوائم الانتظار"
+ },
+ "btn_upd_now": {
+  "de": "JETZT AKTUALISIEREN",
+  "en": "UPDATE NOW",
+  "zh": "立即更新",
+  "ru": "ОБНОВИТЬ СЕЙЧАС",
+  "ar": "حدّث الآن"
+ },
+ "btn_upd_notes": {
+  "de": "WAS IST NEU?",
+  "en": "WHAT'S NEW?",
+  "zh": "更新内容",
+  "ru": "ЧТО НОВОГО?",
+  "ar": "ما الجديد؟"
+ },
+ "side_update": {
+  "de": "UPDATE AUF {0}",
+  "en": "UPDATE TO {0}",
+  "zh": "更新至 {0}",
+  "ru": "ОБНОВИТЬ ДО {0}",
+  "ar": "تحديث إلى {0}"
+ },
+ "upd_banner": {
+  "de": "Version {0} ist verfügbar. Mit einem Klick aktualisieren – Konten und Einstellungen bleiben erhalten.",
+  "en": "Version {0} is available. Update with one click – accounts and settings are kept.",
+  "zh": "新版本 {0} 已发布。一键更新，账号和设置将被保留。",
+  "ru": "Доступна версия {0}. Обновите одним щелчком – аккаунты и настройки сохранятся.",
+  "ar": "الإصدار {0} متاح. حدّث بنقرة واحدة – تبقى الحسابات والإعدادات محفوظة."
+ },
+ "upd_prompt_title": {
+  "de": "Update verfügbar",
+  "en": "Update available",
+  "zh": "有可用更新",
+  "ru": "Доступно обновление",
+  "ar": "تحديث متاح"
+ },
+ "upd_prompt": {
+  "de": "Version {0} des RoE Community Launchers ist verfügbar (installiert: {1}).\n\nJetzt aktualisieren? Der Launcher lädt das Update aus den offiziellen GitHub-Releases, prüft die Prüfsumme und startet anschließend neu. Konten und Einstellungen bleiben erhalten.",
+  "en": "Version {0} of the RoE Community Launcher is available (installed: {1}).\n\nUpdate now? The launcher downloads the update from the official GitHub releases, verifies the checksum and restarts afterwards. Accounts and settings are kept.",
+  "zh": "RoE Community Launcher 新版本 {0} 已发布（当前：{1}）。\n\n是否立即更新？启动器将从官方 GitHub Releases 下载更新、校验文件并在完成后重新启动。账号和设置将被保留。",
+  "ru": "Доступна версия {0} RoE Community Launcher (установлена: {1}).\n\nОбновить сейчас? Лаунчер загрузит обновление из официальных релизов GitHub, проверит контрольную сумму и перезапустится. Аккаунты и настройки сохранятся.",
+  "ar": "الإصدار {0} من RoE Community Launcher متاح (المثبت: {1}).\n\nهل تريد التحديث الآن؟ يقوم المشغّل بتنزيل التحديث من إصدارات GitHub الرسمية، ويتحقق من المجموع الاختباري، ثم يعيد التشغيل. تبقى الحسابات والإعدادات محفوظة."
+ },
+ "upd_downloading": {
+  "de": "Update wird geladen … {0} %",
+  "en": "Downloading update … {0} %",
+  "zh": "正在下载更新… {0}%",
+  "ru": "Загрузка обновления … {0} %",
+  "ar": "جارٍ تنزيل التحديث … {0} %"
+ },
+ "upd_verifying": {
+  "de": "Prüfsumme wird kontrolliert …",
+  "en": "Verifying checksum …",
+  "zh": "正在校验…",
+  "ru": "Проверка контрольной суммы …",
+  "ar": "جارٍ التحقق من المجموع الاختباري …"
+ },
+ "upd_installing": {
+  "de": "Update wird installiert …",
+  "en": "Installing update …",
+  "zh": "正在安装更新…",
+  "ru": "Установка обновления …",
+  "ar": "جارٍ تثبيت التحديث …"
+ },
+ "upd_restart": {
+  "de": "Update installiert. Der Launcher startet neu …",
+  "en": "Update installed. Restarting the launcher …",
+  "zh": "更新已安装，正在重新启动…",
+  "ru": "Обновление установлено. Перезапуск лаунчера …",
+  "ar": "تم تثبيت التحديث. جارٍ إعادة تشغيل المشغّل …"
+ },
+ "upd_err": {
+  "de": "Das Update konnte nicht installiert werden: {0}\n\nDie bisherige Version bleibt unverändert. Das Update kann alternativ manuell über „Was ist neu?“ geladen werden.",
+  "en": "The update could not be installed: {0}\n\nThe current version remains unchanged. Alternatively, the update can be downloaded manually via “What's new?”.",
+  "zh": "无法安装更新：{0}\n\n当前版本保持不变。也可以通过“更新内容”手动下载更新。",
+  "ru": "Не удалось установить обновление: {0}\n\nТекущая версия не изменена. Обновление можно также загрузить вручную через «Что нового?».",
+  "ar": "تعذّر تثبيت التحديث: {0}\n\nيبقى الإصدار الحالي دون تغيير. يمكن بدلًا من ذلك تنزيل التحديث يدويًا عبر „ما الجديد؟“."
+ },
+ "upd_err_hash": {
+  "de": "die Prüfsumme stimmt nicht überein",
+  "en": "the checksum does not match",
+  "zh": "校验值不匹配",
+  "ru": "контрольная сумма не совпадает",
+  "ar": "المجموع الاختباري غير مطابق"
+ },
+ "upd_err_noasset": {
+  "de": "für diese Version liegt kein Download-Paket vor",
+  "en": "no download package is available for this version",
+  "zh": "此版本没有可用的下载包",
+  "ru": "для этой версии нет пакета загрузки",
+  "ar": "لا تتوفر حزمة تنزيل لهذا الإصدار"
+ },
+ "upd_err_folder": {
+  "de": "im Programmordner fehlen Schreibrechte (z. B. unter „Programme“). Bitte den Launcher in einen eigenen Ordner entpacken",
+  "en": "the program folder is not writable (e.g. under “Program Files”). Please extract the launcher into a folder of your own",
+  "zh": "程序目录不可写（例如位于 Program Files）。请将启动器解压到自己的文件夹中",
+  "ru": "нет прав на запись в папку программы (например, в Program Files). Распакуйте лаунчер в собственную папку",
+  "ar": "لا توجد صلاحية كتابة في مجلد البرنامج (مثلًا ضمن „Program Files“). يُرجى فك ضغط المشغّل في مجلد خاص بك"
+ },
+ "upd_err_package": {
+  "de": "das Download-Paket ist ungültig",
+  "en": "the download package is invalid",
+  "zh": "下载包无效",
+  "ru": "пакет загрузки недействителен",
+  "ar": "حزمة التنزيل غير صالحة"
+ },
+ "upd_game_running": {
+  "de": "Bitte beende zuerst das Spiel. Das Update wird danach installiert.",
+  "en": "Please close the game first. The update can be installed afterwards.",
+  "zh": "请先关闭游戏，之后再安装更新。",
+  "ru": "Сначала закройте игру. После этого можно установить обновление.",
+  "ar": "يُرجى إغلاق اللعبة أولًا. يمكن تثبيت التحديث بعد ذلك."
+ },
+ "upd_done_title": {
+  "de": "Update abgeschlossen",
+  "en": "Update complete",
+  "zh": "更新完成",
+  "ru": "Обновление завершено",
+  "ar": "اكتمل التحديث"
+ },
+ "upd_done": {
+  "de": "Der Launcher wurde auf Version {0} aktualisiert.",
+  "en": "The launcher has been updated to version {0}.",
+  "zh": "启动器已更新至版本 {0}。",
+  "ru": "Лаунчер обновлён до версии {0}.",
+  "ar": "تم تحديث المشغّل إلى الإصدار {0}."
+ },
+ "diag_stats_raw": {
+  "de": "ℹ Rohdaten STATS: {0}",
+  "en": "ℹ Raw STATS data: {0}",
+  "zh": "ℹ STATS 原始数据：{0}",
+  "ru": "ℹ Исходные данные STATS: {0}",
+  "ar": "ℹ بيانات STATS الخام: {0}"
+ },
+ "stat_refresh": {
+  "de": "Jetzt aktualisieren",
+  "en": "Refresh now",
+  "zh": "立即刷新",
+  "ru": "Обновить сейчас",
+  "ar": "تحديث الآن"
+ },
+ "news_back": {
+  "de": "← ZURÜCK",
+  "en": "← BACK",
+  "zh": "← 返回",
+  "ru": "← НАЗАД",
+  "ar": "← رجوع"
+ },
+ "news_read": {
+  "de": "Weiterlesen →",
+  "en": "Read more →",
+  "zh": "阅读全文 →",
+  "ru": "Читать далее →",
+  "ar": "اقرأ المزيد ←"
+ },
+ "ev_next": {
+  "de": "NÄCHSTES EVENT",
+  "en": "NEXT EVENT",
+  "zh": "下一场活动",
+  "ru": "СЛЕДУЮЩЕЕ СОБЫТИЕ",
+  "ar": "الفعالية القادمة"
+ },
+ "ev_live": {
+  "de": "LÄUFT JETZT",
+  "en": "LIVE NOW",
+  "zh": "正在进行",
+  "ru": "ИДЁТ СЕЙЧАС",
+  "ar": "مباشر الآن"
+ },
+ "ev_in_d": {
+  "de": "in {0} T {1} Std",
+  "en": "in {0}d {1}h",
+  "zh": "{0} 天 {1} 小时后",
+  "ru": "через {0} д {1} ч",
+  "ar": "بعد {0} يوم و{1} ساعة"
+ },
+ "ev_in_h": {
+  "de": "in {0} Std {1} Min",
+  "en": "in {0}h {1}m",
+  "zh": "{0} 小时 {1} 分钟后",
+  "ru": "через {0} ч {1} мин",
+  "ar": "بعد {0} ساعة و{1} دقيقة"
+ },
+ "ev_in_m": {
+  "de": "in {0} Min",
+  "en": "in {0} min",
+  "zh": "{0} 分钟后",
+  "ru": "через {0} мин",
+  "ar": "بعد {0} دقيقة"
+ },
+ "ev_until": {
+  "de": "bis {0}",
+  "en": "until {0}",
+  "zh": "至 {0}",
+  "ru": "до {0}",
+  "ar": "حتى {0}"
+ },
+ "ev_local": {
+  "de": "{0} (deine Ortszeit)",
+  "en": "{0} (your local time)",
+  "zh": "{0}（本地时间）",
+  "ru": "{0} (ваше местное время)",
+  "ar": "{0} (بتوقيتك المحلي)"
+ },
+ "news_starts": {
+  "de": "Beginn: {0}",
+  "en": "Starts: {0}",
+  "zh": "开始：{0}",
+  "ru": "Начало: {0}",
+  "ar": "البداية: {0}"
+ },
+ "steam_h": {
+  "de": "START ÜBER STEAM",
+  "en": "START FROM STEAM",
+  "zh": "通过 STEAM 启动",
+  "ru": "ЗАПУСК ЧЕРЕЗ STEAM",
+  "ar": "التشغيل عبر STEAM"
+ },
+ "steam_d": {
+  "de": "Damit startet der Spielen-Knopf in Steam den Launcher: Er verwendet den zuletzt gewählten Server und das zuletzt gewählte Konto und startet das Spiel nach 3 Sekunden. Steam zählt die Spielzeit, das Steam-Overlay steht zur Verfügung.\n\nEinrichten: Zeile kopieren und in Steam unter Ring of Elysium › Eigenschaften › Allgemein › Startoptionen einfügen. Entfernen: Startoptionen leeren. Nach dem Verschieben des Launcher-Ordners die Zeile neu kopieren.",
+  "en": "With this, the Play button in Steam opens the launcher: it uses the most recently selected server and account and starts the game after 3 seconds. Steam tracks your playtime and the Steam overlay is available.\n\nSetup: copy the line and paste it in Steam under Ring of Elysium › Properties › General › Launch Options. To remove it, clear the launch options. If you move the launcher folder, copy the line again.",
+  "zh": "设置后，Steam 中的“开始游戏”按钮会打开启动器：它使用上次选择的服务器和账号，并在 3 秒后启动游戏。Steam 会记录游戏时长，并可使用 Steam 内置界面。\n\n设置方法：复制此行，粘贴到 Steam 中 Ring of Elysium › 属性 › 通用 › 启动选项。移除：清空启动选项。移动启动器文件夹后，请重新复制此行。",
+  "ru": "После настройки кнопка «Играть» в Steam открывает лаунчер: он использует последний выбранный сервер и аккаунт и запускает игру через 3 секунды. Steam учитывает время в игре, оверлей Steam доступен.\n\nНастройка: скопируйте строку и вставьте её в Steam: Ring of Elysium › Свойства › Общие › Параметры запуска. Чтобы отключить, очистите параметры запуска. После перемещения папки лаунчера скопируйте строку заново.",
+  "ar": "بهذا يفتح زر „العب“ في Steam هذا المشغّل: يستخدم آخر خادم وحساب تم اختيارهما ويبدأ اللعبة بعد 3 ثوانٍ. يسجّل Steam وقت اللعب، وتتوفر واجهة Steam داخل اللعبة.\n\nالإعداد: انسخ السطر والصقه في Steam ضمن Ring of Elysium › الخصائص › عام › خيارات التشغيل. للإزالة: امسح خيارات التشغيل. إذا نقلت مجلد المشغّل، فانسخ السطر من جديد."
+ },
+ "btn_copy": {
+  "de": "KOPIEREN",
+  "en": "COPY",
+  "zh": "复制",
+  "ru": "КОПИРОВАТЬ",
+  "ar": "نسخ"
+ },
+ "steam_copied": {
+  "de": "In die Zwischenablage kopiert.",
+  "en": "Copied to the clipboard.",
+  "zh": "已复制到剪贴板。",
+  "ru": "Скопировано в буфер обмена.",
+  "ar": "تم النسخ إلى الحافظة."
+ },
+ "steam_count": {
+  "de": "Start über Steam: Das Spiel startet in {0} s.",
+  "en": "Start from Steam: the game starts in {0} s.",
+  "zh": "通过 Steam 启动：游戏将在 {0} 秒后启动。",
+  "ru": "Запуск через Steam: игра запустится через {0} с.",
+  "ar": "التشغيل عبر Steam: ستبدأ اللعبة بعد {0} ث."
+ },
+ "steam_cancel": {
+  "de": "ABBRECHEN",
+  "en": "CANCEL",
+  "zh": "取消",
+  "ru": "ОТМЕНА",
+  "ar": "إلغاء"
+ },
+ "steam_cancelled": {
+  "de": "Automatischer Start abgebrochen. Das Spiel lässt sich jederzeit mit SPIELEN starten.",
+  "en": "Automatic start cancelled. You can start the game at any time with PLAY.",
+  "zh": "已取消自动启动。可随时点击“开始游戏”启动。",
+  "ru": "Автоматический запуск отменён. Игру можно запустить в любой момент кнопкой «ИГРАТЬ».",
+  "ar": "تم إلغاء البدء التلقائي. يمكنك بدء اللعبة في أي وقت بزر „العب“."
+ },
+ "steam_notready": {
+  "de": "Start über Steam: Bitte zuerst Spielordner und Server einrichten.",
+  "en": "Start from Steam: please set up the game folder and server first.",
+  "zh": "通过 Steam 启动：请先设置游戏文件夹和服务器。",
+  "ru": "Запуск через Steam: сначала настройте папку игры и сервер.",
+  "ar": "التشغيل عبر Steam: يُرجى إعداد مجلد اللعبة والخادم أولًا."
+ },
+ "btn_steam_play": {
+  "de": "ÜBER STEAM",
+  "en": "VIA STEAM",
+  "zh": "通过 STEAM",
+  "ru": "ЧЕРЕЗ STEAM",
+  "ar": "عبر STEAM"
+ },
+ "steam_play_tip": {
+  "de": "Startet das Spiel über Steam (Spielzeit, Steam-Overlay). Der Launcher öffnet sich dabei kurz neu und verbindet wie gewohnt.",
+  "en": "Starts the game via Steam (playtime, Steam overlay). The launcher briefly reopens and connects as usual.",
+  "zh": "通过 Steam 启动游戏（记录游戏时长、Steam 内置界面）。启动器会短暂重新打开并照常连接。",
+  "ru": "Запускает игру через Steam (учёт времени, оверлей Steam). Лаунчер ненадолго откроется заново и подключится как обычно.",
+  "ar": "يبدأ اللعبة عبر Steam (وقت اللعب، واجهة Steam). يُعاد فتح المشغّل لفترة قصيرة ويتصل كالمعتاد."
+ },
+ "steam_need_setup": {
+  "de": "Damit Steam diesen Launcher startet, muss die Startoption einmalig in Steam eingetragen werden:\n\n{0}\n\nDie Zeile ist bereits in der Zwischenablage. In Steam: Ring of Elysium › Eigenschaften › Allgemein › Startoptionen › einfügen.\n\nIst die Zeile eingetragen? Dann jetzt über Steam starten.",
+  "en": "For Steam to start this launcher, the launch option has to be added in Steam once:\n\n{0}\n\nThe line is already on your clipboard. In Steam: Ring of Elysium › Properties › General › Launch Options › paste.\n\nHave you added the line? Then start via Steam now.",
+  "zh": "要让 Steam 启动本启动器，需要在 Steam 中添加一次启动选项：\n\n{0}\n\n此行已复制到剪贴板。在 Steam 中：Ring of Elysium › 属性 › 通用 › 启动选项 › 粘贴。\n\n已添加此行？那么现在通过 Steam 启动。",
+  "ru": "Чтобы Steam запускал этот лаунчер, один раз добавьте параметр запуска в Steam:\n\n{0}\n\nСтрока уже скопирована в буфер обмена. В Steam: Ring of Elysium › Свойства › Общие › Параметры запуска › вставить.\n\nСтрока добавлена? Тогда запустить через Steam сейчас.",
+  "ar": "لكي يشغّل Steam هذا المشغّل، يجب إضافة خيار التشغيل في Steam مرة واحدة:\n\n{0}\n\nالسطر موجود بالفعل في الحافظة. في Steam: ‏Ring of Elysium › الخصائص › عام › خيارات التشغيل › لصق.\n\nهل أضفت السطر؟ إذن ابدأ عبر Steam الآن."
+ },
+ "steam_need_other": {
+  "de": "In Steam ist eine andere Startoption eingetragen:\n{0}\n\nFür diesen Launcher muss sie lauten:\n{1}\n\nDie Zeile ist bereits in der Zwischenablage. In Steam: Ring of Elysium › Eigenschaften › Allgemein › Startoptionen › ersetzen.\n\nIst die Zeile ersetzt? Dann jetzt über Steam starten.",
+  "en": "Steam has a different launch option set:\n{0}\n\nFor this launcher it has to be:\n{1}\n\nThe line is already on your clipboard. In Steam: Ring of Elysium › Properties › General › Launch Options › replace.\n\nHave you replaced the line? Then start via Steam now.",
+  "zh": "Steam 中设置了其他启动选项：\n{0}\n\n本启动器需要的是：\n{1}\n\n此行已复制到剪贴板。在 Steam 中：Ring of Elysium › 属性 › 通用 › 启动选项 › 替换。\n\n已替换此行？那么现在通过 Steam 启动。",
+  "ru": "В Steam задан другой параметр запуска:\n{0}\n\nДля этого лаунчера он должен быть таким:\n{1}\n\nСтрока уже скопирована в буфер обмена. В Steam: Ring of Elysium › Свойства › Общие › Параметры запуска › заменить.\n\nСтрока заменена? Тогда запустить через Steam сейчас.",
+  "ar": "تم تعيين خيار تشغيل مختلف في Steam:\n{0}\n\nلهذا المشغّل يجب أن يكون:\n{1}\n\nالسطر موجود بالفعل في الحافظة. في Steam: ‏Ring of Elysium › الخصائص › عام › خيارات التشغيل › استبدال.\n\nهل استبدلت السطر؟ إذن ابدأ عبر Steam الآن."
+ },
+ "steam_starting": {
+  "de": "Steam startet das Spiel. Der Launcher öffnet sich dabei neu.",
+  "en": "Steam is starting the game. The launcher will reopen.",
+  "zh": "Steam 正在启动游戏，启动器将重新打开。",
+  "ru": "Steam запускает игру. Лаунчер откроется заново.",
+  "ar": "يقوم Steam ببدء اللعبة. سيُعاد فتح المشغّل."
+ },
+ "steam_notfound": {
+  "de": "Steam wurde auf diesem Computer nicht gefunden.",
+  "en": "Steam was not found on this computer.",
+  "zh": "未在此电脑上找到 Steam。",
+  "ru": "Steam на этом компьютере не найден.",
+  "ar": "لم يُعثر على Steam على هذا الكمبيوتر."
+ },
+ "steam_state_ours": {
+  "de": "✓ In Steam eingetragen.",
+  "en": "✓ Set up in Steam.",
+  "zh": "✓ 已在 Steam 中设置。",
+  "ru": "✓ Настроено в Steam.",
+  "ar": "✓ تم الإعداد في Steam."
+ },
+ "steam_state_missing": {
+  "de": "Noch nicht in Steam eingetragen. Hinweis: Steam speichert Startoptionen teils erst beim Beenden.",
+  "en": "Not set up in Steam yet. Note: Steam sometimes only saves launch options when it closes.",
+  "zh": "尚未在 Steam 中设置。提示：Steam 有时在退出时才保存启动选项。",
+  "ru": "Ещё не настроено в Steam. Примечание: Steam иногда сохраняет параметры запуска только при закрытии.",
+  "ar": "لم يتم الإعداد في Steam بعد. ملاحظة: يحفظ Steam خيارات التشغيل أحيانًا عند إغلاقه فقط."
+ },
+ "steam_state_confirmed": {
+  "de": "Als eingetragen bestätigt (Steam hat die Änderung noch nicht gespeichert).",
+  "en": "Confirmed as set up (Steam has not saved the change yet).",
+  "zh": "已确认设置（Steam 尚未保存此更改）。",
+  "ru": "Подтверждено как настроенное (Steam ещё не сохранил изменение).",
+  "ar": "تم التأكيد على الإعداد (لم يحفظ Steam التغيير بعد)."
+ },
+ "steam_state_other": {
+  "de": "In Steam ist eine andere Startoption eingetragen: {0}",
+  "en": "Steam has a different launch option set: {0}",
+  "zh": "Steam 中设置了其他启动选项：{0}",
+  "ru": "В Steam задан другой параметр запуска: {0}",
+  "ar": "تم تعيين خيار تشغيل مختلف في Steam: {0}"
+ },
+ "btn_report": {
+  "de": "PROBLEM MELDEN",
+  "en": "REPORT A PROBLEM",
+  "zh": "报告问题",
+  "ru": "СООБЩИТЬ О ПРОБЛЕМЕ",
+  "ar": "الإبلاغ عن مشكلة"
+ },
+ "rep_intro": {
+  "de": "Beschreibe kurz, was nicht funktioniert. Der Bericht geht an das Support-Team des RoE Community Launchers; du erhältst eine Ticketnummer für die Antwort.",
+  "en": "Briefly describe what is not working. The report goes to the RoE Community Launcher support team; you will receive a ticket number for the answer.",
+  "zh": "请简要描述哪里出了问题。报告将发送给 RoE Community Launcher 支持团队；你将获得一个用于查看回复的工单号。",
+  "ru": "Кратко опишите, что не работает. Отчёт получит команда поддержки RoE Community Launcher; вы получите номер обращения для ответа.",
+  "ar": "صِف باختصار ما الذي لا يعمل. يُرسل البلاغ إلى فريق دعم RoE Community Launcher؛ وستحصل على رقم تذكرة للرد."
+ },
+ "rep_cat": {
+  "de": "WORUM GEHT ES?",
+  "en": "WHAT IS IT ABOUT?",
+  "zh": "问题类型",
+  "ru": "ТЕМА",
+  "ar": "موضوع المشكلة"
+ },
+ "rep_cat_start": {
+  "de": "Spiel startet nicht",
+  "en": "Game does not start",
+  "zh": "游戏无法启动",
+  "ru": "Игра не запускается",
+  "ar": "اللعبة لا تبدأ"
+ },
+ "rep_cat_connection": {
+  "de": "Verbindung / Server",
+  "en": "Connection / server",
+  "zh": "连接 / 服务器",
+  "ru": "Подключение / сервер",
+  "ar": "الاتصال / الخادم"
+ },
+ "rep_cat_voice": {
+  "de": "Sprachchat",
+  "en": "Voice chat",
+  "zh": "语音聊天",
+  "ru": "Голосовой чат",
+  "ar": "الدردشة الصوتية"
+ },
+ "rep_cat_launcher": {
+  "de": "Launcher",
+  "en": "Launcher",
+  "zh": "启动器",
+  "ru": "Лаунчер",
+  "ar": "المشغّل"
+ },
+ "rep_cat_account": {
+  "de": "Konto",
+  "en": "Account",
+  "zh": "账号",
+  "ru": "Аккаунт",
+  "ar": "الحساب"
+ },
+ "rep_cat_other": {
+  "de": "Sonstiges",
+  "en": "Other",
+  "zh": "其他",
+  "ru": "Другое",
+  "ar": "أخرى"
+ },
+ "rep_desc": {
+  "de": "BESCHREIBUNG",
+  "en": "DESCRIPTION",
+  "zh": "描述",
+  "ru": "ОПИСАНИЕ",
+  "ar": "الوصف"
+ },
+ "rep_contact": {
+  "de": "KONTAKT (OPTIONAL) – E-MAIL ODER DISCORD-NAME",
+  "en": "CONTACT (OPTIONAL) – E-MAIL OR DISCORD NAME",
+  "zh": "联系方式（可选）——电子邮件或 DISCORD 名称",
+  "ru": "КОНТАКТ (НЕОБЯЗАТЕЛЬНО) – E-MAIL ИЛИ ИМЯ В DISCORD",
+  "ar": "وسيلة التواصل (اختياري) – البريد الإلكتروني أو اسم DISCORD"
+ },
+ "rep_notify": {
+  "de": "Per E-Mail benachrichtigen, sobald es eine Antwort gibt",
+  "en": "Notify me by e-mail when there is an answer",
+  "zh": "有回复时通过电子邮件通知我",
+  "ru": "Уведомить по e-mail, когда появится ответ",
+  "ar": "أبلغني بالبريد الإلكتروني عند وجود رد"
+ },
+ "rep_attach_log": {
+  "de": "Launcher-Protokoll anhängen (letzte 300 Zeilen, ohne Zugangsschlüssel)",
+  "en": "Attach the launcher log (last 300 lines, without access keys)",
+  "zh": "附上启动器日志（最近 300 行，不含访问密钥）",
+  "ru": "Приложить журнал лаунчера (последние 300 строк, без ключей доступа)",
+  "ar": "إرفاق سجل المشغّل (آخر 300 سطر، دون مفاتيح الوصول)"
+ },
+ "rep_attach_diag": {
+  "de": "Verbindungsdiagnose zum gewählten Server anhängen",
+  "en": "Attach a connection check for the selected server",
+  "zh": "附上对所选服务器的连接诊断",
+  "ru": "Приложить диагностику подключения к выбранному серверу",
+  "ar": "إرفاق تشخيص الاتصال بالخادم المحدد"
+ },
+ "rep_consent": {
+  "de": "Ich bin einverstanden, dass dieser Bericht zur Bearbeitung gespeichert wird.",
+  "en": "I agree that this report is stored in order to process it.",
+  "zh": "我同意保存此报告以便处理。",
+  "ru": "Я согласен(на), что этот отчёт будет сохранён для обработки.",
+  "ar": "أوافق على حفظ هذا البلاغ لمعالجته."
+ },
+ "rep_privacy": {
+  "de": "DATENSCHUTZ",
+  "en": "PRIVACY",
+  "zh": "隐私说明",
+  "ru": "КОНФИДЕНЦИАЛЬНОСТЬ",
+  "ar": "الخصوصية"
+ },
+ "rep_preview": {
+  "de": "VORSCHAU",
+  "en": "PREVIEW",
+  "zh": "预览",
+  "ru": "ПРОСМОТР",
+  "ar": "معاينة"
+ },
+ "rep_send": {
+  "de": "SENDEN",
+  "en": "SEND",
+  "zh": "发送",
+  "ru": "ОТПРАВИТЬ",
+  "ar": "إرسال"
+ },
+ "rep_sending": {
+  "de": "Bericht wird gesendet …",
+  "en": "Sending report …",
+  "zh": "正在发送报告……",
+  "ru": "Отправка отчёта …",
+  "ar": "جارٍ إرسال البلاغ …"
+ },
+ "rep_diag_running": {
+  "de": "Verbindungsdiagnose läuft …",
+  "en": "Running connection check …",
+  "zh": "正在进行连接诊断……",
+  "ru": "Выполняется диагностика подключения …",
+  "ar": "جارٍ تشخيص الاتصال …"
+ },
+ "rep_err_desc": {
+  "de": "Bitte beschreibe das Problem (mindestens 10 Zeichen).",
+  "en": "Please describe the problem (at least 10 characters).",
+  "zh": "请描述问题（至少 10 个字符）。",
+  "ru": "Опишите проблему (не менее 10 символов).",
+  "ar": "يُرجى وصف المشكلة (10 أحرف على الأقل)."
+ },
+ "rep_err_consent": {
+  "de": "Bitte stimme der Speicherung des Berichts zu.",
+  "en": "Please agree to the storage of the report.",
+  "zh": "请同意保存报告。",
+  "ru": "Пожалуйста, согласитесь на сохранение отчёта.",
+  "ar": "يُرجى الموافقة على حفظ البلاغ."
+ },
+ "rep_err_contact": {
+  "de": "Für eine Benachrichtigung bitte eine gültige E-Mail-Adresse angeben.",
+  "en": "Please enter a valid e-mail address to be notified.",
+  "zh": "如需通知，请填写有效的电子邮件地址。",
+  "ru": "Для уведомления укажите действительный e-mail.",
+  "ar": "للحصول على إشعار، يُرجى إدخال بريد إلكتروني صالح."
+ },
+ "rep_err_send": {
+  "de": "Der Bericht konnte nicht gesendet werden: {0}",
+  "en": "The report could not be sent: {0}",
+  "zh": "报告发送失败：{0}",
+  "ru": "Не удалось отправить отчёт: {0}",
+  "ar": "تعذّر إرسال البلاغ: {0}"
+ },
+ "rep_err_limit": {
+  "de": "Zu viele Berichte von dieser Verbindung. Bitte später erneut versuchen.",
+  "en": "Too many reports from this connection. Please try again later.",
+  "zh": "来自此连接的报告过多，请稍后再试。",
+  "ru": "Слишком много отчётов с этого подключения. Попробуйте позже.",
+  "ar": "بلاغات كثيرة جدًا من هذا الاتصال. يُرجى المحاولة لاحقًا."
+ },
+ "rep_done_title": {
+  "de": "Bericht gesendet",
+  "en": "Report sent",
+  "zh": "报告已发送",
+  "ru": "Отчёт отправлен",
+  "ar": "تم إرسال البلاغ"
+ },
+ "rep_done": {
+  "de": "Danke! Dein Bericht ist eingegangen.\n\nTicketnummer: {0}\nZugangscode: {1}\n\nMit beiden kannst du den Stand jederzeit abrufen. Ticketnummer und Code wurden in die Zwischenablage kopiert.\n\nStatusseite jetzt im Browser öffnen?",
+  "en": "Thank you! Your report has been received.\n\nTicket number: {0}\nAccess code: {1}\n\nYou can check the status at any time with both. Ticket number and code have been copied to the clipboard.\n\nOpen the status page in your browser now?",
+  "zh": "谢谢！已收到你的报告。\n\n工单号：{0}\n访问码：{1}\n\n凭这两项可随时查看状态。工单号和访问码已复制到剪贴板。\n\n现在在浏览器中打开状态页面吗？",
+  "ru": "Спасибо! Ваш отчёт получен.\n\nНомер обращения: {0}\nКод доступа: {1}\n\nПо ним вы можете в любой момент узнать статус. Номер и код скопированы в буфер обмена.\n\nОткрыть страницу статуса в браузере?",
+  "ar": "شكرًا! تم استلام بلاغك.\n\nرقم التذكرة: {0}\nرمز الوصول: {1}\n\nيمكنك بهما الاطلاع على الحالة في أي وقت. تم نسخ رقم التذكرة والرمز إلى الحافظة.\n\nهل تريد فتح صفحة الحالة في المتصفح الآن؟"
+ },
+ "rep_preview_title": {
+  "de": "Diese Daten werden gesendet",
+  "en": "This data will be sent",
+  "zh": "将发送以下数据",
+  "ru": "Будут отправлены эти данные",
+  "ar": "سيتم إرسال هذه البيانات"
+ },
+ "rep_off": {
+  "de": "„Problem melden“ ist nicht eingerichtet (supportUrl in launcher.json).",
+  "en": "“Report a problem” is not configured (supportUrl in launcher.json).",
+  "zh": "“报告问题”未配置（launcher.json 中的 supportUrl）。",
+  "ru": "«Сообщить о проблеме» не настроено (supportUrl в launcher.json).",
+  "ar": "„الإبلاغ عن مشكلة“ غير مُعد (supportUrl في launcher.json)."
+ },
+ "tr_net9_h": {
+  "de": "Problem melden (nur auf Klick)",
+  "en": "Report a problem (on click only)",
+  "zh": "报告问题（仅在点击时）",
+  "ru": "Сообщить о проблеме (только по нажатию)",
+  "ar": "الإبلاغ عن مشكلة (عند النقر فقط)"
+ },
+ "tr_net9_on": {
+  "de": "Ein Bericht wird nur nach Bestätigung an {0} gesendet. Vorher lässt er sich in der Vorschau vollständig ansehen; Protokoll und Diagnose sind abwählbar, Zugangsschlüssel werden entfernt.",
+  "en": "A report is only sent to {0} after confirmation. It can be reviewed in full in the preview first; log and diagnostics can be deselected, access keys are removed.",
+  "zh": "报告仅在确认后发送到 {0}。发送前可在预览中查看全部内容；日志和诊断可取消勾选，访问密钥会被移除。",
+  "ru": "Отчёт отправляется на {0} только после подтверждения. Перед этим его можно полностью просмотреть; журнал и диагностику можно отключить, ключи доступа удаляются.",
+  "ar": "لا يُرسل البلاغ إلى {0} إلا بعد التأكيد. ويمكن الاطلاع عليه كاملًا في المعاينة قبل ذلك؛ ويمكن إلغاء تحديد السجل والتشخيص، وتُزال مفاتيح الوصول."
+ },
+ "tr_net9_off": {
+  "de": "Nicht eingerichtet: Es werden keine Berichte gesendet.",
+  "en": "Not configured: no reports are sent.",
+  "zh": "未配置：不会发送任何报告。",
+  "ru": "Не настроено: отчёты не отправляются.",
+  "ar": "غير مُعد: لا تُرسل أي بلاغات."
+ },
+ "ping_ms": {
+  "de": "{0} ms",
+  "en": "{0} ms",
+  "zh": "{0} 毫秒",
+  "ru": "{0} мс",
+  "ar": "{0} مللي ثانية"
+ },
+ "ping_tip": {
+  "de": "Antwortzeit zum Spielserver (Verbindungsaufbau zum Spielport), alle 15 Sekunden gemessen.",
+  "en": "Response time to the game server (connection to the game port), measured every 15 seconds.",
+  "zh": "到游戏服务器的响应时间（连接游戏端口），每 15 秒测量一次。",
+  "ru": "Время отклика игрового сервера (подключение к игровому порту), измеряется каждые 15 секунд.",
+  "ar": "زمن الاستجابة لخادم اللعبة (الاتصال بمنفذ اللعبة)، يُقاس كل 15 ثانية."
+ },
+ "nav_streams": {
+  "de": "STREAMS",
+  "en": "STREAMS",
+  "zh": "直播",
+  "ru": "СТРИМЫ",
+  "ar": "البث المباشر"
+ },
+ "streams_title": {
+  "de": "LIVESTREAMS",
+  "en": "LIVE STREAMS",
+  "zh": "直播",
+  "ru": "ПРЯМЫЕ ТРАНСЛЯЦИИ",
+  "ar": "البث المباشر"
+ },
+ "streams_intro": {
+  "de": "Wer gerade Ring of Elysium auf Twitch streamt – mit den meisten Zuschauern zuerst. Ein Klick öffnet den Stream im Browser.",
+  "en": "Who is streaming Ring of Elysium on Twitch right now – most viewers first. Click to open the stream in your browser.",
+  "zh": "正在 Twitch 上直播 Ring of Elysium 的主播——按观众人数排序。点击即可在浏览器中打开直播。",
+  "ru": "Кто сейчас стримит Ring of Elysium на Twitch – сначала самые популярные. Нажмите, чтобы открыть трансляцию в браузере.",
+  "ar": "من يبث Ring of Elysium على Twitch الآن – الأكثر مشاهدة أولًا. انقر لفتح البث في المتصفح."
+ },
+ "streams_live_h": {
+  "de": "LIVE AUF TWITCH",
+  "en": "LIVE ON TWITCH",
+  "zh": "TWITCH 直播中",
+  "ru": "СЕЙЧАС НА TWITCH",
+  "ar": "مباشر على TWITCH"
+ },
+ "streams_all": {
+  "de": "ALLE ANZEIGEN →",
+  "en": "SHOW ALL →",
+  "zh": "查看全部 →",
+  "ru": "ПОКАЗАТЬ ВСЕ →",
+  "ar": "عرض الكل ←"
+ },
+ "streams_viewers": {
+  "de": "{0} Zuschauer",
+  "en": "{0} viewers",
+  "zh": "{0} 名观众",
+  "ru": "{0} зрителей",
+  "ar": "{0} مشاهد"
+ },
+ "streams_live": {
+  "de": "LIVE",
+  "en": "LIVE",
+  "zh": "直播",
+  "ru": "LIVE",
+  "ar": "مباشر"
+ },
+ "streams_since": {
+  "de": "seit {0}",
+  "en": "since {0}",
+  "zh": "自 {0} 起",
+  "ru": "с {0}",
+  "ar": "منذ {0}"
+ },
+ "streams_updated": {
+  "de": "Stand: {0}",
+  "en": "Updated: {0}",
+  "zh": "更新于：{0}",
+  "ru": "Обновлено: {0}",
+  "ar": "آخر تحديث: {0}"
+ },
+ "streams_none": {
+  "de": "Gerade streamt niemand Ring of Elysium. Du möchtest die Community zeigen? Streame in der Twitch-Kategorie „Ring of Elysium“ – dein Stream erscheint dann automatisch hier.",
+  "en": "Nobody is streaming Ring of Elysium right now. Want to show the community? Stream in the Twitch category “Ring of Elysium” – your stream will then appear here automatically.",
+  "zh": "目前没有人在直播 Ring of Elysium。想展示社区吗？在 Twitch 的“Ring of Elysium”分类中直播——你的直播会自动显示在这里。",
+  "ru": "Сейчас никто не стримит Ring of Elysium. Хотите показать сообщество? Стримьте в категории Twitch «Ring of Elysium» – ваша трансляция автоматически появится здесь.",
+  "ar": "لا أحد يبث Ring of Elysium الآن. هل تريد إظهار المجتمع؟ ابدأ البث في فئة „Ring of Elysium“ على Twitch – وسيظهر بثك هنا تلقائيًا."
+ },
+ "tr_net10_h": {
+  "de": "Twitch-Livestreams",
+  "en": "Twitch live streams",
+  "zh": "Twitch 直播",
+  "ru": "Трансляции Twitch",
+  "ar": "البث المباشر على Twitch"
+ },
+ "tr_net10_on": {
+  "de": "Alle 2½ Minuten lädt der Launcher die Liste der Livestreams und deren Vorschaubilder von {0}. Der Launcher selbst verbindet sich nicht mit Twitch; erst ein Klick auf einen Stream öffnet twitch.tv im Browser.",
+  "en": "Every 2½ minutes the launcher loads the list of live streams and their thumbnails from {0}. The launcher itself does not connect to Twitch; only clicking a stream opens twitch.tv in your browser.",
+  "zh": "启动器每 2.5 分钟从 {0} 加载直播列表及预览图。启动器本身不会连接 Twitch；只有点击直播时才会在浏览器中打开 twitch.tv。",
+  "ru": "Каждые 2,5 минуты лаунчер загружает список трансляций и превью с {0}. Сам лаунчер не подключается к Twitch; только нажатие на трансляцию открывает twitch.tv в браузере.",
+  "ar": "كل دقيقتين ونصف يحمّل المشغّل قائمة البث المباشر وصورها المصغّرة من {0}. لا يتصل المشغّل نفسه بـ Twitch؛ فقط النقر على بث يفتح twitch.tv في المتصفح."
+ },
+ "tr_net10_off": {
+  "de": "Nicht eingerichtet: keine Abfrage.",
+  "en": "Not configured: no requests.",
+  "zh": "未配置：不会发出请求。",
+  "ru": "Не настроено: запросы не отправляются.",
+  "ar": "غير مُعد: لا توجد طلبات."
+ },
+ "upd_err_sig": {
+  "de": "die Signatur des Herausgebers fehlt oder ist ungültig",
+  "en": "the publisher signature is missing or invalid",
+  "zh": "发布者签名缺失或无效",
+  "ru": "подпись издателя отсутствует или недействительна",
+  "ar": "توقيع الناشر مفقود أو غير صالح"
+ },
+ "err_timeout": {
+  "de": "Der Server ({0}) hat nicht rechtzeitig geantwortet. Möglicherweise blockiert ein Netzwerkfilter, eine Firewall oder ein VPN die Verbindung. Bitte später erneut versuchen oder unter Einstellungen die Verbindungsdiagnose ausführen.",
+  "en": "The server ({0}) did not respond in time. A network filter, firewall or VPN may be blocking the connection. Please try again later or run the connection diagnostics in Settings.",
+  "zh": "服务器（{0}）未及时响应。网络过滤、防火墙或 VPN 可能阻止了连接。请稍后重试，或在设置中运行连接诊断。",
+  "ru": "Сервер ({0}) не ответил вовремя. Возможно, соединение блокирует сетевой фильтр, брандмауэр или VPN. Повторите попытку позже или запустите диагностику подключения в настройках.",
+  "ar": "لم يستجب الخادم ({0}) في الوقت المناسب. ربما يحظر مرشح شبكة أو جدار حماية أو VPN الاتصال. يرجى المحاولة لاحقًا أو تشغيل تشخيص الاتصال من الإعدادات."
+ },
+ "fw_timeout": {
+  "de": "Die Abfrage der Windows-Firewall hat zu lange gedauert. Die Firewall-Regeln wurden nicht geprüft.",
+  "en": "Reading the Windows Firewall took too long. The firewall rules were not checked.",
+  "zh": "读取 Windows 防火墙耗时过长，未检查防火墙规则。",
+  "ru": "Чтение брандмауэра Windows заняло слишком много времени. Правила брандмауэра не проверены.",
+  "ar": "استغرقت قراءة جدار حماية Windows وقتًا طويلاً. لم يتم فحص قواعد جدار الحماية."
+ },
+ "btn_remove_server": {
+  "de": "Server aus der Liste entfernen",
+  "en": "Remove server from the list",
+  "zh": "从列表中移除服务器",
+  "ru": "Удалить сервер из списка",
+  "ar": "إزالة الخادم من القائمة"
+ },
+ "dlg_remove_server": {
+  "de": "Server {0} aus der Liste entfernen?\n\nDeine Konten für diesen Server bleiben gespeichert. Wenn du ihn später wieder hinzufügst, sind sie wieder da.",
+  "en": "Remove server {0} from the list?\n\nYour accounts for this server stay saved. If you add it again later, they will be back.",
+  "zh": "要从列表中移除服务器 {0} 吗？\n\n你在该服务器上的账号会保留。以后重新添加该服务器时，账号会恢复。",
+  "ru": "Удалить сервер {0} из списка?\n\nВаши аккаунты для этого сервера сохранятся. Если вы добавите его снова, они вернутся.",
+  "ar": "هل تريد إزالة الخادم {0} من القائمة؟\n\nستبقى حساباتك لهذا الخادم محفوظة. إذا أضفته لاحقًا مرة أخرى، ستعود."
+ },
+ "log_server_removed": {
+  "de": "Server {0} aus der Liste entfernt.",
+  "en": "Server {0} removed from the list.",
+  "zh": "已从列表中移除服务器 {0}。",
+  "ru": "Сервер {0} удалён из списка.",
+  "ar": "تمت إزالة الخادم {0} من القائمة."
+ },
+ "nav_friends": {
+  "de": "FREUNDE",
+  "en": "FRIENDS",
+  "zh": "好友",
+  "ru": "ДРУЗЬЯ",
+  "ar": "الأصدقاء"
+ },
+ "fr_title": {
+  "de": "Freunde",
+  "en": "Friends",
+  "zh": "好友",
+  "ru": "Друзья",
+  "ar": "الأصدقاء"
+ },
+ "fr_intro": {
+  "de": "Wähle auf der Spielen-Seite ein Konto, dann siehst du hier deine Freunde und den Chat dieses Servers.",
+  "en": "Choose an account on the Play page to see your friends and this server's chat here.",
+  "zh": "在“开始游戏”页面选择一个账号，即可在此查看好友和该服务器的聊天。",
+  "ru": "Выберите аккаунт на странице «Играть», чтобы видеть здесь друзей и чат этого сервера.",
+  "ar": "اختر حسابًا في صفحة اللعب لترى أصدقاءك ودردشة هذا الخادم هنا."
+ },
+ "fr_as": {
+  "de": "Als {0} auf {1}. Dieselbe Freundesliste und derselbe Chat wie im Spiel.",
+  "en": "As {0} on {1}. The same friend list and chat as in the game.",
+  "zh": "以 {0} 的身份在 {1}。与游戏中相同的好友列表和聊天。",
+  "ru": "Как {0} на {1}. Тот же список друзей и чат, что и в игре.",
+  "ar": "باسم {0} على {1}. قائمة الأصدقاء والدردشة نفسها كما في اللعبة."
+ },
+ "fr_need_account": {
+  "de": "Für Freunde und Chat brauchst du ein Konto mit Schlüssel. Wähle eines auf der Spielen-Seite oder lege eins an.",
+  "en": "Friends and chat need an account with a key. Choose one on the Play page or create one.",
+  "zh": "好友和聊天需要带密钥的账号。请在“开始游戏”页面选择或创建一个。",
+  "ru": "Для друзей и чата нужен аккаунт с ключом. Выберите его на странице «Играть» или создайте новый.",
+  "ar": "تحتاج الأصدقاء والدردشة إلى حساب بمفتاح. اختر واحدًا في صفحة اللعب أو أنشئ حسابًا."
+ },
+ "fr_add_label": {
+  "de": "Freund hinzufügen",
+  "en": "Add a friend",
+  "zh": "添加好友",
+  "ru": "Добавить друга",
+  "ar": "إضافة صديق"
+ },
+ "fr_add": {
+  "de": "Hinzufügen",
+  "en": "Add",
+  "zh": "添加",
+  "ru": "Добавить",
+  "ar": "إضافة"
+ },
+ "fr_add_tip": {
+  "de": "Spielername genau wie im Spiel",
+  "en": "Player name exactly as in the game",
+  "zh": "与游戏中完全一致的玩家名",
+  "ru": "Имя игрока точно как в игре",
+  "ar": "اسم اللاعب تمامًا كما في اللعبة"
+ },
+ "fr_loading": {
+  "de": "Wird geladen …",
+  "en": "Loading …",
+  "zh": "加载中……",
+  "ru": "Загрузка …",
+  "ar": "جارٍ التحميل …"
+ },
+ "fr_no_friends_feature": {
+  "de": "Dieser Server bietet keine Freundesliste an.",
+  "en": "This server offers no friend list.",
+  "zh": "此服务器不提供好友列表。",
+  "ru": "Этот сервер не поддерживает список друзей.",
+  "ar": "هذا الخادم لا يوفر قائمة أصدقاء."
+ },
+ "fr_requests_in": {
+  "de": "Anfragen ({0})",
+  "en": "Requests ({0})",
+  "zh": "好友请求（{0}）",
+  "ru": "Заявки ({0})",
+  "ar": "طلبات ({0})"
+ },
+ "fr_wants": {
+  "de": "möchte dein Freund sein",
+  "en": "wants to be your friend",
+  "zh": "想加你为好友",
+  "ru": "хочет добавить вас в друзья",
+  "ar": "يريد أن يكون صديقك"
+ },
+ "fr_accept": {
+  "de": "Annehmen",
+  "en": "Accept",
+  "zh": "接受",
+  "ru": "Принять",
+  "ar": "قبول"
+ },
+ "fr_decline": {
+  "de": "Ablehnen",
+  "en": "Decline",
+  "zh": "拒绝",
+  "ru": "Отклонить",
+  "ar": "رفض"
+ },
+ "fr_friends": {
+  "de": "Freunde ({0}/{1})",
+  "en": "Friends ({0}/{1})",
+  "zh": "好友（{0}/{1}）",
+  "ru": "Друзья ({0}/{1})",
+  "ar": "الأصدقاء ({0}/{1})"
+ },
+ "fr_none": {
+  "de": "Noch keine Freunde. Füge oben jemanden mit seinem Spielernamen hinzu.",
+  "en": "No friends yet. Add someone above by their player name.",
+  "zh": "还没有好友。在上方输入玩家名来添加。",
+  "ru": "Пока нет друзей. Добавьте кого-нибудь выше по имени игрока.",
+  "ar": "لا يوجد أصدقاء بعد. أضف شخصًا في الأعلى باسم اللاعب."
+ },
+ "fr_whisper": {
+  "de": "Flüstern",
+  "en": "Whisper",
+  "zh": "私聊",
+  "ru": "Шёпот",
+  "ar": "همس"
+ },
+ "fr_remove": {
+  "de": "Entfernen",
+  "en": "Remove",
+  "zh": "删除",
+  "ru": "Удалить",
+  "ar": "إزالة"
+ },
+ "fr_remove_confirm": {
+  "de": "{0} aus deiner Freundesliste entfernen? Das gilt für euch beide.",
+  "en": "Remove {0} from your friend list? This applies to both of you.",
+  "zh": "要将 {0} 从好友列表中删除吗？双方都会生效。",
+  "ru": "Удалить {0} из списка друзей? Это касается вас обоих.",
+  "ar": "هل تريد إزالة {0} من قائمة أصدقائك؟ ينطبق ذلك عليكما معًا."
+ },
+ "fr_requests_out": {
+  "de": "Gesendete Anfragen",
+  "en": "Sent requests",
+  "zh": "已发送的请求",
+  "ru": "Отправленные заявки",
+  "ar": "الطلبات المرسلة"
+ },
+ "fr_waiting": {
+  "de": "wartet auf Antwort",
+  "en": "waiting for an answer",
+  "zh": "等待回复",
+  "ru": "ожидает ответа",
+  "ar": "بانتظار الرد"
+ },
+ "fr_hidden": {
+  "de": "Im Chat ausgeblendet",
+  "en": "Hidden in chat",
+  "zh": "聊天中已隐藏",
+  "ru": "Скрыты в чате",
+  "ar": "مخفيون في الدردشة"
+ },
+ "fr_hidden_note": {
+  "de": "nur in deinem Launcher",
+  "en": "only in your launcher",
+  "zh": "仅在你的启动器中",
+  "ru": "только в вашем лаунчере",
+  "ar": "في المشغّل الخاص بك فقط"
+ },
+ "fr_unhide": {
+  "de": "Wieder anzeigen",
+  "en": "Show again",
+  "zh": "重新显示",
+  "ru": "Показывать снова",
+  "ar": "إظهار مجددًا"
+ },
+ "fr_st_offline": {
+  "de": "Offline",
+  "en": "Offline",
+  "zh": "离线",
+  "ru": "Не в сети",
+  "ar": "غير متصل"
+ },
+ "fr_st_lobby": {
+  "de": "In der Lobby",
+  "en": "In the lobby",
+  "zh": "在大厅",
+  "ru": "В лобби",
+  "ar": "في الردهة"
+ },
+ "fr_st_searching": {
+  "de": "Sucht ein Match",
+  "en": "Searching for a match",
+  "zh": "正在匹配",
+  "ru": "Ищет матч",
+  "ar": "يبحث عن مباراة"
+ },
+ "fr_st_room": {
+  "de": "In einem Custom-Raum",
+  "en": "In a custom room",
+  "zh": "在自定义房间",
+  "ru": "В пользовательской комнате",
+  "ar": "في غرفة مخصصة"
+ },
+ "fr_st_room_named": {
+  "de": "Im Custom-Raum „{0}“",
+  "en": "In custom room “{0}”",
+  "zh": "在自定义房间“{0}”",
+  "ru": "В комнате «{0}»",
+  "ar": "في الغرفة «{0}»"
+ },
+ "fr_st_match": {
+  "de": "Im Match",
+  "en": "In a match",
+  "zh": "比赛中",
+  "ru": "В матче",
+  "ar": "في مباراة"
+ },
+ "fr_st_match_custom": {
+  "de": "Im Custom-Match",
+  "en": "In a custom match",
+  "zh": "自定义比赛中",
+  "ru": "В пользовательском матче",
+  "ar": "في مباراة مخصصة"
+ },
+ "fr_st_launcher": {
+  "de": "Launcher offen",
+  "en": "launcher open",
+  "zh": "启动器已打开",
+  "ru": "лаунчер открыт",
+  "ar": "المشغّل مفتوح"
+ },
+ "fr_done_add": {
+  "de": "Anfrage an {0} gesendet.",
+  "en": "Request sent to {0}.",
+  "zh": "已向 {0} 发送请求。",
+  "ru": "Заявка отправлена игроку {0}.",
+  "ar": "تم إرسال الطلب إلى {0}."
+ },
+ "fr_done_accept": {
+  "de": "{0} ist jetzt dein Freund.",
+  "en": "{0} is now your friend.",
+  "zh": "{0} 现在是你的好友。",
+  "ru": "{0} теперь ваш друг.",
+  "ar": "{0} صديقك الآن."
+ },
+ "fr_done_decline": {
+  "de": "Anfrage von {0} abgelehnt.",
+  "en": "Request from {0} declined.",
+  "zh": "已拒绝 {0} 的请求。",
+  "ru": "Заявка от {0} отклонена.",
+  "ar": "تم رفض طلب {0}."
+ },
+ "fr_done_remove": {
+  "de": "{0} entfernt.",
+  "en": "{0} removed.",
+  "zh": "已删除 {0}。",
+  "ru": "{0} удалён.",
+  "ar": "تمت إزالة {0}."
+ },
+ "fr_add_this": {
+  "de": "Als Freund hinzufügen",
+  "en": "Add as friend",
+  "zh": "添加为好友",
+  "ru": "Добавить в друзья",
+  "ar": "إضافة كصديق"
+ },
+ "fr_err_offline_server": {
+  "de": "Der Server ist gerade nicht erreichbar.",
+  "en": "The server cannot be reached right now.",
+  "zh": "目前无法连接服务器。",
+  "ru": "Сервер сейчас недоступен.",
+  "ar": "لا يمكن الوصول إلى الخادم حاليًا."
+ },
+ "fr_err_denied": {
+  "de": "Der Server kennt dieses Konto nicht.",
+  "en": "The server does not know this account.",
+  "zh": "服务器不认识此账号。",
+  "ru": "Сервер не знает этот аккаунт.",
+  "ar": "الخادم لا يعرف هذا الحساب."
+ },
+ "fr_err_banned": {
+  "de": "Dieses Konto oder deine Adresse ist gesperrt.",
+  "en": "This account or your address is banned.",
+  "zh": "此账号或你的地址已被封禁。",
+  "ru": "Этот аккаунт или ваш адрес заблокирован.",
+  "ar": "هذا الحساب أو عنوانك محظور."
+ },
+ "fr_err_none": {
+  "de": "Dieser Server bietet keine Freunde und keinen Chat an.",
+  "en": "This server offers no friends and no chat.",
+  "zh": "此服务器不提供好友和聊天。",
+  "ru": "Этот сервер не поддерживает друзей и чат.",
+  "ar": "هذا الخادم لا يوفر الأصدقاء ولا الدردشة."
+ },
+ "fr_err_limit": {
+  "de": "Zu viele Anfragen. Bitte kurz warten.",
+  "en": "Too many requests. Please wait a moment.",
+  "zh": "请求过多，请稍候。",
+  "ru": "Слишком много запросов. Подождите немного.",
+  "ar": "طلبات كثيرة جدًا. يرجى الانتظار قليلًا."
+ },
+ "fr_err_busy": {
+  "de": "Der Server hat nicht rechtzeitig geantwortet. Bitte noch einmal versuchen.",
+  "en": "The server did not answer in time. Please try again.",
+  "zh": "服务器未及时响应，请重试。",
+  "ru": "Сервер не ответил вовремя. Попробуйте ещё раз.",
+  "ar": "لم يستجب الخادم في الوقت المناسب. يرجى المحاولة مرة أخرى."
+ },
+ "fr_err_notfound": {
+  "de": "Einen Spieler namens {0} gibt es nicht.",
+  "en": "There is no player named {0}.",
+  "zh": "没有名为 {0} 的玩家。",
+  "ru": "Игрока с именем {0} нет.",
+  "ar": "لا يوجد لاعب باسم {0}."
+ },
+ "fr_err_whisper_offline": {
+  "de": "{0} ist gerade weder im Spiel noch im Launcher. Die Nachricht wurde nicht zugestellt.",
+  "en": "{0} is neither in the game nor in the launcher right now. The message was not delivered.",
+  "zh": "{0} 目前既不在游戏中也不在启动器中，消息未送达。",
+  "ru": "{0} сейчас нет ни в игре, ни в лаунчере. Сообщение не доставлено.",
+  "ar": "{0} ليس في اللعبة ولا في المشغّل حاليًا. لم يتم تسليم الرسالة."
+ },
+ "fr_err_muted": {
+  "de": "Dein Konto ist im Chat stummgeschaltet.",
+  "en": "Your account is muted in chat.",
+  "zh": "你的账号已被禁言。",
+  "ru": "Ваш аккаунт заглушён в чате.",
+  "ar": "حسابك مكتوم في الدردشة."
+ },
+ "fr_err_muted_until": {
+  "de": "Dein Konto ist im Chat bis {0} stummgeschaltet.",
+  "en": "Your account is muted in chat until {0}.",
+  "zh": "你的账号被禁言至 {0}。",
+  "ru": "Ваш аккаунт заглушён в чате до {0}.",
+  "ar": "حسابك مكتوم في الدردشة حتى {0}."
+ },
+ "fr_err_you": {
+  "de": "Das bist du selbst.",
+  "en": "That is you.",
+  "zh": "这是你自己。",
+  "ru": "Это вы сами.",
+  "ar": "هذا أنت."
+ },
+ "fr_err_invalid": {
+  "de": "Das hat der Server nicht angenommen (Name oder Text ungültig).",
+  "en": "The server did not accept this (invalid name or text).",
+  "zh": "服务器未接受（名称或文本无效）。",
+  "ru": "Сервер не принял запрос (неверное имя или текст).",
+  "ar": "لم يقبل الخادم ذلك (اسم أو نص غير صالح)."
+ },
+ "fr_ref_already": {
+  "de": "Ihr seid schon befreundet.",
+  "en": "You are already friends.",
+  "zh": "你们已经是好友了。",
+  "ru": "Вы уже друзья.",
+  "ar": "أنتما صديقان بالفعل."
+ },
+ "fr_ref_notfriend": {
+  "de": "Dieser Spieler ist nicht in deiner Freundesliste.",
+  "en": "This player is not in your friend list.",
+  "zh": "该玩家不在你的好友列表中。",
+  "ru": "Этого игрока нет в вашем списке друзей.",
+  "ar": "هذا اللاعب ليس في قائمة أصدقائك."
+ },
+ "fr_ref_norequest": {
+  "de": "Von diesem Spieler gibt es keine Anfrage.",
+  "en": "There is no request from this player.",
+  "zh": "没有来自该玩家的请求。",
+  "ru": "От этого игрока нет заявки.",
+  "ar": "لا يوجد طلب من هذا اللاعب."
+ },
+ "fr_ref_full": {
+  "de": "Eine Freundesliste oder Anfrageliste ist voll.",
+  "en": "A friend list or request list is full.",
+  "zh": "好友列表或请求列表已满。",
+  "ru": "Список друзей или заявок заполнен.",
+  "ar": "قائمة الأصدقاء أو الطلبات ممتلئة."
+ },
+ "fr_ref_other": {
+  "de": "Abgelehnt: {0}",
+  "en": "Refused: {0}",
+  "zh": "被拒绝：{0}",
+  "ru": "Отклонено: {0}",
+  "ar": "مرفوض: {0}"
+ },
+ "chat_world": {
+  "de": "World",
+  "en": "World",
+  "zh": "世界",
+  "ru": "Мир",
+  "ar": "العالم"
+ },
+ "chat_send": {
+  "de": "Senden",
+  "en": "Send",
+  "zh": "发送",
+  "ru": "Отправить",
+  "ar": "إرسال"
+ },
+ "chat_hint_world": {
+  "de": "World-Chat: Alle Spieler im Spiel und in Launchern sehen deine Nachricht. Enter sendet.",
+  "en": "World chat: every player in the game and in launchers sees your message. Enter sends.",
+  "zh": "世界聊天：游戏中和启动器中的所有玩家都能看到你的消息。按 Enter 发送。",
+  "ru": "Мировой чат: ваше сообщение видят все игроки в игре и в лаунчерах. Enter отправляет.",
+  "ar": "دردشة العالم: يرى رسالتك كل اللاعبين في اللعبة وفي المشغّلات. Enter للإرسال."
+ },
+ "chat_hint_whisper": {
+  "de": "Flüstern an {0}: erreicht {0} im Spiel oder im offenen Launcher. Enter sendet.",
+  "en": "Whisper to {0}: reaches {0} in the game or in an open launcher. Enter sends.",
+  "zh": "私聊 {0}：在游戏中或打开的启动器中送达。按 Enter 发送。",
+  "ru": "Шёпот для {0}: дойдёт в игре или в открытом лаунчере. Enter отправляет.",
+  "ar": "همس إلى {0}: تصل في اللعبة أو في مشغّل مفتوح. Enter للإرسال."
+ },
+ "chat_no_feature": {
+  "de": "Dieser Server bietet keinen Chat an.",
+  "en": "This server offers no chat.",
+  "zh": "此服务器不提供聊天。",
+  "ru": "Этот сервер не поддерживает чат.",
+  "ar": "هذا الخادم لا يوفر دردشة."
+ },
+ "chat_gap": {
+  "de": "Einige ältere Nachrichten fehlen.",
+  "en": "Some earlier messages are missing.",
+  "zh": "部分较早的消息缺失。",
+  "ru": "Некоторые более ранние сообщения отсутствуют.",
+  "ar": "بعض الرسائل السابقة مفقودة."
+ },
+ "chat_empty": {
+  "de": "Noch keine Nachrichten.",
+  "en": "No messages yet.",
+  "zh": "还没有消息。",
+  "ru": "Сообщений пока нет.",
+  "ar": "لا توجد رسائل بعد."
+ },
+ "chat_from_launcher": {
+  "de": "aus einem Launcher gesendet",
+  "en": "sent from a launcher",
+  "zh": "从启动器发送",
+  "ru": "отправлено из лаунчера",
+  "ar": "أُرسلت من مشغّل"
+ },
+ "chat_rightclick": {
+  "de": "Rechtsklick: flüstern, hinzufügen, ausblenden, melden",
+  "en": "Right-click: whisper, add, hide, report",
+  "zh": "右键：私聊、添加、隐藏、举报",
+  "ru": "Правый клик: шёпот, добавить, скрыть, пожаловаться",
+  "ar": "نقرة يمين: همس، إضافة، إخفاء، إبلاغ"
+ },
+ "chat_hide": {
+  "de": "Im Chat ausblenden",
+  "en": "Hide in chat",
+  "zh": "在聊天中隐藏",
+  "ru": "Скрыть в чате",
+  "ar": "إخفاء في الدردشة"
+ },
+ "chat_report": {
+  "de": "Nachricht melden",
+  "en": "Report message",
+  "zh": "举报消息",
+  "ru": "Пожаловаться на сообщение",
+  "ar": "الإبلاغ عن الرسالة"
+ },
+ "chat_hidden_done": {
+  "de": "{0} wird im Chat ausgeblendet (nur bei dir).",
+  "en": "{0} is hidden in chat (only for you).",
+  "zh": "已在聊天中隐藏 {0}（仅对你）。",
+  "ru": "{0} скрыт в чате (только у вас).",
+  "ar": "تم إخفاء {0} في الدردشة (لك فقط)."
+ },
+ "chat_unhidden_done": {
+  "de": "{0} wird wieder angezeigt.",
+  "en": "{0} is shown again.",
+  "zh": "{0} 已重新显示。",
+  "ru": "{0} снова отображается.",
+  "ar": "يظهر {0} مجددًا."
+ },
+ "chat_report_preset": {
+  "de": "Chat-Meldung\nZeit: {0}\nVon: {1}\nKanal: {2}\nServer: {4}\nNachricht: {3}\n\nWarum meldest du diese Nachricht?\n",
+  "en": "Chat report\nTime: {0}\nFrom: {1}\nChannel: {2}\nServer: {4}\nMessage: {3}\n\nWhy are you reporting this message?\n",
+  "zh": "聊天举报\n时间：{0}\n发送者：{1}\n频道：{2}\n服务器：{4}\n消息：{3}\n\n你为什么举报这条消息？\n",
+  "ru": "Жалоба на сообщение\nВремя: {0}\nОт: {1}\nКанал: {2}\nСервер: {4}\nСообщение: {3}\n\nПочему вы жалуетесь на это сообщение?\n",
+  "ar": "بلاغ دردشة\nالوقت: {0}\nمن: {1}\nالقناة: {2}\nالخادم: {4}\nالرسالة: {3}\n\nلماذا تبلغ عن هذه الرسالة؟\n"
+ },
+ "chat_marker_fail": {
+  "de": "Chat im Spiel: {0} konnte nicht angelegt werden ({1}). Das Spiel startet, aber Enter öffnet den Chat nicht.",
+  "en": "In-game chat: {0} could not be created ({1}). The game starts, but Enter does not open the chat.",
+  "zh": "游戏内聊天：无法创建 {0}（{1}）。游戏会启动，但按 Enter 无法打开聊天。",
+  "ru": "Чат в игре: не удалось создать {0} ({1}). Игра запустится, но Enter не откроет чат.",
+  "ar": "الدردشة داخل اللعبة: تعذر إنشاء {0} ({1}). ستبدأ اللعبة لكن Enter لن يفتح الدردشة."
+ },
+ "chat_marker_remove_fail": {
+  "de": "Chat im Spiel: {0} konnte nicht entfernt werden ({1}). Beim nächsten Start wird es erneut versucht.",
+  "en": "In-game chat: {0} could not be removed ({1}). The next start tries again.",
+  "zh": "游戏内聊天：无法删除 {0}（{1}）。下次启动时会重试。",
+  "ru": "Чат в игре: не удалось удалить {0} ({1}). Повторная попытка при следующем запуске.",
+  "ar": "الدردشة داخل اللعبة: تعذر حذف {0} ({1}). ستتم المحاولة عند التشغيل التالي."
+ },
+ "btn_room_editor": {
+  "de": "RAUM-EDITOR",
+  "en": "ROOM EDITOR",
+  "zh": "房间编辑器",
+  "ru": "РЕДАКТОР КОМНАТ",
+  "ar": "محرر الغرف"
+ },
+ "btn_room_editor_tip": {
+  "de": "Öffnet Barrufets Custom-Room-Editor im Browser: Modus, Bots, Teams und Karte deiner eigenen Custom-Räume einstellen.",
+  "en": "Opens Barrufet's custom room editor in the browser: set the mode, bots, teams and map of your own custom rooms.",
+  "zh": "在浏览器中打开 Barrufet 的自定义房间编辑器：设置你自己房间的模式、机器人、队伍和地图。",
+  "ru": "Открывает редактор комнат Barrufet в браузере: режим, боты, команды и карта ваших комнат.",
+  "ar": "يفتح محرر الغرف المخصصة الخاص بـ Barrufet في المتصفح: الوضع والروبوتات والفرق والخريطة لغرفك."
+ },
+ "btn_admin_tip": {
+  "de": "Öffnet die Admin-Seite des Servers im Browser (einmaliger Login).",
+  "en": "Opens the server's admin page in the browser (one-time login).",
+  "zh": "在浏览器中打开服务器管理页面（一次性登录）。",
+  "ru": "Открывает страницу администратора сервера в браузере (одноразовый вход).",
+  "ar": "يفتح صفحة إدارة الخادم في المتصفح (تسجيل دخول لمرة واحدة)."
+ },
+ "sp_open_tip": {
+  "de": "Freundesleiste öffnen oder schließen",
+  "en": "Open or close the friends bar",
+  "zh": "打开或关闭好友栏",
+  "ru": "Открыть или закрыть панель друзей",
+  "ar": "فتح شريط الأصدقاء أو إغلاقه"
+ },
+ "sp_close": {
+  "de": "Freundesleiste schließen",
+  "en": "Close the friends bar",
+  "zh": "关闭好友栏",
+  "ru": "Закрыть панель друзей",
+  "ar": "إغلاق شريط الأصدقاء"
+ },
+ "sp_tab_list": {
+  "de": "Freunde",
+  "en": "Friends",
+  "zh": "好友",
+  "ru": "Друзья",
+  "ar": "الأصدقاء"
+ },
+ "sp_tab_chat": {
+  "de": "Chat",
+  "en": "Chat",
+  "zh": "聊天",
+  "ru": "Чат",
+  "ar": "الدردشة"
+ },
+ "sp_tab_add": {
+  "de": "Freund hinzufügen",
+  "en": "Add a friend",
+  "zh": "添加好友",
+  "ru": "Добавить друга",
+  "ar": "إضافة صديق"
+ },
+ "sp_search": {
+  "de": "Suche",
+  "en": "Search",
+  "zh": "搜索",
+  "ru": "Поиск",
+  "ar": "بحث"
+ },
+ "sp_me_status": {
+  "de": "Online · {0}",
+  "en": "Online · {0}",
+  "zh": "在线 · {0}",
+  "ru": "В сети · {0}",
+  "ar": "متصل · {0}"
+ },
+ "sp_no_match": {
+  "de": "Kein Freund passt zu „{0}“.",
+  "en": "No friend matches “{0}”.",
+  "zh": "没有与“{0}”匹配的好友。",
+  "ru": "Нет друзей по запросу «{0}».",
+  "ar": "لا يوجد صديق يطابق «{0}»."
+ },
+ "sp_group_match": {
+  "de": "Im Match",
+  "en": "In a match",
+  "zh": "比赛中",
+  "ru": "В матче",
+  "ar": "في مباراة"
+ },
+ "sp_group_room": {
+  "de": "Im Custom-Raum",
+  "en": "In a custom room",
+  "zh": "在自定义房间",
+  "ru": "В комнате",
+  "ar": "في غرفة مخصصة"
+ },
+ "sp_group_searching": {
+  "de": "Sucht ein Match",
+  "en": "Searching",
+  "zh": "正在匹配",
+  "ru": "Ищут матч",
+  "ar": "يبحثون عن مباراة"
+ },
+ "sp_group_lobby": {
+  "de": "Online",
+  "en": "Online",
+  "zh": "在线",
+  "ru": "В сети",
+  "ar": "متصل"
+ },
+ "sp_group_launcher": {
+  "de": "Im Launcher",
+  "en": "In the launcher",
+  "zh": "在启动器中",
+  "ru": "В лаунчере",
+  "ar": "في المشغّل"
+ },
+ "sp_group_offline": {
+  "de": "Offline",
+  "en": "Offline",
+  "zh": "离线",
+  "ru": "Не в сети",
+  "ar": "غير متصل"
+ },
+ "sp_row_tip": {
+  "de": "Klick: flüstern · Rechtsklick: weitere Aktionen",
+  "en": "Click: whisper · right-click: more actions",
+  "zh": "单击：私聊 · 右键：更多操作",
+  "ru": "Клик: шёпот · правый клик: другие действия",
+  "ar": "نقرة: همس · نقرة يمين: إجراءات أخرى"
+ },
+ "sp_row_tip_nochat": {
+  "de": "Rechtsklick: weitere Aktionen",
+  "en": "Right-click: more actions",
+  "zh": "右键：更多操作",
+  "ru": "Правый клик: другие действия",
+  "ar": "نقرة يمين: إجراءات أخرى"
+ },
+ "rep_cat_feedback": {
+  "de": "Feedback / Vorschlag",
+  "en": "Feedback / suggestion",
+  "zh": "反馈 / 建议",
+  "ru": "Отзыв / предложение",
+  "ar": "ملاحظات / اقتراح"
+ },
+ "chat_you": {
+  "de": "Du",
+  "en": "You",
+  "zh": "你",
+  "ru": "Вы",
+  "ar": "أنت"
+ },
+ "chat_world_new": {
+  "de": "Neue Nachrichten im World-Chat",
+  "en": "New messages in world chat",
+  "zh": "世界聊天有新消息",
+  "ru": "Новые сообщения в мировом чате",
+  "ar": "رسائل جديدة في الدردشة العامة"
+ },
+ "set_chat_h": {
+  "de": "Chat",
+  "en": "Chat",
+  "zh": "聊天",
+  "ru": "Чат",
+  "ar": "الدردشة"
+ },
+ "set_chat_flash": {
+  "de": "Taskleiste blinken lassen, wenn eine Flüsternachricht kommt (ohne Ton)",
+  "en": "Flash the taskbar when a whisper arrives (no sound)",
+  "zh": "收到私聊时任务栏闪烁（无声音）",
+  "ru": "Мигать на панели задач при новом шёпоте (без звука)",
+  "ar": "وميض شريط المهام عند وصول همسة (بدون صوت)"
+ },
+ "set_chat_world": {
+  "de": "Hinweis bei neuen Nachrichten im World-Chat",
+  "en": "Show a hint for new messages in world chat",
+  "zh": "世界聊天有新消息时显示提示",
+  "ru": "Показывать отметку о новых сообщениях в мировом чате",
+  "ar": "إظهار تنبيه للرسائل الجديدة في الدردشة العامة"
+ },
+ "set_chat_store": {
+  "de": "Flüsternachrichten auf diesem PC speichern (30 Tage)",
+  "en": "Keep whispers on this PC (30 days)",
+  "zh": "在此电脑上保存私聊（30 天）",
+  "ru": "Сохранять шёпот на этом ПК (30 дней)",
+  "ar": "حفظ الهمسات على هذا الحاسوب (30 يومًا)"
+ },
+ "set_chat_d": {
+  "de": "Der Verlauf liegt nur auf diesem PC und wird nirgendwohin gesendet.",
+  "en": "The history stays on this PC and is not sent anywhere.",
+  "zh": "聊天记录只保存在此电脑上，不会发送到任何地方。",
+  "ru": "История хранится только на этом ПК и никуда не отправляется.",
+  "ar": "يبقى السجل على هذا الحاسوب فقط ولا يُرسل إلى أي مكان."
+ },
+ "btn_chat_clear": {
+  "de": "Verlauf löschen",
+  "en": "Delete history",
+  "zh": "删除记录",
+  "ru": "Удалить историю",
+  "ar": "حذف السجل"
+ },
+ "chat_clear_q": {
+  "de": "Gespeicherte Flüsternachrichten auf diesem PC löschen?",
+  "en": "Delete the whispers stored on this PC?",
+  "zh": "删除此电脑上保存的私聊吗？",
+  "ru": "Удалить сохранённый на этом ПК шёпот?",
+  "ar": "حذف الهمسات المحفوظة على هذا الحاسوب؟"
+ },
+ "chat_cleared": {
+  "de": "Gespeicherter Verlauf gelöscht.",
+  "en": "Stored history deleted.",
+  "zh": "已删除保存的记录。",
+  "ru": "Сохранённая история удалена.",
+  "ar": "تم حذف السجل المحفوظ."
+ },
+ "tr_f5_on": {
+  "de": "Flüsterverlauf (je Server und Konto, höchstens 30 Tage). Abschaltbar und löschbar unter Einstellungen → Chat.",
+  "en": "Whisper history (per server and account, at most 30 days). Can be turned off and deleted under Settings → Chat.",
+  "zh": "私聊记录（按服务器和账号，最多 30 天）。可在“设置 → 聊天”中关闭和删除。",
+  "ru": "История шёпота (по серверу и аккаунту, не более 30 дней). Отключается и удаляется в «Настройки → Чат».",
+  "ar": "سجل الهمسات (لكل خادم وحساب، 30 يومًا كحد أقصى). يمكن إيقافه وحذفه من الإعدادات ← الدردشة."
+ },
+ "tr_f5_off": {
+  "de": "Flüsterverlauf: ausgeschaltet, es wird nichts gespeichert.",
+  "en": "Whisper history: turned off, nothing is stored.",
+  "zh": "私聊记录：已关闭，不保存任何内容。",
+  "ru": "История шёпота: выключена, ничего не сохраняется.",
+  "ar": "سجل الهمسات: متوقف، لا يُحفظ شيء."
+ },
+ "pf_nohost": {
+  "de": "Die Serveradresse „{0}“ wurde nicht gefunden. Bitte die Adresse prüfen (z. B. roe-os.de oder eine IP-Adresse wie 1.2.3.4). Server anderer Communitys funktionieren eventuell nur mit deren eigenem Launcher.",
+  "en": "The server address “{0}” could not be found. Please check the address (for example roe-os.de or an IP address like 1.2.3.4). Servers of other communities may only work with their own launcher.",
+  "zh": "找不到服务器地址“{0}”。请检查地址（例如 roe-os.de 或 1.2.3.4 这样的 IP 地址）。其他社区的服务器可能只能使用其自己的启动器。",
+  "ru": "Адрес сервера «{0}» не найден. Проверьте адрес (например, roe-os.de или IP-адрес вида 1.2.3.4). Серверы других сообществ могут работать только с их собственным лаунчером.",
+  "ar": "لم يتم العثور على عنوان الخادم «{0}». يرجى التحقق من العنوان (مثل roe-os.de أو عنوان IP مثل 1.2.3.4). قد تعمل خوادم المجتمعات الأخرى فقط مع المشغّل الخاص بها."
+ },
+ "dlg_add_anyway": {
+  "de": "Trotzdem hinzufügen?",
+  "en": "Add it anyway?",
+  "zh": "仍然添加吗？",
+  "ru": "Всё равно добавить?",
+  "ar": "هل تريد إضافته على أي حال؟"
+ },
+ "tk_new": {
+  "de": "Antwort auf dein Ticket {0}",
+  "en": "Reply to your ticket {0}",
+  "zh": "你的工单 {0} 有回复",
+  "ru": "Ответ на ваш тикет {0}",
+  "ar": "رد على تذكرتك {0}"
+ },
+ "tk_title": {
+  "de": "Antwort vom Support",
+  "en": "Reply from support",
+  "zh": "支持团队的回复",
+  "ru": "Ответ поддержки",
+  "ar": "رد من الدعم"
+ },
+ "tk_answer": {
+  "de": "Ticket {0} · {1}\n\n{2}\n\nStatusseite im Browser öffnen?",
+  "en": "Ticket {0} · {1}\n\n{2}\n\nOpen the status page in your browser?",
+  "zh": "工单 {0} · {1}\n\n{2}\n\n在浏览器中打开状态页面吗？",
+  "ru": "Тикет {0} · {1}\n\n{2}\n\nОткрыть страницу статуса в браузере?",
+  "ar": "التذكرة {0} · {1}\n\n{2}\n\nهل تريد فتح صفحة الحالة في المتصفح؟"
+ },
+ "tr_net11_h": {
+  "de": "Antworten auf eigene Meldungen",
+  "en": "Replies to your own reports",
+  "zh": "你的报告的回复",
+  "ru": "Ответы на ваши сообщения",
+  "ar": "الردود على بلاغاتك"
+ },
+ "tr_net11_d": {
+  "de": "Nur wenn du über „Problem melden“ etwas gesendet hast: beim Start, alle 5 Minuten und beim Zurückkehren ins Fenster (höchstens alle 2 Minuten) Ticketnummer und Zugangscode an die Support-Seite, Antwort: Status und Antworttext. Nach 60 Tagen oder gelesener Antwort auf ein geschlossenes Ticket endet die Abfrage.",
+  "en": "Only if you sent something via “Report a problem”: at start, every 5 minutes and when you return to the window (at most every 2 minutes), ticket number and access code to the support site; reply: status and answer text. Stops after 60 days or once the answer to a closed ticket has been read.",
+  "zh": "仅当你通过“报告问题”发送过内容时：启动时、每 5 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
+  "ru": "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 5 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
+  "ar": "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 5 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة."
+ }
+}
