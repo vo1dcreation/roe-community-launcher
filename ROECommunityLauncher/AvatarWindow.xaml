@@ -1,0 +1,38 @@
+<Window x:Class="ROECommunityLauncher.AvatarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:ROECommunityLauncher.Services"
+        Title="{loc:T av_title}" Width="760" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" ShowInTaskbar="False" Background="{StaticResource BgBrush}" Foreground="White"
+        FontFamily="{StaticResource AppFont}" UseLayoutRounding="True" SnapsToDevicePixels="True" FlowDirection="{Binding Flow, Source={x:Static loc:Loc.I}}">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Border BorderBrush="#2E3A48" BorderThickness="1">
+  <Grid>
+   <Border Height="3" VerticalAlignment="Top" Background="{StaticResource OrangeBrush}"/>
+   <StackPanel Margin="26,24,26,22">
+    <TextBlock Text="{loc:T av_title}" FontSize="24" FontWeight="Black"/>
+    <TextBlock x:Name="IntroText" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,16"/>
+    <WrapPanel x:Name="GridHost" Margin="-5,0,-5,6"/>
+    <Border x:Name="DiscordBox" Background="#141C26" BorderBrush="#2E3A48" BorderThickness="1" Padding="14,12" Margin="0,8,0,0">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+       <Button x:Name="DiscordUnlinkButton" Content="{loc:T av_discord_unlink}" Click="DiscordUnlink_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0" Visibility="Collapsed"/>
+       <Button x:Name="DiscordButton" Click="Discord_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
+      </StackPanel>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="{loc:T av_discord_h}" FontWeight="Bold" FontSize="13"/>
+       <TextBlock x:Name="DiscordText" Text="{loc:T av_discord_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+      </StackPanel>
+     </DockPanel>
+    </Border>
+    <TextBlock x:Name="StateText" Foreground="#E0A070" TextWrapping="Wrap" FontSize="12" Margin="0,10,0,0" Visibility="Collapsed"/>
+    <DockPanel Margin="0,18,0,0">
+     <Button DockPanel.Dock="Left" Content="{loc:T av_auto}" Click="Auto_Click" MinWidth="130"/>
+     <Button Content="{loc:T btn_close}" IsCancel="True" MinWidth="110" HorizontalAlignment="Right"/>
+    </DockPanel>
+   </StackPanel>
+  </Grid>
+ </Border>
+</Window>

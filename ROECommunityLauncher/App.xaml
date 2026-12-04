@@ -327,7 +327,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="6,5">
+            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="3" Padding="6,5">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -345,7 +345,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Bd" Background="Transparent" CornerRadius="5" Padding="0,8">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="3" Padding="0,8">
               <Grid>
                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <Rectangle x:Name="Line" Height="2" Width="34" Fill="{StaticResource OrangeBrush}" VerticalAlignment="Bottom" Margin="0,0,0,-6" Visibility="Hidden"/>

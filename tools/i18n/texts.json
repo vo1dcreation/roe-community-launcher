@@ -4359,5 +4359,313 @@
   "zh": "仅在开启且此电脑上运行 Discord 时：启动器通过 \\\\.\\pipe\\discord-ipc-N 与 Discord 程序通信，只传递“在启动器中”或“在游戏中”、服务器名称和两个链接（Discord、启动器）。启动器不会为此连接互联网。",
   "ru": "Только если включено и Discord запущен на этом ПК: лаунчер связывается с программой Discord через \\\\.\\pipe\\discord-ipc-N и передаёт «в лаунчере» или «в игре», имя сервера и две ссылки (Discord, лаунчер). Сам лаунчер для этого в интернет не подключается.",
   "ar": "فقط إذا كان مفعّلًا وكان Discord يعمل على هذا الحاسوب: يتواصل المشغّل مع برنامج Discord عبر \\\\.\\pipe\\discord-ipc-N ويمرّر «في المشغّل» أو «في اللعبة» واسم الخادم ورابطين (Discord والمشغّل). لا يتصل المشغّل بالإنترنت لهذا الغرض."
+ },
+ "av_title": {
+  "de": "Avatar wählen",
+  "en": "Choose avatar",
+  "zh": "选择头像",
+  "ru": "Выбор аватара",
+  "ar": "اختر صورة رمزية"
+ },
+ "av_intro": {
+  "de": "Dein Avatar als {0} auf diesem Server. Alle Spieler mit dem Launcher sehen ihn in Freundesliste, Chat und Hinweisen.",
+  "en": "Your avatar as {0} on this server. Every player using the launcher sees it in the friend list, chat and notifications.",
+  "zh": "你在此服务器上作为 {0} 的头像。所有使用启动器的玩家都会在好友列表、聊天和提示中看到它。",
+  "ru": "Ваш аватар как {0} на этом сервере. Все игроки с лаунчером видят его в списке друзей, чате и уведомлениях.",
+  "ar": "صورتك الرمزية باسم {0} على هذا الخادم. يراها كل اللاعبين الذين يستخدمون المشغّل في قائمة الأصدقاء والدردشة والتنبيهات."
+ },
+ "av_change": {
+  "de": "Avatar ändern",
+  "en": "Change avatar",
+  "zh": "更换头像",
+  "ru": "Сменить аватар",
+  "ar": "تغيير الصورة الرمزية"
+ },
+ "av_auto": {
+  "de": "Automatisch",
+  "en": "Automatic",
+  "zh": "自动",
+  "ru": "Автоматически",
+  "ar": "تلقائي"
+ },
+ "av_discord_h": {
+  "de": "Discord-Bild",
+  "en": "Discord picture",
+  "zh": "Discord 头像",
+  "ru": "Картинка Discord",
+  "ar": "صورة Discord"
+ },
+ "av_discord_d": {
+  "de": "Verwende dein Profilbild von Discord. Du meldest dich dafür einmal im Browser bei Discord an.",
+  "en": "Use your Discord profile picture. You sign in to Discord once in your browser for this.",
+  "zh": "使用你的 Discord 头像。为此你需要在浏览器中登录一次 Discord。",
+  "ru": "Используйте картинку профиля из Discord. Для этого один раз войдите в Discord в браузере.",
+  "ar": "استخدم صورة ملفك الشخصي في Discord. لذلك تسجّل الدخول إلى Discord مرة واحدة في المتصفح."
+ },
+ "av_discord_link": {
+  "de": "Mit Discord verknüpfen",
+  "en": "Link with Discord",
+  "zh": "关联 Discord",
+  "ru": "Привязать Discord",
+  "ar": "الربط مع Discord"
+ },
+ "av_discord_use": {
+  "de": "Discord-Bild verwenden",
+  "en": "Use Discord picture",
+  "zh": "使用 Discord 头像",
+  "ru": "Использовать картинку Discord",
+  "ar": "استخدام صورة Discord"
+ },
+ "av_discord_active": {
+  "de": "Discord-Bild aktiv",
+  "en": "Discord picture active",
+  "zh": "正在使用 Discord 头像",
+  "ru": "Картинка Discord активна",
+  "ar": "صورة Discord مفعّلة"
+ },
+ "av_discord_unlink": {
+  "de": "Verknüpfung lösen",
+  "en": "Unlink",
+  "zh": "解除关联",
+  "ru": "Отвязать",
+  "ar": "إلغاء الربط"
+ },
+ "av_discord_wait": {
+  "de": "Bitte im Browser bei Discord bestätigen. Das Fenster aktualisiert sich danach von selbst.",
+  "en": "Please confirm with Discord in your browser. This window updates by itself afterwards.",
+  "zh": "请在浏览器中确认 Discord 授权。之后此窗口会自动更新。",
+  "ru": "Подтвердите в браузере на сайте Discord. После этого окно обновится само.",
+  "ar": "يرجى التأكيد في Discord عبر المتصفح. ستتحدث هذه النافذة تلقائيًا بعد ذلك."
+ },
+ "av_err": {
+  "de": "Der Avatar konnte gerade nicht gespeichert werden. Bitte später erneut versuchen.",
+  "en": "The avatar could not be saved right now. Please try again later.",
+  "zh": "暂时无法保存头像，请稍后再试。",
+  "ru": "Сейчас не удалось сохранить аватар. Попробуйте позже.",
+  "ar": "تعذّر حفظ الصورة الرمزية الآن. يرجى المحاولة لاحقًا."
+ },
+ "av_err_owner": {
+  "de": "Für diesen Namen hat bereits ein anderes Konto einen Avatar gesetzt. Melde dich über „Problem melden“, dann wird er zurückgesetzt.",
+  "en": "Another account has already set an avatar for this name. Use \"Report a problem\" and it will be reset.",
+  "zh": "另一个账号已为此名字设置了头像。请通过“报告问题”联系我们，我们会将其重置。",
+  "ru": "Для этого имени аватар уже установил другой аккаунт. Напишите через «Сообщить о проблеме», и его сбросят.",
+  "ar": "قام حساب آخر بالفعل بتعيين صورة رمزية لهذا الاسم. استخدم «الإبلاغ عن مشكلة» وسيتم إعادة تعيينها."
+ },
+ "av_err_discord_off": {
+  "de": "Discord-Bilder sind gerade nicht verfügbar.",
+  "en": "Discord pictures are not available right now.",
+  "zh": "Discord 头像暂时不可用。",
+  "ru": "Картинки Discord сейчас недоступны.",
+  "ar": "صور Discord غير متاحة حاليًا."
+ },
+ "av_err_limit": {
+  "de": "Zu viele Änderungen. Bitte etwas später erneut versuchen.",
+  "en": "Too many changes. Please try again a bit later.",
+  "zh": "更改次数过多，请稍后再试。",
+  "ru": "Слишком много изменений. Попробуйте чуть позже.",
+  "ar": "تغييرات كثيرة جدًا. يرجى المحاولة بعد قليل."
+ },
+ "av_need_account": {
+  "de": "Wähle zuerst einen Server mit Freundesliste und ein Konto aus.",
+  "en": "First select a server with friend list support and an account.",
+  "zh": "请先选择支持好友列表的服务器和一个账号。",
+  "ru": "Сначала выберите сервер со списком друзей и аккаунт.",
+  "ar": "اختر أولًا خادمًا يدعم قائمة الأصدقاء وحسابًا."
+ },
+ "avn_neon_visier": {
+  "de": "Neon-Visier",
+  "en": "Neon Visor",
+  "zh": "霓虹面罩",
+  "ru": "Неоновый визор",
+  "ar": "القناع النيوني"
+ },
+ "avn_schiel_schleim": {
+  "de": "Schiel-Schleim",
+  "en": "Squint Slime",
+  "zh": "斜眼史莱姆",
+  "ru": "Косоглазая слизь",
+  "ar": "الهلام الأحول"
+ },
+ "avn_hornkobold": {
+  "de": "Hornkobold",
+  "en": "Horned Imp",
+  "zh": "角小鬼",
+  "ru": "Рогатый бесёнок",
+  "ar": "العفريت ذو القرون"
+ },
+ "avn_minzgeist": {
+  "de": "Minzgeist",
+  "en": "Mint Spirit",
+  "zh": "薄荷精灵",
+  "ru": "Мятный дух",
+  "ar": "روح النعناع"
+ },
+ "avn_chaos_alien": {
+  "de": "Chaos-Alien",
+  "en": "Chaos Alien",
+  "zh": "混乱外星人",
+  "ru": "Хаос-пришелец",
+  "ar": "الكائن الفضائي الفوضوي"
+ },
+ "avn_glitch_schaedel": {
+  "de": "Glitch-Schädel",
+  "en": "Glitch Skull",
+  "zh": "故障骷髅",
+  "ru": "Глитч-череп",
+  "ar": "الجمجمة المشوّشة"
+ },
+ "avn_raumfahrer": {
+  "de": "Raumfahrer",
+  "en": "Spacefarer",
+  "zh": "太空人",
+  "ru": "Космонавт",
+  "ar": "رائد الفضاء"
+ },
+ "avn_feuergeist": {
+  "de": "Feuergeist",
+  "en": "Fire Spirit",
+  "zh": "火焰精灵",
+  "ru": "Огненный дух",
+  "ar": "روح النار"
+ },
+ "avn_pilzhueter": {
+  "de": "Pilzhüter",
+  "en": "Mushroom Keeper",
+  "zh": "蘑菇守护者",
+  "ru": "Хранитель грибов",
+  "ar": "حارس الفطر"
+ },
+ "avn_einaugen_narr": {
+  "de": "Einaugen-Narr",
+  "en": "One-Eyed Jester",
+  "zh": "独眼小丑",
+  "ru": "Одноглазый шут",
+  "ar": "المهرّج ذو العين الواحدة"
+ },
+ "avn_eisritter": {
+  "de": "Eisritter",
+  "en": "Ice Knight",
+  "zh": "冰霜骑士",
+  "ru": "Ледяной рыцарь",
+  "ar": "فارس الجليد"
+ },
+ "avn_sonnenroboter": {
+  "de": "Sonnenroboter",
+  "en": "Sun Robot",
+  "zh": "太阳机器人",
+  "ru": "Солнечный робот",
+  "ar": "روبوت الشمس"
+ },
+ "avn_pixelphantom": {
+  "de": "Pixelphantom",
+  "en": "Pixel Phantom",
+  "zh": "像素幻影",
+  "ru": "Пиксельный фантом",
+  "ar": "شبح البكسل"
+ },
+ "avn_robo_oktopus": {
+  "de": "Robo-Oktopus",
+  "en": "Robo Octopus",
+  "zh": "机械章鱼",
+  "ru": "Робо-осьминог",
+  "ar": "الأخطبوط الآلي"
+ },
+ "avn_mutantenfrosch": {
+  "de": "Mutantenfrosch",
+  "en": "Mutant Frog",
+  "zh": "变异青蛙",
+  "ru": "Лягушка-мутант",
+  "ar": "الضفدع المتحوّل"
+ },
+ "avn_blitz_ninja": {
+  "de": "Blitz-Ninja",
+  "en": "Lightning Ninja",
+  "zh": "闪电忍者",
+  "ru": "Ниндзя-молния",
+  "ar": "نينجا البرق"
+ },
+ "avn_marshmallow_geist": {
+  "de": "Marshmallow-Geist",
+  "en": "Marshmallow Ghost",
+  "zh": "棉花糖幽灵",
+  "ru": "Призрак-маршмеллоу",
+  "ar": "شبح المارشميلو"
+ },
+ "avn_kristallwolf": {
+  "de": "Kristallwolf",
+  "en": "Crystal Wolf",
+  "zh": "水晶狼",
+  "ru": "Кристальный волк",
+  "ar": "الذئب البلوري"
+ },
+ "avn_goblin_mechaniker": {
+  "de": "Goblin-Mechaniker",
+  "en": "Goblin Mechanic",
+  "zh": "哥布林机械师",
+  "ru": "Гоблин-механик",
+  "ar": "الغوبلن الميكانيكي"
+ },
+ "avn_wolkenengel": {
+  "de": "Wolkenengel",
+  "en": "Cloud Angel",
+  "zh": "云朵天使",
+  "ru": "Облачный ангел",
+  "ar": "ملاك السحاب"
+ },
+ "avn_aufzieh_ente": {
+  "de": "Aufzieh-Ente",
+  "en": "Wind-up Duck",
+  "zh": "发条鸭",
+  "ru": "Заводная утка",
+  "ar": "البطة الزنبركية"
+ },
+ "avn_glitch_tv": {
+  "de": "Glitch-TV",
+  "en": "Glitch TV",
+  "zh": "故障电视",
+  "ru": "Глитч-ТВ",
+  "ar": "التلفاز المشوّش"
+ },
+ "avn_schattenkoenigin": {
+  "de": "Schattenkönigin",
+  "en": "Shadow Queen",
+  "zh": "暗影女王",
+  "ru": "Королева теней",
+  "ar": "ملكة الظلال"
+ },
+ "avn_axolotl_pilot": {
+  "de": "Axolotl-Pilot",
+  "en": "Axolotl Pilot",
+  "zh": "美西螈飞行员",
+  "ru": "Аксолотль-пилот",
+  "ar": "طيار الأكسولوتل"
+ },
+ "tr_net13_h": {
+  "de": "Avatare",
+  "en": "Avatars",
+  "zh": "头像",
+  "ru": "Аватары",
+  "ar": "الصور الرمزية"
+ },
+ "tr_net13_d": {
+  "de": "Support-Seite (api/avatar.php): Abruf, welchen Avatar die angezeigten Spieler gewählt haben (Servername und Spielernamen). Beim Ändern des eigenen Avatars zusätzlich die Avatar-ID und ein Fingerabdruck (SHA-256 aus Server und Kontoschlüssel); der Kontoschlüssel selbst wird nie gesendet. Die Bilder sind im Launcher enthalten.",
+  "en": "Support site (api/avatar.php): which avatar the displayed players chose (server name and player names). When you change your own avatar, also the avatar ID and a fingerprint (SHA-256 of server and account key); the account key itself is never sent. The pictures are part of the launcher.",
+  "zh": "支持网站（api/avatar.php）：查询所显示玩家选择的头像（服务器名和玩家名）。更改自己的头像时，还会发送头像 ID 和一个指纹（由服务器和账号密钥计算的 SHA-256）；账号密钥本身从不发送。图片包含在启动器中。",
+  "ru": "Сайт поддержки (api/avatar.php): какой аватар выбрали показанные игроки (имя сервера и имена игроков). При смене своего аватара также ID аватара и отпечаток (SHA-256 из сервера и ключа аккаунта); сам ключ аккаунта никогда не отправляется. Картинки входят в лаунчер.",
+  "ar": "موقع الدعم (api/avatar.php): أي صورة رمزية اختارها اللاعبون المعروضون (اسم الخادم وأسماء اللاعبين). عند تغيير صورتك الرمزية يُرسل أيضًا معرّف الصورة وبصمة (SHA-256 من الخادم ومفتاح الحساب)؛ ولا يُرسل مفتاح الحساب نفسه أبدًا. الصور مضمّنة في المشغّل."
+ },
+ "tr_net14_h": {
+  "de": "Discord-Bilder (optional)",
+  "en": "Discord pictures (optional)",
+  "zh": "Discord 头像（可选）",
+  "ru": "Картинки Discord (необязательно)",
+  "ar": "صور Discord (اختياري)"
+ },
+ "tr_net14_d": {
+  "de": "Nur wenn jemand sein Discord-Bild als Avatar nutzt: Laden des Bildes von cdn.discordapp.com. Die Verknüpfung selbst läuft im Browser über discord.com und die Support-Seite; gespeichert werden nur Discord-ID und Bildkennung, kein Zugangsschlüssel.",
+  "en": "Only if someone uses their Discord picture as avatar: the picture is loaded from cdn.discordapp.com. Linking itself happens in the browser via discord.com and the support site; only the Discord ID and picture ID are stored, no access token.",
+  "zh": "仅当有人使用 Discord 头像时：从 cdn.discordapp.com 加载图片。关联过程在浏览器中通过 discord.com 和支持网站完成；只保存 Discord ID 和图片标识，不保存访问令牌。",
+  "ru": "Только если кто-то использует картинку Discord как аватар: она загружается с cdn.discordapp.com. Сама привязка проходит в браузере через discord.com и сайт поддержки; хранятся только Discord-ID и идентификатор картинки, без токена доступа.",
+  "ar": "فقط إذا استخدم أحدهم صورة Discord كصورة رمزية: تُحمَّل الصورة من cdn.discordapp.com. يتم الربط نفسه في المتصفح عبر discord.com وموقع الدعم؛ ولا يُحفظ سوى معرّف Discord ومعرّف الصورة، دون رمز وصول."
  }
 }

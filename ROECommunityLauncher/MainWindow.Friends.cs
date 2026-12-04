@@ -44,8 +44,22 @@ public partial class MainWindow
     /// <summary>Sieht der Spieler den Chat gerade (Seite oder Leiste mit Chat-Reiter)?</summary>
     private bool ChatOnScreen => PageOpen || (PanelOpen && _spTab == "chat");
 
+    private AvatarService _avatars = null!;
+    private string AvServer => SelectedServer?.Address ?? "";
+
+    /// <summary>Eigenen Avatar ändern (Kopf der Freundesleiste, Einstellungen).</summary>
+    private void SpAvatar_Click(object sender, RoutedEventArgs e)
+    {
+        if (_social == null || _social.Token == "" || !ReportService.Configured(_cfg.SupportUrl)) { Dlg.Show(this, Loc.T("av_need_account"), Loc.T("av_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        var name = _myName != "" ? _myName : _social.Name;
+        new AvatarWindow(this, _avatars, AvServer, name, _social.Token).ShowDialog();
+        UpdateFriendsBadge();
+    }
+
     private void InitFriends()
     {
+        _avatars = new AvatarService(_cfg.SupportUrl);
+        _avatars.Changed += () => Dispatcher.BeginInvoke(() => { RenderAllSocial(); UpdateFriendsBadge(); });
         _chatTimer.Tick += async (_, _) => { if (!Away) await PollSocialAsync(FriendsVisible); };
         _socialTimer.Tick += async (_, _) => { if (!FriendsVisible || Away) await PollSocialAsync(false); };
         _socialTimer.Start();
@@ -286,7 +300,12 @@ public partial class MainWindow
         var online = _friends?.Friends.Count(f => f.State != "offline") ?? 0;
         SocialPillCount.Text = online.ToString();
         var name = _myName != "" ? _myName : _social?.Name ?? "";
-        SocialPillInitial.Text = SpInitial.Text = name == "" ? "?" : name[..1].ToUpperInvariant();
+        if (name == "") { SocialPillInitial.Text = SpInitial.Text = "?"; SocialPillAvatar.Fill = SpAvatar.Fill = new SolidColorBrush(Color.FromRgb(0x2A, 0x37, 0x46)); }
+        else
+        {
+            SocialPillInitial.Text = SpInitial.Text = "";
+            SocialPillAvatar.Fill = SpAvatar.Fill = new ImageBrush(_avatars.For(AvServer, name)) { Stretch = Stretch.UniformToFill };
+        }
         SpName.Text = name;
         SpStatus.Text = _social == null ? "" : Loc.T("sp_me_status", _social.Server);
     }
@@ -400,12 +419,10 @@ public partial class MainWindow
         return b;
     }
 
-    private static Grid Avatar(string name, Brush dot, double size)
+    private Grid Avatar(string name, Brush dot, double size)
     {
         var g = new Grid { Width = size, Height = size, VerticalAlignment = VerticalAlignment.Center };
-        g.Children.Add(new Ellipse { Fill = new SolidColorBrush(Color.FromRgb(0x2A, 0x37, 0x46)) });
-        g.Children.Add(new TextBlock { Text = name == "" ? "?" : name[..1].ToUpperInvariant(), FontWeight = FontWeights.Black, FontSize = size * 0.42,
-                                       HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+        g.Children.Add(new Rectangle { Fill = new ImageBrush(_avatars.For(AvServer, name)) { Stretch = Stretch.UniformToFill }, RadiusX = size * 0.18, RadiusY = size * 0.18 });
         g.Children.Add(new Ellipse { Width = size * 0.32, Height = size * 0.32, Fill = dot, Stroke = new SolidColorBrush(Color.FromRgb(0x0B, 0x11, 0x18)), StrokeThickness = 2,
                                      HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom });
         return g;
@@ -561,7 +578,7 @@ public partial class MainWindow
         bool mention = IsMention(l);
         var bubble = new Border
         {
-            CornerRadius = own ? new CornerRadius(12, 12, 3, 12) : new CornerRadius(12, 12, 12, 3),
+            CornerRadius = own ? new CornerRadius(6, 6, 2, 6) : new CornerRadius(6, 6, 6, 2),
             Background = own ? new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0x99, 0x00))
                 : mention ? new SolidColorBrush(Color.FromArgb(0x2A, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)),
             BorderBrush = own ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x99, 0x00))

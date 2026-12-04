@@ -104,6 +104,8 @@ public partial class MainWindow
             Item(Loc.T("tr_net9_h"), ReportService.Configured(_cfg.SupportUrl) && Uri.TryCreate(_cfg.SupportUrl, UriKind.Absolute, out var rs) ? Loc.T("tr_net9_on", rs.Host) : Loc.T("tr_net9_off")),
             Item(Loc.T("tr_net11_h"), Loc.T("tr_net11_d")),
             Item(Loc.T("tr_net12_h"), Loc.T("tr_net12_d")),
+            Item(Loc.T("tr_net13_h"), Loc.T("tr_net13_d")),
+            Item(Loc.T("tr_net14_h"), Loc.T("tr_net14_d")),
             Item(Loc.T("tr_net10_h"), StreamService.FeedUrl(_cfg.SupportUrl) is { } sf ? Loc.T("tr_net10_on", new Uri(sf).Host) : Loc.T("tr_net10_off")),
             Item(Loc.T("tr_net7_h"), Loc.T("tr_net7_d"))));
 

@@ -102,12 +102,12 @@ public partial class MainWindow
                 text = f.ModeTitle != "" ? Loc.T("nt_match_mode", f.ModeTitle) : Loc.T("nt_match");
             if (text == null) continue;
             var name = f.Name;
-            Toast.Show(name, text, Initial(name), () => { BringToFront(); OpenChannel(name); });
+            Toast.Show(name, text, Initial(name), () => { BringToFront(); OpenChannel(name); }, _avatars.For(AvServer, name), Toast.Green);
             shown++;
         }
         if (_u.NotifyRequest)
             foreach (var r in now.RequestsIn.Where(r => !before.RequestsIn.Contains(r, StringComparer.OrdinalIgnoreCase) && !IsHidden(r)).Take(2))
-                Toast.Show(r, Loc.T("nt_request"), Initial(r), () => { BringToFront(); SetPanel(true); ShowSpTab("add"); });
+                Toast.Show(r, Loc.T("nt_request"), Initial(r), () => { BringToFront(); SetPanel(true); ShowSpTab("add"); }, _avatars.For(AvServer, r));
     }
 
     /// <summary>Jemand nennt den eigenen Namen im World-Chat.</summary>
@@ -124,7 +124,7 @@ public partial class MainWindow
         if (!_u.NotifyMention || (_gameRunning && !_u.NotifyWhilePlaying)) return;
         if (IsActive && ChatOnScreen && _channel == "") return;   // man sieht es gerade
         var text = l.Text.Length > 90 ? l.Text[..90] + "…" : l.Text;
-        Toast.Show(Loc.T("nt_mention", l.From), text, Initial(l.From), () => { BringToFront(); OpenChannel(""); });
+        Toast.Show(Loc.T("nt_mention", l.From), text, Initial(l.From), () => { BringToFront(); OpenChannel(""); }, _avatars.For(AvServer, l.From));
         if (_u.ChatFlash) TaskbarFlash.Start(this);
     }
 
@@ -193,6 +193,10 @@ public partial class MainWindow
         if (discordChanged) _ = UpdatePresenceAsync();
     }
 
-    private void NotifyTest_Click(object sender, RoutedEventArgs e) =>
-        Toast.Show("RoE Community Launcher", Loc.T("nt_test"), "R");
+    private void NotifyTest_Click(object sender, RoutedEventArgs e)
+    {
+        var me = _myName != "" ? _myName : _social?.Name ?? "";
+        if (me != "") Toast.Show(me, Loc.T("nt_online"), Initial(me), null, _avatars.For(AvServer, me), Toast.Green);
+        else Toast.Show("RoE Community Launcher", Loc.T("nt_test"), "R");
+    }
 }
