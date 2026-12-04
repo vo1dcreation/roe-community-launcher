@@ -32,18 +32,43 @@ public static class ChatMarker
         return Path.Combine(folder, name);
     }
 
-    private static string Marker(string client) => Child(Child(client, Folder), File);
+    private static string Marker(string folder) => Child(Child(folder, Folder), File);
 
-    /// <summary>Legt die Datei an. true, wenn sie uns gehört (jetzt angelegt oder nach einem Absturz von uns übrig).</summary>
+    /// <summary>
+    /// Wo die Datei hin muss: in den Ordner der Exe und, bei DirectX 12 (XVersion), zusätzlich in den Hauptordner,
+    /// denn die XVersion-Exe liest FileDriven aus dem Hauptordner. Mit der Datei nur in XVersion öffnete Enter nichts.
+    /// </summary>
+    private static List<string> Targets(string client)
+    {
+        var list = new List<string> { client };
+        var trimmed = client.TrimEnd('\\', '/');
+        var parent = Path.GetDirectoryName(trimmed);
+        if (string.Equals(Path.GetFileName(trimmed), "XVersion", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(parent) && Directory.Exists(parent))
+            list.Add(parent);
+        return list;
+    }
+
+    /// <summary>Läuft ein Spiel aus diesem Ordner oder aus seinem XVersion-Ordner?</summary>
+    private static bool Running(string folder) =>
+        VoiceService.GameRunning(folder) || VoiceService.GameRunning(Path.Combine(folder, "XVersion"));
+
+    /// <summary>Legt die Datei an. true, wenn mindestens eine uns gehört (jetzt angelegt oder nach einem Absturz von uns übrig).</summary>
     public static bool Add(string client, Action<string> log)
     {
-        var marker = Marker(client);
-        var record = Record(client);
+        bool any = false;
+        foreach (var t in Targets(client)) any |= AddOne(t, log);
+        return any;
+    }
+
+    private static bool AddOne(string folder, Action<string> log)
+    {
+        var marker = Marker(folder);
+        var record = Record(folder);
         if (System.IO.File.Exists(marker)) return System.IO.File.Exists(record);   // war schon da: bleibt, gehört nicht uns
         try
         {
             Directory.CreateDirectory(Records);
-            System.IO.File.WriteAllText(record, client, new UTF8Encoding(false));   // zuerst, damit ein Absturz nichts Unbekanntes hinterlässt
+            System.IO.File.WriteAllText(record, folder, new UTF8Encoding(false));   // zuerst, damit ein Absturz nichts Unbekanntes hinterlässt
         }
         catch { }
         try
@@ -61,18 +86,25 @@ public static class ChatMarker
         }
     }
 
-    /// <summary>Entfernt unsere Datei (ours: Add sagte so, sonst laut Eintrag). Wartet bis waitSeconds, falls das Spiel noch läuft.</summary>
+    /// <summary>Entfernt unsere Dateien (laut Eintrag). Wartet bis waitSeconds, falls das Spiel noch läuft.</summary>
     public static async Task<bool> RemoveAsync(string client, int waitSeconds, bool ours, Action<string>? log = null)
     {
-        var record = Record(client);
-        if (!ours && !System.IO.File.Exists(record)) return true;
+        bool ok = true;
+        foreach (var t in Targets(client)) ok &= await RemoveOneAsync(t, waitSeconds, log);
+        return ok;
+    }
+
+    private static async Task<bool> RemoveOneAsync(string folder, int waitSeconds, Action<string>? log)
+    {
+        var record = Record(folder);
+        if (!System.IO.File.Exists(record)) return true;   // nicht von uns
         var deadline = DateTime.UtcNow.AddSeconds(waitSeconds);
-        while (VoiceService.GameRunning(client))
+        while (Running(folder))
         {
             if (DateTime.UtcNow >= deadline) return false;   // läuft noch: beim nächsten Start
             await Task.Delay(1000);
         }
-        var marker = Marker(client);
+        var marker = Marker(folder);
         try
         {
             if (System.IO.File.Exists(marker)) { System.IO.File.Delete(marker); ActivityLog.Disk($"delete {marker} (in-game chat)"); }
@@ -96,7 +128,7 @@ public static class ChatMarker
             {
                 string client;
                 try { client = System.IO.File.ReadAllText(f).Trim(); } catch { continue; }
-                if (client != "" && Directory.Exists(client)) await RemoveAsync(client, 0, false);
+                if (client != "" && Directory.Exists(client)) await RemoveOneAsync(client, 0, null);
                 else try { System.IO.File.Delete(f); } catch { }
             }
         }
