@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.23",
+      "type": "patch",
+      "date": "2026-12-06",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.23: Avatare",
+        "en": "Launcher 0.23: Avatars",
+        "zh": "启动器 0.23：头像",
+        "ru": "Лаунчер 0.23: аватары",
+        "ar": "المشغّل 0.23: الصور الرمزية"
+      },
+      "text": {
+        "de": "Schluss mit Buchstaben: Jeder Spieler hat jetzt einen Avatar.\n\n• 24 eigene Avatare, vom Neon-Visier bis zum Axolotl-Piloten\n• Klick auf deinen Avatar in der Freundesleiste oder Einstellungen → Avatar ändern\n• Deine Freunde sehen deinen Avatar in der Freundesliste, im Chat und in den Hinweisen\n• Wer noch keinen gewählt hat, bekommt automatisch einen\n• Optional: dein Discord-Profilbild als Avatar\n• Hinweise unten rechts und die Freundesleiste haben einen neuen, aufgeräumteren Look",
+        "en": "No more letters: every player now has an avatar.\n\n• 24 avatars of our own, from Neon Visor to Axolotl Pilot\n• Click your avatar in the friends bar or go to Settings → Change avatar\n• Your friends see your avatar in the friend list, in chat and in notifications\n• If you haven't picked one yet, you get one automatically\n• Optional: use your Discord profile picture as avatar\n• Notifications and the friends bar have a new, cleaner look",
+        "zh": "告别字母：现在每位玩家都有头像了。\n\n• 24 个原创头像，从霓虹面罩到美西螈飞行员\n• 点击好友栏中的头像，或进入“设置 → 更换头像”\n• 你的好友会在好友列表、聊天和提示中看到你的头像\n• 尚未选择的玩家会自动获得一个头像\n• 可选：使用你的 Discord 头像\n• 右下角提示和好友栏换上了更简洁的新外观",
+        "ru": "Больше никаких букв: теперь у каждого игрока есть аватар.\n\n• 24 собственных аватара, от неонового визора до аксолотля-пилота\n• Нажмите на свой аватар в панели друзей или «Настройки → Сменить аватар»\n• Друзья видят ваш аватар в списке друзей, в чате и в уведомлениях\n• Кто ещё не выбрал, получает аватар автоматически\n• По желанию: картинка профиля Discord в качестве аватара\n• Уведомления и панель друзей получили новый, более аккуратный вид",
+        "ar": "وداعًا للحروف: أصبح لكل لاعب الآن صورة رمزية.\n\n• 24 صورة رمزية خاصة بنا، من القناع النيوني إلى طيار الأكسولوتل\n• انقر على صورتك في شريط الأصدقاء أو من الإعدادات ← تغيير الصورة الرمزية\n• يرى أصدقاؤك صورتك في قائمة الأصدقاء والدردشة والتنبيهات\n• من لم يختر بعد يحصل على صورة تلقائيًا\n• اختياري: صورة ملفك في Discord كصورة رمزية\n• التنبيهات وشريط الأصدقاء بمظهر جديد أكثر ترتيبًا"
+      }
+    },
+    {
       "id": "launcher-0.22",
       "type": "patch",
       "date": "2026-12-05",

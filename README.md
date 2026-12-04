@@ -54,6 +54,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.21 | Antworten auf eigene Meldungen erscheinen im Launcher (Hinweis in der Seitenleiste, Abfrage mit Ticketnummer und Code) |
 | 0.21.1 | Antworten kommen schneller an: Abfrage alle 5 Minuten und beim Zurückkehren ins Fenster statt stündlich |
 | 0.22 | Hinweise unten rechts (Freund online, Spielstart, Match, Anfrage, Erwähnung), Erwähnungen im World-Chat hervorgehoben, Discord-Status, Infobereich neben der Uhr, Autostart, häufige Fragen unter „Problem melden“, Hinweis bei Server-Neustart, großer Knopf „Raum-Editor“ neben „Spielen“, neues Programmsymbol, Administratorabfrage für die Firewall nur noch, wenn der Server sonst gesperrt wäre |
+| 0.23 | Avatare (24 eigene Motive, Auswahl über die Support-Seite gespeichert, automatischer Avatar ohne Auswahl), optional Discord-Profilbild, neue Hinweis-Kärtchen, Freundesleiste und Titelleiste aufgeräumt |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
