@@ -103,6 +103,7 @@ public partial class MainWindow
             Item(Loc.T("tr_net6_h"), dl),
             Item(Loc.T("tr_net9_h"), ReportService.Configured(_cfg.SupportUrl) && Uri.TryCreate(_cfg.SupportUrl, UriKind.Absolute, out var rs) ? Loc.T("tr_net9_on", rs.Host) : Loc.T("tr_net9_off")),
             Item(Loc.T("tr_net11_h"), Loc.T("tr_net11_d")),
+            Item(Loc.T("tr_net12_h"), Loc.T("tr_net12_d")),
             Item(Loc.T("tr_net10_h"), StreamService.FeedUrl(_cfg.SupportUrl) is { } sf ? Loc.T("tr_net10_on", new Uri(sf).Host) : Loc.T("tr_net10_off")),
             Item(Loc.T("tr_net7_h"), Loc.T("tr_net7_d"))));
 
@@ -113,6 +114,8 @@ public partial class MainWindow
             Item(AppPaths.ConfigDir, Loc.T("tr_f3_d")),
             Item(Loc.T("tr_f4_h"), Loc.T("tr_f4_d", VoiceService.VoiceFile, VoiceService.BackupName)),
             Item(ChatHistory.Dir, Loc.T(_u.ChatStore ? "tr_f5_on" : "tr_f5_off")),
+            Item(Loc.T("tr_f6_h"), Loc.T("tr_f6_d")),
+            Item(Loc.T("tr_f7_h"), Loc.T("tr_f7_d")),
             Row(Btn(Loc.T("tr_open_roe"), (_, _) => OpenFolder(RoePaths.Root)),
                 Btn(Loc.T("tr_open_launcher"), (_, _) => OpenFolder(AppPaths.ConfigDir)))));
 

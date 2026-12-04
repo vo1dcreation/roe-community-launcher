@@ -86,9 +86,9 @@ public partial class MainWindow
 
     // ---------- Hinweise ----------
     /// <summary>Nach jedem Abruf der Freundesliste: Änderungen gegenüber vorher als Hinweis zeigen.</summary>
-    private void NotifyFriendChanges(SocialClient.FriendList? before, SocialClient.FriendList now)
+    private void NotifyFriendChanges(SocialClient.FriendList? before, SocialClient.FriendList? now)
     {
-        if (before == null || !NotifyAny) return;
+        if (before == null || now == null || !NotifyAny) return;
         if (_gameRunning && !_u.NotifyWhilePlaying) return;
         var old = before.Friends.GroupBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
         int shown = 0;

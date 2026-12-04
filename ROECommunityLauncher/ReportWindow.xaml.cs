@@ -20,11 +20,20 @@ public partial class ReportWindow : Window
         Owner = owner;
         _supportUrl = supportUrl; _server = server; _system = system;
         foreach (var c in ReportService.Categories)
-            CategoryPanel.Children.Add(new RadioButton
+        {
+            var rb = new RadioButton
             {
                 Content = Loc.T("rep_cat_" + c), Tag = c, GroupName = "repcat", Style = (Style)FindResource("LangChip"), IsChecked = c == "other",
                 Margin = new Thickness(0, 0, 8, 8), HorizontalAlignment = HorizontalAlignment.Stretch
-            });
+            };
+            rb.Checked += (_, _) => RenderFaq();
+            CategoryPanel.Children.Add(rb);
+        }
+        Loaded += async (_, _) =>
+        {
+            try { _faq = await FaqService.LoadAsync(_supportUrl); RenderFaq(); }
+            catch (Exception ex) { Log.Write("faq: " + ex.Message); }
+        };
         DiagBox.IsEnabled = server != "";
         if (server == "") DiagBox.IsChecked = false;
         if (preset != "") { DescBox.Text = preset; DescBox.CaretIndex = DescBox.Text.Length; }
@@ -33,6 +42,33 @@ public partial class ReportWindow : Window
 
     /// <summary>Nach erfolgreichem Senden: Ticketnummer und Code (für Antworten im Launcher).</summary>
     public ReportService.Result? Sent { get; private set; }
+
+    private List<FaqService.Item> _faq = new();
+
+    /// <summary>Häufige Fragen zur gewählten Kategorie: Frage anklicken zeigt die Antwort.</summary>
+    private void RenderFaq()
+    {
+        if (!IsInitialized) return;
+        FaqHost.Children.Clear();
+        var items = _faq.Where(f => f.Category == Category).Take(8).ToList();
+        FaqBox.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var f in items)
+        {
+            var answer = new TextBlock { Text = f.Answer, TextWrapping = TextWrapping.Wrap, FontSize = 12, Foreground = (System.Windows.Media.Brush)FindResource("MutedBrush"), Margin = new Thickness(16, 2, 0, 8), Visibility = Visibility.Collapsed };
+            var arrow = new System.Windows.Documents.Run("▸ ");
+            var q = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13, FontWeight = FontWeights.SemiBold, Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 3, 0, 3) };
+            q.Inlines.Add(arrow);
+            q.Inlines.Add(new System.Windows.Documents.Run(f.Question));
+            q.MouseLeftButtonUp += (_, _) =>
+            {
+                var open = answer.Visibility != Visibility.Visible;
+                answer.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+                arrow.Text = open ? "▾ " : "▸ ";
+            };
+            FaqHost.Children.Add(q);
+            FaqHost.Children.Add(answer);
+        }
+    }
 
     private string Category => CategoryPanel.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true)?.Tag as string ?? "other";
 

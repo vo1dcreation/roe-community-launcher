@@ -623,6 +623,13 @@ internal static class Strings
         ["set_discord_d"] = "Nur wenn Discord auf diesem PC läuft. Der Launcher sagt dem Discord-Programm, ob du im Launcher oder im Spiel bist und auf welchem Server, sonst nichts.",
         ["set_discord_off"] = "In dieser Version noch nicht eingerichtet.",
         ["stat_restarting"] = "Der Server startet gerade neu und ist gleich wieder da.",
+        ["faq_title"] = "Vielleicht hilft das schon:",
+        ["tr_net12_h"] = "Häufige Fragen",
+        ["tr_net12_d"] = "Beim Öffnen von „Problem melden“ (höchstens alle 10 Minuten): Abruf der häufigen Fragen von der Support-Seite. Es wird nichts gesendet außer der Anfrage selbst.",
+        ["tr_f6_h"] = "Autostart",
+        ["tr_f6_d"] = "Nur wenn „Mit Windows starten“ eingeschaltet ist: ein Eintrag „RoE Community Launcher“ unter HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (nur dein Benutzer, keine Adminrechte). Ausschalten entfernt ihn.",
+        ["tr_f7_h"] = "Discord-Status",
+        ["tr_f7_d"] = "Nur wenn eingeschaltet und Discord auf diesem PC läuft: Der Launcher spricht über \\\\.\\pipe\\discord-ipc-N mit dem Discord-Programm und übergibt „im Launcher“ oder „im Spiel“, den Servernamen und zwei Links (Discord, Launcher). Keine Verbindung ins Internet durch den Launcher.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1243,6 +1250,13 @@ internal static class Strings
         ["set_discord_d"] = "Only when Discord is running on this PC. The launcher tells the Discord app whether you're in the launcher or in game and on which server, nothing else.",
         ["set_discord_off"] = "Not set up in this version yet.",
         ["stat_restarting"] = "The server is restarting and will be back shortly.",
+        ["faq_title"] = "Maybe this already helps:",
+        ["tr_net12_h"] = "Frequently asked questions",
+        ["tr_net12_d"] = "When you open “Report a problem” (at most every 10 minutes): the frequently asked questions are fetched from the support site. Nothing is sent except the request itself.",
+        ["tr_f6_h"] = "Autostart",
+        ["tr_f6_d"] = "Only if “Start with Windows” is on: an entry “RoE Community Launcher” under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (your user only, no admin rights). Turning it off removes it.",
+        ["tr_f7_h"] = "Discord status",
+        ["tr_f7_d"] = "Only if turned on and Discord is running on this PC: the launcher talks to the Discord app via \\\\.\\pipe\\discord-ipc-N and passes “in the launcher” or “in game”, the server name and two links (Discord, launcher). The launcher makes no internet connection for this.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -1863,6 +1877,13 @@ internal static class Strings
         ["set_discord_d"] = "仅当此电脑上运行 Discord 时生效。启动器只会告诉 Discord 程序你是在启动器中还是在游戏中以及在哪个服务器上，不会发送其他内容。",
         ["set_discord_off"] = "此版本尚未设置。",
         ["stat_restarting"] = "服务器正在重启，很快就会恢复。",
+        ["faq_title"] = "也许这些已经能帮到你：",
+        ["tr_net12_h"] = "常见问题",
+        ["tr_net12_d"] = "打开“报告问题”时（最多每 10 分钟一次）：从支持网站获取常见问题。除请求本身外不发送任何内容。",
+        ["tr_f6_h"] = "开机启动",
+        ["tr_f6_d"] = "仅当开启“随 Windows 启动”时：在 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run 下添加“RoE Community Launcher”项（仅限当前用户，无需管理员权限）。关闭后会删除。",
+        ["tr_f7_h"] = "Discord 状态",
+        ["tr_f7_d"] = "仅在开启且此电脑上运行 Discord 时：启动器通过 \\\\.\\pipe\\discord-ipc-N 与 Discord 程序通信，只传递“在启动器中”或“在游戏中”、服务器名称和两个链接（Discord、启动器）。启动器不会为此连接互联网。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2483,6 +2504,13 @@ internal static class Strings
         ["set_discord_d"] = "Только если Discord запущен на этом ПК. Лаунчер сообщает программе Discord лишь то, в лаунчере вы или в игре и на каком сервере.",
         ["set_discord_off"] = "В этой версии ещё не настроено.",
         ["stat_restarting"] = "Сервер перезапускается и скоро снова будет доступен.",
+        ["faq_title"] = "Возможно, это уже поможет:",
+        ["tr_net12_h"] = "Частые вопросы",
+        ["tr_net12_d"] = "При открытии «Сообщить о проблеме» (не чаще раза в 10 минут): частые вопросы загружаются с сайта поддержки. Кроме самого запроса ничего не отправляется.",
+        ["tr_f6_h"] = "Автозапуск",
+        ["tr_f6_d"] = "Только если включено «Запускать вместе с Windows»: запись «RoE Community Launcher» в HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (только ваш пользователь, без прав администратора). Отключение удаляет её.",
+        ["tr_f7_h"] = "Статус Discord",
+        ["tr_f7_d"] = "Только если включено и Discord запущен на этом ПК: лаунчер связывается с программой Discord через \\\\.\\pipe\\discord-ipc-N и передаёт «в лаунчере» или «в игре», имя сервера и две ссылки (Discord, лаунчер). Сам лаунчер для этого в интернет не подключается.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3103,6 +3131,13 @@ internal static class Strings
         ["set_discord_d"] = "فقط عندما يعمل Discord على هذا الحاسوب. يخبر المشغّل برنامج Discord فقط ما إذا كنت في المشغّل أو في اللعبة وعلى أي خادم، ولا شيء غير ذلك.",
         ["set_discord_off"] = "لم يتم إعداده في هذا الإصدار بعد.",
         ["stat_restarting"] = "الخادم يعيد التشغيل الآن وسيعود قريبًا.",
+        ["faq_title"] = "ربما يساعدك هذا بالفعل:",
+        ["tr_net12_h"] = "الأسئلة الشائعة",
+        ["tr_net12_d"] = "عند فتح «الإبلاغ عن مشكلة» (مرة كل 10 دقائق على الأكثر): تُجلب الأسئلة الشائعة من موقع الدعم. لا يُرسل شيء سوى الطلب نفسه.",
+        ["tr_f6_h"] = "التشغيل التلقائي",
+        ["tr_f6_d"] = "فقط إذا كان «التشغيل مع Windows» مفعّلًا: إدخال «RoE Community Launcher» تحت HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (لمستخدمك فقط، بدون صلاحيات المسؤول). الإيقاف يزيله.",
+        ["tr_f7_h"] = "حالة Discord",
+        ["tr_f7_d"] = "فقط إذا كان مفعّلًا وكان Discord يعمل على هذا الحاسوب: يتواصل المشغّل مع برنامج Discord عبر \\\\.\\pipe\\discord-ipc-N ويمرّر «في المشغّل» أو «في اللعبة» واسم الخادم ورابطين (Discord والمشغّل). لا يتصل المشغّل بالإنترنت لهذا الغرض.",
     };
 
 }

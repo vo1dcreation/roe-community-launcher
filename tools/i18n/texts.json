@@ -4310,5 +4310,54 @@
   "zh": "服务器正在重启，很快就会恢复。",
   "ru": "Сервер перезапускается и скоро снова будет доступен.",
   "ar": "الخادم يعيد التشغيل الآن وسيعود قريبًا."
+ },
+ "faq_title": {
+  "de": "Vielleicht hilft das schon:",
+  "en": "Maybe this already helps:",
+  "zh": "也许这些已经能帮到你：",
+  "ru": "Возможно, это уже поможет:",
+  "ar": "ربما يساعدك هذا بالفعل:"
+ },
+ "tr_net12_h": {
+  "de": "Häufige Fragen",
+  "en": "Frequently asked questions",
+  "zh": "常见问题",
+  "ru": "Частые вопросы",
+  "ar": "الأسئلة الشائعة"
+ },
+ "tr_net12_d": {
+  "de": "Beim Öffnen von „Problem melden“ (höchstens alle 10 Minuten): Abruf der häufigen Fragen von der Support-Seite. Es wird nichts gesendet außer der Anfrage selbst.",
+  "en": "When you open “Report a problem” (at most every 10 minutes): the frequently asked questions are fetched from the support site. Nothing is sent except the request itself.",
+  "zh": "打开“报告问题”时（最多每 10 分钟一次）：从支持网站获取常见问题。除请求本身外不发送任何内容。",
+  "ru": "При открытии «Сообщить о проблеме» (не чаще раза в 10 минут): частые вопросы загружаются с сайта поддержки. Кроме самого запроса ничего не отправляется.",
+  "ar": "عند فتح «الإبلاغ عن مشكلة» (مرة كل 10 دقائق على الأكثر): تُجلب الأسئلة الشائعة من موقع الدعم. لا يُرسل شيء سوى الطلب نفسه."
+ },
+ "tr_f6_h": {
+  "de": "Autostart",
+  "en": "Autostart",
+  "zh": "开机启动",
+  "ru": "Автозапуск",
+  "ar": "التشغيل التلقائي"
+ },
+ "tr_f6_d": {
+  "de": "Nur wenn „Mit Windows starten“ eingeschaltet ist: ein Eintrag „RoE Community Launcher“ unter HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (nur dein Benutzer, keine Adminrechte). Ausschalten entfernt ihn.",
+  "en": "Only if “Start with Windows” is on: an entry “RoE Community Launcher” under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (your user only, no admin rights). Turning it off removes it.",
+  "zh": "仅当开启“随 Windows 启动”时：在 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run 下添加“RoE Community Launcher”项（仅限当前用户，无需管理员权限）。关闭后会删除。",
+  "ru": "Только если включено «Запускать вместе с Windows»: запись «RoE Community Launcher» в HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (только ваш пользователь, без прав администратора). Отключение удаляет её.",
+  "ar": "فقط إذا كان «التشغيل مع Windows» مفعّلًا: إدخال «RoE Community Launcher» تحت HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (لمستخدمك فقط، بدون صلاحيات المسؤول). الإيقاف يزيله."
+ },
+ "tr_f7_h": {
+  "de": "Discord-Status",
+  "en": "Discord status",
+  "zh": "Discord 状态",
+  "ru": "Статус Discord",
+  "ar": "حالة Discord"
+ },
+ "tr_f7_d": {
+  "de": "Nur wenn eingeschaltet und Discord auf diesem PC läuft: Der Launcher spricht über \\\\.\\pipe\\discord-ipc-N mit dem Discord-Programm und übergibt „im Launcher“ oder „im Spiel“, den Servernamen und zwei Links (Discord, Launcher). Keine Verbindung ins Internet durch den Launcher.",
+  "en": "Only if turned on and Discord is running on this PC: the launcher talks to the Discord app via \\\\.\\pipe\\discord-ipc-N and passes “in the launcher” or “in game”, the server name and two links (Discord, launcher). The launcher makes no internet connection for this.",
+  "zh": "仅在开启且此电脑上运行 Discord 时：启动器通过 \\\\.\\pipe\\discord-ipc-N 与 Discord 程序通信，只传递“在启动器中”或“在游戏中”、服务器名称和两个链接（Discord、启动器）。启动器不会为此连接互联网。",
+  "ru": "Только если включено и Discord запущен на этом ПК: лаунчер связывается с программой Discord через \\\\.\\pipe\\discord-ipc-N и передаёт «в лаунчере» или «в игре», имя сервера и две ссылки (Discord, лаунчер). Сам лаунчер для этого в интернет не подключается.",
+  "ar": "فقط إذا كان مفعّلًا وكان Discord يعمل على هذا الحاسوب: يتواصل المشغّل مع برنامج Discord عبر \\\\.\\pipe\\discord-ipc-N ويمرّر «في المشغّل» أو «في اللعبة» واسم الخادم ورابطين (Discord والمشغّل). لا يتصل المشغّل بالإنترنت لهذا الغرض."
  }
 }

@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.22",
+      "type": "patch",
+      "date": "2026-12-05",
+      "image": "images/launcher-updates-v2.jpg",
+      "title": {
+        "de": "Launcher 0.22: Hinweise, Discord-Status und häufige Fragen",
+        "en": "Launcher 0.22: Notifications, Discord status and FAQ",
+        "zh": "启动器 0.22：提示、Discord 状态和常见问题",
+        "ru": "Лаунчер 0.22: уведомления, статус Discord и частые вопросы",
+        "ar": "المشغّل 0.22: التنبيهات وحالة Discord والأسئلة الشائعة"
+      },
+      "text": {
+        "de": "Mehr Gemeinschaft im Launcher.\n\n• Hinweise unten rechts, wenn ein Freund online kommt, das Spiel startet oder dir eine Anfrage schickt, ohne Ton. Ein Klick öffnet das Gespräch\n• Nennt jemand deinen Namen im World-Chat, wird die Nachricht hervorgehoben und du bekommst einen Hinweis\n• Discord-Status: Deine Freunde auf Discord sehen, dass du Ring of Elysium spielst und auf welchem Server\n• Der Launcher kann neben der Uhr weiterlaufen, damit nichts verloren geht, und auf Wunsch mit Windows starten\n• Häufige Fragen direkt unter „Problem melden“, passend zur gewählten Kategorie\n• Startet der Server neu, steht das jetzt da statt einer Fehlermeldung\n\nAlles lässt sich unter Einstellungen → Hinweise und → Programm einstellen.",
+        "en": "More community in the launcher.\n\n• Notifications in the bottom right when a friend comes online, starts the game or sends you a request, no sound. One click opens the conversation\n• If someone mentions your name in world chat, the message is highlighted and you get a notification\n• Discord status: your friends on Discord see that you're playing Ring of Elysium and on which server\n• The launcher can keep running next to the clock so nothing gets lost, and start with Windows if you like\n• Frequently asked questions right under “Report a problem”, matching the chosen category\n• When the server restarts, the launcher now says so instead of showing an error\n\nEverything can be adjusted under Settings → Notifications and → Application.",
+        "zh": "启动器里的社区感更强了。\n\n• 好友上线、启动游戏或向你发送请求时，右下角会显示提示，无声音。点击即可打开对话\n• 有人在世界聊天中提到你的名字时，该消息会被突出显示，你也会收到提示\n• Discord 状态：你在 Discord 上的好友可以看到你正在玩 Ring of Elysium 以及在哪个服务器\n• 启动器可以在时钟旁继续运行，不会错过任何消息，也可以选择随 Windows 启动\n• “报告问题”中会直接显示与所选类别相关的常见问题\n• 服务器重启时，启动器会如实显示，而不是报错\n\n所有选项都可以在“设置 → 提示”和“设置 → 程序”中调整。",
+        "ru": "Больше общения прямо в лаунчере.\n\n• Уведомления справа внизу, когда друг заходит в сеть, запускает игру или отправляет вам заявку, без звука. Клик открывает разговор\n• Если кто-то упоминает ваше имя в мировом чате, сообщение выделяется и приходит уведомление\n• Статус в Discord: ваши друзья в Discord видят, что вы играете в Ring of Elysium и на каком сервере\n• Лаунчер может продолжать работать рядом с часами, чтобы ничего не пропустить, и по желанию запускаться вместе с Windows\n• Частые вопросы прямо в «Сообщить о проблеме», по выбранной категории\n• При перезапуске сервера лаунчер теперь пишет об этом, а не показывает ошибку\n\nВсё настраивается в «Настройки → Уведомления» и «→ Программа».",
+        "ar": "المزيد من روح المجتمع داخل المشغّل.\n\n• تنبيهات في أسفل اليمين عندما يتصل صديق أو يبدأ اللعبة أو يرسل لك طلبًا، بدون صوت. نقرة واحدة تفتح المحادثة\n• إذا ذكر أحدهم اسمك في الدردشة العامة، تُميَّز الرسالة ويصلك تنبيه\n• حالة Discord: يرى أصدقاؤك على Discord أنك تلعب Ring of Elysium وعلى أي خادم\n• يمكن أن يستمر المشغّل بجوار الساعة حتى لا يفوتك شيء، وأن يبدأ مع Windows إذا أردت\n• الأسئلة الشائعة مباشرة في «الإبلاغ عن مشكلة» حسب الفئة المختارة\n• عند إعادة تشغيل الخادم يوضح المشغّل ذلك بدلًا من عرض خطأ\n\nيمكن ضبط كل شيء من الإعدادات ← التنبيهات و← البرنامج."
+      }
+    },
+    {
       "id": "launcher-0.21",
       "type": "patch",
       "date": "2026-12-04",

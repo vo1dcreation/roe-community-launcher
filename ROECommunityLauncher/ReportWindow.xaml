@@ -18,6 +18,15 @@
     <TextBlock Text="{loc:T rep_cat}" Style="{StaticResource SectionLabel}"/>
     <UniformGrid x:Name="CategoryPanel" Columns="4" Margin="0,0,-8,4"/>
 
+    <Border x:Name="FaqBox" Visibility="Collapsed" Background="#14FF9900" BorderBrush="#40FF9900" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,14">
+     <StackPanel>
+      <TextBlock Text="{loc:T faq_title}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="0,0,0,6"/>
+      <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto">
+       <StackPanel x:Name="FaqHost"/>
+      </ScrollViewer>
+     </StackPanel>
+    </Border>
+
     <TextBlock Text="{loc:T rep_desc}" Style="{StaticResource SectionLabel}"/>
     <TextBox x:Name="DescBox" AcceptsReturn="True" TextWrapping="Wrap" Height="120" MaxLength="4000" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12"/>
 
