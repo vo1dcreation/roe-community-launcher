@@ -23,7 +23,7 @@ concurrency:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -48,7 +48,7 @@ jobs:
         run: |
           if [ -z "$INGEST_KEY" ]; then echo "SUPPORT_INGEST_KEY ist nicht gesetzt – nichts zu tun."; exit 0; fi
           python3 - <<'PY'
-          import hashlib, json, os, socket, ssl, urllib.request
+          import hashlib, json, os, socket, ssl, urllib.error, urllib.request
 
           payload = {}
           # 1) Serverstatus wie der Launcher: TLS 1.2, Servername roe-os.de, Zertifikat optional per Pin geprüft
@@ -102,6 +102,23 @@ jobs:
           req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
               "Content-Type": "application/json", "Authorization": f"Bearer {key}", "X-Ingest-Key": key,
               "User-Agent": "roe-support-stats"})
-          with urllib.request.urlopen(req, timeout=20) as r:
-              print("Support-Seite:", r.status, r.read(300).decode("utf-8", "replace"))
+          # Strato ist gelegentlich kurz nicht erreichbar: dreimal versuchen, danach nur warnen.
+          # Der nächste Lauf kommt in 15 Minuten; ein ausgefallener Lauf soll keine Fehler-Mail auslösen.
+          import time
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      print("Support-Seite:", r.status, r.read(300).decode("utf-8", "replace"))
+                  break
+              except urllib.error.HTTPError as ex:
+                  if ex.code < 500:
+                      raise  # Schlüssel oder Anfrage falsch: das soll auffallen
+                  err = ex
+              except Exception as ex:
+                  err = ex
+              print(f"Versuch {attempt + 1} fehlgeschlagen:", err)
+              if attempt < 2:
+                  time.sleep(20)
+          else:
+              print("::warning::Support-Seite nicht erreichbar, nächster Lauf in 15 Minuten:", err)
           PY
