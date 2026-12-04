@@ -259,6 +259,32 @@ $others=@(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallPro
             .Where(a => a != "" && !drop.Contains(a) && !a.StartsWith("127.") && a != "::1").Distinct().OrderBy(a => a, StringComparer.Ordinal).ToArray();
     }
 
+    /// <summary>
+    /// Kommt das Spiel mit den vorhandenen Regeln an den Server (und die von ihm gelisteten Adressen)? Vorschlag von Barrufet:
+    /// Nur dann ist ein Administrator-Schritt nötig. Die Regeln sind Extras für mehr Privatsphäre; ob sie vom Launcher oder
+    /// vom Skript stammen und ob eine .exe mehr oder weniger erfasst ist, spielt dafür keine Rolle. Fremde lokale Sperrregeln
+    /// (nicht ROE2022-*) könnten den Server sperren und zählen deshalb als „nicht erreichbar“.
+    /// </summary>
+    public static bool ServerReachable(FwFolder folder, IEnumerable<string> needed, out string reason)
+    {
+        var need = needed.Where(a => a != "").Distinct().ToList();
+        var roe = folder.Own.Concat(folder.Other.Where(r => r.Group.StartsWith("ROE2022-", StringComparison.Ordinal))).Where(r => r.Enabled).ToList();
+        var foreign = folder.Other.Where(r => !r.Group.StartsWith("ROE2022-", StringComparison.Ordinal)).ToList();
+        if (foreign.Count > 0) { reason = "other block rules: " + string.Join(", ", foreign.Select(r => r.DisplayName).Take(5)); return false; }
+        foreach (var g in roe.GroupBy(r => r.Group))
+        {
+            var trusted = TrustedServers(g.ToList());
+            var missing = need.Where(n => !trusted.Contains(n)).ToList();
+            if (trusted.Length == 0 || missing.Count > 0)
+            {
+                reason = $"{g.Key} does not allow {string.Join(" ", trusted.Length == 0 ? need : missing)}";
+                return false;
+            }
+        }
+        reason = "";
+        return true;
+    }
+
     /// <summary>Warum die Regeln neu angelegt werden müssen (für das Protokoll; leer = aktuell).</summary>
     public static string OutdatedReason(List<FwRule> own, int programCount, IEnumerable<string> desired, List<FwRule> other)
     {

@@ -236,16 +236,24 @@ public sealed class PlayService
             var trusted = FirewallService.TrustedServers(folder.Own);
             var mine = settings.Find(server);
             var wanted = FirewallService.TrustedUpdate(trusted, remoteIps, listed, mine?.Addresses ?? new(), settings.KeptAddresses(server), mine?.Ips ?? new());
-            bool current = FirewallService.RulesCurrent(folder.Own, programs.Count, wanted);
-            if (!current || folder.Other.Count > 0)
-                Services.Log.Write("firewall: rules need an update: " + FirewallService.OutdatedReason(folder.Own, programs.Count, wanted, folder.Other));
+            // Nur wenn noch gar keine Regeln da sind oder der Server mit den vorhandenen Regeln nicht erreichbar wäre,
+            // braucht es den Administrator-Schritt. Weichen nur Extras ab (eine .exe mehr, eine nicht mehr benötigte
+            // Adresse, Regeln vom Skript statt vom Launcher), bleibt alles, wie es ist.
+            var hasRules = folder.Own.Count > 0 || folder.Other.Any(r => r.Group.StartsWith("ROE2022-", StringComparison.Ordinal));
+            var needed = remoteIps.Concat(listed ?? new List<string>()).ToList();
+            bool reachable = FirewallService.ServerReachable(folder, needed, out var unreachableWhy);
+            bool current = hasRules && reachable;
+            if (!current)
+                Services.Log.Write("firewall: rules need an update: " + (!hasRules ? "no rules yet" : unreachableWhy));
+            else if (!FirewallService.RulesCurrent(folder.Own, programs.Count, wanted) || folder.Other.Count > 0)
+                Services.Log.Write("firewall: server reachable, extras differ (kept as they are): " + FirewallService.OutdatedReason(folder.Own, programs.Count, wanted, folder.Other));
             StepResult? step = null;
-            if ((!current || folder.Other.Count > 0) && localOnly && running)
+            if (!current && localOnly && running)
             {
                 _log(Loc.T("fw_log_running_keep"));
                 addressesDone = false;
             }
-            else if (!current || folder.Other.Count > 0)
+            else if (!current)
             {
                 FirewallService.AssertGameClosed(programs);
                 _log(Loc.T("fw_log_allowed", string.Join(", ", wanted)));
@@ -265,7 +273,12 @@ public sealed class PlayService
             // Ausgeschaltete Windows-Firewall ist kein Fehler: ein zusammengefasster Hinweis statt mehrerer Warnungen.
             foreach (var line in FirewallService.DescribeProblems(q.Problems)) _log(line);
             foreach (var p in q.Others) _log(Loc.T("fw_log_otherfw", p, string.Join(", ", wanted)));
-            if (q.Problems.Count == 0 && !(localOnly && running)) { plan.NeedsCheck = true; plan.Wanted = wanted; plan.RulesOn = true; plan.Step = step; }
+            // Die Nachprüfung (fehlende/abweichende Regeln) nur nach einem Administrator-Schritt; sonst nur Richtlinien-Sperren melden.
+            if (q.Problems.Count == 0 && !(localOnly && running))
+            {
+                if (step != null) { plan.NeedsCheck = true; plan.Wanted = wanted; plan.RulesOn = true; plan.Step = step; }
+                else if (folder.Fixed.Count > 0) { plan.NeedsCheck = true; plan.Wanted = wanted; plan.RulesOn = false; }
+            }
         }
 
         if (addressesDone) settings.SetAddresses(server, listed, remoteIps);
