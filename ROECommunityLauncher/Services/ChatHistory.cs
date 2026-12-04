@@ -6,20 +6,21 @@ using ROECommunityLauncher.Roe;
 namespace ROECommunityLauncher.Services;
 
 /// <summary>
-/// Flüsterverlauf auf diesem PC (nur wenn in den Einstellungen erlaubt): je Server und Konto eine Datei in
-/// %AppData%\ROECommunityStarter\chat, höchstens 1000 Zeilen und 30 Tage. World-Zeilen werden nicht gespeichert.
-/// Der Server hebt Flüsternachrichten nur kurz auf; ohne diese Datei wäre ein Gespräch nach dem Neustart weg.
+/// Chatverlauf auf diesem PC (nur wenn in den Einstellungen erlaubt): je Server und Konto eine Datei in
+/// %AppData%\ROECommunityStarter\chat. Flüstern höchstens 1000 Zeilen und 30 Tage, World höchstens 300 Zeilen und 7 Tage.
+/// Der Server liefert nach einem Neustart des Launchers nur die neuesten Zeilen; ohne diese Datei wäre der Verlauf weg.
 /// </summary>
 public static class ChatHistory
 {
     public static string Dir => Path.Combine(AppPaths.ConfigDir, "chat");
-    private const int MaxLines = 1000;
-    private static readonly TimeSpan MaxAge = TimeSpan.FromDays(30);
+    private const int MaxLines = 1000, MaxWorld = 300;
+    private static readonly TimeSpan MaxAge = TimeSpan.FromDays(30), MaxWorldAge = TimeSpan.FromDays(7);
     private static readonly JsonSerializerOptions Opts = new() { WriteIndented = false };
 
     private sealed class Entry
     {
         public long Id { get; set; }
+        public string? Channel { get; set; }   // fehlt in älteren Dateien: dann Flüstern
         public long At { get; set; }
         public string From { get; set; } = "";
         public string To { get; set; } = "";
@@ -32,6 +33,8 @@ public static class ChatHistory
         Path.Combine(Dir, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(key.ToLowerInvariant())))[..16].ToLowerInvariant() + ".json");
 
     private static long Oldest => DateTimeOffset.UtcNow.Add(-MaxAge).ToUnixTimeSeconds();
+    private static long OldestWorld => DateTimeOffset.UtcNow.Add(-MaxWorldAge).ToUnixTimeSeconds();
+    private static bool Fresh(string channel, long at) => at >= (channel == "world" ? OldestWorld : Oldest);
 
     public static List<SocialClient.ChatLine> Load(string key)
     {
@@ -40,9 +43,9 @@ public static class ChatHistory
             var f = FileFor(key);
             if (!File.Exists(f)) return new();
             var list = JsonSerializer.Deserialize<List<Entry>>(File.ReadAllText(f), Opts) ?? new();
-            return list.Where(e => e.At >= Oldest).Select(e => new SocialClient.ChatLine
+            return list.Select(e => (e, ch: e.Channel == "world" ? "world" : "whisper")).Where(x => Fresh(x.ch, x.e.At)).Select(x => new SocialClient.ChatLine
             {
-                Id = e.Id, At = e.At, Channel = "whisper", From = e.From, To = e.To, Text = e.Text, Own = e.Own, Launcher = e.Launcher
+                Id = x.e.Id, At = x.e.At, Channel = x.ch, From = x.e.From, To = x.e.To, Text = x.e.Text, Own = x.e.Own, Launcher = x.e.Launcher
             }).ToList();
         }
         catch (Exception ex) { Log.Write("chat history load: " + ex.Message); return new(); }
@@ -52,10 +55,14 @@ public static class ChatHistory
     {
         try
         {
-            var list = lines.Where(l => l.Channel == "whisper" && l.At >= Oldest).OrderBy(l => l.Id)
-                .Select(l => new Entry { Id = l.Id, At = l.At, From = l.From, To = l.To, Text = l.Text, Own = l.Own, Launcher = l.Launcher })
-                .ToList();
-            if (list.Count > MaxLines) list = list.Skip(list.Count - MaxLines).ToList();
+            List<Entry> Pick(string channel, int max)
+            {
+                var l = lines.Where(x => x.Channel == channel && Fresh(channel, x.At)).OrderBy(x => x.Id)
+                    .Select(x => new Entry { Id = x.Id, Channel = channel, At = x.At, From = x.From, To = x.To, Text = x.Text, Own = x.Own, Launcher = x.Launcher })
+                    .ToList();
+                return l.Count > max ? l.Skip(l.Count - max).ToList() : l;
+            }
+            var list = Pick("whisper", MaxLines).Concat(Pick("world", MaxWorld)).OrderBy(e => e.Id).ToList();
             Directory.CreateDirectory(Dir);
             var f = FileFor(key);
             var tmp = f + ".tmp";

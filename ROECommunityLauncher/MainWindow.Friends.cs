@@ -15,7 +15,7 @@ namespace ROECommunityLauncher;
 /// Zwei Ansichten mit gemeinsamem Stand: die Seite „Freunde“ und die einklappbare Freundesleiste rechts
 /// (auf jeder Seite erreichbar). Offen: Chat alle 3 s, Freunde alle 10 s. Sonst (auch minimiert) alle 25 s, damit
 /// Flüsternachrichten den Launcher erreichen (der Server zählt ihn 30 s nach der letzten Anfrage als offen) und die
-/// Taskleiste blinken kann. Flüsterverlauf wahlweise lokal gespeichert (ChatHistory).
+/// Taskleiste blinken kann. Chatverlauf wahlweise lokal gespeichert (ChatHistory).
 /// </summary>
 public partial class MainWindow
 {
@@ -208,12 +208,17 @@ public partial class MainWindow
         _chatBusy = true;
         try
         {
-            bool first = !_chatLoaded, added = false, whisperIn = false, whisperAny = false;
+            bool first = !_chatLoaded, added = false, whisperIn = false, newAny = false;
             if (first && _historyKey != ctx.Key)
             {
-                // Gespeicherten Flüsterverlauf zuerst einlesen; der Server liefert danach nur die neuesten Zeilen
+                // Gespeicherten Verlauf (World und Flüstern) zuerst einlesen; der Server liefert danach nur die neuesten Zeilen
                 _historyKey = ctx.Key;
-                if (_u.ChatStore) { _chat.AddRange(ChatHistory.Load(ctx.Key).Where(h => _chat.All(c => c.Id != h.Id))); added = true; }
+                if (_u.ChatStore)
+                {
+                    var stored = ChatHistory.Load(ctx.Key);
+                    _chat.AddRange(stored.Where(h => _chat.All(c => c.Id != h.Id))); added = true;
+                    Services.Log.Write($"chat: {stored.Count} lines from this PC (world {stored.Count(l => l.Channel == "world")})");
+                }
             }
             for (int i = 0; i < 5; i++)
             {
@@ -227,7 +232,7 @@ public partial class MainWindow
                 {
                     _chat.Add(l);
                     added = true;
-                    if (l.Channel == "whisper") whisperAny = true;
+                    newAny = true;
                     if (first || l.Own || IsHidden(l.From)) continue;
                     // Ungelesen: eingehende Nachrichten, die man gerade nicht vor sich hat
                     if (l.Channel == "whisper" && !(ChatOnScreen && IsActive && _channel.Equals(l.From, StringComparison.OrdinalIgnoreCase)))
@@ -244,7 +249,7 @@ public partial class MainWindow
                 if (!page.More) break;
             }
             TrimChat();
-            if (whisperAny && _u.ChatStore) ChatHistory.Save(ctx.Key, _chat);
+            if (newAny && _u.ChatStore) ChatHistory.Save(ctx.Key, _chat);
             if (whisperIn && _u.ChatFlash) TaskbarFlash.Start(this);
             if (added || first) { RenderChannels(); RenderChat(); UpdateFriendsBadge(); }
         }
