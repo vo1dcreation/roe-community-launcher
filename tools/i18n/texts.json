@@ -4128,5 +4128,187 @@
   "zh": "仅当你通过“报告问题”发送过内容时：启动时、每 5 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
   "ru": "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 5 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
   "ar": "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 5 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة."
+ },
+ "tray_open": {
+  "de": "Öffnen",
+  "en": "Open",
+  "zh": "打开",
+  "ru": "Открыть",
+  "ar": "فتح"
+ },
+ "tray_exit": {
+  "de": "Beenden",
+  "en": "Exit",
+  "zh": "退出",
+  "ru": "Выход",
+  "ar": "خروج"
+ },
+ "tray_hint": {
+  "de": "Der Launcher läuft unten rechts neben der Uhr weiter, damit Nachrichten und Hinweise ankommen. Ganz beenden: Rechtsklick auf das Symbol. Abschaltbar unter Einstellungen.",
+  "en": "The launcher keeps running next to the clock so messages and notifications still arrive. To quit: right-click the icon. You can turn this off in the settings.",
+  "zh": "启动器会在时钟旁继续运行，以便接收消息和提示。完全退出：右键点击图标。可在设置中关闭此功能。",
+  "ru": "Лаунчер продолжает работать рядом с часами, чтобы сообщения и уведомления доходили. Чтобы выйти: правый клик по значку. Это можно отключить в настройках.",
+  "ar": "يستمر المشغّل في العمل بجوار الساعة حتى تصلك الرسائل والتنبيهات. للإغلاق الكامل: انقر بزر الفأرة الأيمن على الأيقونة. يمكنك إيقاف ذلك من الإعدادات."
+ },
+ "nt_online": {
+  "de": "ist jetzt online",
+  "en": "is now online",
+  "zh": "现已上线",
+  "ru": "теперь в сети",
+  "ar": "متصل الآن"
+ },
+ "nt_game": {
+  "de": "hat Ring of Elysium gestartet",
+  "en": "started Ring of Elysium",
+  "zh": "启动了 Ring of Elysium",
+  "ru": "запустил(а) Ring of Elysium",
+  "ar": "بدأ تشغيل Ring of Elysium"
+ },
+ "nt_match": {
+  "de": "ist jetzt im Match",
+  "en": "is now in a match",
+  "zh": "正在比赛中",
+  "ru": "сейчас в матче",
+  "ar": "في مباراة الآن"
+ },
+ "nt_match_mode": {
+  "de": "ist jetzt im Match ({0})",
+  "en": "is now in a match ({0})",
+  "zh": "正在比赛中（{0}）",
+  "ru": "сейчас в матче ({0})",
+  "ar": "في مباراة الآن ({0})"
+ },
+ "nt_request": {
+  "de": "möchte dein Freund sein",
+  "en": "wants to be your friend",
+  "zh": "想加你为好友",
+  "ru": "хочет добавить вас в друзья",
+  "ar": "يريد أن يكون صديقك"
+ },
+ "nt_mention": {
+  "de": "{0} hat dich im World-Chat erwähnt",
+  "en": "{0} mentioned you in world chat",
+  "zh": "{0} 在世界聊天中提到了你",
+  "ru": "{0} упомянул(а) вас в мировом чате",
+  "ar": "ذكرك {0} في الدردشة العامة"
+ },
+ "nt_test": {
+  "de": "So sehen Hinweise aus.",
+  "en": "This is what notifications look like.",
+  "zh": "提示就是这个样子。",
+  "ru": "Так выглядят уведомления.",
+  "ar": "هكذا تبدو التنبيهات."
+ },
+ "set_notify_h": {
+  "de": "Hinweise",
+  "en": "Notifications",
+  "zh": "提示",
+  "ru": "Уведомления",
+  "ar": "التنبيهات"
+ },
+ "set_notify_d": {
+  "de": "Kleine Kärtchen unten rechts, ohne Ton. Ein Klick öffnet das Gespräch.",
+  "en": "Small cards in the bottom right, no sound. Click one to open the conversation.",
+  "zh": "右下角的小卡片，无声音。点击即可打开对话。",
+  "ru": "Небольшие карточки справа внизу, без звука. Клик открывает разговор.",
+  "ar": "بطاقات صغيرة في أسفل اليمين، بدون صوت. انقر عليها لفتح المحادثة."
+ },
+ "set_nt_online": {
+  "de": "Ein Freund ist online (Launcher)",
+  "en": "A friend comes online (launcher)",
+  "zh": "好友上线（启动器）",
+  "ru": "Друг в сети (лаунчер)",
+  "ar": "صديق أصبح متصلًا (المشغّل)"
+ },
+ "set_nt_game": {
+  "de": "Ein Freund startet das Spiel",
+  "en": "A friend starts the game",
+  "zh": "好友启动游戏",
+  "ru": "Друг запускает игру",
+  "ar": "صديق يبدأ اللعبة"
+ },
+ "set_nt_match": {
+  "de": "Ein Freund startet ein Match",
+  "en": "A friend starts a match",
+  "zh": "好友开始比赛",
+  "ru": "Друг начинает матч",
+  "ar": "صديق يبدأ مباراة"
+ },
+ "set_nt_request": {
+  "de": "Neue Freundschaftsanfrage",
+  "en": "New friend request",
+  "zh": "新的好友请求",
+  "ru": "Новая заявка в друзья",
+  "ar": "طلب صداقة جديد"
+ },
+ "set_nt_mention": {
+  "de": "Jemand nennt meinen Namen im World-Chat",
+  "en": "Someone mentions my name in world chat",
+  "zh": "有人在世界聊天中提到我的名字",
+  "ru": "Кто-то упоминает моё имя в мировом чате",
+  "ar": "شخص يذكر اسمي في الدردشة العامة"
+ },
+ "set_nt_playing": {
+  "de": "Hinweise auch, während ich spiele",
+  "en": "Also while I'm playing",
+  "zh": "游戏时也显示提示",
+  "ru": "Также во время игры",
+  "ar": "التنبيهات أثناء اللعب أيضًا"
+ },
+ "btn_nt_test": {
+  "de": "Beispiel zeigen",
+  "en": "Show example",
+  "zh": "显示示例",
+  "ru": "Показать пример",
+  "ar": "عرض مثال"
+ },
+ "set_app_h": {
+  "de": "Programm",
+  "en": "Application",
+  "zh": "程序",
+  "ru": "Программа",
+  "ar": "البرنامج"
+ },
+ "set_tray": {
+  "de": "Beim Schließen neben der Uhr weiterlaufen (Nachrichten und Hinweise kommen weiter an)",
+  "en": "Keep running next to the clock when closed (messages and notifications still arrive)",
+  "zh": "关闭时在时钟旁继续运行（仍可接收消息和提示）",
+  "ru": "При закрытии продолжать работать рядом с часами (сообщения и уведомления продолжают приходить)",
+  "ar": "الاستمرار بجوار الساعة عند الإغلاق (تستمر الرسائل والتنبيهات في الوصول)"
+ },
+ "set_autostart": {
+  "de": "Mit Windows starten (unauffällig neben der Uhr)",
+  "en": "Start with Windows (quietly next to the clock)",
+  "zh": "随 Windows 启动（安静地在时钟旁运行）",
+  "ru": "Запускать вместе с Windows (тихо рядом с часами)",
+  "ar": "التشغيل مع Windows (بهدوء بجوار الساعة)"
+ },
+ "set_discord": {
+  "de": "Discord-Status zeigen (\"Spielt Ring of Elysium\")",
+  "en": "Show Discord status (\"Playing Ring of Elysium\")",
+  "zh": "显示 Discord 状态（“正在玩 Ring of Elysium”）",
+  "ru": "Показывать статус в Discord («Играет в Ring of Elysium»)",
+  "ar": "إظهار حالة Discord (\"يلعب Ring of Elysium\")"
+ },
+ "set_discord_d": {
+  "de": "Nur wenn Discord auf diesem PC läuft. Der Launcher sagt dem Discord-Programm, ob du im Launcher oder im Spiel bist und auf welchem Server, sonst nichts.",
+  "en": "Only when Discord is running on this PC. The launcher tells the Discord app whether you're in the launcher or in game and on which server, nothing else.",
+  "zh": "仅当此电脑上运行 Discord 时生效。启动器只会告诉 Discord 程序你是在启动器中还是在游戏中以及在哪个服务器上，不会发送其他内容。",
+  "ru": "Только если Discord запущен на этом ПК. Лаунчер сообщает программе Discord лишь то, в лаунчере вы или в игре и на каком сервере.",
+  "ar": "فقط عندما يعمل Discord على هذا الحاسوب. يخبر المشغّل برنامج Discord فقط ما إذا كنت في المشغّل أو في اللعبة وعلى أي خادم، ولا شيء غير ذلك."
+ },
+ "set_discord_off": {
+  "de": "In dieser Version noch nicht eingerichtet.",
+  "en": "Not set up in this version yet.",
+  "zh": "此版本尚未设置。",
+  "ru": "В этой версии ещё не настроено.",
+  "ar": "لم يتم إعداده في هذا الإصدار بعد."
+ },
+ "stat_restarting": {
+  "de": "Der Server startet gerade neu und ist gleich wieder da.",
+  "en": "The server is restarting and will be back shortly.",
+  "zh": "服务器正在重启，很快就会恢复。",
+  "ru": "Сервер перезапускается и скоро снова будет доступен.",
+  "ar": "الخادم يعيد التشغيل الآن وسيعود قريبًا."
  }
 }

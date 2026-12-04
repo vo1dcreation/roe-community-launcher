@@ -679,6 +679,30 @@
 
        <Border Style="{StaticResource Card}">
         <StackPanel>
+         <TextBlock Text="{loc:T set_notify_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock Text="{loc:T set_notify_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <CheckBox x:Name="NtOnlineBox" Content="{loc:T set_nt_online}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="NtGameBox" Content="{loc:T set_nt_game}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="NtMatchBox" Content="{loc:T set_nt_match}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="NtRequestBox" Content="{loc:T set_nt_request}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="NtMentionBox" Content="{loc:T set_nt_mention}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="NtPlayingBox" Content="{loc:T set_nt_playing}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,10"/>
+         <Button Content="{loc:T btn_nt_test}" Click="NotifyTest_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="11"/>
+        </StackPanel>
+       </Border>
+
+       <Border Style="{StaticResource Card}">
+        <StackPanel>
+         <TextBlock Text="{loc:T set_app_h}" Style="{StaticResource SectionLabel}"/>
+         <CheckBox x:Name="TrayBox" Content="{loc:T set_tray}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="AutostartBox" Content="{loc:T set_autostart}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="DiscordBox" Content="{loc:T set_discord}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,6"/>
+         <TextBlock x:Name="DiscordHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,0"/>
+        </StackPanel>
+       </Border>
+
+       <Border Style="{StaticResource Card}">
+        <StackPanel>
          <TextBlock Text="{loc:T set_updates_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="UpdateBox" Content="{loc:T set_updates}" Checked="UpdateBox_Changed" Unchecked="UpdateBox_Changed" Margin="0,0,0,10"/>
          <DockPanel>

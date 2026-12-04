@@ -46,8 +46,8 @@ public partial class MainWindow
 
     private void InitFriends()
     {
-        _chatTimer.Tick += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
-        _socialTimer.Tick += async (_, _) => { if (!FriendsVisible || WindowState == WindowState.Minimized) await PollSocialAsync(false); };
+        _chatTimer.Tick += async (_, _) => { if (!Away) await PollSocialAsync(FriendsVisible); };
+        _socialTimer.Tick += async (_, _) => { if (!FriendsVisible || Away) await PollSocialAsync(false); };
         _socialTimer.Start();
         StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
         Loc.Changed += RenderAllSocial;
@@ -165,10 +165,13 @@ public partial class MainWindow
                 return;
             }
             FriendsAs.Text = Loc.T("fr_as", ctx.Name, ctx.Server);
-            var friendsDue = forceFriends || DateTime.UtcNow - _friendsAt > TimeSpan.FromSeconds(visible ? 10 : 60);
-            if (_feat.Friends && friendsDue && WindowState != WindowState.Minimized)
+            // Sichtbar alle 10 s; sonst alle 25 s, wenn Hinweise eingeschaltet sind (auch minimiert oder im Infobereich), sonst 60 s
+            var friendsDue = forceFriends || DateTime.UtcNow - _friendsAt > TimeSpan.FromSeconds(visible ? 10 : NotifyAny ? 20 : 60);
+            if (_feat.Friends && friendsDue && (!Away || NotifyAny))
             {
+                var before = _friends;
                 _friends = await SocialClient.FriendsAsync(ctx.Ip, ctx.Folder, ctx.Token);
+                NotifyFriendChanges(before, _friends);
                 _friendsAt = DateTime.UtcNow;
                 RenderFriends();
             }
@@ -179,7 +182,8 @@ public partial class MainWindow
         catch (Exception ex)
         {
             Services.Log.Write("social: " + ex.Message);
-            ShowSocialProblem(ex is InvalidOperationException or TimeoutException ? ex.Message : Loc.T("fr_err_offline_server"));
+            ShowSocialProblem(RestartLikely ? Loc.T("stat_restarting")
+                : ex is InvalidOperationException or TimeoutException ? ex.Message : Loc.T("fr_err_offline_server"));
         }
         finally { _socialBusy = false; }
     }
@@ -219,6 +223,7 @@ public partial class MainWindow
                     }
                     else if (l.Channel == "world" && !(ChatOnScreen && _channel == ""))
                         _worldUnread++;
+                    if (l.Channel == "world" && IsMention(l)) NotifyMention(l);
                 }
                 _chatCursor = page.Cursor;
                 _chatLoaded = true;
@@ -553,12 +558,15 @@ public partial class MainWindow
                 head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? time.ToString("t") : time.ToString("g"))) { Foreground = muted });
             box.Children.Add(head);
         }
+        bool mention = IsMention(l);
         var bubble = new Border
         {
             CornerRadius = own ? new CornerRadius(12, 12, 3, 12) : new CornerRadius(12, 12, 12, 3),
-            Background = own ? new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = own ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
-            BorderThickness = new Thickness(1), Padding = new Thickness(11, 7, 11, 7),
+            Background = own ? new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0x99, 0x00))
+                : mention ? new SolidColorBrush(Color.FromArgb(0x2A, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = own ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x99, 0x00))
+                : mention ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
+            BorderThickness = new Thickness(mention ? 2 : 1), Padding = new Thickness(11, 7, 11, 7),
             HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left,
             Child = new TextBlock { Text = l.Text, TextWrapping = TextWrapping.Wrap, FontSize = 13 }
         };

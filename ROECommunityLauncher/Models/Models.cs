@@ -41,6 +41,19 @@ public sealed class UserSettings
     public bool ChatStore { get; set; } = true;
     /// <summary>Eigene Meldungen (Ticketnummer und Zugangscode), damit der Launcher Antworten anzeigen kann.</summary>
     public List<TicketRef> Tickets { get; set; } = new();
+    /// <summary>Hinweise unten rechts: Freund kommt online, startet das Spiel, ist im Match, Anfrage, Erwähnung im World-Chat.</summary>
+    public bool NotifyOnline { get; set; } = true;
+    public bool NotifyGame { get; set; } = true;
+    public bool NotifyMatch { get; set; }
+    public bool NotifyRequest { get; set; } = true;
+    public bool NotifyMention { get; set; } = true;
+    /// <summary>Hinweise auch, während das eigene Spiel läuft (Standard: aus, damit nichts stört).</summary>
+    public bool NotifyWhilePlaying { get; set; }
+    /// <summary>X schließt nicht, sondern lässt den Launcher im Infobereich neben der Uhr weiterlaufen.</summary>
+    public bool TrayOnClose { get; set; } = true;
+    public bool TrayHintShown { get; set; }
+    /// <summary>Discord-Status („Spielt Ring of Elysium …“), nur mit App-ID in launcher.json.</summary>
+    public bool DiscordStatus { get; set; } = true;
 }
 
 public sealed class TicketRef
@@ -69,6 +82,8 @@ public sealed class LauncherConfig
     public string DiscordUrl { get; set; } = "";
     /// <summary>Support-Seite für „Problem melden“ (HTTPS, Ordner mit api/report.php). Leer = Funktion aus.</summary>
     public string SupportUrl { get; set; } = "";
+    /// <summary>Discord-Anwendungs-ID für den Discord-Status (öffentlich, kein Geheimnis). Leer = Funktion aus.</summary>
+    public string DiscordAppId { get; set; } = "";
 }
 
 public sealed class NewsFeed

@@ -79,7 +79,7 @@ public partial class MainWindow : Window
         RefreshAll();
         InitEventsAndSteam();
         InitStreams();
-        InitFriends(); InitTickets();
+        InitFriends(); InitTickets(); InitNotify();
         FitToScreen();
         Loaded += async (_, _) =>
         {
@@ -156,7 +156,7 @@ public partial class MainWindow : Window
     private void TransNav_Click(object sender, RoutedEventArgs e) => ShowPage("trans");
     private void SetupNav_Click(object sender, RoutedEventArgs e) => OpenSetup();
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
-    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+    private void Close_Click(object sender, RoutedEventArgs e) => CloseOrHide();
     private void Creator_Click(object sender, RoutedEventArgs e) => OpenUrl(CreatorUrl);
     private void Tech_Click(object sender, RoutedEventArgs e) => OpenUrl(TechUrl);
     private void Discord_Click(object sender, RoutedEventArgs e) { if (DiscordValid) OpenUrl(_cfg.DiscordUrl); }
@@ -381,7 +381,7 @@ public partial class MainWindow : Window
         }
 
         var notes = new List<string>();
-        if (AccountClient.Restarting(info)) notes.Add(Loc.T("info_restart"));
+        if (AccountClient.Restarting(info)) { notes.Add(Loc.T("info_restart")); _restartSeen = DateTime.UtcNow; }
         StatEmpty.Text = string.Join("\n", notes);
         StatEmpty.Visibility = notes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         StatUpdated.Text = Loc.T("stat_updated", DateTime.Now.ToString("HH:mm:ss"));
@@ -412,6 +412,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             if (token != _serverToken) return;
+            if (RestartLikely) { ShowRestarting(); return; }
             ServerStatus.Text = Loc.T("stat_unreachable", ex.Message);
             ClearStats(Loc.T("stat_noreply"));
         }
@@ -426,16 +427,34 @@ public partial class MainWindow : Window
     /// <summary>Alle 15 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
     private async Task StatsTickAsync()
     {
-        if (_busy || WindowState == WindowState.Minimized || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
+        if (_busy || Away || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
         try
         {
             var folder = RoePaths.AccountFolder(_serverAddress!);
             var info = await AccountClient.InvokeAsync(_serverIp, folder, "INFO");
             var stats = await AccountClient.StatsAsync(_serverIp, folder);
-            if (!_busy && SelectedServer?.Address == _serverAddress) ShowStats(info, AccountClient.ParseStats(stats));
+            if (!_busy && SelectedServer?.Address == _serverAddress)
+            {
+                if (ServerStatus.Text == Loc.T("stat_restarting")) ServerStatus.Text = Loc.T("stat_reachable");   // wieder da
+                ShowStats(info, AccountClient.ParseStats(stats));
+            }
             await UpdatePingAsync();
         }
-        catch { /* beim nächsten Takt erneut */ }
+        catch
+        {
+            // beim nächsten Takt erneut; kündigte der Server einen Neustart an, das statt alter Zahlen zeigen
+            if (RestartLikely && SelectedServer?.Address == _serverAddress) ShowRestarting();
+        }
+    }
+
+    /// <summary>Der Server hat in den letzten 15 Minuten einen Neustart angekündigt (INFO restarting=1).</summary>
+    private DateTime _restartSeen = DateTime.MinValue;
+    private bool RestartLikely => DateTime.UtcNow - _restartSeen < TimeSpan.FromMinutes(15);
+
+    private void ShowRestarting()
+    {
+        ServerStatus.Text = Loc.T("stat_restarting");
+        ClearStats(Loc.T("stat_restarting"));
     }
 
     private async Task RefreshRoleAsync(RoeAccount account)
@@ -576,7 +595,7 @@ public partial class MainWindow : Window
             var svc = new PlayService(new WpfPrompt(this), AddLog,
                 text => Dispatcher.BeginInvoke(() => { StatEmpty.Text = text; StatEmpty.Visibility = Visibility.Visible; }),
                 regions => Dispatcher.BeginInvoke(() => ShowStats(null, regions)),
-                running => Dispatcher.BeginInvoke(() => { _gameRunning = running; PlayButton.Content = Loc.T(running ? "play_running" : "btn_play"); }));
+                running => Dispatcher.BeginInvoke(() => { _gameRunning = running; PlayButton.Content = Loc.T(running ? "play_running" : "btn_play"); _ = UpdatePresenceAsync(); }));
             var name = await svc.RunAsync(new PlayOptions
             {
                 Client = folder, Server = sv.Address, Account = item?.Account, NewAccount = item?.Account == null,
@@ -596,6 +615,7 @@ public partial class MainWindow : Window
         {
             _busy = false;
             _gameRunning = false;
+            _ = UpdatePresenceAsync();
             _s = RoeSettings.Load();
             var status = StatusText.Text;
             RefreshAll();
@@ -909,6 +929,7 @@ public partial class MainWindow : Window
             ChatFlashBox.IsChecked = _u.ChatFlash;
             ChatWorldBox.IsChecked = _u.ChatWorldHint;
             ChatStoreBox.IsChecked = _u.ChatStore;
+            LoadNotifySettings();
             UpdateState.Text = UpdateService.Configured(_cfg.UpdateRepo) ? Loc.T("upd_current", UpdateService.Current.ToString(3)) : Loc.T("upd_off");
 
             LangPanel.Children.Clear();

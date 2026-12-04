@@ -1,0 +1,198 @@
+using System.Windows;
+using System.Windows.Controls;
+using ROECommunityLauncher.Roe;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>
+/// Hinweise unten rechts (Freunde, Anfragen, Erwähnungen), Infobereich neben der Uhr, Autostart und Discord-Status.
+/// </summary>
+public partial class MainWindow
+{
+    private TrayIcon? _tray;
+    private DiscordPresence? _discord;
+    private bool _exitRequested;
+    private readonly DateTimeOffset _launcherStart = DateTimeOffset.UtcNow;
+    private DateTimeOffset? _gameStart;
+    private readonly System.Windows.Threading.DispatcherTimer _presenceTimer = new() { Interval = TimeSpan.FromSeconds(60) };
+
+    /// <summary>Fenster nicht zu sehen (minimiert oder im Infobereich).</summary>
+    private bool Away => WindowState == WindowState.Minimized || !IsVisible;
+
+    private bool NotifyAny => _u.NotifyOnline || _u.NotifyGame || _u.NotifyMatch || _u.NotifyRequest || _u.NotifyMention;
+
+    private void InitNotify()
+    {
+        UpdateTray();
+        if (DiscordPresence.ValidId(_cfg.DiscordAppId)) _discord = new DiscordPresence(_cfg.DiscordAppId);
+        _presenceTimer.Tick += async (_, _) => { if (_discord != null && _u.DiscordStatus) await _discord.RetryAsync(); };
+        _presenceTimer.Start();
+        Loaded += (_, _) =>
+        {
+            _ = UpdatePresenceAsync();
+            if (Environment.GetCommandLineArgs().Contains(Autostart.TrayArg) && _tray != null) Hide();
+        };
+        Closed += (_, _) => { _tray?.Dispose(); _discord?.Dispose(); };
+        // Aus dem Infobereich zurück: gleich aktualisieren
+        IsVisibleChanged += async (_, _) =>
+        {
+            if (!IsVisible) return;
+            await PollSocialAsync(FriendsVisible);
+            await StatsTickAsync();
+        };
+    }
+
+    // ---------- Infobereich ----------
+    private void UpdateTray()
+    {
+        if (_u.TrayOnClose && _tray == null)
+            _tray = new TrayIcon("RoE Community Launcher", () => Dispatcher.BeginInvoke(BringToFront), TrayMenu);
+        else if (!_u.TrayOnClose && _tray != null) { _tray.Dispose(); _tray = null; if (!IsVisible) BringToFront(); }
+    }
+
+    private ContextMenu TrayMenu()
+    {
+        var m = new ContextMenu();
+        var open = new MenuItem { Header = Loc.T("tray_open") };
+        open.Click += (_, _) => BringToFront();
+        var exit = new MenuItem { Header = Loc.T("tray_exit") };
+        exit.Click += (_, _) => ExitLauncher();
+        m.Items.Add(open);
+        m.Items.Add(new Separator());
+        m.Items.Add(exit);
+        return m;
+    }
+
+    /// <summary>X in der Titelleiste: in den Infobereich (falls eingeschaltet), sonst beenden.</summary>
+    private void CloseOrHide()
+    {
+        if (_tray == null || _busy) { Close(); return; }
+        Hide();
+        if (!_u.TrayHintShown)
+        {
+            _u.TrayHintShown = true;
+            SettingsService.Save(_u);
+            Toast.Show("RoE Community Launcher", Loc.T("tray_hint"), "R", BringToFront);
+        }
+    }
+
+    private void ExitLauncher()
+    {
+        _exitRequested = true;
+        BringToFront();   // falls eine Rückfrage kommt (Spiel läuft), muss das Fenster zu sehen sein
+        Close();
+    }
+
+    // ---------- Hinweise ----------
+    /// <summary>Nach jedem Abruf der Freundesliste: Änderungen gegenüber vorher als Hinweis zeigen.</summary>
+    private void NotifyFriendChanges(SocialClient.FriendList? before, SocialClient.FriendList now)
+    {
+        if (before == null || !NotifyAny) return;
+        if (_gameRunning && !_u.NotifyWhilePlaying) return;
+        var old = before.Friends.GroupBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        int shown = 0;
+        foreach (var f in now.Friends)
+        {
+            if (shown >= 3 || IsHidden(f.Name) || !old.TryGetValue(f.Name, out var p)) continue;
+            string? text = null;
+            if (p.State == "offline" && f.State != "offline") { if (_u.NotifyGame) text = Loc.T("nt_game"); }
+            else if (p.State == "offline" && !p.Launcher && f.Launcher) { if (_u.NotifyOnline) text = Loc.T("nt_online"); }
+            else if (p.State != "match" && f.State == "match" && _u.NotifyMatch)
+                text = f.ModeTitle != "" ? Loc.T("nt_match_mode", f.ModeTitle) : Loc.T("nt_match");
+            if (text == null) continue;
+            var name = f.Name;
+            Toast.Show(name, text, Initial(name), () => { BringToFront(); OpenChannel(name); });
+            shown++;
+        }
+        if (_u.NotifyRequest)
+            foreach (var r in now.RequestsIn.Where(r => !before.RequestsIn.Contains(r, StringComparer.OrdinalIgnoreCase) && !IsHidden(r)).Take(2))
+                Toast.Show(r, Loc.T("nt_request"), Initial(r), () => { BringToFront(); SetPanel(true); ShowSpTab("add"); });
+    }
+
+    /// <summary>Jemand nennt den eigenen Namen im World-Chat.</summary>
+    private bool IsMention(SocialClient.ChatLine l)
+    {
+        var me = _myName != "" ? _myName : _social?.Name ?? "";
+        if (l.Own || l.Channel != "world" || me.Length < 3) return false;
+        return System.Text.RegularExpressions.Regex.IsMatch(l.Text, @"(?<![\p{L}\p{N}_])@?" + System.Text.RegularExpressions.Regex.Escape(me) + @"(?![\p{L}\p{N}_])",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    }
+
+    private void NotifyMention(SocialClient.ChatLine l)
+    {
+        if (!_u.NotifyMention || (_gameRunning && !_u.NotifyWhilePlaying)) return;
+        if (IsActive && ChatOnScreen && _channel == "") return;   // man sieht es gerade
+        var text = l.Text.Length > 90 ? l.Text[..90] + "…" : l.Text;
+        Toast.Show(Loc.T("nt_mention", l.From), text, Initial(l.From), () => { BringToFront(); OpenChannel(""); });
+        if (_u.ChatFlash) TaskbarFlash.Start(this);
+    }
+
+    private static string Initial(string name) => name.Length > 0 ? char.ToUpperInvariant(name[0]).ToString() : "?";
+
+    // ---------- Discord-Status ----------
+    private async Task UpdatePresenceAsync()
+    {
+        if (_discord == null) return;
+        if (!_u.DiscordStatus) { await _discord.SetAsync(null, null, null, Array.Empty<(string, string)>()); return; }
+        var server = SelectedServer?.Label ?? "";
+        var buttons = new List<(string, string)>();
+        if (DiscordValid) buttons.Add(("Join the community", _cfg.DiscordUrl));
+        if (_cfg.SourceUrl.StartsWith("https://github.com/")) buttons.Add(("Get the launcher", _cfg.SourceUrl.TrimEnd('/') + "/releases/latest"));
+        if (_gameRunning)
+        {
+            _gameStart ??= DateTimeOffset.UtcNow;
+            await _discord.SetAsync("In game", server != "" ? "Server: " + server : null, _gameStart, buttons);
+        }
+        else
+        {
+            _gameStart = null;
+            await _discord.SetAsync("In the launcher", server != "" ? "Server: " + server : null, _launcherStart, buttons);
+        }
+    }
+
+    // ---------- Einstellungen ----------
+    private void LoadNotifySettings()
+    {
+        NtOnlineBox.IsChecked = _u.NotifyOnline;
+        NtGameBox.IsChecked = _u.NotifyGame;
+        NtMatchBox.IsChecked = _u.NotifyMatch;
+        NtRequestBox.IsChecked = _u.NotifyRequest;
+        NtMentionBox.IsChecked = _u.NotifyMention;
+        NtPlayingBox.IsChecked = _u.NotifyWhilePlaying;
+        TrayBox.IsChecked = _u.TrayOnClose;
+        AutostartBox.IsChecked = Autostart.Enabled;
+        DiscordBox.IsChecked = _u.DiscordStatus;
+        DiscordBox.IsEnabled = _discord != null;
+        DiscordHint.Text = Loc.T(_discord != null ? "set_discord_d" : "set_discord_off");
+    }
+
+    private void NotifyOption_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _u.NotifyOnline = NtOnlineBox.IsChecked == true;
+        _u.NotifyGame = NtGameBox.IsChecked == true;
+        _u.NotifyMatch = NtMatchBox.IsChecked == true;
+        _u.NotifyRequest = NtRequestBox.IsChecked == true;
+        _u.NotifyMention = NtMentionBox.IsChecked == true;
+        _u.NotifyWhilePlaying = NtPlayingBox.IsChecked == true;
+        SettingsService.Save(_u);
+    }
+
+    private void AppOption_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updating) return;
+        _u.TrayOnClose = TrayBox.IsChecked == true;
+        var auto = AutostartBox.IsChecked == true;
+        if (auto != Autostart.Enabled) Autostart.Set(auto);
+        var discord = DiscordBox.IsChecked == true;
+        var discordChanged = discord != _u.DiscordStatus;
+        _u.DiscordStatus = discord;
+        SettingsService.Save(_u);
+        UpdateTray();
+        if (discordChanged) _ = UpdatePresenceAsync();
+    }
+
+    private void NotifyTest_Click(object sender, RoutedEventArgs e) =>
+        Toast.Show("RoE Community Launcher", Loc.T("nt_test"), "R");
+}
