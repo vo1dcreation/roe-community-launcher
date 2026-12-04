@@ -470,7 +470,7 @@ public partial class MainWindow : Window
             if (token != _roleToken) return;
             if (role is "gm" or "admin" or "editor")
             {
-                AdminButton.Content = Loc.T(role == "editor" ? "btn_room_editor" : "btn_admin");
+                AdminButtonText.Text = Loc.T(role == "editor" ? "btn_room_editor" : "btn_admin").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
                 AdminButton.ToolTip = Loc.T(role == "editor" ? "btn_room_editor_tip" : "btn_admin_tip");
                 AdminButton.Visibility = Visibility.Visible;
             }
