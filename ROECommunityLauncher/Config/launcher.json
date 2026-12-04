@@ -19,5 +19,5 @@
   // Support-Seite für „Problem melden“ (Ordner auf dem Webspace mit api/report.php). Leer = Funktion aus.
   "supportUrl": "https://www.void-creation.de/roe-support",
   // Discord-Anwendungs-ID für den Discord-Status (discord.com/developers, öffentlich). Leer = Funktion aus.
-  "discordAppId": ""
+  "discordAppId": "1578417299818414182"
 }
