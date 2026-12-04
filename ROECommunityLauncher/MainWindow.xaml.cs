@@ -308,6 +308,7 @@ public partial class MainWindow : Window
         LoadAccounts();
         _ = RefreshServerAsync();
         ResetSocial();
+        _ = UpdatePresenceAsync();
     }
 
     private void LoadAccounts()

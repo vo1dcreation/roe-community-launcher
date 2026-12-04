@@ -67,7 +67,7 @@ public partial class MainWindow
     /// <summary>X in der Titelleiste: in den Infobereich (falls eingeschaltet), sonst beenden.</summary>
     private void CloseOrHide()
     {
-        if (_tray == null || _busy) { Close(); return; }
+        if (_tray == null) { Close(); return; }   // läuft ein Spiel, bleibt der Launcher im Infobereich und räumt danach auf
         Hide();
         if (!_u.TrayHintShown)
         {
