@@ -80,7 +80,7 @@ public sealed class TrayFlyout : Window
         stack.Children.Add(prof);
 
         // Kurzer Stand: Online, Matches, Freunde
-        var stats = new UniformGrid { Columns = 3, Margin = new Thickness(12, 0, 12, 12) };
+        var stats = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new Thickness(12, 0, 12, 12) };
         void Stat(string icon2, string? value, string label)
         {
             var b = new Border { Background = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)), CornerRadius = new CornerRadius(5), Margin = new Thickness(4, 0, 4, 0), Padding = new Thickness(8, 7, 8, 7) };

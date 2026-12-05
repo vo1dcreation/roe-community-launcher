@@ -67,7 +67,7 @@ public partial class MainWindow
         int friendsOnline = _friends?.Friends.Count(f => f.State != "offline") ?? 0, friendsAll = _friends?.Friends.Count ?? 0;
         var status = _gameRunning ? Loc.T("trf_status_game", server)
             : name == "" ? Loc.T("trf_status_none") : Loc.T("trf_status_online", server);
-        ImageSource? avatar = null;
+        System.Windows.Media.ImageSource? avatar = null;
         try { if (name != "" && _avatars != null && AvServer != "") avatar = _avatars.For(AvServer, name); } catch { }
         var profile = new TrayProfile(name, server, status, avatar,
             TotalOnline.Text is { Length: > 0 } o && o != "–" ? o : null,
