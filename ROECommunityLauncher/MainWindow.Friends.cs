@@ -22,6 +22,7 @@ public partial class MainWindow
     private sealed record SocialContext(string Key, string Ip, string Folder, string Token, string Name, string Server);
 
     private readonly DispatcherTimer _chatTimer = new() { Interval = TimeSpan.FromSeconds(3) };
+    private DateTime _quietPollAt;
     private readonly DispatcherTimer _socialTimer = new() { Interval = TimeSpan.FromSeconds(25) };
     private SocialContext? _social;
     private SocialClient.Features _feat = new(false, false);
@@ -61,7 +62,13 @@ public partial class MainWindow
         _avatars = new AvatarService(_cfg.SupportUrl);
         _avatars.Changed += () => Dispatcher.BeginInvoke(() => { RenderAllSocial(); UpdateFriendsBadge(); });
         _chatTimer.Tick += async (_, _) => { if (!Away) await PollSocialAsync(FriendsVisible); };
-        _socialTimer.Tick += async (_, _) => { if (!FriendsVisible || Away) await PollSocialAsync(false); };
+        _socialTimer.Tick += async (_, _) =>
+        {
+            // Spielmodus: Spiel läuft, Launcher im Hintergrund und keine Hinweise beim Spielen → nur jede Minute
+            if (_gameRunning && Away && !_u.NotifyWhilePlaying && DateTime.UtcNow - _quietPollAt < TimeSpan.FromSeconds(60)) return;
+            _quietPollAt = DateTime.UtcNow;
+            if (!FriendsVisible || Away) await PollSocialAsync(false);
+        };
         _socialTimer.Start();
         StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
         Loc.Changed += RenderAllSocial;
