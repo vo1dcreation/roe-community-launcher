@@ -1,0 +1,178 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>
+/// Rangliste des ausgewählten Servers über seine öffentliche Schnittstelle (nur lesen, ohne Anmeldung).
+/// Abgefragt wird nur, während die Seite offen ist; der Server liefert höchstens jede Minute neue Zahlen.
+/// </summary>
+public partial class MainWindow
+{
+    private string? _lbBase;
+    private LbInfo? _lbInfo;
+    private string _lbRegion = "", _lbTeam = "solo", _lbView = "tpp", _lbSort = "rating", _lbSeason = "current";
+    private readonly List<LbRow> _lbRows = new();
+    private int _lbTotal;
+    private bool _lbLoading;
+    private LbRow? _lbFound;   // Treffer der Suche außerhalb der geladenen Zeilen
+
+    private void InitLeaderboard()
+    {
+        ServerBox.SelectionChanged += (_, _) => UpdateLeaderboardNav();
+        Loaded += (_, _) => UpdateLeaderboardNav();
+    }
+
+    private void UpdateLeaderboardNav()
+    {
+        var b = LeaderboardService.Base(SelectedServer?.Address);
+        LeaderboardNav.Visibility = b != null ? Visibility.Visible : Visibility.Collapsed;
+        if (b == _lbBase) return;
+        _lbBase = b; _lbInfo = null; _lbRows.Clear(); _lbTotal = 0; _lbFound = null;
+        if (LeaderboardPage.Visibility == Visibility.Visible)
+        {
+            if (b == null) ShowPage("play");
+            else _ = LoadLeaderboardAsync(true);
+        }
+    }
+
+    private async void LeaderboardNav_Click(object sender, RoutedEventArgs e)
+    {
+        ShowPage("leaderboard");
+        await LoadLeaderboardAsync(_lbRows.Count == 0);
+    }
+
+    private async void LbRefresh_Click(object sender, RoutedEventArgs e) => await LoadLeaderboardAsync(true);
+
+    private string MyAccountName => (AccountBox.SelectedItem as AccountItem)?.Account?.Name ?? "";
+
+    /// <summary>Lädt (falls nötig) die Auswahl des Servers und die erste Seite.</summary>
+    private async Task LoadLeaderboardAsync(bool reset)
+    {
+        if (_lbBase == null || _lbLoading) return;
+        _lbLoading = true;
+        LbRefreshButton.IsEnabled = false;
+        try
+        {
+            if (_lbInfo == null || _lbInfo.Regions.Count == 0)
+            {
+                _lbInfo = await LeaderboardService.InfoAsync(_lbBase);
+                if (_lbInfo == null) { ShowLbMessage(Loc.T("lb_offline")); return; }
+                if (_lbInfo.Regions.Count == 0) { ShowLbMessage(Loc.T("lb_none")); return; }
+                if (_lbInfo.Regions.All(r => r.Id != _lbRegion)) _lbRegion = _lbInfo.Regions[0].Id;
+                Pick(ref _lbTeam, _lbInfo.Teams); Pick(ref _lbView, _lbInfo.Views); Pick(ref _lbSort, _lbInfo.Sorts); Pick(ref _lbSeason, _lbInfo.Seasons);
+                BuildLbFilters();
+            }
+            if (reset) { _lbRows.Clear(); _lbTotal = 0; _lbFound = null; }
+            var page = await LeaderboardService.PageAsync(_lbBase, _lbRegion, _lbTeam, _lbView, _lbSort, _lbSeason, _lbRows.Count);
+            if (page == null) { if (_lbRows.Count == 0) ShowLbMessage(Loc.T("lb_offline")); return; }
+            foreach (var r in page.Rows) if (_lbRows.All(x => x.Rank != r.Rank || x.Name != r.Name)) _lbRows.Add(r);
+            _lbTotal = page.Total;
+            LbUpdated.Text = page.Updated is { } u ? Loc.T("lb_updated", u.ToLocalTime().ToString("t")) : "";
+            LbIntro.Text = SeasonText(page);
+            await UpdateMyPlacementAsync();
+            RenderLeaderboard();
+        }
+        finally { _lbLoading = false; LbRefreshButton.IsEnabled = true; }
+
+        static void Pick(ref string current, List<string> offered) { if (offered.Count > 0 && !offered.Contains(current)) current = offered[0]; }
+    }
+
+    private string SeasonText(LbPage p)
+    {
+        var region = _lbInfo?.Regions.FirstOrDefault(r => r.Id == _lbRegion).Name ?? "";
+        if (p.SeasonStart is { } s)
+            return p.SeasonEnd is { } e
+                ? Loc.T("lb_intro_past", region, s.ToLocalTime().ToString("d"), e.ToLocalTime().ToString("d"))
+                : Loc.T("lb_intro_season", region, s.ToLocalTime().ToString("d"));
+        return Loc.T("lb_intro", region);
+    }
+
+    private void ShowLbMessage(string text)
+    {
+        LbFilters.Visibility = _lbInfo?.Regions.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        LbList.ItemsSource = null; LbHead.Visibility = Visibility.Collapsed; LbMoreButton.Visibility = Visibility.Collapsed; LbMeCard.Visibility = Visibility.Collapsed;
+        LbEmpty.Text = text; LbEmpty.Visibility = Visibility.Visible;
+    }
+
+    private void BuildLbFilters()
+    {
+        if (_lbInfo == null) return;
+        Fill(LbRegions, "lbRegion", _lbInfo.Regions.Select(r => (r.Id, r.Name)), _lbRegion, v => _lbRegion = v);
+        Fill(LbTeams, "lbTeam", _lbInfo.Teams.Select(t => (t, t.ToUpperInvariant())), _lbTeam, v => _lbTeam = v);
+        Fill(LbViews, "lbView", _lbInfo.Views.Select(t => (t, t.ToUpperInvariant())), _lbView, v => _lbView = v);
+        Fill(LbSorts, "lbSort", _lbInfo.Sorts.Select(t => (t, Loc.T("lb_sort_" + t) is var l && l != "lb_sort_" + t ? l : t)), _lbSort, v => _lbSort = v);
+        Fill(LbSeasons, "lbSeason", _lbInfo.Seasons.Select(t => (t, Loc.T("lb_season_" + t) is var l && l != "lb_season_" + t ? l : t)), _lbSeason, v => _lbSeason = v);
+        LbSeasons.Visibility = _lbInfo.Seasons.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
+        LbFilters.Visibility = Visibility.Visible;
+
+        void Fill(WrapPanel panel, string group, IEnumerable<(string Id, string Label)> items, string current, Action<string> set)
+        {
+            panel.Children.Clear();
+            foreach (var (id, label) in items)
+            {
+                var rb = new RadioButton { Content = label, GroupName = group, IsChecked = id == current, Style = (Style)FindResource("LangChip") };
+                if (group == "lbTeam" && id == "squad") rb.ToolTip = Loc.T("lb_squad_tip");
+                rb.Checked += async (_, _) => { set(id); await LoadLeaderboardAsync(true); };
+                panel.Children.Add(rb);
+            }
+        }
+    }
+
+    private async Task UpdateMyPlacementAsync()
+    {
+        var me = MyAccountName;
+        LbMeCard.Visibility = Visibility.Collapsed;
+        if (me == "" || _lbBase == null) return;
+        var row = _lbRows.FirstOrDefault(r => string.Equals(r.Name, me, StringComparison.OrdinalIgnoreCase))
+                  ?? await LeaderboardService.PlayerAsync(_lbBase, _lbRegion, _lbTeam, _lbView, _lbSort, _lbSeason, me);
+        LbMeText.Text = row != null
+            ? Loc.T("lb_me", row.Name, row.Rank.ToString("N0"), _lbTotal.ToString("N0"), row.Rating.ToString("N0"))
+            : Loc.T("lb_me_none", me);
+        LbMeCard.Visibility = Visibility.Visible;
+    }
+
+    private void RenderLeaderboard()
+    {
+        var me = MyAccountName;
+        var filter = LbSearchBox.Text.Trim();
+        var rows = _lbRows.ToList();
+        if (_lbFound != null && rows.All(r => r.Rank != _lbFound.Rank)) rows.Add(_lbFound);
+        foreach (var r in rows) r.IsMe = me != "" && string.Equals(r.Name, me, StringComparison.OrdinalIgnoreCase);
+        if (filter != "") rows = rows.Where(r => r.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
+        rows = rows.OrderBy(r => r.Rank).ToList();
+        LbList.ItemsSource = rows;
+        LbHead.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        LbEmpty.Text = filter != "" ? Loc.T("lb_search_none", filter) : Loc.T("lb_empty");
+        LbEmpty.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LbMoreButton.Visibility = filter == "" && _lbRows.Count < Math.Min(_lbTotal, 500) ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void LbMore_Click(object sender, RoutedEventArgs e)
+    {
+        LbMoreButton.IsEnabled = false;
+        try { await LoadLeaderboardAsync(false); }
+        finally { LbMoreButton.IsEnabled = true; }
+    }
+
+    private void LbSearchBox_TextChanged(object sender, TextChangedEventArgs e) { _lbFound = null; RenderLeaderboard(); }
+
+    private async void LbSearchBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) await SearchLeaderboardAsync();
+    }
+
+    private async void LbSearch_Click(object sender, RoutedEventArgs e) => await SearchLeaderboardAsync();
+
+    /// <summary>Nicht unter den geladenen Zeilen? Dann den Server nach genau diesem Namen fragen.</summary>
+    private async Task SearchLeaderboardAsync()
+    {
+        var name = LbSearchBox.Text.Trim();
+        if (name == "" || _lbBase == null) return;
+        if (_lbRows.Any(r => r.Name.Contains(name, StringComparison.OrdinalIgnoreCase))) { RenderLeaderboard(); return; }
+        _lbFound = await LeaderboardService.PlayerAsync(_lbBase, _lbRegion, _lbTeam, _lbView, _lbSort, _lbSeason, name);
+        RenderLeaderboard();
+    }
+}

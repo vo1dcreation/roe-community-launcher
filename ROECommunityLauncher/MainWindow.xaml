@@ -76,6 +76,15 @@
          </Border>
         </DockPanel>
        </RadioButton>
+       <RadioButton x:Name="LiveNav" GroupName="nav" Click="LiveNav_Click" Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf140;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_live}" VerticalAlignment="Center"/></StackPanel>
+       </RadioButton>
+       <RadioButton x:Name="LeaderboardNav" GroupName="nav" Click="LeaderboardNav_Click" Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf091;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_leaderboard}" VerticalAlignment="Center"/></StackPanel>
+       </RadioButton>
+       <RadioButton x:Name="RoadmapNav" GroupName="nav" Click="RoadmapNav_Click" Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf018;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_roadmap}" VerticalAlignment="Center"/></StackPanel>
+       </RadioButton>
        <RadioButton x:Name="SetupNav" GroupName="nav" Click="SetupNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf019;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_setup}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
@@ -357,6 +366,9 @@
              <TextBlock Text="{loc:T stat_matches}" Style="{StaticResource StatLabel}"/>
             </StackPanel>
            </Grid>
+           <Button x:Name="LiveLink" Style="{StaticResource LinkButton}" Click="LiveNav_Click" HorizontalAlignment="Left" Margin="0,10,0,0" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf140;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,0"/><TextBlock x:Name="LiveLinkText" VerticalAlignment="Center"/></StackPanel>
+           </Button>
            <DockPanel x:Name="QueuePanel" Visibility="Collapsed" Margin="0,12,0,-4">
             <TextBlock Text="{loc:T stat_queues}" Style="{StaticResource StatLabel}" VerticalAlignment="Top" Margin="0,4,10,0"/>
             <ItemsControl x:Name="QueueList">
@@ -594,6 +606,260 @@
        </ItemsControl>
       </StackPanel>
      </ScrollViewer>
+
+     <!-- ===== LIVE-MATCHES ===== -->
+     <ScrollViewer x:Name="LivePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="36,0,36,30">
+       <TextBlock Text="{loc:T live_title}" FontSize="34" FontWeight="Black"/>
+       <TextBlock x:Name="LiveIntro" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+       <TextBlock x:Name="LiveUpdated" Foreground="#718396" FontSize="11" Margin="0,2,0,16"/>
+       <TextBlock x:Name="LiveEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed"/>
+       <ItemsControl x:Name="LiveRegions">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate>
+          <Border Style="{StaticResource Card}" Padding="18,14" Margin="0,0,0,14" Opacity="{Binding Dim}">
+           <StackPanel>
+            <DockPanel Margin="0,0,0,10">
+             <TextBlock Text="{Binding Summary}" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
+             <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Black"/>
+            </DockPanel>
+            <TextBlock Text="{loc:T live_quiet}" Foreground="{StaticResource MutedBrush}" FontSize="12" Visibility="{Binding QuietVisibility}"/>
+            <StackPanel Visibility="{Binding MatchesVisibility}">
+             <TextBlock Text="{loc:T live_running}" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
+             <ItemsControl ItemsSource="{Binding Matches}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><ctl:AutoGrid MinItemWidth="260" MaxColumns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+               <DataTemplate>
+                <Border CornerRadius="4" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="12,10" Margin="0,0,10,10">
+                 <StackPanel>
+                  <DockPanel>
+                   <TextBlock Text="{Binding ElapsedText}" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                   <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                  </DockPanel>
+                  <TextBlock Text="{Binding Tags}" Foreground="#C9D6E4" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                  <StackPanel Visibility="{Binding DetailVisibility}" Margin="0,8,0,0">
+                   <Grid Height="4" HorizontalAlignment="Left" Width="220">
+                    <Border Background="#22FFFFFF" CornerRadius="2"/>
+                    <Border Background="{StaticResource OrangeBrush}" CornerRadius="2" HorizontalAlignment="Left" Width="{Binding BarWidth}"/>
+                   </Grid>
+                   <DockPanel Margin="0,5,0,0">
+                    <TextBlock Text="{Binding BotsText}" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                    <TextBlock Text="{Binding AliveText}" FontSize="11" FontWeight="SemiBold"/>
+                   </DockPanel>
+                  </StackPanel>
+                 </StackPanel>
+                </Border>
+               </DataTemplate>
+              </ItemsControl.ItemTemplate>
+             </ItemsControl>
+            </StackPanel>
+            <StackPanel Visibility="{Binding RoomsVisibility}" Margin="0,4,0,0">
+             <TextBlock Text="{loc:T live_filling}" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
+             <ItemsControl ItemsSource="{Binding Rooms}">
+              <ItemsControl.ItemTemplate>
+               <DataTemplate>
+                <Border CornerRadius="3" Background="#0DFFFFFF" Padding="12,7" Margin="0,0,0,4">
+                 <DockPanel>
+                  <TextBlock Text="{Binding State}" DockPanel.Dock="Right" Foreground="{Binding StateBrush}" FontSize="11" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Fill}" DockPanel.Dock="Right" FontWeight="Black" FontSize="13" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                  <StackPanel>
+                   <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                   <TextBlock Text="{Binding Tags}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+                 </DockPanel>
+                </Border>
+               </DataTemplate>
+              </ItemsControl.ItemTemplate>
+             </ItemsControl>
+            </StackPanel>
+           </StackPanel>
+          </Border>
+         </DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- ===== RANGLISTE ===== -->
+     <ScrollViewer x:Name="LeaderboardPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="36,0,36,30">
+       <DockPanel Margin="0,0,0,4">
+        <Button x:Name="LbRefreshButton" DockPanel.Dock="Right" Click="LbRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,0"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
+        <TextBlock Text="{loc:T lb_title}" FontSize="34" FontWeight="Black"/>
+       </DockPanel>
+       <TextBlock x:Name="LbIntro" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+       <TextBlock x:Name="LbUpdated" Foreground="#718396" FontSize="11" Margin="0,2,0,16"/>
+       <WrapPanel x:Name="LbFilters" Margin="0,0,0,6">
+        <WrapPanel x:Name="LbRegions" Margin="0,0,18,10"/>
+        <WrapPanel x:Name="LbTeams" Margin="0,0,18,10"/>
+        <WrapPanel x:Name="LbViews" Margin="0,0,18,10"/>
+        <WrapPanel x:Name="LbSorts" Margin="0,0,18,10"/>
+        <WrapPanel x:Name="LbSeasons" Margin="0,0,0,10"/>
+       </WrapPanel>
+       <DockPanel Margin="0,0,0,14">
+        <Button DockPanel.Dock="Right" Click="LbSearch_Click" Padding="14,8" FontSize="11" Margin="8,0,0,0" Content="{loc:T lb_search_btn}"/>
+        <TextBox x:Name="LbSearchBox" KeyDown="LbSearchBox_KeyDown" TextChanged="LbSearchBox_TextChanged" MaxLength="32" ToolTip="{loc:T lb_search}"/>
+       </DockPanel>
+       <Border x:Name="LbMeCard" Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,14" Visibility="Collapsed">
+        <TextBlock x:Name="LbMeText" TextWrapping="Wrap" FontSize="13"/>
+       </Border>
+       <TextBlock x:Name="LbEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,4,0,10"/>
+       <Grid x:Name="LbHead" Margin="14,0,14,6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+        <TextBlock Text="#" Style="{StaticResource StatLabel}"/>
+        <TextBlock Grid.Column="1" Text="{loc:T lb_col_player}" Style="{StaticResource StatLabel}"/>
+        <TextBlock Grid.Column="2" Text="{loc:T lb_sort_rating}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Column="3" Text="{loc:T lb_sort_kills}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Column="4" Text="{loc:T lb_sort_survival}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
+       </Grid>
+       <ItemsControl x:Name="LbList">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate>
+          <Border Background="{Binding RowBrush}" BorderBrush="{Binding RowBorder}" BorderThickness="1" CornerRadius="3" Padding="14,9" Margin="0,0,0,4">
+           <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding RankText}" Foreground="{Binding RankBrush}" FontWeight="Black" FontSize="14"/>
+            <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="14" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Grid.Column="2" Text="{Binding RatingText}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="3" Text="{Binding KillText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="4" Text="{Binding SurvivalText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
+           </Grid>
+          </Border>
+         </DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+       <Button x:Name="LbMoreButton" Click="LbMore_Click" HorizontalAlignment="Center" Padding="16,8" FontSize="11" Margin="0,10,0,0" Visibility="Collapsed" Content="{loc:T lb_more}"/>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- ===== ROADMAP ===== -->
+     <Grid x:Name="RoadmapPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,4">
+       <Button x:Name="RmSuggestButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="RmSuggest_Click" Padding="16,8" FontSize="11" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf067;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,0"/><TextBlock Text="{loc:T rm_suggest}" VerticalAlignment="Center"/></StackPanel>
+       </Button>
+       <StackPanel>
+        <TextBlock Text="{loc:T rm_title}" FontSize="34" FontWeight="Black"/>
+        <TextBlock Text="{loc:T rm_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+       </StackPanel>
+      </DockPanel>
+      <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+       <WrapPanel Margin="0,0,18,8">
+        <RadioButton x:Name="RmTabIdeas" Style="{StaticResource LangChip}" GroupName="rmView" Tag="ideas" IsChecked="True" Checked="RmView_Checked"/>
+        <RadioButton x:Name="RmTabRoadmap" Style="{StaticResource LangChip}" GroupName="rmView" Tag="roadmap" Checked="RmView_Checked"/>
+        <RadioButton x:Name="RmTabDone" Style="{StaticResource LangChip}" GroupName="rmView" Tag="done" Checked="RmView_Checked"/>
+       </WrapPanel>
+       <WrapPanel Margin="0,0,18,8">
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="all" IsChecked="True" Checked="RmType_Checked" Content="{loc:T rm_all}"/>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="bug" Checked="RmType_Checked" Content="{loc:T rm_type_bug}"/>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="idea" Checked="RmType_Checked" Content="{loc:T rm_type_idea}"/>
+       </WrapPanel>
+       <WrapPanel x:Name="RmOrderPanel" Margin="0,0,0,8">
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmOrder" Tag="top" IsChecked="True" Checked="RmOrder_Checked" Content="{loc:T rm_top}"/>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmOrder" Tag="new" Checked="RmOrder_Checked" Content="{loc:T rm_new}"/>
+       </WrapPanel>
+      </WrapPanel>
+      <Grid Grid.Row="2">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="400"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Border Style="{StaticResource Card}" Padding="8">
+        <Grid>
+         <TextBlock x:Name="RmEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10" Visibility="Collapsed"/>
+         <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsControl x:Name="RmList">
+           <ItemsControl.ItemTemplate>
+            <DataTemplate>
+             <Button Style="{StaticResource TileButton}" Click="RmItem_Click" Tag="{Binding Id}" Margin="0,0,0,6">
+              <DockPanel Margin="12,10">
+               <StackPanel DockPanel.Dock="Left" Width="40" VerticalAlignment="Center" Margin="0,0,10,0">
+                <TextBlock Text="&#xf062;" Style="{StaticResource Icon}" FontSize="11" Foreground="{Binding UpBrush}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding ScoreText}" FontWeight="Black" FontSize="15" HorizontalAlignment="Center"/>
+                <TextBlock Text="&#xf063;" Style="{StaticResource Icon}" FontSize="11" Foreground="{Binding DownBrush}" HorizontalAlignment="Center"/>
+               </StackPanel>
+               <StackPanel>
+                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis"/>
+                <WrapPanel Margin="0,5,0,0">
+                 <TextBlock Text="{Binding TypeText}" Foreground="{Binding TypeBrush}" FontWeight="Black" FontSize="10" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                 <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontWeight="Bold" FontSize="10" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                 <TextBlock Text="{Binding Meta}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
+                </WrapPanel>
+               </StackPanel>
+              </DockPanel>
+             </Button>
+            </DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </ScrollViewer>
+        </Grid>
+       </Border>
+       <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22,18">
+        <Grid>
+         <TextBlock x:Name="RmPick" Text="{loc:T rm_pick}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+         <!-- Detail -->
+         <DockPanel x:Name="RmDetail" Visibility="Collapsed">
+          <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+           <TextBlock x:Name="RmHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed"/>
+           <DockPanel>
+            <Button x:Name="RmCommentButton" DockPanel.Dock="Right" Click="RmComment_Click" Padding="16,8" FontSize="11" Margin="8,0,0,0" Content="{loc:T rm_post}"/>
+            <TextBox x:Name="RmCommentBox" MaxLength="1000" ToolTip="{loc:T rm_comment_ph}"/>
+           </DockPanel>
+          </StackPanel>
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+           <StackPanel>
+            <WrapPanel>
+             <Border Style="{StaticResource Chip}" x:Name="RmStatusChip" Margin="0,0,6,0"><TextBlock x:Name="RmStatusText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/></Border>
+             <Border Style="{StaticResource Chip}" x:Name="RmTypeChip"><TextBlock x:Name="RmTypeText" FontSize="10" FontWeight="Black" Foreground="White"/></Border>
+            </WrapPanel>
+            <DockPanel Margin="0,10,0,0">
+             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
+              <Button x:Name="RmUp" Click="RmVote_Click" Tag="1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_up}"><TextBlock x:Name="RmUpIcon" Text="&#xf062;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+              <TextBlock x:Name="RmScore" FontWeight="Black" FontSize="18" MinWidth="44" TextAlignment="Center" VerticalAlignment="Center"/>
+              <Button x:Name="RmDown" Click="RmVote_Click" Tag="-1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_down}"><TextBlock x:Name="RmDownIcon" Text="&#xf063;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+             </StackPanel>
+             <StackPanel>
+              <TextBlock x:Name="RmTitle" FontSize="22" FontWeight="Black" TextWrapping="Wrap"/>
+              <TextBlock x:Name="RmMeta" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,4,0,0"/>
+             </StackPanel>
+            </DockPanel>
+            <TextBlock x:Name="RmBody" Foreground="#C9D6E4" FontSize="13" TextWrapping="Wrap" Margin="0,14,0,0"/>
+            <Rectangle Height="1" Fill="#22FFFFFF" Margin="0,18,0,12"/>
+            <TextBlock x:Name="RmCommentsHead" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+            <TextBlock x:Name="RmNoComments" Text="{loc:T rm_no_comments}" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+            <ItemsControl x:Name="RmComments">
+             <ItemsControl.ItemTemplate>
+              <DataTemplate>
+               <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="{Binding Head}" Foreground="{Binding HeadBrush}" FontWeight="Bold" FontSize="12"/>
+                <TextBlock Text="{Binding Body}" Foreground="#C9D6E4" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"/>
+               </StackPanel>
+              </DataTemplate>
+             </ItemsControl.ItemTemplate>
+            </ItemsControl>
+           </StackPanel>
+          </ScrollViewer>
+         </DockPanel>
+         <!-- Vorschlagen -->
+         <StackPanel x:Name="RmCompose" Visibility="Collapsed">
+          <TextBlock Text="{loc:T rm_suggest_head}" FontSize="22" FontWeight="Black" Margin="0,0,0,12"/>
+          <WrapPanel Margin="0,0,0,12">
+           <RadioButton x:Name="RmNewBug" Style="{StaticResource LangChip}" GroupName="rmNewType" Content="{loc:T rm_type_bug}"/>
+           <RadioButton x:Name="RmNewIdea" Style="{StaticResource LangChip}" GroupName="rmNewType" IsChecked="True" Content="{loc:T rm_type_idea}"/>
+          </WrapPanel>
+          <TextBlock Text="{loc:T rm_field_title}" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
+          <TextBox x:Name="RmNewTitle" MaxLength="100" Margin="0,0,0,12"/>
+          <TextBlock Text="{loc:T rm_field_body}" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
+          <TextBox x:Name="RmNewBody" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" Height="150" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Margin="0,0,0,10"/>
+          <TextBlock x:Name="RmNewError" Foreground="#FF8A80" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,8"/>
+          <TextBlock x:Name="RmNewHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+          <StackPanel Orientation="Horizontal">
+           <Button x:Name="RmNewSend" Style="{StaticResource PrimaryButton}" Click="RmNewSend_Click" Padding="18,9" FontSize="11" Content="{loc:T rm_send}"/>
+           <Button Click="RmNewCancel_Click" Padding="18,9" FontSize="11" Margin="10,0,0,0" Content="{loc:T btn_cancel}"/>
+          </StackPanel>
+         </StackPanel>
+        </Grid>
+       </Border>
+      </Grid>
+     </Grid>
 
      <!-- ===== FREUNDE UND CHAT ===== -->
      <Grid x:Name="FriendsPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">

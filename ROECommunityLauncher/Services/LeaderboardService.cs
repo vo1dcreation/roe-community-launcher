@@ -1,0 +1,331 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Media;
+using ROECommunityLauncher.Roe;
+
+namespace ROECommunityLauncher.Services;
+
+/// <summary>Eine Zeile der Rangliste.</summary>
+public sealed class LbRow
+{
+    public int Rank { get; init; }
+    public string Name { get; init; } = "";
+    public long Value { get; init; }
+    public long Rating { get; init; }
+    public long Kill { get; init; }
+    public long Survival { get; init; }
+    public string Badge { get; init; } = "";   // gold, silver, bronze oder leer
+    public bool IsMe { get; set; }
+
+    public string RankText => Rank.ToString("N0");
+    public string RatingText => Rating.ToString("N0");
+    public string KillText => Kill.ToString("N0");
+    public string SurvivalText => Survival.ToString("N0");
+    public Brush RankBrush => Badge switch
+    {
+        "gold" => Gold, "silver" => Silver, "bronze" => Bronze, _ => Muted
+    };
+    public Brush RowBrush => IsMe ? MeRow : Row;
+    public Brush RowBorder => IsMe ? MeBorder : Border;
+    public FontWeight NameWeight => IsMe ? FontWeights.Black : FontWeights.SemiBold;
+
+    private static readonly Brush Gold = Frozen("#FFC233"), Silver = Frozen("#C9D6E4"), Bronze = Frozen("#D08A52"), Muted = Frozen("#718396"),
+        Row = Frozen("#0DFFFFFF"), MeRow = Frozen("#26FF9900"), Border = Frozen("#14FFFFFF"), MeBorder = Frozen("#99FF9900");
+    private static Brush Frozen(string hex) { var b = (Brush)new BrushConverter().ConvertFromString(hex)!; b.Freeze(); return b; }
+}
+
+/// <summary>Eine Seite der Rangliste.</summary>
+public sealed class LbPage
+{
+    public List<LbRow> Rows { get; init; } = new();
+    public int Total { get; init; }
+    public DateTimeOffset? Updated { get; init; }
+    public DateTimeOffset? SeasonStart { get; init; }
+    public DateTimeOffset? SeasonEnd { get; init; }
+}
+
+/// <summary>Was der Server anbietet (GET /api/public/v1).</summary>
+public sealed class LbInfo
+{
+    public List<(string Id, string Name)> Regions { get; init; } = new();
+    public List<string> Teams { get; init; } = new();
+    public List<string> Views { get; init; } = new();
+    public List<string> Sorts { get; init; } = new();
+    public List<string> Seasons { get; init; } = new();
+    public string SeasonLength { get; init; } = "";
+}
+
+/// <summary>Ein laufendes Match (Live-Ansicht).</summary>
+public sealed class LiveMatch
+{
+    public bool Private { get; init; }
+    public bool Custom { get; init; }
+    public string Title { get; init; } = "";
+    public string Tags { get; init; } = "";
+    public int Players { get; init; }
+    public int Alive { get; init; }
+    public int Bots { get; init; }
+    public int BotsAlive { get; init; }
+    public int Elapsed { get; init; }
+    public string AliveText => Private ? "" : Loc.T("live_alive", Alive, Players);
+    public string BotsText => Private || Bots == 0 ? "" : Loc.T("live_bots", BotsAlive, Bots);
+    public string ElapsedText => Private ? "" : $"{Elapsed / 60}:{Elapsed % 60:00}";
+    public double AliveRatio => Players > 0 ? Math.Clamp((double)Alive / Players, 0, 1) : 0;
+    public double BarWidth => 220 * AliveRatio;
+    public Visibility DetailVisibility => Private ? Visibility.Collapsed : Visibility.Visible;
+}
+
+/// <summary>Ein Raum, der sich füllt (Matchmaking oder Custom).</summary>
+public sealed class LiveRoom
+{
+    public string Title { get; init; } = "";
+    public string Tags { get; init; } = "";
+    public int Players { get; init; }
+    public int Capacity { get; init; }
+    public int StartsIn { get; init; }
+    public string Fill => Capacity > 0 ? $"{Players}/{Capacity}" : Players.ToString();
+    public string State => StartsIn > 0 ? Loc.T("live_starts", StartsIn) : Loc.T("live_waiting");
+    public Brush StateBrush => StartsIn > 0 ? (Brush)Application.Current.FindResource("OrangeBrush") : (Brush)Application.Current.FindResource("MutedBrush");
+}
+
+/// <summary>Eine Region mit ihren Matches und Räumen.</summary>
+public sealed class LiveRegion
+{
+    public string Name { get; init; } = "";
+    public bool Up { get; init; }
+    public int Online { get; init; }
+    public int Searching { get; init; }
+    public List<LiveMatch> Matches { get; init; } = new();
+    public List<LiveRoom> Rooms { get; init; } = new();
+    public string Summary => Up ? Loc.T("live_region_sum", Online, Searching, Matches.Count) : Loc.T("stat_offline");
+    public Visibility MatchesVisibility => Matches.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility RoomsVisibility => Rooms.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility QuietVisibility => Matches.Count == 0 && Rooms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public double Dim => Up ? 1 : 0.55;
+}
+
+public sealed class LiveState
+{
+    public bool Running { get; init; }
+    public int PlayersOnline { get; init; }
+    public DateTimeOffset? Updated { get; init; }
+    public List<LiveRegion> Regions { get; init; } = new();
+    public int MatchCount => Regions.Sum(r => r.Matches.Count);
+    public int Searching => Regions.Sum(r => r.Searching);
+    public int Filling => Regions.Sum(r => r.Rooms.Count);
+}
+
+/// <summary>
+/// Rangliste über die öffentliche Schnittstelle des Servers (Barrufets PUBLIC-API, Version 1):
+/// https://admin.&lt;Serveradresse&gt;/api/public/v1. Nur lesen, ohne Anmeldung, ohne Konto-Token.
+/// Der Server baut eine Rangliste höchstens jede Minute neu; der Launcher fragt nur, wenn die Seite offen ist,
+/// höchstens jede Minute je Auswahl, und schickt dabei das ETag mit (unverändert: 304 ohne Inhalt).
+/// </summary>
+public static class LeaderboardService
+{
+    private const int MaxBytes = 512 * 1024;
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(12), MaxResponseContentBufferSize = MaxBytes };
+    private static readonly Dictionary<string, (DateTime At, string? ETag, string Body)> Cache = new();
+    private static readonly Regex Word = new("^[a-z0-9-]{1,16}$");
+
+    static LeaderboardService() => Http.DefaultRequestHeaders.UserAgent.ParseAdd($"ROECommunityLauncher/{UpdateService.Current.ToString(3)}");
+
+    /// <summary>Basisadresse für einen Server (nur mit Domain, nicht mit einer IP-Adresse). null = keine.</summary>
+    public static string? Base(string? serverAddress)
+    {
+        var host = (serverAddress ?? "").Trim().ToLowerInvariant();
+        var colon = host.LastIndexOf(':');
+        if (colon > 0 && !host.Contains(']')) host = host[..colon];
+        if (host == "" || IPAddress.TryParse(host, out _)) return null;
+        if (!Regex.IsMatch(host, @"^[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$")) return null;
+        return $"https://admin.{host}/api/public/v1";
+    }
+
+    private static async Task<string?> GetAsync(string url, TimeSpan fresh)
+    {
+        if (Cache.TryGetValue(url, out var c) && DateTime.UtcNow - c.At < fresh) return c.Body;
+        var uri = new Uri(url);
+        ActivityLog.Net($"HTTPS {uri.Host} · public API {uri.AbsolutePath.Split('/').Last()}");
+        using var req = new HttpRequestMessage(HttpMethod.Get, uri);
+        if (c.ETag is { } tag) req.Headers.IfNoneMatch.Add(EntityTagHeaderValue.Parse(tag));
+        try
+        {
+            using var resp = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);
+            if (resp.StatusCode == HttpStatusCode.NotModified && c.Body != null) { Cache[url] = (DateTime.UtcNow, c.ETag, c.Body); return c.Body; }
+            if (resp.StatusCode == HttpStatusCode.NotFound) return "";            // nicht auf der Liste / Schnittstelle aus
+            if (!resp.IsSuccessStatusCode) return null;
+            if (resp.Content.Headers.ContentLength > MaxBytes) return null;
+            var body = await resp.Content.ReadAsStringAsync();
+            if (body.Length > MaxBytes) return null;
+            Cache[url] = (DateTime.UtcNow, resp.Headers.ETag?.ToString(), body);
+            return body;
+        }
+        catch (Exception ex) { Log.Write("leaderboard: " + ex.Message); return null; }
+    }
+
+    private static string Str(JsonElement e, string k, int max = 64) =>
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
+            ? new string((v.GetString() ?? "").Where(ch => !char.IsControl(ch)).Take(max).ToArray()).Trim() : "";
+    private static long Num(JsonElement e, string k) =>
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt64(out var n) ? n : 0;
+    private static DateTimeOffset? Time(JsonElement e, string k) =>
+        Num(e, k) is > 0 and var t ? DateTimeOffset.FromUnixTimeSeconds(t) : null;
+    private static List<string> Words(JsonElement e, string k) =>
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Array
+            ? v.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString() ?? "").Where(Word.IsMatch).Take(10).ToList() : new();
+
+    /// <summary>Was der Server anbietet. null = keine Verbindung, leere Regionen = keine öffentliche Schnittstelle.</summary>
+    public static async Task<LbInfo?> InfoAsync(string baseUrl)
+    {
+        var body = await GetAsync(baseUrl, TimeSpan.FromMinutes(10));
+        if (body == null) return null;
+        if (body == "") return new LbInfo();
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            var r = doc.RootElement;
+            var regions = new List<(string, string)>();
+            if (r.TryGetProperty("regions", out var arr) && arr.ValueKind == JsonValueKind.Array)
+                foreach (var x in arr.EnumerateArray().Take(12))
+                {
+                    var id = Str(x, "region", 16);
+                    if (id == "" && x.TryGetProperty("zone", out var z) && z.ValueKind == JsonValueKind.Number) id = z.GetRawText();
+                    if (Word.IsMatch(id)) regions.Add((id, Str(x, "name", 40) is { Length: > 0 } n ? n : id.ToUpperInvariant()));
+                }
+            var lb = r.TryGetProperty("leaderboard", out var l) ? l : default;
+            bool has = lb.ValueKind == JsonValueKind.Object;
+            return new LbInfo
+            {
+                Regions = regions,
+                Teams = has ? Words(lb, "teams") : new() { "solo", "squad" },
+                Views = has ? Words(lb, "views") : new() { "tpp", "fpp" },
+                Sorts = has ? Words(lb, "sorts") : new() { "rating" },
+                Seasons = has ? Words(lb, "seasons") : new() { "current" },
+                SeasonLength = has && lb.TryGetProperty("season_length", out var sl) ? (sl.ValueKind == JsonValueKind.Number ? sl.GetRawText() : sl.GetString() ?? "") : ""
+            };
+        }
+        catch { return null; }
+    }
+
+    private static string Query(string region, string team, string view, string sort, string season) =>
+        $"region={Uri.EscapeDataString(region)}&team={Uri.EscapeDataString(team)}&view={Uri.EscapeDataString(view)}&sort={Uri.EscapeDataString(sort)}&season={Uri.EscapeDataString(season)}";
+
+    private static LbRow Row(JsonElement x) => new()
+    {
+        Rank = (int)Math.Clamp(Num(x, "rank"), 0, 1_000_000), Name = Str(x, "name", 32),
+        Value = Num(x, "value"), Rating = Num(x, "rating"), Kill = Num(x, "kill"), Survival = Num(x, "survival"),
+        Badge = Str(x, "badge", 8) is "gold" or "silver" or "bronze" and var b ? b : ""
+    };
+
+    /// <summary>Eine Seite. null = keine Verbindung.</summary>
+    public static async Task<LbPage?> PageAsync(string baseUrl, string region, string team, string view, string sort, string season, int offset, int limit = 100)
+    {
+        var body = await GetAsync($"{baseUrl}/leaderboard?{Query(region, team, view, sort, season)}&limit={limit}&offset={offset}", TimeSpan.FromSeconds(60));
+        if (body == null) return null;
+        if (body == "") return new LbPage();
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            var r = doc.RootElement;
+            var rows = new List<LbRow>();
+            if (r.TryGetProperty("rows", out var arr) && arr.ValueKind == JsonValueKind.Array)
+                foreach (var x in arr.EnumerateArray().Take(500)) { var row = Row(x); if (row.Name != "") rows.Add(row); }
+            var s = r.TryGetProperty("season", out var se) && se.ValueKind == JsonValueKind.Object ? se : default;
+            return new LbPage
+            {
+                Rows = rows, Total = (int)Math.Clamp(Num(r, "total"), 0, 10_000_000), Updated = Time(r, "updated"),
+                SeasonStart = s.ValueKind == JsonValueKind.Object ? Time(s, "start") : null,
+                SeasonEnd = s.ValueKind == JsonValueKind.Object ? Time(s, "end") : null
+            };
+        }
+        catch { return null; }
+    }
+
+    /// <summary>Die Zeile eines Spielers. null = nicht auf der Liste oder keine Verbindung.</summary>
+    public static async Task<LbRow?> PlayerAsync(string baseUrl, string region, string team, string view, string sort, string season, string name)
+    {
+        name = name.Trim();
+        if (name == "" || name.Length > 32) return null;
+        var body = await GetAsync($"{baseUrl}/leaderboard/player?{Query(region, team, view, sort, season)}&name={Uri.EscapeDataString(name)}", TimeSpan.FromSeconds(60));
+        if (string.IsNullOrEmpty(body)) return null;
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            return doc.RootElement.TryGetProperty("player", out var p) && p.ValueKind == JsonValueKind.Object && Row(p) is { Name.Length: > 0 } row ? row : null;
+        }
+        catch { return null; }
+    }
+    private static string Up(string s) => s.ToUpperInvariant();
+    private static string Join(params string[] parts) => string.Join(" · ", parts.Where(p => p != ""));
+    private static string ModeMap(JsonElement x) => Join(Str(x, "mode_title", 30) is { Length: > 0 } m ? m : Str(x, "mode", 20), Str(x, "map_title", 30));
+
+    /// <summary>Laufende Matches und Räume aller Regionen. null = keine Verbindung oder keine öffentliche Schnittstelle.</summary>
+    public static async Task<LiveState?> MatchesAsync(string baseUrl)
+    {
+        var body = await GetAsync($"{baseUrl}/matches", TimeSpan.FromSeconds(4));
+        if (string.IsNullOrEmpty(body)) return null;
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            var r = doc.RootElement;
+            var regions = new List<LiveRegion>();
+            if (r.TryGetProperty("regions", out var arr) && arr.ValueKind == JsonValueKind.Array)
+                foreach (var g in arr.EnumerateArray().Take(12))
+                {
+                    var matches = new List<LiveMatch>();
+                    if (g.TryGetProperty("matches", out var ms) && ms.ValueKind == JsonValueKind.Array)
+                        foreach (var m in ms.EnumerateArray().Take(100))
+                        {
+                            bool priv = m.TryGetProperty("private", out var p) && p.ValueKind == JsonValueKind.True;
+                            bool custom = m.TryGetProperty("custom", out var c) && c.ValueKind == JsonValueKind.True;
+                            matches.Add(priv
+                                ? new LiveMatch { Private = true, Custom = true, Title = Loc.T("live_private"), Tags = Loc.T("live_custom") }
+                                : new LiveMatch
+                                {
+                                    Custom = custom, Title = custom && Str(m, "name", 40) is { Length: > 0 } n ? n : ModeMap(m),
+                                    Tags = Join(custom ? Loc.T("live_custom") : "", custom ? ModeMap(m) : "", Up(Str(m, "team", 8)), Up(Str(m, "view", 4))),
+                                    Players = (int)Num(m, "players"), Alive = (int)Num(m, "alive"), Bots = (int)Num(m, "bots"),
+                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = (int)Math.Clamp(Num(m, "elapsed_seconds"), 0, 86400)
+                                });
+                        }
+                    var rooms = new List<LiveRoom>();
+                    if (g.TryGetProperty("open_rooms", out var os) && os.ValueKind == JsonValueKind.Array)
+                        foreach (var o in os.EnumerateArray().Take(50))
+                            rooms.Add(new LiveRoom
+                            {
+                                Title = ModeMap(o), Tags = Up(Str(o, "queue", 20).Replace('-', ' ')),
+                                Players = (int)Num(o, "players"), Capacity = (int)Num(o, "capacity"),
+                                StartsIn = Str(o, "state", 10) == "starting" ? (int)Math.Clamp(Num(o, "starts_in_seconds"), 0, 3600) : 0
+                            });
+                    if (g.TryGetProperty("custom_rooms", out var cs) && cs.ValueKind == JsonValueKind.Array)
+                        foreach (var o in cs.EnumerateArray().Take(50))
+                        {
+                            if (o.TryGetProperty("private", out var p) && p.ValueKind == JsonValueKind.True)
+                            { rooms.Add(new LiveRoom { Title = Loc.T("live_private"), Tags = Loc.T("live_custom") }); continue; }
+                            rooms.Add(new LiveRoom
+                            {
+                                Title = Str(o, "name", 40) is { Length: > 0 } n ? n : ModeMap(o),
+                                Tags = Join(Loc.T("live_custom"), ModeMap(o), Up(Str(o, "team", 8)), Up(Str(o, "view", 4)),
+                                    o.TryGetProperty("bots", out var b) && b.ValueKind == JsonValueKind.True ? Loc.T("live_with_bots") : ""),
+                                Players = (int)Num(o, "players"), Capacity = (int)Num(o, "capacity")
+                            });
+                        }
+                    regions.Add(new LiveRegion
+                    {
+                        Name = Str(g, "name", 40) is { Length: > 0 } rn ? rn : Up(Str(g, "region", 16)),
+                        Up = !(g.TryGetProperty("up", out var u) && u.ValueKind == JsonValueKind.False),
+                        Online = (int)Num(g, "online"), Searching = (int)Num(g, "searching"), Matches = matches, Rooms = rooms
+                    });
+                }
+            return new LiveState
+            {
+                Running = !(r.TryGetProperty("running", out var run) && run.ValueKind == JsonValueKind.False),
+                PlayersOnline = (int)Num(r, "players_online"), Updated = Time(r, "updated"), Regions = regions
+            };
+        }
+        catch { return null; }
+    }
+}

@@ -4716,5 +4716,579 @@
   "zh": "游戏启动时最小化（游戏模式：减少请求，不重绘）",
   "ru": "Сворачивать при запуске игры (игровой режим: меньше запросов, без перерисовки)",
   "ar": "تصغير المشغّل عند بدء اللعبة (وضع اللعب: طلبات أقل، بدون إعادة رسم)"
+ },
+ "nav_live": {
+  "de": "LIVE",
+  "en": "LIVE",
+  "zh": "实时",
+  "ru": "В ЭФИРЕ",
+  "ar": "مباشر"
+ },
+ "nav_leaderboard": {
+  "de": "RANGLISTE",
+  "en": "LEADERBOARD",
+  "zh": "排行榜",
+  "ru": "РЕЙТИНГ",
+  "ar": "الترتيب"
+ },
+ "nav_roadmap": {
+  "de": "ROADMAP",
+  "en": "ROADMAP",
+  "zh": "路线图",
+  "ru": "ПЛАНЫ",
+  "ar": "خارطة الطريق"
+ },
+ "lb_title": {
+  "de": "RANGLISTE",
+  "en": "LEADERBOARD",
+  "zh": "排行榜",
+  "ru": "РЕЙТИНГ",
+  "ar": "الترتيب"
+ },
+ "lb_intro": {
+  "de": "{0}: die Rangliste, wie sie das Spiel unter Statistik zeigt.",
+  "en": "{0}: the leaderboard as the game shows it under Statistics.",
+  "zh": "{0}：与游戏“统计”界面相同的排行榜。",
+  "ru": "{0}: рейтинг, как в разделе «Статистика» в игре.",
+  "ar": "{0}: الترتيب كما تعرضه اللعبة في قسم الإحصائيات."
+ },
+ "lb_intro_season": {
+  "de": "{0}: aktuelle Season seit {1}.",
+  "en": "{0}: current season since {1}.",
+  "zh": "{0}：本赛季，自 {1} 起。",
+  "ru": "{0}: текущий сезон с {1}.",
+  "ar": "{0}: الموسم الحالي منذ {1}."
+ },
+ "lb_intro_past": {
+  "de": "{0}: Season vom {1} bis {2}.",
+  "en": "{0}: season from {1} to {2}.",
+  "zh": "{0}：{1} 至 {2} 的赛季。",
+  "ru": "{0}: сезон с {1} по {2}.",
+  "ar": "{0}: الموسم من {1} إلى {2}."
+ },
+ "lb_updated": {
+  "de": "Stand {0}",
+  "en": "As of {0}",
+  "zh": "更新于 {0}",
+  "ru": "По состоянию на {0}",
+  "ar": "محدّث {0}"
+ },
+ "lb_search": {
+  "de": "Spieler suchen",
+  "en": "Search a player",
+  "zh": "搜索玩家",
+  "ru": "Найти игрока",
+  "ar": "ابحث عن لاعب"
+ },
+ "lb_search_btn": {
+  "de": "Suchen",
+  "en": "Search",
+  "zh": "搜索",
+  "ru": "Найти",
+  "ar": "بحث"
+ },
+ "lb_col_player": {
+  "de": "SPIELER",
+  "en": "PLAYER",
+  "zh": "玩家",
+  "ru": "ИГРОК",
+  "ar": "اللاعب"
+ },
+ "lb_sort_rating": {
+  "de": "WERTUNG",
+  "en": "RATING",
+  "zh": "评分",
+  "ru": "РЕЙТИНГ",
+  "ar": "التقييم"
+ },
+ "lb_sort_kills": {
+  "de": "KILLS",
+  "en": "KILLS",
+  "zh": "击杀",
+  "ru": "УБИЙСТВА",
+  "ar": "القتلى"
+ },
+ "lb_sort_survival": {
+  "de": "PLATZIERUNG",
+  "en": "PLACEMENT",
+  "zh": "名次",
+  "ru": "МЕСТА",
+  "ar": "المراكز"
+ },
+ "lb_season_current": {
+  "de": "Aktuelle Season",
+  "en": "Current season",
+  "zh": "本赛季",
+  "ru": "Текущий сезон",
+  "ar": "الموسم الحالي"
+ },
+ "lb_season_previous": {
+  "de": "Letzte Season",
+  "en": "Last season",
+  "zh": "上赛季",
+  "ru": "Прошлый сезон",
+  "ar": "الموسم السابق"
+ },
+ "lb_squad_tip": {
+  "de": "Duo wird im Spiel als Squad gewertet.",
+  "en": "Duo counts as squad in the game.",
+  "zh": "游戏中双排按四排计算。",
+  "ru": "Дуо в игре считается как отряд.",
+  "ar": "اللعب الثنائي يُحتسب في اللعبة كفريق."
+ },
+ "lb_me": {
+  "de": "{0}: Platz {1} von {2} · Wertung {3}",
+  "en": "{0}: place {1} of {2} · rating {3}",
+  "zh": "{0}：第 {1} 名，共 {2} 人 · 评分 {3}",
+  "ru": "{0}: место {1} из {2} · рейтинг {3}",
+  "ar": "{0}: المركز {1} من {2} · التقييم {3}"
+ },
+ "lb_me_none": {
+  "de": "{0} steht in dieser Auswahl noch nicht auf der Rangliste.",
+  "en": "{0} is not on this leaderboard yet.",
+  "zh": "{0} 尚未进入此排行榜。",
+  "ru": "{0} пока нет в этом рейтинге.",
+  "ar": "{0} غير موجود في هذا الترتيب بعد."
+ },
+ "lb_offline": {
+  "de": "Die Rangliste ist gerade nicht erreichbar. Versuch es gleich noch einmal.",
+  "en": "The leaderboard can't be reached right now. Please try again shortly.",
+  "zh": "暂时无法获取排行榜，请稍后再试。",
+  "ru": "Рейтинг сейчас недоступен. Попробуйте чуть позже.",
+  "ar": "تعذّر الوصول إلى الترتيب الآن. حاول مرة أخرى بعد قليل."
+ },
+ "lb_none": {
+  "de": "Dieser Server bietet keine öffentliche Rangliste an.",
+  "en": "This server does not offer a public leaderboard.",
+  "zh": "该服务器未提供公开排行榜。",
+  "ru": "Этот сервер не предоставляет открытый рейтинг.",
+  "ar": "هذا الخادم لا يوفّر ترتيبًا عامًا."
+ },
+ "lb_empty": {
+  "de": "Noch niemand auf dieser Rangliste.",
+  "en": "Nobody on this leaderboard yet.",
+  "zh": "此排行榜暂无玩家。",
+  "ru": "В этом рейтинге пока никого нет.",
+  "ar": "لا أحد في هذا الترتيب بعد."
+ },
+ "lb_search_none": {
+  "de": "Kein Spieler „{0}“ auf dieser Rangliste.",
+  "en": "No player \"{0}\" on this leaderboard.",
+  "zh": "此排行榜中没有玩家“{0}”。",
+  "ru": "Игрока «{0}» нет в этом рейтинге.",
+  "ar": "لا يوجد لاعب \"{0}\" في هذا الترتيب."
+ },
+ "lb_more": {
+  "de": "Mehr anzeigen",
+  "en": "Show more",
+  "zh": "显示更多",
+  "ru": "Показать ещё",
+  "ar": "عرض المزيد"
+ },
+ "rm_title": {
+  "de": "ROADMAP",
+  "en": "ROADMAP",
+  "zh": "路线图",
+  "ru": "ПЛАНЫ",
+  "ar": "خارطة الطريق"
+ },
+ "rm_intro": {
+  "de": "Melde Bugs, schlag Ideen vor und stimm ab. Hier siehst du auch, woran wir arbeiten und was schon erledigt ist.",
+  "en": "Report bugs, suggest ideas and vote. You can also see what we're working on and what's already done.",
+  "zh": "报告错误、提出建议并投票。你也可以看到我们正在做什么以及已经完成的内容。",
+  "ru": "Сообщайте об ошибках, предлагайте идеи и голосуйте. Здесь же видно, над чем мы работаем и что уже готово.",
+  "ar": "أبلغ عن الأخطاء واقترح الأفكار وصوّت. يمكنك أيضًا رؤية ما نعمل عليه وما تم إنجازه."
+ },
+ "rm_suggest": {
+  "de": "VORSCHLAGEN",
+  "en": "SUGGEST",
+  "zh": "提建议",
+  "ru": "ПРЕДЛОЖИТЬ",
+  "ar": "اقتراح"
+ },
+ "rm_all": {
+  "de": "Alle",
+  "en": "All",
+  "zh": "全部",
+  "ru": "Все",
+  "ar": "الكل"
+ },
+ "rm_type_bug": {
+  "de": "Bug",
+  "en": "Bug",
+  "zh": "错误",
+  "ru": "Ошибка",
+  "ar": "خطأ"
+ },
+ "rm_type_idea": {
+  "de": "Idee",
+  "en": "Idea",
+  "zh": "想法",
+  "ru": "Идея",
+  "ar": "فكرة"
+ },
+ "rm_top": {
+  "de": "Top",
+  "en": "Top",
+  "zh": "最热",
+  "ru": "Топ",
+  "ar": "الأعلى"
+ },
+ "rm_new": {
+  "de": "Neu",
+  "en": "New",
+  "zh": "最新",
+  "ru": "Новые",
+  "ar": "الأحدث"
+ },
+ "rm_tab_ideas": {
+  "de": "Bugs & Ideen",
+  "en": "Bugs & ideas",
+  "zh": "错误与想法",
+  "ru": "Ошибки и идеи",
+  "ar": "الأخطاء والأفكار"
+ },
+ "rm_tab_roadmap": {
+  "de": "Roadmap",
+  "en": "Roadmap",
+  "zh": "路线图",
+  "ru": "В планах",
+  "ar": "خارطة الطريق"
+ },
+ "rm_tab_done": {
+  "de": "Erledigt",
+  "en": "Completed",
+  "zh": "已完成",
+  "ru": "Готово",
+  "ar": "المنجز"
+ },
+ "rm_status_open": {
+  "de": "Offen",
+  "en": "Open",
+  "zh": "待处理",
+  "ru": "Открыто",
+  "ar": "مفتوح"
+ },
+ "rm_status_planned": {
+  "de": "Geplant",
+  "en": "Planned",
+  "zh": "已计划",
+  "ru": "Запланировано",
+  "ar": "مخطط"
+ },
+ "rm_status_progress": {
+  "de": "In Arbeit",
+  "en": "In progress",
+  "zh": "进行中",
+  "ru": "В работе",
+  "ar": "قيد التنفيذ"
+ },
+ "rm_status_done": {
+  "de": "Erledigt",
+  "en": "Done",
+  "zh": "已完成",
+  "ru": "Готово",
+  "ar": "منجز"
+ },
+ "rm_comment_count": {
+  "de": "{0} Kommentare",
+  "en": "{0} comments",
+  "zh": "{0} 条评论",
+  "ru": "комментариев: {0}",
+  "ar": "{0} تعليقات"
+ },
+ "rm_team": {
+  "de": "Team",
+  "en": "Team",
+  "zh": "团队",
+  "ru": "Команда",
+  "ar": "الفريق"
+ },
+ "rm_pick": {
+  "de": "Wähle links einen Eintrag aus oder schlag selbst etwas vor.",
+  "en": "Pick an entry on the left or suggest something yourself.",
+  "zh": "在左侧选择一个条目，或自己提出建议。",
+  "ru": "Выберите запись слева или предложите что-нибудь сами.",
+  "ar": "اختر عنصرًا من اليسار أو اقترح شيئًا بنفسك."
+ },
+ "rm_post": {
+  "de": "Senden",
+  "en": "Post",
+  "zh": "发送",
+  "ru": "Отправить",
+  "ar": "نشر"
+ },
+ "rm_comment_ph": {
+  "de": "Kommentar schreiben",
+  "en": "Write a comment",
+  "zh": "写评论",
+  "ru": "Написать комментарий",
+  "ar": "اكتب تعليقًا"
+ },
+ "rm_vote_up": {
+  "de": "Dafür stimmen",
+  "en": "Vote up",
+  "zh": "赞成",
+  "ru": "Голосовать за",
+  "ar": "تصويت مؤيد"
+ },
+ "rm_vote_down": {
+  "de": "Dagegen stimmen",
+  "en": "Vote down",
+  "zh": "反对",
+  "ru": "Голосовать против",
+  "ar": "تصويت معارض"
+ },
+ "rm_no_comments": {
+  "de": "Noch keine Kommentare. Fang die Diskussion an.",
+  "en": "No comments yet. Start the discussion.",
+  "zh": "还没有评论，来发起讨论吧。",
+  "ru": "Комментариев пока нет. Начните обсуждение.",
+  "ar": "لا توجد تعليقات بعد. ابدأ النقاش."
+ },
+ "rm_suggest_head": {
+  "de": "Bug melden oder Idee vorschlagen",
+  "en": "Report a bug or suggest an idea",
+  "zh": "报告错误或提出想法",
+  "ru": "Сообщить об ошибке или предложить идею",
+  "ar": "أبلغ عن خطأ أو اقترح فكرة"
+ },
+ "rm_field_title": {
+  "de": "TITEL",
+  "en": "TITLE",
+  "zh": "标题",
+  "ru": "ЗАГОЛОВОК",
+  "ar": "العنوان"
+ },
+ "rm_field_body": {
+  "de": "BESCHREIBUNG",
+  "en": "DESCRIPTION",
+  "zh": "描述",
+  "ru": "ОПИСАНИЕ",
+  "ar": "الوصف"
+ },
+ "rm_suggest_hint": {
+  "de": "Dein Eintrag erscheint sofort für alle unter „Bugs & Ideen“, mit deinem Spielernamen {0}. Für Probleme, bei denen du Hilfe brauchst, nutze lieber „Problem melden“.",
+  "en": "Your entry shows up for everyone under \"Bugs & ideas\" right away, with your player name {0}. If you need help with a problem, please use \"Report a problem\" instead.",
+  "zh": "你的条目会立即以玩家名 {0} 显示在“错误与想法”中。如需个人帮助，请使用“报告问题”。",
+  "ru": "Запись сразу появится у всех в разделе «Ошибки и идеи» с вашим именем {0}. Если нужна помощь с проблемой, используйте «Сообщить о проблеме».",
+  "ar": "سيظهر إدخالك للجميع فورًا في \"الأخطاء والأفكار\" باسم اللاعب {0}. إذا كنت تحتاج مساعدة في مشكلة، فاستخدم \"الإبلاغ عن مشكلة\"."
+ },
+ "rm_send": {
+  "de": "Absenden",
+  "en": "Submit",
+  "zh": "提交",
+  "ru": "Отправить",
+  "ar": "إرسال"
+ },
+ "rm_need_account": {
+  "de": "Zum Vorschlagen, Abstimmen und Kommentieren wähle auf der Spielen-Seite ein Konto für diesen Server.",
+  "en": "To suggest, vote or comment, pick an account for this server on the Play page.",
+  "zh": "如需提建议、投票或评论，请在“开始游戏”页面为此服务器选择账号。",
+  "ru": "Чтобы предлагать, голосовать и комментировать, выберите аккаунт для этого сервера на странице «Играть».",
+  "ar": "للاقتراح أو التصويت أو التعليق، اختر حسابًا لهذا الخادم في صفحة اللعب."
+ },
+ "rm_comments_head": {
+  "de": "Kommentare {0}",
+  "en": "Comments {0}",
+  "zh": "评论 {0}",
+  "ru": "Комментарии {0}",
+  "ar": "التعليقات {0}"
+ },
+ "rm_empty_ideas": {
+  "de": "Noch keine Bugs oder Ideen. Sei der Erste!",
+  "en": "No bugs or ideas yet. Be the first!",
+  "zh": "还没有错误或想法，来做第一个吧！",
+  "ru": "Пока нет ни ошибок, ни идей. Будьте первым!",
+  "ar": "لا توجد أخطاء أو أفكار بعد. كن الأول!"
+ },
+ "rm_empty_roadmap": {
+  "de": "Gerade ist nichts geplant.",
+  "en": "Nothing planned right now.",
+  "zh": "目前没有计划中的内容。",
+  "ru": "Сейчас ничего не запланировано.",
+  "ar": "لا يوجد شيء مخطط حاليًا."
+ },
+ "rm_empty_done": {
+  "de": "Noch nichts erledigt.",
+  "en": "Nothing completed yet.",
+  "zh": "暂无已完成内容。",
+  "ru": "Пока ничего не готово.",
+  "ar": "لم يُنجز شيء بعد."
+ },
+ "rm_err_offline": {
+  "de": "Die Roadmap ist gerade nicht erreichbar.",
+  "en": "The roadmap can't be reached right now.",
+  "zh": "暂时无法访问路线图。",
+  "ru": "Планы сейчас недоступны.",
+  "ar": "تعذّر الوصول إلى خارطة الطريق الآن."
+ },
+ "rm_err_identity": {
+  "de": "Dieser Spielername ist schon mit einem anderen Konto verknüpft.",
+  "en": "This player name is already linked to another account.",
+  "zh": "该玩家名已与另一个账号关联。",
+  "ru": "Это имя игрока уже связано с другим аккаунтом.",
+  "ar": "اسم اللاعب هذا مرتبط بالفعل بحساب آخر."
+ },
+ "rm_err_limit": {
+  "de": "Zu viele Aktionen in kurzer Zeit. Bitte warte etwas.",
+  "en": "Too many actions in a short time. Please wait a little.",
+  "zh": "操作过于频繁，请稍候。",
+  "ru": "Слишком много действий за короткое время. Подождите немного.",
+  "ar": "إجراءات كثيرة في وقت قصير. يرجى الانتظار قليلًا."
+ },
+ "rm_err_title": {
+  "de": "Bitte gib einen Titel mit mindestens 4 Zeichen ein.",
+  "en": "Please enter a title with at least 4 characters.",
+  "zh": "请输入至少 4 个字符的标题。",
+  "ru": "Введите заголовок не короче 4 символов.",
+  "ar": "يرجى إدخال عنوان من 4 أحرف على الأقل."
+ },
+ "rm_err_body": {
+  "de": "Der Kommentar ist zu kurz.",
+  "en": "The comment is too short.",
+  "zh": "评论太短。",
+  "ru": "Комментарий слишком короткий.",
+  "ar": "التعليق قصير جدًا."
+ },
+ "rm_err_gone": {
+  "de": "Diesen Eintrag gibt es nicht mehr.",
+  "en": "This entry no longer exists.",
+  "zh": "该条目已不存在。",
+  "ru": "Этой записи больше нет.",
+  "ar": "هذا العنصر لم يعد موجودًا."
+ },
+ "rm_err": {
+  "de": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+  "en": "That didn't work. Please try again.",
+  "zh": "操作失败，请重试。",
+  "ru": "Не получилось. Попробуйте ещё раз.",
+  "ar": "لم ينجح ذلك. يرجى المحاولة مرة أخرى."
+ },
+ "live_title": {
+  "de": "LIVE",
+  "en": "LIVE",
+  "zh": "实时",
+  "ru": "В ЭФИРЕ",
+  "ar": "مباشر"
+ },
+ "live_intro": {
+  "de": "{0} Spieler online. Laufende Matches und Räume, die sich gerade füllen.",
+  "en": "{0} players online. Running matches and rooms filling up right now.",
+  "zh": "{0} 名玩家在线。正在进行的比赛和正在集结的房间。",
+  "ru": "Игроков онлайн: {0}. Идущие матчи и комнаты, которые сейчас набираются.",
+  "ar": "{0} لاعبين متصلين. المباريات الجارية والغرف التي تمتلئ الآن."
+ },
+ "live_updated": {
+  "de": "Stand {0} · aktualisiert sich von selbst",
+  "en": "As of {0} · updates by itself",
+  "zh": "更新于 {0} · 自动刷新",
+  "ru": "На {0} · обновляется само",
+  "ar": "محدّث {0} · يتحدّث تلقائيًا"
+ },
+ "live_none": {
+  "de": "Dieser Server zeigt keine Live-Matches an oder ist gerade nicht erreichbar.",
+  "en": "This server doesn't show live matches or can't be reached right now.",
+  "zh": "该服务器不显示实时比赛，或暂时无法访问。",
+  "ru": "Этот сервер не показывает матчи в реальном времени или сейчас недоступен.",
+  "ar": "هذا الخادم لا يعرض المباريات المباشرة أو يتعذّر الوصول إليه الآن."
+ },
+ "live_empty": {
+  "de": "Gerade läuft nichts.",
+  "en": "Nothing running right now.",
+  "zh": "目前没有进行中的比赛。",
+  "ru": "Сейчас ничего не идёт.",
+  "ar": "لا شيء يجري الآن."
+ },
+ "live_stopped": {
+  "de": "Der Server startet gerade oder ist angehalten.",
+  "en": "The server is starting or stopped.",
+  "zh": "服务器正在启动或已停止。",
+  "ru": "Сервер запускается или остановлен.",
+  "ar": "الخادم قيد التشغيل أو متوقف."
+ },
+ "live_quiet": {
+  "de": "Gerade keine Matches und keine offenen Räume.",
+  "en": "No matches and no open rooms right now.",
+  "zh": "目前没有比赛，也没有开放的房间。",
+  "ru": "Сейчас нет ни матчей, ни открытых комнат.",
+  "ar": "لا توجد مباريات ولا غرف مفتوحة الآن."
+ },
+ "live_running": {
+  "de": "LAUFENDE MATCHES",
+  "en": "RUNNING MATCHES",
+  "zh": "进行中的比赛",
+  "ru": "ИДУЩИЕ МАТЧИ",
+  "ar": "مباريات جارية"
+ },
+ "live_filling": {
+  "de": "RÄUME FÜLLEN SICH",
+  "en": "ROOMS FILLING UP",
+  "zh": "正在集结的房间",
+  "ru": "КОМНАТЫ НАБИРАЮТСЯ",
+  "ar": "غرف تمتلئ"
+ },
+ "live_alive": {
+  "de": "{0} von {1} am Leben",
+  "en": "{0} of {1} alive",
+  "zh": "{1} 人中 {0} 人存活",
+  "ru": "в живых {0} из {1}",
+  "ar": "{0} من {1} أحياء"
+ },
+ "live_bots": {
+  "de": "Bots {0}/{1}",
+  "en": "Bots {0}/{1}",
+  "zh": "机器人 {0}/{1}",
+  "ru": "Боты {0}/{1}",
+  "ar": "روبوتات {0}/{1}"
+ },
+ "live_starts": {
+  "de": "Start in {0} s",
+  "en": "Starts in {0}s",
+  "zh": "{0} 秒后开始",
+  "ru": "Старт через {0} с",
+  "ar": "يبدأ خلال {0} ث"
+ },
+ "live_waiting": {
+  "de": "wartet",
+  "en": "waiting",
+  "zh": "等待中",
+  "ru": "ожидание",
+  "ar": "بانتظار"
+ },
+ "live_region_sum": {
+  "de": "{0} online · {1} suchen · {2} Matches",
+  "en": "{0} online · {1} searching · {2} matches",
+  "zh": "{0} 在线 · {1} 匹配中 · {2} 场比赛",
+  "ru": "{0} онлайн · {1} ищут · матчей: {2}",
+  "ar": "{0} متصل · {1} يبحثون · {2} مباريات"
+ },
+ "live_private": {
+  "de": "Privater Raum",
+  "en": "Private room",
+  "zh": "私人房间",
+  "ru": "Закрытая комната",
+  "ar": "غرفة خاصة"
+ },
+ "live_custom": {
+  "de": "Custom",
+  "en": "Custom",
+  "zh": "自定义",
+  "ru": "Своя игра",
+  "ar": "مخصص"
+ },
+ "live_with_bots": {
+  "de": "mit Bots",
+  "en": "with bots",
+  "zh": "含机器人",
+  "ru": "с ботами",
+  "ar": "مع روبوتات"
+ },
+ "live_link": {
+  "de": "Live: {0} Matches laufen · {1} suchen",
+  "en": "Live: {0} matches running · {1} searching",
+  "zh": "实时：{0} 场比赛进行中 · {1} 人匹配中",
+  "ru": "В эфире: идёт матчей {0} · ищут {1}",
+  "ar": "مباشر: {0} مباريات جارية · {1} يبحثون"
  }
 }

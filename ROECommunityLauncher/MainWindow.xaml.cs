@@ -79,6 +79,9 @@ public partial class MainWindow : Window
         RefreshAll();
         InitEventsAndSteam();
         InitStreams();
+        InitLive();
+        InitLeaderboard();
+        InitRoadmap();
         InitFriends(); InitTickets(); InitNotify();
         FitToScreen();
         Loaded += async (_, _) =>
@@ -127,7 +130,7 @@ public partial class MainWindow : Window
     // ---------- Navigation ----------
     private void ShowPage(string page)
     {
-        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage) })
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage) })
         {
             var show = name == page;
             if (show && el.Visibility != Visibility.Visible) FadeIn(el);
@@ -137,6 +140,10 @@ public partial class MainWindow : Window
         NewsNav.IsChecked = page == "news";
         StreamsNav.IsChecked = page == "streams";
         FriendsNav.IsChecked = page == "friends";
+        LeaderboardNav.IsChecked = page == "leaderboard";
+        LiveNav.IsChecked = page == "live";
+        OnLivePageShown(page == "live");
+        RoadmapNav.IsChecked = page == "roadmap";
         SettingsNav.IsChecked = page == "settings";
         TransNav.IsChecked = page == "trans";
         SetupNav.IsChecked = false;
