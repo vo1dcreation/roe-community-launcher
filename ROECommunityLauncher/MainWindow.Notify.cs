@@ -161,7 +161,6 @@ public partial class MainWindow
         NtMentionBox.IsChecked = _u.NotifyMention;
         NtPlayingBox.IsChecked = _u.NotifyWhilePlaying;
         TrayBox.IsChecked = _u.TrayOnClose;
-        MinimizePlayBox.IsChecked = _u.MinimizeOnPlay;
         AutostartBox.IsChecked = Autostart.Enabled;
         DiscordBox.IsChecked = _u.DiscordStatus;
         DiscordBox.IsEnabled = _discord != null;
@@ -184,7 +183,6 @@ public partial class MainWindow
     {
         if (_updating) return;
         _u.TrayOnClose = TrayBox.IsChecked == true;
-        _u.MinimizeOnPlay = MinimizePlayBox.IsChecked == true;
         var auto = AutostartBox.IsChecked == true;
         if (auto != Autostart.Enabled) Autostart.Set(auto);
         var discord = DiscordBox.IsChecked == true;
