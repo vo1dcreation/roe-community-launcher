@@ -5500,5 +5500,33 @@
   "zh": "此路线图仅针对启动器。游戏和服务器相关问题请在 Discord 联系 Barrufet。",
   "ru": "Эти планы касаются только лаунчера. По игре и серверу пишите Barrufet в Discord.",
   "ar": "خارطة الطريق هذه خاصة بالمشغّل فقط. لمواضيع اللعبة والخادم يرجى التواصل مع Barrufet على Discord."
+ },
+ "sp_status_1": {
+  "de": "Starte …",
+  "en": "Starting …",
+  "zh": "正在启动 …",
+  "ru": "Запуск …",
+  "ar": "جارٍ التشغيل …"
+ },
+ "sp_status_2": {
+  "de": "Verbinde mit dem Server …",
+  "en": "Connecting to the server …",
+  "zh": "正在连接服务器 …",
+  "ru": "Подключение к серверу …",
+  "ar": "جارٍ الاتصال بالخادم …"
+ },
+ "sp_status_3": {
+  "de": "Lade Freunde und Neuigkeiten …",
+  "en": "Loading friends and news …",
+  "zh": "正在加载好友和新闻 …",
+  "ru": "Загрузка друзей и новостей …",
+  "ar": "جارٍ تحميل الأصدقاء والأخبار …"
+ },
+ "sp_status_4": {
+  "de": "Fast fertig …",
+  "en": "Almost ready …",
+  "zh": "即将完成 …",
+  "ru": "Почти готово …",
+  "ar": "على وشك الانتهاء …"
  }
 }

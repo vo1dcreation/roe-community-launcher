@@ -12,7 +12,6 @@ public partial class MainWindow
 {
     private TrayIcon? _tray;
     private DiscordPresence? _discord;
-    private bool _exitRequested;
     private readonly DateTimeOffset _launcherStart = DateTimeOffset.UtcNow;
     private DateTimeOffset? _gameStart;
     private readonly System.Windows.Threading.DispatcherTimer _presenceTimer = new() { Interval = TimeSpan.FromSeconds(60) };
@@ -85,7 +84,6 @@ public partial class MainWindow
 
     private void ExitLauncher()
     {
-        _exitRequested = true;
         BringToFront();   // falls eine Rückfrage kommt (Spiel läuft), muss das Fenster zu sehen sein
         Close();
     }

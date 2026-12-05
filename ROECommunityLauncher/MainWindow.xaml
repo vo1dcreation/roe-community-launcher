@@ -44,8 +44,8 @@
     <!-- ===== Seitenleiste ===== -->
     <Border Grid.Column="0" Background="#D9060A10" BorderBrush="#1FFFFFFF" BorderThickness="0,0,1,0">
      <DockPanel>
-      <StackPanel DockPanel.Dock="Top" Margin="0,26,0,0">
-       <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Width="176" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+      <StackPanel DockPanel.Dock="Top" Margin="0,8,0,0">
+       <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Height="118" HorizontalAlignment="Center" Margin="0,0,0,6" RenderOptions.BitmapScalingMode="HighQuality"/>
        <RadioButton x:Name="PlayNav" GroupName="nav" Click="PlayNav_Click" IsChecked="True">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf04b;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_play}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>

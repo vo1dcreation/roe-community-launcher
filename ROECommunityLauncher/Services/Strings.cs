@@ -793,6 +793,10 @@ internal static class Strings
         ["lb_friend_tip"] = "Dein Freund",
         ["lb_need_social"] = "Melde dich auf der Spielen-Seite mit einem Konto an, um zu flüstern oder Freunde hinzuzufügen.",
         ["rm_scope"] = "Die Roadmap gilt nur für den Launcher. Themen zum Spiel und zum Server bitte im Discord an Barrufet.",
+        ["sp_status_1"] = "Starte …",
+        ["sp_status_2"] = "Verbinde mit dem Server …",
+        ["sp_status_3"] = "Lade Freunde und Neuigkeiten …",
+        ["sp_status_4"] = "Fast fertig …",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1583,6 +1587,10 @@ internal static class Strings
         ["lb_friend_tip"] = "Your friend",
         ["lb_need_social"] = "Sign in with an account on the Play page to whisper or add friends.",
         ["rm_scope"] = "This roadmap is about the launcher only. For the game and the server, please reach out to Barrufet on Discord.",
+        ["sp_status_1"] = "Starting …",
+        ["sp_status_2"] = "Connecting to the server …",
+        ["sp_status_3"] = "Loading friends and news …",
+        ["sp_status_4"] = "Almost ready …",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2373,6 +2381,10 @@ internal static class Strings
         ["lb_friend_tip"] = "你的好友",
         ["lb_need_social"] = "请在“开始游戏”页面登录账号后再私聊或添加好友。",
         ["rm_scope"] = "此路线图仅针对启动器。游戏和服务器相关问题请在 Discord 联系 Barrufet。",
+        ["sp_status_1"] = "正在启动 …",
+        ["sp_status_2"] = "正在连接服务器 …",
+        ["sp_status_3"] = "正在加载好友和新闻 …",
+        ["sp_status_4"] = "即将完成 …",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3163,6 +3175,10 @@ internal static class Strings
         ["lb_friend_tip"] = "Ваш друг",
         ["lb_need_social"] = "Войдите в аккаунт на странице «Играть», чтобы шептать или добавлять друзей.",
         ["rm_scope"] = "Эти планы касаются только лаунчера. По игре и серверу пишите Barrufet в Discord.",
+        ["sp_status_1"] = "Запуск …",
+        ["sp_status_2"] = "Подключение к серверу …",
+        ["sp_status_3"] = "Загрузка друзей и новостей …",
+        ["sp_status_4"] = "Почти готово …",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3953,6 +3969,10 @@ internal static class Strings
         ["lb_friend_tip"] = "صديقك",
         ["lb_need_social"] = "سجّل الدخول بحساب في صفحة اللعب لتتمكن من الهمس أو إضافة الأصدقاء.",
         ["rm_scope"] = "خارطة الطريق هذه خاصة بالمشغّل فقط. لمواضيع اللعبة والخادم يرجى التواصل مع Barrufet على Discord.",
+        ["sp_status_1"] = "جارٍ التشغيل …",
+        ["sp_status_2"] = "جارٍ الاتصال بالخادم …",
+        ["sp_status_3"] = "جارٍ تحميل الأصدقاء والأخبار …",
+        ["sp_status_4"] = "على وشك الانتهاء …",
     };
 
 }

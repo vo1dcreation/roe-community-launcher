@@ -42,9 +42,29 @@ public partial class App : Application
             return;
         }
 
-        var main = new MainWindow();
-        MainWindow = main;
-        main.Show();
+        // Ladebildschirm, außer beim Start mit Windows (dann im Hintergrund in den Infobereich)
+        if (e.Args.Contains(Autostart.TrayArg))
+        {
+            var quiet = new MainWindow();
+            MainWindow = quiet;
+            quiet.Show();
+            return;
+        }
+        var splash = new SplashWindow();
+        splash.ContentRendered += async (_, _) =>
+        {
+            var shownAt = DateTime.UtcNow;
+            MainWindow main;
+            try { main = new MainWindow(); }
+            catch { splash.Close(); throw; }
+            MainWindow = main;
+            var rest = SplashWindow.MinDuration - (DateTime.UtcNow - shownAt);
+            if (rest > TimeSpan.Zero) await Task.Delay(rest);
+            main.Show();
+            main.Activate();
+            splash.Finish();
+        };
+        splash.Show();
     }
 
     /// <summary>Vor der Übergabe an Steam: Sperre freigeben, damit der von Steam gestartete Launcher sofort übernehmen kann.</summary>

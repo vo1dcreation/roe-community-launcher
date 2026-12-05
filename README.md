@@ -58,6 +58,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.23.1 | World-Chat bleibt nach einem Neustart des Launchers sichtbar (Verlauf auf Wunsch lokal: World 7 Tage, Flüstern 30 Tage), Chat im Spiel mit Enter auch beim Start über Steam (das Steam-Overlay fing Enter ab) |
 | 0.23.2 | Spielmodus: Launcher minimiert sich beim Spielstart (abschaltbar), während des Spiels keine Serverzahlen und Freunde/Chat nur jede Minute (gegen kurze Ruckler auf schwächeren PCs); Autostart korrigiert seinen Eintrag selbst, wenn der Launcher verschoben wurde |
 | 0.24 | Matches je Region (laufend, Räume, Custom-Räume, Suchen), Rangliste (Solo/Squad, TPP/FPP, Wertung/Kills/Platzierung, Seasons, Suche, eigene Platzierung) über die öffentliche Schnittstelle des Servers, Roadmap mit Bugs & Ideen, Abstimmung und Kommentaren |
+| 0.25 | Neues Design RoE OS: Logo in der Seitenleiste, neues Programmsymbol, neuer Hintergrund und ein Ladebildschirm mit leichtem Schneesturm beim Start |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
@@ -95,3 +96,7 @@ Ring of Elysium und zugehörige Marken gehören ihren jeweiligen Rechteinhabern;
 ## Avatare
 
 Die Avatar-Bilder in `ROECommunityLauncher/Assets/Avatars/` sind © vo1dhaX und nur zur Verwendung im RoE Community Launcher bestimmt. Sie sind von der GPL-3.0 des Quellcodes ausgenommen; Weitergabe oder Verwendung außerhalb des Launchers nur mit Erlaubnis.
+
+## Logo, Symbol und Hintergrund
+
+Das RoE-OS-Design (`Assets/logo.png`, `Assets/splash-logo.png`, `Assets/app.ico`, `Assets/wallpaper.jpg`) ist © vo1dhaX und ebenfalls von der GPL-3.0 ausgenommen. Details zu Schriften und Marken stehen in [THIRD_PARTY.md](THIRD_PARTY.md).
