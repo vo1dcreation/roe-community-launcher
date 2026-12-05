@@ -37,6 +37,7 @@ public sealed class TrayIcon : IDisposable
     private readonly Action _open;
     private readonly Func<System.Windows.Controls.ContextMenu> _menu;
     private bool _added;
+    public bool Visible => _added;
 
     public TrayIcon(string tip, Action open, Func<System.Windows.Controls.ContextMenu> menu)
     {
@@ -119,6 +120,24 @@ public static class Autostart
             try { using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(Key); return k?.GetValue(Name) is string; }
             catch { return false; }
         }
+    }
+
+    /// <summary>
+    /// Beim Start: Zeigt der Eintrag auf eine andere exe (Launcher verschoben, Testversion in einem anderen Ordner),
+    /// startet Windows ihn nicht mehr. Dann auf diese exe umschreiben.
+    /// </summary>
+    public static void Repair()
+    {
+        try
+        {
+            using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(Key);
+            if (k?.GetValue(Name) is not string v) return;
+            var want = $"\"{Environment.ProcessPath}\" {TrayArg}";
+            if (string.Equals(v, want, StringComparison.OrdinalIgnoreCase)) return;
+            Log.Write($"autostart: entry pointed to {v}, now {want}");
+            Set(true);
+        }
+        catch (Exception ex) { Log.Write("autostart: " + ex.Message); }
     }
 
     public static void Set(bool on)
