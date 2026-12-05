@@ -425,8 +425,8 @@ public partial class MainWindow
         System.Windows.Automation.AutomationProperties.SetName(b, f.Name + ", " + FriendState(f));
         if (_feat.Chat) b.Click += (_, _) => OpenChannel(f.Name);
         var menu = new ContextMenu();
-        if (_feat.Chat) { var w = new MenuItem { Header = Loc.T("fr_whisper") }; w.Click += (_, _) => OpenChannel(f.Name); menu.Items.Add(w); }
-        var r = new MenuItem { Header = Loc.T("fr_remove") }; r.Click += async (_, _) => await ConfirmRemoveAsync(f.Name); menu.Items.Add(r);
+        if (_feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("fr_whisper"), () => OpenChannel(f.Name)));
+        menu.Items.Add(MenuEntry("\uf235", Loc.T("fr_remove"), async () => await ConfirmRemoveAsync(f.Name)));
         b.ContextMenu = menu;
         return b;
     }
@@ -471,6 +471,18 @@ public partial class MainWindow
         "match" => new SolidColorBrush(Color.FromRgb(0xE5, 0x48, 0x4D)),
         _ => f.Launcher ? new SolidColorBrush(Color.FromRgb(0x8F, 0xB8, 0xE8)) : new SolidColorBrush(Color.FromRgb(0x5C, 0x6B, 0x7A))
     };
+
+    /// <summary>Menüeintrag mit Symbol im Launcher-Design. Ohne Aktion: nur Hinweistext.</summary>
+    private MenuItem MenuEntry(string icon, string text, Action? act)
+    {
+        var mi = new MenuItem
+        {
+            Header = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, MaxWidth = 280 },
+            Icon = new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Foreground = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Center }
+        };
+        if (act != null) mi.Click += (_, _) => act(); else mi.IsHitTestVisible = false;
+        return mi;
+    }
 
     private async Task FriendActionAsync(string action, string name)
     {

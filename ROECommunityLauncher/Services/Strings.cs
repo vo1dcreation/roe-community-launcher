@@ -784,6 +784,15 @@ internal static class Strings
         ["live_elapsed_min"] = "{0} min {1} s",
         ["live_elapsed_s"] = "{0} s",
         ["rm_version_meta"] = "Version {0}",
+        ["live_zone"] = "Zone: Phase {0}",
+        ["live_zone_of"] = "Zone: Phase {0} von {1}",
+        ["live_zone_next"] = "nächste Schließung in {0}",
+        ["lb_whisper"] = "Flüstern",
+        ["lb_add_friend"] = "Als Freund hinzufügen",
+        ["lb_remove_friend"] = "Freund entfernen",
+        ["lb_friend_tip"] = "Dein Freund",
+        ["lb_need_social"] = "Melde dich auf der Spielen-Seite mit einem Konto an, um zu flüstern oder Freunde hinzuzufügen.",
+        ["rm_scope"] = "Die Roadmap gilt nur für den Launcher. Themen zum Spiel und zum Server bitte im Discord an Barrufet.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1565,6 +1574,15 @@ internal static class Strings
         ["live_elapsed_min"] = "{0} min {1} s",
         ["live_elapsed_s"] = "{0} s",
         ["rm_version_meta"] = "Version {0}",
+        ["live_zone"] = "Zone: stage {0}",
+        ["live_zone_of"] = "Zone: stage {0} of {1}",
+        ["live_zone_next"] = "next closing in {0}",
+        ["lb_whisper"] = "Whisper",
+        ["lb_add_friend"] = "Add as friend",
+        ["lb_remove_friend"] = "Remove friend",
+        ["lb_friend_tip"] = "Your friend",
+        ["lb_need_social"] = "Sign in with an account on the Play page to whisper or add friends.",
+        ["rm_scope"] = "This roadmap is about the launcher only. For the game and the server, please reach out to Barrufet on Discord.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2346,6 +2364,15 @@ internal static class Strings
         ["live_elapsed_min"] = "{0} 分 {1} 秒",
         ["live_elapsed_s"] = "{0} 秒",
         ["rm_version_meta"] = "版本 {0}",
+        ["live_zone"] = "毒圈：第 {0} 阶段",
+        ["live_zone_of"] = "毒圈：第 {0}/{1} 阶段",
+        ["live_zone_next"] = "{0} 后缩圈",
+        ["lb_whisper"] = "私聊",
+        ["lb_add_friend"] = "添加好友",
+        ["lb_remove_friend"] = "删除好友",
+        ["lb_friend_tip"] = "你的好友",
+        ["lb_need_social"] = "请在“开始游戏”页面登录账号后再私聊或添加好友。",
+        ["rm_scope"] = "此路线图仅针对启动器。游戏和服务器相关问题请在 Discord 联系 Barrufet。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3127,6 +3154,15 @@ internal static class Strings
         ["live_elapsed_min"] = "{0} мин {1} с",
         ["live_elapsed_s"] = "{0} с",
         ["rm_version_meta"] = "Версия {0}",
+        ["live_zone"] = "Зона: фаза {0}",
+        ["live_zone_of"] = "Зона: фаза {0} из {1}",
+        ["live_zone_next"] = "сужение через {0}",
+        ["lb_whisper"] = "Шёпот",
+        ["lb_add_friend"] = "Добавить в друзья",
+        ["lb_remove_friend"] = "Удалить из друзей",
+        ["lb_friend_tip"] = "Ваш друг",
+        ["lb_need_social"] = "Войдите в аккаунт на странице «Играть», чтобы шептать или добавлять друзей.",
+        ["rm_scope"] = "Эти планы касаются только лаунчера. По игре и серверу пишите Barrufet в Discord.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3908,6 +3944,15 @@ internal static class Strings
         ["live_elapsed_min"] = "{0} د {1} ث",
         ["live_elapsed_s"] = "{0} ث",
         ["rm_version_meta"] = "الإصدار {0}",
+        ["live_zone"] = "المنطقة: المرحلة {0}",
+        ["live_zone_of"] = "المنطقة: المرحلة {0} من {1}",
+        ["live_zone_next"] = "الإغلاق التالي خلال {0}",
+        ["lb_whisper"] = "همس",
+        ["lb_add_friend"] = "إضافة كصديق",
+        ["lb_remove_friend"] = "إزالة الصديق",
+        ["lb_friend_tip"] = "صديقك",
+        ["lb_need_social"] = "سجّل الدخول بحساب في صفحة اللعب لتتمكن من الهمس أو إضافة الأصدقاء.",
+        ["rm_scope"] = "خارطة الطريق هذه خاصة بالمشغّل فقط. لمواضيع اللعبة والخادم يرجى التواصل مع Barrufet على Discord.",
     };
 
 }

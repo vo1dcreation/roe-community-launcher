@@ -743,8 +743,16 @@
           <Border Background="{Binding RowBrush}" BorderBrush="{Binding RowBorder}" BorderThickness="1" CornerRadius="3" Padding="14,9" Margin="0,0,0,4">
            <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
-            <TextBlock Text="{Binding RankText}" Foreground="{Binding RankBrush}" FontWeight="Black" FontSize="14"/>
-            <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="14" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+             <TextBlock Text="&#xf091;" Style="{StaticResource Icon}" FontSize="12" Foreground="{Binding TrophyBrush}" Visibility="{Binding TrophyVisibility}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+             <TextBlock Text="{Binding RankText}" Foreground="{Binding RankBrush}" FontWeight="Black" FontSize="14"/>
+            </StackPanel>
+            <Button Grid.Column="1" Style="{StaticResource PlainButton}" Click="LbName_Click" Tag="{Binding Name}" HorizontalAlignment="Left" ToolTip="{Binding Name}">
+             <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="NameText" Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="14" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Text="&#xf4fc;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding FriendVisibility}" ToolTip="{loc:T lb_friend_tip}"/>
+             </StackPanel>
+            </Button>
             <TextBlock Grid.Column="2" Text="{Binding RatingText}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right"/>
             <TextBlock Grid.Column="3" Text="{Binding KillText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
             <TextBlock Grid.Column="4" Text="{Binding SurvivalText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
@@ -766,7 +774,11 @@
        </Button>
        <StackPanel>
         <TextBlock Text="{loc:T rm_title}" FontSize="34" FontWeight="Black"/>
-        <TextBlock Text="{loc:T rm_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock Text="{loc:T rm_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
+         <TextBlock Text="&#xf05a;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+         <TextBlock Text="{loc:T rm_scope}" Foreground="#C9D6E4" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </StackPanel>
        </StackPanel>
       </DockPanel>
       <WrapPanel Grid.Row="1" Margin="0,0,0,12">

@@ -147,7 +147,7 @@ public partial class MainWindow
         var filter = LbSearchBox.Text.Trim();
         var rows = _lbRows.ToList();
         if (_lbFound != null && rows.All(r => r.Rank != _lbFound.Rank)) rows.Add(_lbFound);
-        foreach (var r in rows) r.IsMe = me != "" && string.Equals(r.Name, me, StringComparison.OrdinalIgnoreCase);
+        foreach (var r in rows) { r.IsMe = me != "" && string.Equals(r.Name, me, StringComparison.OrdinalIgnoreCase); r.IsFriend = !r.IsMe && IsFriend(r.Name); }
         if (filter != "") rows = rows.Where(r => r.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
         rows = rows.OrderBy(r => r.Rank).ToList();
         LbList.ItemsSource = rows;
@@ -155,6 +155,26 @@ public partial class MainWindow
         LbEmpty.Text = filter != "" ? Loc.T("lb_search_none", filter) : Loc.T("lb_empty");
         LbEmpty.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         LbMoreButton.Visibility = filter == "" && _lbRows.Count < Math.Min(_lbTotal, 500) ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Klick auf einen Namen: Flüstern, Freund hinzufügen oder entfernen (wie in der Freundesliste).</summary>
+    private void LbName_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string name } b || name == "") return;
+        var me = _social?.Name ?? MyAccountName;
+        if (me != "" && name.Equals(me, StringComparison.OrdinalIgnoreCase)) return;
+        var menu = new ContextMenu { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        if (_social == null || _social.Token == "")
+            menu.Items.Add(MenuEntry("\uf05a", Loc.T("lb_need_social"), null));
+        else
+        {
+            if (_feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("lb_whisper"), () => { SetPanel(true); OpenChannel(name); }));
+            if (_feat.Friends)
+                menu.Items.Add(IsFriend(name)
+                    ? MenuEntry("\uf235", Loc.T("lb_remove_friend"), async () => { await ConfirmRemoveAsync(name); RenderLeaderboard(); })
+                    : MenuEntry("\uf234", Loc.T("lb_add_friend"), async () => { await FriendActionAsync("add", name); RenderLeaderboard(); }));
+        }
+        menu.IsOpen = true;
     }
 
     private async void LbMore_Click(object sender, RoutedEventArgs e)

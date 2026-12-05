@@ -19,6 +19,10 @@ public sealed class LbRow
     public long Survival { get; init; }
     public string Badge { get; init; } = "";   // gold, silver, bronze oder leer
     public bool IsMe { get; set; }
+    public bool IsFriend { get; set; }
+    public Visibility FriendVisibility => IsFriend ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility TrophyVisibility => Rank is >= 1 and <= 3 ? Visibility.Visible : Visibility.Collapsed;
+    public Brush TrophyBrush => Rank switch { 1 => Gold, 2 => Silver, _ => Bronze };
 
     public string RankText => Rank.ToString("N0");
     public string RatingText => Rating.ToString("N0");
@@ -187,8 +191,10 @@ public static class LeaderboardService
     private static string Str(JsonElement e, string k, int max = 64) =>
         e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
             ? new string((v.GetString() ?? "").Where(ch => !char.IsControl(ch)).Take(max).ToArray()).Trim() : "";
+    // Zahlen kommen teils als Kommazahl (z. B. "elapsed_seconds": 707.0)
     private static long Num(JsonElement e, string k) =>
-        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt64(out var n) ? n : 0;
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number
+            ? (v.TryGetInt64(out var n) ? n : v.TryGetDouble(out var d) && double.IsFinite(d) ? (long)Math.Clamp(Math.Round(d), long.MinValue / 2, long.MaxValue / 2) : 0) : 0;
     private static DateTimeOffset? Time(JsonElement e, string k) =>
         Num(e, k) is > 0 and var t ? DateTimeOffset.FromUnixTimeSeconds(t) : null;
     private static List<string> Words(JsonElement e, string k) =>
@@ -291,6 +297,18 @@ public static class LeaderboardService
         return 0;
     }
 
+    /// <summary>Zone: „Phase 30 von 50 · nächste Schließung in 2 min 32 s“ (zone_stage: stage, last_stage, next_closing_seconds).</summary>
+    private static string ZoneOf(JsonElement m)
+    {
+        if (!m.TryGetProperty("zone_stage", out var z) || z.ValueKind != JsonValueKind.Object) return "";
+        var stage = Num(z, "stage"); var last = Num(z, "last_stage"); var next = Num(z, "next_closing_seconds");
+        if (stage <= 0) return "";
+        var phase = last > 0 ? Loc.T("live_zone_of", stage, last) : Loc.T("live_zone", stage);
+        if (next <= 0) return phase;
+        var t = next >= 60 ? Loc.T("live_elapsed_min", next / 60, next % 60) : Loc.T("live_elapsed_s", next);
+        return phase + " · " + Loc.T("live_zone_next", t);
+    }
+
     /// <summary>Laufende Matches und Räume aller Regionen. null = keine Verbindung oder keine öffentliche Schnittstelle.</summary>
     public static async Task<LiveState?> MatchesAsync(string baseUrl)
     {
@@ -318,7 +336,7 @@ public static class LeaderboardService
                                     Custom = custom, Title = custom && Str(m, "name", 40) is { Length: > 0 } n ? n : ModeMap(m),
                                     Tags = Join(custom ? Loc.T("live_custom") : "", custom ? ModeMap(m) : "", Up(Str(m, "team", 8)), Up(Str(m, "view", 4))),
                                     Players = (int)Num(m, "players"), Alive = (int)Num(m, "alive"), Bots = (int)Num(m, "bots"),
-                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = ElapsedOf(m, updated)
+                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = ElapsedOf(m, updated), Zone = ZoneOf(m)
                                 });
                         }
                     var rooms = new List<LiveRoom>();

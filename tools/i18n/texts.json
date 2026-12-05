@@ -5437,5 +5437,68 @@
   "zh": "版本 {0}",
   "ru": "Версия {0}",
   "ar": "الإصدار {0}"
+ },
+ "live_zone": {
+  "de": "Zone: Phase {0}",
+  "en": "Zone: stage {0}",
+  "zh": "毒圈：第 {0} 阶段",
+  "ru": "Зона: фаза {0}",
+  "ar": "المنطقة: المرحلة {0}"
+ },
+ "live_zone_of": {
+  "de": "Zone: Phase {0} von {1}",
+  "en": "Zone: stage {0} of {1}",
+  "zh": "毒圈：第 {0}/{1} 阶段",
+  "ru": "Зона: фаза {0} из {1}",
+  "ar": "المنطقة: المرحلة {0} من {1}"
+ },
+ "live_zone_next": {
+  "de": "nächste Schließung in {0}",
+  "en": "next closing in {0}",
+  "zh": "{0} 后缩圈",
+  "ru": "сужение через {0}",
+  "ar": "الإغلاق التالي خلال {0}"
+ },
+ "lb_whisper": {
+  "de": "Flüstern",
+  "en": "Whisper",
+  "zh": "私聊",
+  "ru": "Шёпот",
+  "ar": "همس"
+ },
+ "lb_add_friend": {
+  "de": "Als Freund hinzufügen",
+  "en": "Add as friend",
+  "zh": "添加好友",
+  "ru": "Добавить в друзья",
+  "ar": "إضافة كصديق"
+ },
+ "lb_remove_friend": {
+  "de": "Freund entfernen",
+  "en": "Remove friend",
+  "zh": "删除好友",
+  "ru": "Удалить из друзей",
+  "ar": "إزالة الصديق"
+ },
+ "lb_friend_tip": {
+  "de": "Dein Freund",
+  "en": "Your friend",
+  "zh": "你的好友",
+  "ru": "Ваш друг",
+  "ar": "صديقك"
+ },
+ "lb_need_social": {
+  "de": "Melde dich auf der Spielen-Seite mit einem Konto an, um zu flüstern oder Freunde hinzuzufügen.",
+  "en": "Sign in with an account on the Play page to whisper or add friends.",
+  "zh": "请在“开始游戏”页面登录账号后再私聊或添加好友。",
+  "ru": "Войдите в аккаунт на странице «Играть», чтобы шептать или добавлять друзей.",
+  "ar": "سجّل الدخول بحساب في صفحة اللعب لتتمكن من الهمس أو إضافة الأصدقاء."
+ },
+ "rm_scope": {
+  "de": "Die Roadmap gilt nur für den Launcher. Themen zum Spiel und zum Server bitte im Discord an Barrufet.",
+  "en": "This roadmap is about the launcher only. For the game and the server, please reach out to Barrufet on Discord.",
+  "zh": "此路线图仅针对启动器。游戏和服务器相关问题请在 Discord 联系 Barrufet。",
+  "ru": "Эти планы касаются только лаунчера. По игре и серверу пишите Barrufet в Discord.",
+  "ar": "خارطة الطريق هذه خاصة بالمشغّل فقط. لمواضيع اللعبة والخادم يرجى التواصل مع Barrufet على Discord."
  }
 }
