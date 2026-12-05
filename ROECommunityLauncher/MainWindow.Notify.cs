@@ -80,7 +80,7 @@ public partial class MainWindow
             new TrayAction("\uf04b", _gameRunning ? Loc.T("play_running") : Loc.T("trf_play"), () => { Front(); ShowPage("play"); Play_Click(this, new RoutedEventArgs()); },
                 !_gameRunning && PlayButton.IsEnabled),
             new TrayAction("\uf0c0", Loc.T("trf_open_friends"), () => { Front(); SetPanel(true); }, _social != null,
-                _friends != null ? Loc.T("trf_friends_hint", friendsOnline) : null),
+                _unread.Values.Sum() + _worldUnread is > 0 and var unread ? Loc.T("trf_unread", unread) : null),
             LiveNav.Visibility == Visibility.Visible ? new TrayAction("\uf05b", Loc.T("trf_matches_open"), () => { Front(); LiveNav_Click(this, new RoutedEventArgs()); }) : null,
             LeaderboardNav.Visibility == Visibility.Visible ? new TrayAction("\uf091", Loc.T("trf_leaderboard"), () => { Front(); LeaderboardNav_Click(this, new RoutedEventArgs()); }) : null,
             null,

@@ -813,6 +813,7 @@ internal static class Strings
         ["trf_report"] = "Problem melden",
         ["trf_settings"] = "Einstellungen",
         ["trf_updates"] = "Nach Updates suchen",
+        ["trf_unread"] = "{0} neu",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1623,6 +1624,7 @@ internal static class Strings
         ["trf_report"] = "Report a problem",
         ["trf_settings"] = "Settings",
         ["trf_updates"] = "Check for updates",
+        ["trf_unread"] = "{0} new",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2433,6 +2435,7 @@ internal static class Strings
         ["trf_report"] = "报告问题",
         ["trf_settings"] = "设置",
         ["trf_updates"] = "检查更新",
+        ["trf_unread"] = "{0} 条新消息",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3243,6 +3246,7 @@ internal static class Strings
         ["trf_report"] = "Сообщить о проблеме",
         ["trf_settings"] = "Настройки",
         ["trf_updates"] = "Проверить обновления",
+        ["trf_unread"] = "новых: {0}",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -4053,6 +4057,7 @@ internal static class Strings
         ["trf_report"] = "الإبلاغ عن مشكلة",
         ["trf_settings"] = "الإعدادات",
         ["trf_updates"] = "البحث عن تحديثات",
+        ["trf_unread"] = "{0} جديدة",
     };
 
 }
