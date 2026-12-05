@@ -763,6 +763,10 @@ internal static class Strings
         ["live_custom"] = "Custom",
         ["live_with_bots"] = "mit Bots",
         ["live_link"] = "Live: {0} Matches laufen · {1} suchen",
+        ["tr_net15_h"] = "Live-Matches und Rangliste (Server, HTTPS)",
+        ["tr_net15_d"] = "Öffentliche Schnittstelle des Servers (admin.<Server>/api/public/v1), ohne Anmeldung: Live-Matches nur solange sichtbar (Live-Seite alle 5 s, Spielen-Seite alle 30 s, nie minimiert oder im Spiel), Rangliste nur beim Öffnen und Wechseln, höchstens jede Minute. Für die eigene Platzierung wird nur der Kontoname gesendet.",
+        ["tr_net16_h"] = "Roadmap (Support-Seite)",
+        ["tr_net16_d"] = "Lesen beim Öffnen. Beim Vorschlagen, Abstimmen und Kommentieren: Servername, Spielername, Fingerabdruck wie bei den Avataren und dein Text. Einträge sind mit deinem Spielernamen für alle sichtbar; der Kontoschlüssel wird nie gesendet.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1523,6 +1527,10 @@ internal static class Strings
         ["live_custom"] = "Custom",
         ["live_with_bots"] = "with bots",
         ["live_link"] = "Live: {0} matches running · {1} searching",
+        ["tr_net15_h"] = "Live matches and leaderboard (server, HTTPS)",
+        ["tr_net15_d"] = "The server's public interface (admin.<server>/api/public/v1), without login: live matches only while visible (Live page every 5 s, Play page every 30 s, never minimized or in game), leaderboard only when opened or changed, at most once a minute. For your own placement only the account name is sent.",
+        ["tr_net16_h"] = "Roadmap (support site)",
+        ["tr_net16_d"] = "Read when opened. When suggesting, voting or commenting: server name, player name, the same fingerprint as for avatars, and your text. Entries are visible to everyone with your player name; the account key is never sent.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2283,6 +2291,10 @@ internal static class Strings
         ["live_custom"] = "自定义",
         ["live_with_bots"] = "含机器人",
         ["live_link"] = "实时：{0} 场比赛进行中 · {1} 人匹配中",
+        ["tr_net15_h"] = "实时比赛和排行榜（服务器，HTTPS）",
+        ["tr_net15_d"] = "服务器的公开接口（admin.<服务器>/api/public/v1），无需登录：实时比赛仅在可见时获取（实时页面每 5 秒，开始游戏页面每 30 秒，最小化或游戏中从不获取），排行榜仅在打开或切换时获取，最多每分钟一次。查询自己的名次时只发送账号名。",
+        ["tr_net16_h"] = "路线图（支持网站）",
+        ["tr_net16_d"] = "打开时读取。提建议、投票或评论时：服务器名、玩家名、与头像相同的指纹以及你的文字。条目会以你的玩家名对所有人可见；账号密钥从不发送。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3043,6 +3055,10 @@ internal static class Strings
         ["live_custom"] = "Своя игра",
         ["live_with_bots"] = "с ботами",
         ["live_link"] = "В эфире: идёт матчей {0} · ищут {1}",
+        ["tr_net15_h"] = "Матчи в эфире и рейтинг (сервер, HTTPS)",
+        ["tr_net15_d"] = "Открытый интерфейс сервера (admin.<сервер>/api/public/v1), без входа: матчи в эфире только пока видны (страница «В эфире» каждые 5 с, «Играть» каждые 30 с, никогда в свёрнутом виде или в игре), рейтинг только при открытии и смене выбора, не чаще раза в минуту. Для своего места отправляется только имя аккаунта.",
+        ["tr_net16_h"] = "Планы (сайт поддержки)",
+        ["tr_net16_d"] = "Чтение при открытии. При предложении, голосовании и комментарии: имя сервера, имя игрока, тот же отпечаток, что и для аватаров, и ваш текст. Записи видны всем с вашим именем игрока; ключ аккаунта никогда не отправляется.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3803,6 +3819,10 @@ internal static class Strings
         ["live_custom"] = "مخصص",
         ["live_with_bots"] = "مع روبوتات",
         ["live_link"] = "مباشر: {0} مباريات جارية · {1} يبحثون",
+        ["tr_net15_h"] = "المباريات المباشرة والترتيب (الخادم، HTTPS)",
+        ["tr_net15_d"] = "الواجهة العامة للخادم (admin.<الخادم>/api/public/v1) دون تسجيل دخول: المباريات المباشرة فقط أثناء ظهورها (صفحة مباشر كل 5 ث، صفحة اللعب كل 30 ث، وأبدًا عند التصغير أو أثناء اللعب)، والترتيب فقط عند الفتح أو التغيير، مرة في الدقيقة كحد أقصى. لمعرفة مركزك يُرسَل اسم الحساب فقط.",
+        ["tr_net16_h"] = "خارطة الطريق (موقع الدعم)",
+        ["tr_net16_d"] = "القراءة عند الفتح. عند الاقتراح أو التصويت أو التعليق: اسم الخادم واسم اللاعب والبصمة نفسها المستخدمة للصور الرمزية ونصّك. الإدخالات مرئية للجميع باسم اللاعب؛ ولا يُرسَل مفتاح الحساب أبدًا.",
     };
 
 }

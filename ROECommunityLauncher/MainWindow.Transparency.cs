@@ -107,6 +107,8 @@ public partial class MainWindow
             Item(Loc.T("tr_net13_h"), Loc.T("tr_net13_d")),
             Item(Loc.T("tr_net14_h"), Loc.T("tr_net14_d")),
             Item(Loc.T("tr_net10_h"), StreamService.FeedUrl(_cfg.SupportUrl) is { } sf ? Loc.T("tr_net10_on", new Uri(sf).Host) : Loc.T("tr_net10_off")),
+            Item(Loc.T("tr_net15_h"), Loc.T("tr_net15_d")),
+            Item(Loc.T("tr_net16_h"), Loc.T("tr_net16_d")),
             Item(Loc.T("tr_net7_h"), Loc.T("tr_net7_d"))));
 
         // Dateien
