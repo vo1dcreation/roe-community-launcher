@@ -74,7 +74,14 @@ public sealed class SplashWindow : Window
             }, 0),
             RenderTransform = new TransformGroup { Children = { new RotateTransform(20), shineMove } }
         };
-        var shineHost = new Grid { OpacityMask = new ImageBrush(logoSrc) { Stretch = Stretch.Uniform }, ClipToBounds = true };
+        // Maske in festen Koordinaten des Logos: relativ zur Begrenzung würde WPF sie über den ganzen (gedrehten) Lichtstreifen
+        // ziehen, und die Kante liefe sichtbar neben dem Logo.
+        var shineHost = new Grid
+        {
+            Width = 260, Height = 265, ClipToBounds = true,
+            OpacityMask = new ImageBrush(logoSrc) { Stretch = Stretch.Uniform, ViewportUnits = BrushMappingMode.Absolute, Viewport = new Rect(0, 0, 260, 265) }
+        };
+        shineHost.Clip = new RectangleGeometry(new Rect(0, 0, 260, 265));
         shineHost.Children.Add(shine);
         logoGrid.Children.Add(shineHost);
         var scale = new ScaleTransform(0.86, 0.86);
