@@ -32,10 +32,16 @@ public partial class MainWindow
 
     private void SetRmTabTexts(Dictionary<string, int>? counts)
     {
-        string T(string key, string view) => counts != null && counts.TryGetValue(view, out var n) ? $"{Loc.T(key)}  {n}" : Loc.T(key);
-        RmTabIdeas.Content = T("rm_tab_ideas", "ideas");
-        RmTabRoadmap.Content = T("rm_tab_roadmap", "roadmap");
-        RmTabDone.Content = T("rm_tab_done", "done");
+        object T(string icon, string key, string view)
+        {
+            var p = new StackPanel { Orientation = Orientation.Horizontal };
+            p.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
+            p.Children.Add(new TextBlock { Text = counts != null && counts.TryGetValue(view, out var n) ? $"{Loc.T(key)}  {n}" : Loc.T(key), VerticalAlignment = VerticalAlignment.Center });
+            return p;
+        }
+        RmTabIdeas.Content = T("\uf0eb", "rm_tab_ideas", "ideas");
+        RmTabRoadmap.Content = T("\uf018", "rm_tab_roadmap", "roadmap");
+        RmTabDone.Content = T("\uf00c", "rm_tab_done", "done");
     }
 
     private async Task LoadRoadmapAsync(int? select = null)
@@ -104,7 +110,7 @@ public partial class MainWindow
         RmStatusText.Text = item.StatusText.ToUpperInvariant(); RmStatusChip.Background = item.StatusBrush;
         RmTypeText.Text = item.TypeText.ToUpperInvariant(); RmTypeChip.Background = item.TypeBrush;
         RmTitle.Text = item.Title;
-        RmMeta.Text = $"{item.Author} · {item.Created.ToLocalTime():d}";
+        RmMeta.Text = item.Version != "" ? $"{Loc.T("rm_version_meta", item.Version)} · {item.Created.ToLocalTime():d}" : $"{item.Author} · {item.Created.ToLocalTime():d}";
         RmBody.Text = item.Body;
         RmBody.Visibility = item.Body == "" ? Visibility.Collapsed : Visibility.Visible;
         UpdateRmVote();

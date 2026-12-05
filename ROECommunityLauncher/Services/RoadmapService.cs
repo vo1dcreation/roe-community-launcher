@@ -20,13 +20,16 @@ public sealed class RmItem
     public int Comments { get; init; }
     public DateTimeOffset Created { get; init; }
     public int MyVote { get; set; }
+    public string Version { get; init; } = "";
 
     public string ScoreText => Score.ToString("N0");
     public string TypeText => Loc.T(Type == "bug" ? "rm_type_bug" : "rm_type_idea");
     public Brush TypeBrush => Type == "bug" ? Bug : Idea;
     public string StatusText => Loc.T("rm_status_" + Status);
     public Brush StatusBrush => Status switch { "planned" => Planned, "progress" => Progress, "done" => Done, _ => Open };
-    public string Meta => $"{Author} · {Created.ToLocalTime():d} · {Loc.T("rm_comment_count", Comments)}";
+    public string Meta => Version != ""
+        ? $"{Loc.T("rm_version_meta", Version)} · {Created.ToLocalTime():d}"
+        : $"{Author} · {Created.ToLocalTime():d} · {Loc.T("rm_comment_count", Comments)}";
     public Brush UpBrush => MyVote > 0 ? Up : Neutral;
     public Brush DownBrush => MyVote < 0 ? Down : Neutral;
 
@@ -106,7 +109,7 @@ public static class RoadmapService
         Id = Int(x, "id"), Type = Str(x, "type", 8) == "bug" ? "bug" : "idea",
         Status = Str(x, "status", 12) is var s && s is "planned" or "progress" or "done" ? s : "open",
         Title = Str(x, "title", 120), Body = Str(x, "body", 2100), Author = Str(x, "author", 40),
-        Score = Int(x, "score"), Comments = Int(x, "comments"), Created = Time(x, "created"), MyVote = Math.Clamp(Int(x, "my_vote"), -1, 1)
+        Version = Str(x, "version", 16), Score = Int(x, "score"), Comments = Int(x, "comments"), Created = Time(x, "created"), MyVote = Math.Clamp(Int(x, "my_vote"), -1, 1)
     };
 
     /// <summary>Einträge einer Ansicht (ideas, roadmap, done). null = keine Verbindung.</summary>

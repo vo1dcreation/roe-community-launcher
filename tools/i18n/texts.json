@@ -4718,11 +4718,11 @@
   "ar": "تصغير المشغّل عند بدء اللعبة (وضع اللعب: طلبات أقل، بدون إعادة رسم)"
  },
  "nav_live": {
-  "de": "LIVE",
-  "en": "LIVE",
-  "zh": "实时",
-  "ru": "В ЭФИРЕ",
-  "ar": "مباشر"
+  "de": "MATCHES",
+  "en": "MATCHES",
+  "zh": "比赛",
+  "ru": "МАТЧИ",
+  "ar": "المباريات"
  },
  "nav_leaderboard": {
   "de": "RANGLISTE",
@@ -5166,18 +5166,18 @@
   "ar": "لم ينجح ذلك. يرجى المحاولة مرة أخرى."
  },
  "live_title": {
-  "de": "LIVE-MATCHES",
-  "en": "LIVE MATCHES",
-  "zh": "实时比赛",
-  "ru": "МАТЧИ В ЭФИРЕ",
-  "ar": "المباريات المباشرة"
+  "de": "AKTUELLE MATCHES",
+  "en": "CURRENT MATCHES",
+  "zh": "当前比赛",
+  "ru": "ТЕКУЩИЕ МАТЧИ",
+  "ar": "المباريات الحالية"
  },
  "live_intro": {
-  "de": "{0} Spieler online. Laufende Matches und Räume, die sich gerade füllen.",
-  "en": "{0} players online. Running matches and rooms filling up right now.",
-  "zh": "{0} 名玩家在线。正在进行的比赛和正在集结的房间。",
-  "ru": "Игроков онлайн: {0}. Идущие матчи и комнаты, которые сейчас набираются.",
-  "ar": "{0} لاعبين متصلين. المباريات الجارية والغرف التي تمتلئ الآن."
+  "de": "{0} Spieler online. Wähle eine Region und was du sehen möchtest.",
+  "en": "{0} players online. Pick a region and what you'd like to see.",
+  "zh": "{0} 名玩家在线。选择地区和想查看的内容。",
+  "ru": "Игроков онлайн: {0}. Выберите регион и что хотите посмотреть.",
+  "ar": "{0} لاعبين متصلين. اختر منطقة وما تريد رؤيته."
  },
  "live_updated": {
   "de": "Stand {0} · aktualisiert sich von selbst",
@@ -5285,11 +5285,11 @@
   "ar": "مع روبوتات"
  },
  "live_link": {
-  "de": "Live: {0} Matches laufen · {1} suchen",
-  "en": "Live: {0} matches running · {1} searching",
-  "zh": "实时：{0} 场比赛进行中 · {1} 人匹配中",
-  "ru": "В эфире: идёт матчей {0} · ищут {1}",
-  "ar": "مباشر: {0} مباريات جارية · {1} يبحثون"
+  "de": "Matches: {0} laufen · {1} suchen",
+  "en": "Matches: {0} running · {1} searching",
+  "zh": "比赛：{0} 场进行中 · {1} 人匹配中",
+  "ru": "Матчи: идёт {0} · ищут {1}",
+  "ar": "المباريات: {0} جارية · {1} يبحثون"
  },
  "tr_net15_h": {
   "de": "Live-Matches und Rangliste (Server, HTTPS)",
@@ -5353,5 +5353,89 @@
   "zh": "最长等待 {0}",
   "ru": "дольше всех ждёт {0}",
   "ar": "أطول انتظار {0}"
+ },
+ "live_cat_running": {
+  "de": "Laufende Matches",
+  "en": "Running matches",
+  "zh": "进行中的比赛",
+  "ru": "Идущие матчи",
+  "ar": "مباريات جارية"
+ },
+ "live_cat_filling": {
+  "de": "Räume füllen sich",
+  "en": "Rooms filling up",
+  "zh": "正在集结的房间",
+  "ru": "Набор в комнаты",
+  "ar": "غرف تمتلئ"
+ },
+ "live_cat_customs": {
+  "de": "Custom-Räume",
+  "en": "Custom rooms",
+  "zh": "自定义房间",
+  "ru": "Свои комнаты",
+  "ar": "غرف مخصصة"
+ },
+ "live_cat_searching": {
+  "de": "Suchen",
+  "en": "Searching",
+  "zh": "匹配中",
+  "ru": "Поиск",
+  "ar": "البحث"
+ },
+ "live_none_matches": {
+  "de": "In dieser Region läuft gerade kein Match.",
+  "en": "No match running in this region right now.",
+  "zh": "该地区目前没有进行中的比赛。",
+  "ru": "В этом регионе сейчас нет матчей.",
+  "ar": "لا توجد مباراة جارية في هذه المنطقة الآن."
+ },
+ "live_none_rooms": {
+  "de": "Gerade füllt sich kein Raum.",
+  "en": "No room is filling up right now.",
+  "zh": "目前没有正在集结的房间。",
+  "ru": "Сейчас ни одна комната не набирается.",
+  "ar": "لا توجد غرفة تمتلئ الآن."
+ },
+ "live_none_customs": {
+  "de": "Gerade wartet kein Custom-Raum.",
+  "en": "No custom room is waiting right now.",
+  "zh": "目前没有等待中的自定义房间。",
+  "ru": "Сейчас нет ожидающих своих комнат.",
+  "ar": "لا توجد غرفة مخصصة بانتظار اللاعبين الآن."
+ },
+ "live_none_queues": {
+  "de": "Gerade sucht niemand ein Match.",
+  "en": "Nobody is searching for a match right now.",
+  "zh": "目前没有人在匹配。",
+  "ru": "Сейчас никто не ищет матч.",
+  "ar": "لا أحد يبحث عن مباراة الآن."
+ },
+ "live_region_down": {
+  "de": "Diese Region nimmt gerade keine neuen Matches an.",
+  "en": "This region isn't taking new matches right now.",
+  "zh": "该地区目前不接受新比赛。",
+  "ru": "Этот регион сейчас не принимает новые матчи.",
+  "ar": "هذه المنطقة لا تقبل مباريات جديدة الآن."
+ },
+ "live_elapsed_min": {
+  "de": "{0} min {1} s",
+  "en": "{0} min {1} s",
+  "zh": "{0} 分 {1} 秒",
+  "ru": "{0} мин {1} с",
+  "ar": "{0} د {1} ث"
+ },
+ "live_elapsed_s": {
+  "de": "{0} s",
+  "en": "{0} s",
+  "zh": "{0} 秒",
+  "ru": "{0} с",
+  "ar": "{0} ث"
+ },
+ "rm_version_meta": {
+  "de": "Version {0}",
+  "en": "Version {0}",
+  "zh": "版本 {0}",
+  "ru": "Версия {0}",
+  "ar": "الإصدار {0}"
  }
 }

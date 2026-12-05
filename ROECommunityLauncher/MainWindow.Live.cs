@@ -15,6 +15,8 @@ public partial class MainWindow
     private DateTime _liveAt = DateTime.MinValue;
     private bool _liveLoading;
     private bool? _liveAvailable;   // null = noch nicht gefragt
+    private LiveState? _liveState;
+    private string _liveRegion = "", _liveCategory = "matches";
 
     private void InitLive()
     {
@@ -56,7 +58,7 @@ public partial class MainWindow
             if (state == null)
             {
                 LiveLink.Visibility = Visibility.Collapsed;
-                LiveRegions.ItemsSource = null;
+                LiveBody.Visibility = Visibility.Collapsed;
                 LiveEmpty.Text = Loc.T("live_none"); LiveEmpty.Visibility = Visibility.Visible;
                 return;
             }
@@ -64,10 +66,46 @@ public partial class MainWindow
             LiveLink.Visibility = Visibility.Visible;
             LiveIntro.Text = Loc.T("live_intro", state.PlayersOnline);
             LiveUpdated.Text = state.Updated is { } u ? Loc.T("live_updated", u.ToLocalTime().ToString("T")) : "";
-            LiveRegions.ItemsSource = state.Regions;
-            LiveEmpty.Text = state.Running ? Loc.T("live_empty") : Loc.T("live_stopped");
-            LiveEmpty.Visibility = !state.Running || state.Regions.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            _liveState = state;
+            RenderLive();
         }
         finally { _liveLoading = false; }
+    }
+
+    /// <summary>Region und Kategorie als Knöpfe (mit Zahlen), darunter nur der Inhalt der gewählten Kategorie.</summary>
+    private void RenderLive()
+    {
+        var state = _liveState;
+        if (state == null) return;
+        bool show = state.Running && state.Regions.Count > 0;
+        LiveBody.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        LiveEmpty.Text = state.Running ? Loc.T("live_empty") : Loc.T("live_stopped");
+        LiveEmpty.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        if (!show) return;
+
+        if (state.Regions.All(r => r.Name != _liveRegion))
+            _liveRegion = (state.Regions.FirstOrDefault(r => r.Online > 0) ?? state.Regions[0]).Name;
+        var region = state.Regions.First(r => r.Name == _liveRegion);
+
+        FillChips(LiveRegionChips, "liveRegion", state.Regions.Select(r => (r.Name, "\uf0ac", $"{r.Name}  {r.Online}")), _liveRegion,
+            v => { _liveRegion = v; Dispatcher.BeginInvoke(RenderLive); });
+        FillChips(LiveCategoryChips, "liveCat", new[]
+        {
+            ("matches", "\uf05b", $"{Loc.T("live_cat_running")}  {region.Matches.Count}"),
+            ("rooms", "\uf0c0", $"{Loc.T("live_cat_filling")}  {region.Rooms.Count}"),
+            ("customs", "\uf013", $"{Loc.T("live_cat_customs")}  {region.Customs.Count}"),
+            ("queues", "\uf002", $"{Loc.T("live_cat_searching")}  {region.Searching}")
+        }, _liveCategory, v => { _liveCategory = v; Dispatcher.BeginInvoke(RenderLive); });
+
+        LiveStatOnline.Text = region.Up ? region.Online.ToString("N0") : "–";
+        LiveStatSearching.Text = region.Up ? region.Searching.ToString("N0") : "–";
+        LiveStatMatches.Text = region.Up ? region.Matches.Count.ToString("N0") : "–";
+
+        LiveMatchList.ItemsSource = _liveCategory == "matches" ? region.Matches : null;
+        LiveRoomList.ItemsSource = _liveCategory == "rooms" ? region.Rooms : _liveCategory == "customs" ? region.Customs : null;
+        LiveQueueList.ItemsSource = _liveCategory == "queues" ? region.Queues : null;
+        int count = _liveCategory switch { "matches" => region.Matches.Count, "rooms" => region.Rooms.Count, "customs" => region.Customs.Count, _ => region.Queues.Count };
+        LiveNone.Text = !region.Up ? Loc.T("live_region_down") : Loc.T("live_none_" + _liveCategory);
+        LiveNone.Visibility = count == 0 || !region.Up ? Visibility.Visible : Visibility.Collapsed;
     }
 }

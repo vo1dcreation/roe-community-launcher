@@ -72,9 +72,14 @@ public sealed class LiveMatch
     public int Elapsed { get; init; }
     public string AliveText => Private ? "" : Loc.T("live_alive", Alive, Players);
     public string BotsText => Private || Bots == 0 ? "" : Loc.T("live_bots", BotsAlive, Bots);
-    public string ElapsedText => Private ? "" : $"{Elapsed / 60}:{Elapsed % 60:00}";
+    public string ElapsedText => Private || Elapsed <= 0 ? "" : Elapsed >= 60 ? Loc.T("live_elapsed_min", Elapsed / 60, Elapsed % 60) : Loc.T("live_elapsed_s", Elapsed);
+    public string Zone { get; init; } = "";
     public double AliveRatio => Players > 0 ? Math.Clamp((double)Alive / Players, 0, 1) : 0;
-    public double BarWidth => 220 * AliveRatio;
+    public GridLength AliveCol => new(Math.Max(AliveRatio, 0.0001), GridUnitType.Star);
+    public GridLength DeadCol => new(Math.Max(1 - AliveRatio, 0.0001), GridUnitType.Star);
+    public string ZoneText => Zone;
+    public Visibility ZoneVisibility => Zone != "" ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility BotsVisibility => BotsText != "" ? Visibility.Visible : Visibility.Collapsed;
     public Visibility DetailVisibility => Private ? Visibility.Collapsed : Visibility.Visible;
 }
 
@@ -275,6 +280,17 @@ public static class LeaderboardService
     private static string Join(params string[] parts) => string.Join(" · ", parts.Where(p => p != ""));
     private static string ModeMap(JsonElement x) => Join(Str(x, "mode_title", 30) is { Length: > 0 } m ? m : Str(x, "mode", 20), Str(x, "map_title", 30));
 
+    /// <summary>Laufzeit eines Matches: elapsed_seconds, sonst aus einer Startzeit (unix) und dem Stand der Antwort.</summary>
+    private static int ElapsedOf(JsonElement m, long updated)
+    {
+        foreach (var k in new[] { "elapsed_seconds", "elapsed", "duration_seconds", "seconds" })
+            if (Num(m, k) is > 0 and var v) return (int)Math.Clamp(v, 0, 86400);
+        foreach (var k in new[] { "started", "start", "started_at", "start_time" })
+            if (Num(m, k) is > 1_000_000_000 and var t)
+                return (int)Math.Clamp((updated > 0 ? updated : DateTimeOffset.UtcNow.ToUnixTimeSeconds()) - t, 0, 86400);
+        return 0;
+    }
+
     /// <summary>Laufende Matches und Räume aller Regionen. null = keine Verbindung oder keine öffentliche Schnittstelle.</summary>
     public static async Task<LiveState?> MatchesAsync(string baseUrl)
     {
@@ -284,6 +300,7 @@ public static class LeaderboardService
         {
             using var doc = JsonDocument.Parse(body);
             var r = doc.RootElement;
+            var updated = Num(r, "updated");
             var regions = new List<LiveRegion>();
             if (r.TryGetProperty("regions", out var arr) && arr.ValueKind == JsonValueKind.Array)
                 foreach (var g in arr.EnumerateArray().Take(12))
@@ -301,7 +318,7 @@ public static class LeaderboardService
                                     Custom = custom, Title = custom && Str(m, "name", 40) is { Length: > 0 } n ? n : ModeMap(m),
                                     Tags = Join(custom ? Loc.T("live_custom") : "", custom ? ModeMap(m) : "", Up(Str(m, "team", 8)), Up(Str(m, "view", 4))),
                                     Players = (int)Num(m, "players"), Alive = (int)Num(m, "alive"), Bots = (int)Num(m, "bots"),
-                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = (int)Math.Clamp(Num(m, "elapsed_seconds"), 0, 86400)
+                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = ElapsedOf(m, updated)
                                 });
                         }
                     var rooms = new List<LiveRoom>();

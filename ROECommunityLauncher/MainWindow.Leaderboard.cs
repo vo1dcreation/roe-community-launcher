@@ -100,24 +100,31 @@ public partial class MainWindow
     private void BuildLbFilters()
     {
         if (_lbInfo == null) return;
-        Fill(LbRegions, "lbRegion", _lbInfo.Regions.Select(r => (r.Id, r.Name)), _lbRegion, v => _lbRegion = v);
-        Fill(LbTeams, "lbTeam", _lbInfo.Teams.Select(t => (t, t.ToUpperInvariant())), _lbTeam, v => _lbTeam = v);
-        Fill(LbViews, "lbView", _lbInfo.Views.Select(t => (t, t.ToUpperInvariant())), _lbView, v => _lbView = v);
-        Fill(LbSorts, "lbSort", _lbInfo.Sorts.Select(t => (t, Loc.T("lb_sort_" + t) is var l && l != "lb_sort_" + t ? l : t)), _lbSort, v => _lbSort = v);
-        Fill(LbSeasons, "lbSeason", _lbInfo.Seasons.Select(t => (t, Loc.T("lb_season_" + t) is var l && l != "lb_season_" + t ? l : t)), _lbSeason, v => _lbSeason = v);
+        async void Reload() => await LoadLeaderboardAsync(true);
+        FillChips(LbRegions, "lbRegion", _lbInfo.Regions.Select(r => (r.Id, "\uf0ac", r.Name)), _lbRegion, v => { _lbRegion = v; Reload(); });
+        FillChips(LbTeams, "lbTeam", _lbInfo.Teams.Select(t => (t, t == "solo" ? "\uf007" : "\uf0c0", t.ToUpperInvariant())), _lbTeam, v => { _lbTeam = v; Reload(); });
+        FillChips(LbViews, "lbView", _lbInfo.Views.Select(t => (t, t == "fpp" ? "\uf06e" : "\uf03d", t.ToUpperInvariant())), _lbView, v => { _lbView = v; Reload(); });
+        FillChips(LbSorts, "lbSort", _lbInfo.Sorts.Select(t => (t, t switch { "kills" => "\uf05b", "survival" => "\uf5a2", _ => "\uf005" },
+            Loc.T("lb_sort_" + t) is var l && l != "lb_sort_" + t ? l : t)), _lbSort, v => { _lbSort = v; Reload(); });
+        FillChips(LbSeasons, "lbSeason", _lbInfo.Seasons.Select(t => (t, t == "previous" ? "\uf1da" : "\uf073",
+            Loc.T("lb_season_" + t) is var l && l != "lb_season_" + t ? l : t)), _lbSeason, v => { _lbSeason = v; Reload(); });
         LbSeasons.Visibility = _lbInfo.Seasons.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
         LbFilters.Visibility = Visibility.Visible;
+    }
 
-        void Fill(WrapPanel panel, string group, IEnumerable<(string Id, string Label)> items, string current, Action<string> set)
+    /// <summary>Auswahl-Knöpfe mit Symbol (Rangliste, Matches). Der Handler hängt erst nach dem Setzen der Auswahl.</summary>
+    private void FillChips(WrapPanel panel, string group, IEnumerable<(string Id, string Icon, string Label)> items, string current, Action<string> picked)
+    {
+        panel.Children.Clear();
+        foreach (var (id, icon, label) in items)
         {
-            panel.Children.Clear();
-            foreach (var (id, label) in items)
-            {
-                var rb = new RadioButton { Content = label, GroupName = group, IsChecked = id == current, Style = (Style)FindResource("LangChip") };
-                if (group == "lbTeam" && id == "squad") rb.ToolTip = Loc.T("lb_squad_tip");
-                rb.Checked += async (_, _) => { set(id); await LoadLeaderboardAsync(true); };
-                panel.Children.Add(rb);
-            }
+            var content = new StackPanel { Orientation = Orientation.Horizontal };
+            content.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
+            content.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
+            var rb = new RadioButton { Content = content, GroupName = group, IsChecked = id == current, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 8) };
+            if (group == "lbTeam" && id == "squad") rb.ToolTip = Loc.T("lb_squad_tip");
+            rb.Checked += (_, _) => picked(id);
+            panel.Children.Add(rb);
         }
     }
 
