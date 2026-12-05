@@ -91,6 +91,16 @@ public sealed class LiveRoom
     public Brush StateBrush => StartsIn > 0 ? (Brush)Application.Current.FindResource("OrangeBrush") : (Brush)Application.Current.FindResource("MutedBrush");
 }
 
+/// <summary>Eine Suche je Warteschlange.</summary>
+public sealed class LiveQueue
+{
+    public string Title { get; init; } = "";
+    public int Searching { get; init; }
+    public int Wait { get; init; }
+    public string SearchingText => Loc.T("live_q_searching", Searching);
+    public string WaitText => Wait > 0 ? Loc.T("live_q_wait", Wait / 60 > 0 ? $"{Wait / 60}:{Wait % 60:00}" : $"{Wait} s") : "";
+}
+
 /// <summary>Eine Region mit ihren Matches und Räumen.</summary>
 public sealed class LiveRegion
 {
@@ -100,10 +110,13 @@ public sealed class LiveRegion
     public int Searching { get; init; }
     public List<LiveMatch> Matches { get; init; } = new();
     public List<LiveRoom> Rooms { get; init; } = new();
+    public List<LiveRoom> Customs { get; init; } = new();
+    public List<LiveQueue> Queues { get; init; } = new();
+    public Visibility NoMatches => Matches.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility NoRooms => Rooms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility NoCustoms => Customs.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility NoQueues => Queues.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     public string Summary => Up ? Loc.T("live_region_sum", Online, Searching, Matches.Count) : Loc.T("stat_offline");
-    public Visibility MatchesVisibility => Matches.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility RoomsVisibility => Rooms.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility QuietVisibility => Matches.Count == 0 && Rooms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     public double Dim => Up ? 1 : 0.55;
 }
 
@@ -115,7 +128,7 @@ public sealed class LiveState
     public List<LiveRegion> Regions { get; init; } = new();
     public int MatchCount => Regions.Sum(r => r.Matches.Count);
     public int Searching => Regions.Sum(r => r.Searching);
-    public int Filling => Regions.Sum(r => r.Rooms.Count);
+    public int Filling => Regions.Sum(r => r.Rooms.Count + r.Customs.Count);
 }
 
 /// <summary>
@@ -300,24 +313,37 @@ public static class LeaderboardService
                                 Players = (int)Num(o, "players"), Capacity = (int)Num(o, "capacity"),
                                 StartsIn = Str(o, "state", 10) == "starting" ? (int)Math.Clamp(Num(o, "starts_in_seconds"), 0, 3600) : 0
                             });
+                    var customs = new List<LiveRoom>();
                     if (g.TryGetProperty("custom_rooms", out var cs) && cs.ValueKind == JsonValueKind.Array)
                         foreach (var o in cs.EnumerateArray().Take(50))
                         {
                             if (o.TryGetProperty("private", out var p) && p.ValueKind == JsonValueKind.True)
-                            { rooms.Add(new LiveRoom { Title = Loc.T("live_private"), Tags = Loc.T("live_custom") }); continue; }
-                            rooms.Add(new LiveRoom
+                            { customs.Add(new LiveRoom { Title = Loc.T("live_private"), Tags = Loc.T("live_custom") }); continue; }
+                            customs.Add(new LiveRoom
                             {
                                 Title = Str(o, "name", 40) is { Length: > 0 } n ? n : ModeMap(o),
-                                Tags = Join(Loc.T("live_custom"), ModeMap(o), Up(Str(o, "team", 8)), Up(Str(o, "view", 4)),
+                                Tags = Join(ModeMap(o), Up(Str(o, "team", 8)), Up(Str(o, "view", 4)),
                                     o.TryGetProperty("bots", out var b) && b.ValueKind == JsonValueKind.True ? Loc.T("live_with_bots") : ""),
                                 Players = (int)Num(o, "players"), Capacity = (int)Num(o, "capacity")
+                            });
+                        }
+                    var queues = new List<LiveQueue>();
+                    if (g.TryGetProperty("queues", out var qs) && qs.ValueKind == JsonValueKind.Array)
+                        foreach (var q in qs.EnumerateArray().Take(30))
+                        {
+                            var name = Up(Str(q, "queue", 24).Replace('-', ' '));
+                            var mode = Str(q, "mode", 20);
+                            queues.Add(new LiveQueue
+                            {
+                                Title = Join(name, mode != "" && mode != "normal" ? mode : "", q.TryGetProperty("training", out var tr) && tr.ValueKind == JsonValueKind.True ? "Training" : ""),
+                                Searching = (int)Num(q, "searching"), Wait = (int)Math.Clamp(Num(q, "longest_wait_seconds"), 0, 86400)
                             });
                         }
                     regions.Add(new LiveRegion
                     {
                         Name = Str(g, "name", 40) is { Length: > 0 } rn ? rn : Up(Str(g, "region", 16)),
                         Up = !(g.TryGetProperty("up", out var u) && u.ValueKind == JsonValueKind.False),
-                        Online = (int)Num(g, "online"), Searching = (int)Num(g, "searching"), Matches = matches, Rooms = rooms
+                        Online = (int)Num(g, "online"), Searching = (int)Num(g, "searching"), Matches = matches, Rooms = rooms, Customs = customs, Queues = queues
                     });
                 }
             return new LiveState

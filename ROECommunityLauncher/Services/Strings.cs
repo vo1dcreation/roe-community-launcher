@@ -745,7 +745,7 @@ internal static class Strings
         ["rm_err_body"] = "Der Kommentar ist zu kurz.",
         ["rm_err_gone"] = "Diesen Eintrag gibt es nicht mehr.",
         ["rm_err"] = "Das hat nicht geklappt. Bitte versuch es noch einmal.",
-        ["live_title"] = "LIVE",
+        ["live_title"] = "LIVE-MATCHES",
         ["live_intro"] = "{0} Spieler online. Laufende Matches und Räume, die sich gerade füllen.",
         ["live_updated"] = "Stand {0} · aktualisiert sich von selbst",
         ["live_none"] = "Dieser Server zeigt keine Live-Matches an oder ist gerade nicht erreichbar.",
@@ -767,6 +767,11 @@ internal static class Strings
         ["tr_net15_d"] = "Öffentliche Schnittstelle des Servers (admin.<Server>/api/public/v1), ohne Anmeldung: Live-Matches nur solange sichtbar (Live-Seite alle 5 s, Spielen-Seite alle 30 s, nie minimiert oder im Spiel), Rangliste nur beim Öffnen und Wechseln, höchstens jede Minute. Für die eigene Platzierung wird nur der Kontoname gesendet.",
         ["tr_net16_h"] = "Roadmap (Support-Seite)",
         ["tr_net16_d"] = "Lesen beim Öffnen. Beim Vorschlagen, Abstimmen und Kommentieren: Servername, Spielername, Fingerabdruck wie bei den Avataren und dein Text. Einträge sind mit deinem Spielernamen für alle sichtbar; der Kontoschlüssel wird nie gesendet.",
+        ["live_customs"] = "WARTENDE CUSTOM-RÄUME",
+        ["live_searching"] = "SUCHEN",
+        ["live_nothing"] = "Keine",
+        ["live_q_searching"] = "{0} suchen",
+        ["live_q_wait"] = "längste Wartezeit {0}",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1509,7 +1514,7 @@ internal static class Strings
         ["rm_err_body"] = "The comment is too short.",
         ["rm_err_gone"] = "This entry no longer exists.",
         ["rm_err"] = "That didn't work. Please try again.",
-        ["live_title"] = "LIVE",
+        ["live_title"] = "LIVE MATCHES",
         ["live_intro"] = "{0} players online. Running matches and rooms filling up right now.",
         ["live_updated"] = "As of {0} · updates by itself",
         ["live_none"] = "This server doesn't show live matches or can't be reached right now.",
@@ -1531,6 +1536,11 @@ internal static class Strings
         ["tr_net15_d"] = "The server's public interface (admin.<server>/api/public/v1), without login: live matches only while visible (Live page every 5 s, Play page every 30 s, never minimized or in game), leaderboard only when opened or changed, at most once a minute. For your own placement only the account name is sent.",
         ["tr_net16_h"] = "Roadmap (support site)",
         ["tr_net16_d"] = "Read when opened. When suggesting, voting or commenting: server name, player name, the same fingerprint as for avatars, and your text. Entries are visible to everyone with your player name; the account key is never sent.",
+        ["live_customs"] = "CUSTOM ROOMS WAITING",
+        ["live_searching"] = "SEARCHING",
+        ["live_nothing"] = "None",
+        ["live_q_searching"] = "{0} searching",
+        ["live_q_wait"] = "longest wait {0}",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2273,7 +2283,7 @@ internal static class Strings
         ["rm_err_body"] = "评论太短。",
         ["rm_err_gone"] = "该条目已不存在。",
         ["rm_err"] = "操作失败，请重试。",
-        ["live_title"] = "实时",
+        ["live_title"] = "实时比赛",
         ["live_intro"] = "{0} 名玩家在线。正在进行的比赛和正在集结的房间。",
         ["live_updated"] = "更新于 {0} · 自动刷新",
         ["live_none"] = "该服务器不显示实时比赛，或暂时无法访问。",
@@ -2295,6 +2305,11 @@ internal static class Strings
         ["tr_net15_d"] = "服务器的公开接口（admin.<服务器>/api/public/v1），无需登录：实时比赛仅在可见时获取（实时页面每 5 秒，开始游戏页面每 30 秒，最小化或游戏中从不获取），排行榜仅在打开或切换时获取，最多每分钟一次。查询自己的名次时只发送账号名。",
         ["tr_net16_h"] = "路线图（支持网站）",
         ["tr_net16_d"] = "打开时读取。提建议、投票或评论时：服务器名、玩家名、与头像相同的指纹以及你的文字。条目会以你的玩家名对所有人可见；账号密钥从不发送。",
+        ["live_customs"] = "等待中的自定义房间",
+        ["live_searching"] = "匹配中",
+        ["live_nothing"] = "无",
+        ["live_q_searching"] = "{0} 人匹配中",
+        ["live_q_wait"] = "最长等待 {0}",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3037,7 +3052,7 @@ internal static class Strings
         ["rm_err_body"] = "Комментарий слишком короткий.",
         ["rm_err_gone"] = "Этой записи больше нет.",
         ["rm_err"] = "Не получилось. Попробуйте ещё раз.",
-        ["live_title"] = "В ЭФИРЕ",
+        ["live_title"] = "МАТЧИ В ЭФИРЕ",
         ["live_intro"] = "Игроков онлайн: {0}. Идущие матчи и комнаты, которые сейчас набираются.",
         ["live_updated"] = "На {0} · обновляется само",
         ["live_none"] = "Этот сервер не показывает матчи в реальном времени или сейчас недоступен.",
@@ -3059,6 +3074,11 @@ internal static class Strings
         ["tr_net15_d"] = "Открытый интерфейс сервера (admin.<сервер>/api/public/v1), без входа: матчи в эфире только пока видны (страница «В эфире» каждые 5 с, «Играть» каждые 30 с, никогда в свёрнутом виде или в игре), рейтинг только при открытии и смене выбора, не чаще раза в минуту. Для своего места отправляется только имя аккаунта.",
         ["tr_net16_h"] = "Планы (сайт поддержки)",
         ["tr_net16_d"] = "Чтение при открытии. При предложении, голосовании и комментарии: имя сервера, имя игрока, тот же отпечаток, что и для аватаров, и ваш текст. Записи видны всем с вашим именем игрока; ключ аккаунта никогда не отправляется.",
+        ["live_customs"] = "СВОИ КОМНАТЫ В ОЖИДАНИИ",
+        ["live_searching"] = "ПОИСК",
+        ["live_nothing"] = "Нет",
+        ["live_q_searching"] = "ищут: {0}",
+        ["live_q_wait"] = "дольше всех ждёт {0}",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3801,7 +3821,7 @@ internal static class Strings
         ["rm_err_body"] = "التعليق قصير جدًا.",
         ["rm_err_gone"] = "هذا العنصر لم يعد موجودًا.",
         ["rm_err"] = "لم ينجح ذلك. يرجى المحاولة مرة أخرى.",
-        ["live_title"] = "مباشر",
+        ["live_title"] = "المباريات المباشرة",
         ["live_intro"] = "{0} لاعبين متصلين. المباريات الجارية والغرف التي تمتلئ الآن.",
         ["live_updated"] = "محدّث {0} · يتحدّث تلقائيًا",
         ["live_none"] = "هذا الخادم لا يعرض المباريات المباشرة أو يتعذّر الوصول إليه الآن.",
@@ -3823,6 +3843,11 @@ internal static class Strings
         ["tr_net15_d"] = "الواجهة العامة للخادم (admin.<الخادم>/api/public/v1) دون تسجيل دخول: المباريات المباشرة فقط أثناء ظهورها (صفحة مباشر كل 5 ث، صفحة اللعب كل 30 ث، وأبدًا عند التصغير أو أثناء اللعب)، والترتيب فقط عند الفتح أو التغيير، مرة في الدقيقة كحد أقصى. لمعرفة مركزك يُرسَل اسم الحساب فقط.",
         ["tr_net16_h"] = "خارطة الطريق (موقع الدعم)",
         ["tr_net16_d"] = "القراءة عند الفتح. عند الاقتراح أو التصويت أو التعليق: اسم الخادم واسم اللاعب والبصمة نفسها المستخدمة للصور الرمزية ونصّك. الإدخالات مرئية للجميع باسم اللاعب؛ ولا يُرسَل مفتاح الحساب أبدًا.",
+        ["live_customs"] = "غرف مخصصة بانتظار اللاعبين",
+        ["live_searching"] = "البحث",
+        ["live_nothing"] = "لا يوجد",
+        ["live_q_searching"] = "{0} يبحثون",
+        ["live_q_wait"] = "أطول انتظار {0}",
     };
 
 }

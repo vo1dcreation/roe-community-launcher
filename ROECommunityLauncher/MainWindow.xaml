@@ -623,9 +623,11 @@
              <TextBlock Text="{Binding Summary}" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
              <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Black"/>
             </DockPanel>
-            <TextBlock Text="{loc:T live_quiet}" Foreground="{StaticResource MutedBrush}" FontSize="12" Visibility="{Binding QuietVisibility}"/>
-            <StackPanel Visibility="{Binding MatchesVisibility}">
-             <TextBlock Text="{loc:T live_running}" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
+            <DockPanel Margin="0,6,0,6">
+             <TextBlock Text="&#xf05b;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Width="20" VerticalAlignment="Center"/>
+             <TextBlock Text="{loc:T live_running}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock Text="{loc:T live_nothing}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="20,0,0,8" Visibility="{Binding NoMatches}"/>
              <ItemsControl ItemsSource="{Binding Matches}">
               <ItemsControl.ItemsPanel><ItemsPanelTemplate><ctl:AutoGrid MinItemWidth="260" MaxColumns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate>
@@ -652,10 +654,12 @@
                </DataTemplate>
               </ItemsControl.ItemTemplate>
              </ItemsControl>
-            </StackPanel>
-            <StackPanel Visibility="{Binding RoomsVisibility}" Margin="0,4,0,0">
-             <TextBlock Text="{loc:T live_filling}" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/>
-             <ItemsControl ItemsSource="{Binding Rooms}">
+            <DockPanel Margin="0,6,0,6">
+             <TextBlock Text="&#xf0c0;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Width="20" VerticalAlignment="Center"/>
+             <TextBlock Text="{loc:T live_filling}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock Text="{loc:T live_nothing}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="20,0,0,8" Visibility="{Binding NoRooms}"/>
+             <ItemsControl ItemsSource="{Binding Rooms}" Margin="0,0,0,6">
               <ItemsControl.ItemTemplate>
                <DataTemplate>
                 <Border CornerRadius="3" Background="#0DFFFFFF" Padding="12,7" Margin="0,0,0,4">
@@ -671,7 +675,46 @@
                </DataTemplate>
               </ItemsControl.ItemTemplate>
              </ItemsControl>
-            </StackPanel>
+            <DockPanel Margin="0,6,0,6">
+             <TextBlock Text="&#xf013;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Width="20" VerticalAlignment="Center"/>
+             <TextBlock Text="{loc:T live_customs}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock Text="{loc:T live_nothing}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="20,0,0,8" Visibility="{Binding NoCustoms}"/>
+             <ItemsControl ItemsSource="{Binding Customs}" Margin="0,0,0,6">
+              <ItemsControl.ItemTemplate>
+               <DataTemplate>
+                <Border CornerRadius="3" Background="#0DFFFFFF" Padding="12,7" Margin="0,0,0,4">
+                 <DockPanel>
+                  <TextBlock Text="{Binding State}" DockPanel.Dock="Right" Foreground="{Binding StateBrush}" FontSize="11" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Fill}" DockPanel.Dock="Right" FontWeight="Black" FontSize="13" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                  <StackPanel>
+                   <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                   <TextBlock Text="{Binding Tags}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+                 </DockPanel>
+                </Border>
+               </DataTemplate>
+              </ItemsControl.ItemTemplate>
+             </ItemsControl>
+            <DockPanel Margin="0,6,0,6">
+             <TextBlock Text="&#xf002;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Width="20" VerticalAlignment="Center"/>
+             <TextBlock Text="{loc:T live_searching}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock Text="{loc:T live_nothing}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="20,0,0,8" Visibility="{Binding NoQueues}"/>
+             <ItemsControl ItemsSource="{Binding Queues}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+               <DataTemplate>
+                <Border CornerRadius="4" Background="#1FFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="10,5" Margin="0,0,8,6">
+                 <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding SearchingText}" FontSize="12" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="8,0,0,0"/>
+                  <TextBlock Text="{Binding WaitText}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                 </StackPanel>
+                </Border>
+               </DataTemplate>
+              </ItemsControl.ItemTemplate>
+             </ItemsControl>
            </StackPanel>
           </Border>
          </DataTemplate>
