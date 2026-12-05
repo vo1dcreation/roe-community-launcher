@@ -56,18 +56,48 @@ public partial class MainWindow
         else if (!_u.TrayOnClose && _tray != null) { _tray.Dispose(); _tray = null; if (!IsVisible) BringToFront(); }
     }
 
-    private ContextMenu TrayMenu()
+    private TrayFlyout? _trayFlyout;
+
+    /// <summary>Rechtsklick auf das Symbol im Infobereich: Menü mit Profil, Serverstand und den wichtigsten Aktionen.</summary>
+    private void TrayMenu() => Dispatcher.BeginInvoke(() =>
     {
-        var m = new ContextMenu();
-        var open = new MenuItem { Header = Loc.T("tray_open") };
-        open.Click += (_, _) => BringToFront();
-        var exit = new MenuItem { Header = Loc.T("tray_exit") };
-        exit.Click += (_, _) => ExitLauncher();
-        m.Items.Add(open);
-        m.Items.Add(new Separator());
-        m.Items.Add(exit);
-        return m;
-    }
+        if (_trayFlyout != null) { _trayFlyout.Close(); _trayFlyout = null; }
+        var name = _social?.Name is { Length: > 0 } sn ? sn : (AccountBox.SelectedItem as AccountItem)?.Account?.Name ?? "";
+        var server = SelectedServer?.Name ?? "";
+        int friendsOnline = _friends?.Friends.Count(f => f.State != "offline") ?? 0, friendsAll = _friends?.Friends.Count ?? 0;
+        var status = _gameRunning ? Loc.T("trf_status_game", server)
+            : name == "" ? Loc.T("trf_status_none") : Loc.T("trf_status_online", server);
+        ImageSource? avatar = null;
+        try { if (name != "" && _avatars != null && AvServer != "") avatar = _avatars.For(AvServer, name); } catch { }
+        var profile = new TrayProfile(name, server, status, avatar,
+            TotalOnline.Text is { Length: > 0 } o && o != "–" ? o : null,
+            TotalMatches.Text is { Length: > 0 } m && m != "–" ? m : null,
+            _friends != null ? $"{friendsOnline}/{friendsAll}" : null);
+
+        void Front() { BringToFront(); }
+        var actions = new List<TrayAction?>
+        {
+            new TrayAction("\uf04b", _gameRunning ? Loc.T("play_running") : Loc.T("trf_play"), () => { Front(); ShowPage("play"); Play_Click(this, new RoutedEventArgs()); },
+                !_gameRunning && PlayButton.IsEnabled),
+            new TrayAction("\uf0c0", Loc.T("trf_open_friends"), () => { Front(); SetPanel(true); }, _social != null,
+                _friends != null ? Loc.T("trf_friends_hint", friendsOnline) : null),
+            LiveNav.Visibility == Visibility.Visible ? new TrayAction("\uf05b", Loc.T("trf_matches_open"), () => { Front(); LiveNav_Click(this, new RoutedEventArgs()); }) : null,
+            LeaderboardNav.Visibility == Visibility.Visible ? new TrayAction("\uf091", Loc.T("trf_leaderboard"), () => { Front(); LeaderboardNav_Click(this, new RoutedEventArgs()); }) : null,
+            null,
+            new TrayAction("\uf188", Loc.T("trf_report"), () => { Front(); OpenReport(""); }),
+            new TrayAction("\uf013", Loc.T("trf_settings"), () => { Front(); ShowPage("settings"); }),
+            new TrayAction("\uf019", Loc.T("trf_updates"), async () => { Front(); ShowPage("settings"); await CheckUpdatesAsync(true); }),
+            null,
+            new TrayAction("\uf011", Loc.T("tray_exit"), ExitLauncher)
+        };
+        // aufeinanderfolgende oder führende Trennlinien entfernen (wenn Einträge fehlen)
+        var clean = new List<TrayAction?>();
+        foreach (var a in actions)
+            if (a != null || (clean.Count > 0 && clean[^1] != null)) clean.Add(a);
+        _trayFlyout = new TrayFlyout(profile, clean);
+        _trayFlyout.Closed += (_, _) => _trayFlyout = null;
+        _trayFlyout.Show();
+    });
 
     /// <summary>X in der Titelleiste: in den Infobereich (falls eingeschaltet), sonst beenden.</summary>
     private void CloseOrHide()

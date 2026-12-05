@@ -5528,5 +5528,117 @@
   "zh": "即将完成 …",
   "ru": "Почти готово …",
   "ar": "على وشك الانتهاء …"
+ },
+ "trf_version": {
+  "de": "Version {0}",
+  "en": "Version {0}",
+  "zh": "版本 {0}",
+  "ru": "Версия {0}",
+  "ar": "الإصدار {0}"
+ },
+ "trf_no_account": {
+  "de": "Kein Konto gewählt",
+  "en": "No account selected",
+  "zh": "未选择账号",
+  "ru": "Аккаунт не выбран",
+  "ar": "لم يتم اختيار حساب"
+ },
+ "trf_status_online": {
+  "de": "Online · {0}",
+  "en": "Online · {0}",
+  "zh": "在线 · {0}",
+  "ru": "В сети · {0}",
+  "ar": "متصل · {0}"
+ },
+ "trf_status_game": {
+  "de": "Im Spiel · {0}",
+  "en": "In game · {0}",
+  "zh": "游戏中 · {0}",
+  "ru": "В игре · {0}",
+  "ar": "في اللعبة · {0}"
+ },
+ "trf_status_none": {
+  "de": "Auf der Spielen-Seite ein Konto wählen",
+  "en": "Pick an account on the Play page",
+  "zh": "请在“开始游戏”页面选择账号",
+  "ru": "Выберите аккаунт на странице «Играть»",
+  "ar": "اختر حسابًا في صفحة اللعب"
+ },
+ "trf_online": {
+  "de": "Online",
+  "en": "Online",
+  "zh": "在线",
+  "ru": "Онлайн",
+  "ar": "متصل"
+ },
+ "trf_matches": {
+  "de": "Matches",
+  "en": "Matches",
+  "zh": "比赛",
+  "ru": "Матчи",
+  "ar": "مباريات"
+ },
+ "trf_friends": {
+  "de": "Freunde",
+  "en": "Friends",
+  "zh": "好友",
+  "ru": "Друзья",
+  "ar": "الأصدقاء"
+ },
+ "trf_play": {
+  "de": "Spielen",
+  "en": "Play",
+  "zh": "开始游戏",
+  "ru": "Играть",
+  "ar": "العب"
+ },
+ "trf_open_friends": {
+  "de": "Freunde und Chat",
+  "en": "Friends and chat",
+  "zh": "好友与聊天",
+  "ru": "Друзья и чат",
+  "ar": "الأصدقاء والدردشة"
+ },
+ "trf_friends_hint": {
+  "de": "{0} online",
+  "en": "{0} online",
+  "zh": "{0} 在线",
+  "ru": "{0} в сети",
+  "ar": "{0} متصل"
+ },
+ "trf_matches_open": {
+  "de": "Aktuelle Matches",
+  "en": "Current matches",
+  "zh": "当前比赛",
+  "ru": "Текущие матчи",
+  "ar": "المباريات الحالية"
+ },
+ "trf_leaderboard": {
+  "de": "Rangliste",
+  "en": "Leaderboard",
+  "zh": "排行榜",
+  "ru": "Рейтинг",
+  "ar": "الترتيب"
+ },
+ "trf_report": {
+  "de": "Problem melden",
+  "en": "Report a problem",
+  "zh": "报告问题",
+  "ru": "Сообщить о проблеме",
+  "ar": "الإبلاغ عن مشكلة"
+ },
+ "trf_settings": {
+  "de": "Einstellungen",
+  "en": "Settings",
+  "zh": "设置",
+  "ru": "Настройки",
+  "ar": "الإعدادات"
+ },
+ "trf_updates": {
+  "de": "Nach Updates suchen",
+  "en": "Check for updates",
+  "zh": "检查更新",
+  "ru": "Проверить обновления",
+  "ar": "البحث عن تحديثات"
  }
 }

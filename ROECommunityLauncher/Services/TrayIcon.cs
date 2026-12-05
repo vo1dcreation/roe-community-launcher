@@ -35,11 +35,11 @@ public sealed class TrayIcon : IDisposable
     private readonly IntPtr _icon;
     private readonly int _taskbarCreated;
     private readonly Action _open;
-    private readonly Func<System.Windows.Controls.ContextMenu> _menu;
+    private readonly Action _menu;
     private bool _added;
     public bool Visible => _added;
 
-    public TrayIcon(string tip, Action open, Func<System.Windows.Controls.ContextMenu> menu)
+    public TrayIcon(string tip, Action open, Action menu)
     {
         _open = open; _menu = menu;
         _source = new HwndSource(new HwndSourceParameters("RoE tray") { Width = 0, Height = 0, WindowStyle = 0 });
@@ -83,9 +83,7 @@ public sealed class TrayIcon : IDisposable
             else if (ev == WM_RBUTTONUP)
             {
                 SetForegroundWindow(hwnd);   // sonst schließt sich das Menü nicht beim Klick daneben
-                var m = _menu();
-                m.Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint;
-                m.IsOpen = true;
+                _menu();
                 handled = true;
             }
         }

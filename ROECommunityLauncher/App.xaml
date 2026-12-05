@@ -172,7 +172,8 @@
               <ContentPresenter VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/></Trigger>
+              <!-- Hover bis an die Kante: die (sonst unsichtbare) 3-px-Leiste links bekommt dieselbe Farbe -->
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/><Setter TargetName="Bd" Property="BorderBrush" Value="#14FFFFFF"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="Bd" Property="Background" Value="#26FF9900"/>
                 <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
