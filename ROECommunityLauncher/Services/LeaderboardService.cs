@@ -175,7 +175,7 @@ public static class LeaderboardService
         Num(e, k) is > 0 and var t ? DateTimeOffset.FromUnixTimeSeconds(t) : null;
     private static List<string> Words(JsonElement e, string k) =>
         e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Array
-            ? v.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString() ?? "").Where(Word.IsMatch).Take(10).ToList() : new();
+            ? v.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString() ?? "").Where(w => Word.IsMatch(w)).Take(10).ToList() : new();
 
     /// <summary>Was der Server anbietet. null = keine Verbindung, leere Regionen = keine öffentliche Schnittstelle.</summary>
     public static async Task<LbInfo?> InfoAsync(string baseUrl)
@@ -217,7 +217,7 @@ public static class LeaderboardService
     {
         Rank = (int)Math.Clamp(Num(x, "rank"), 0, 1_000_000), Name = Str(x, "name", 32),
         Value = Num(x, "value"), Rating = Num(x, "rating"), Kill = Num(x, "kill"), Survival = Num(x, "survival"),
-        Badge = Str(x, "badge", 8) is "gold" or "silver" or "bronze" and var b ? b : ""
+        Badge = Str(x, "badge", 8) is var b && b is "gold" or "silver" or "bronze" ? b : ""
     };
 
     /// <summary>Eine Seite. null = keine Verbindung.</summary>

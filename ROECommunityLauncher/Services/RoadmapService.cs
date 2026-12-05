@@ -104,7 +104,7 @@ public static class RoadmapService
     private static RmItem Item(JsonElement x) => new()
     {
         Id = Int(x, "id"), Type = Str(x, "type", 8) == "bug" ? "bug" : "idea",
-        Status = Str(x, "status", 12) is "planned" or "progress" or "done" or "open" and var s ? s : "open",
+        Status = Str(x, "status", 12) is var s && s is "planned" or "progress" or "done" ? s : "open",
         Title = Str(x, "title", 120), Body = Str(x, "body", 2100), Author = Str(x, "author", 40),
         Score = Int(x, "score"), Comments = Int(x, "comments"), Created = Time(x, "created"), MyVote = Math.Clamp(Int(x, "my_vote"), -1, 1)
     };
