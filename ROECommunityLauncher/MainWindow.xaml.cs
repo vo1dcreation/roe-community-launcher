@@ -596,7 +596,14 @@ public partial class MainWindow : Window
             var svc = new PlayService(new WpfPrompt(this), AddLog,
                 text => Dispatcher.BeginInvoke(() => { StatEmpty.Text = text; StatEmpty.Visibility = Visibility.Visible; }),
                 regions => Dispatcher.BeginInvoke(() => ShowStats(null, regions)),
-                running => Dispatcher.BeginInvoke(() => { _gameRunning = running; PlayButton.Content = Loc.T(running ? "play_running" : "btn_play"); _ = UpdatePresenceAsync(); }));
+                running => Dispatcher.BeginInvoke(() =>
+                {
+                    _gameRunning = running;
+                    PlayButton.Content = Loc.T(running ? "play_running" : "btn_play");
+                    _ = UpdatePresenceAsync();
+                    // Spielmodus: minimiert zeichnet Windows das Fenster nicht, das Spiel hat die Leistung für sich
+                    if (running && _u.MinimizeOnPlay) WindowState = WindowState.Minimized;
+                }));
             var name = await svc.RunAsync(new PlayOptions
             {
                 Client = folder, Server = sv.Address, Account = item?.Account, NewAccount = item?.Account == null,

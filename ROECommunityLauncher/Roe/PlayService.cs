@@ -160,17 +160,9 @@ public sealed class PlayService
         _gameState(true);
         try
         {
-            // Solange das Spiel läuft: alle 30 s die Zahlen des Servers
-            while (true)
-            {
-                var exited = game.WaitForExitAsync();
-                if (await Task.WhenAny(exited, Task.Delay(30000)) == exited) break;
-                if (!service) continue;
-                string? info = null, stats = null;
-                try { info = await AccountClient.InvokeAsync(serverIp, folder, "INFO"); } catch { }
-                try { stats = await AccountClient.StatsAsync(serverIp, folder); } catch { }
-                ShowStats(info, stats);
-            }
+            // Während des Spiels keine Abfragen und kein Neuzeichnen (Spielmodus): nur auf das Ende warten.
+            // Die Serverzahlen holt der Launcher danach wieder.
+            await game.WaitForExitAsync();
         }
         finally
         {

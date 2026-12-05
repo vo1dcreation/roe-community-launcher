@@ -51,6 +51,7 @@ public sealed class UserSettings
     public bool NotifyWhilePlaying { get; set; }
     /// <summary>X schließt nicht, sondern lässt den Launcher im Infobereich neben der Uhr weiterlaufen.</summary>
     public bool TrayOnClose { get; set; } = true;
+    public bool MinimizeOnPlay { get; set; } = true;
     public bool TrayHintShown { get; set; }
     /// <summary>Discord-Status („Spielt Ring of Elysium …“), nur mit App-ID in launcher.json.</summary>
     public bool DiscordStatus { get; set; } = true;

@@ -680,6 +680,7 @@ internal static class Strings
         ["fw_btn_later"] = "Später",
         ["fw_log_turned_off"] = "Firewall-Regeln ausgeschaltet (einschalten jederzeit unter Einstellungen).",
         ["fw_log_skip_failed"] = "Firewall-Regeln: Das Anlegen hat beim letzten Mal nicht geklappt, der Launcher fragt erst in ein paar Tagen wieder. Neu versuchen: Firewall-Regeln in den Einstellungen aus- und wieder einschalten.",
+        ["set_minplay"] = "Beim Spielstart minimieren (Spielmodus: weniger Abfragen, kein Neuzeichnen)",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1357,6 +1358,7 @@ internal static class Strings
         ["fw_btn_later"] = "Later",
         ["fw_log_turned_off"] = "Firewall rules turned off (turn them on again any time in the settings).",
         ["fw_log_skip_failed"] = "Firewall rules: creating them failed last time, the launcher will ask again in a few days. To retry: turn the firewall rules off and on again in the settings.",
+        ["set_minplay"] = "Minimize when the game starts (game mode: fewer requests, no redrawing)",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2034,6 +2036,7 @@ internal static class Strings
         ["fw_btn_later"] = "稍后",
         ["fw_log_turned_off"] = "防火墙规则已关闭（可随时在设置中重新开启）。",
         ["fw_log_skip_failed"] = "防火墙规则：上次创建失败，启动器几天后才会再次询问。若要重试：在设置中关闭再重新开启防火墙规则。",
+        ["set_minplay"] = "游戏启动时最小化（游戏模式：减少请求，不重绘）",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -2711,6 +2714,7 @@ internal static class Strings
         ["fw_btn_later"] = "Позже",
         ["fw_log_turned_off"] = "Правила файрвола отключены (включить снова можно в настройках).",
         ["fw_log_skip_failed"] = "Правила файрвола: в прошлый раз создать их не удалось, лаунчер спросит снова через несколько дней. Чтобы повторить: выключите и снова включите правила файрвола в настройках.",
+        ["set_minplay"] = "Сворачивать при запуске игры (игровой режим: меньше запросов, без перерисовки)",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3388,6 +3392,7 @@ internal static class Strings
         ["fw_btn_later"] = "لاحقًا",
         ["fw_log_turned_off"] = "تم إيقاف قواعد جدار الحماية (يمكن تشغيلها مجددًا في أي وقت من الإعدادات).",
         ["fw_log_skip_failed"] = "قواعد جدار الحماية: فشل إنشاؤها في المرة السابقة، وسيسأل المشغّل مجددًا بعد بضعة أيام. لإعادة المحاولة: أوقف قواعد جدار الحماية ثم شغّلها مجددًا من الإعدادات.",
+        ["set_minplay"] = "تصغير المشغّل عند بدء اللعبة (وضع اللعب: طلبات أقل، بدون إعادة رسم)",
     };
 
 }
