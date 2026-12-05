@@ -5292,18 +5292,18 @@
   "ar": "المباريات: {0} جارية · {1} يبحثون"
  },
  "tr_net15_h": {
-  "de": "Live-Matches und Rangliste (Server, HTTPS)",
-  "en": "Live matches and leaderboard (server, HTTPS)",
-  "zh": "实时比赛和排行榜（服务器，HTTPS）",
-  "ru": "Матчи в эфире и рейтинг (сервер, HTTPS)",
-  "ar": "المباريات المباشرة والترتيب (الخادم، HTTPS)"
+  "de": "Matches und Rangliste (Server, HTTPS)",
+  "en": "Matches and leaderboard (server, HTTPS)",
+  "zh": "比赛和排行榜（服务器，HTTPS）",
+  "ru": "Матчи и рейтинг (сервер, HTTPS)",
+  "ar": "المباريات والترتيب (الخادم، HTTPS)"
  },
  "tr_net15_d": {
-  "de": "Öffentliche Schnittstelle des Servers (admin.<Server>/api/public/v1), ohne Anmeldung: Live-Matches nur solange sichtbar (Live-Seite alle 5 s, Spielen-Seite alle 30 s, nie minimiert oder im Spiel), Rangliste nur beim Öffnen und Wechseln, höchstens jede Minute. Für die eigene Platzierung wird nur der Kontoname gesendet.",
-  "en": "The server's public interface (admin.<server>/api/public/v1), without login: live matches only while visible (Live page every 5 s, Play page every 30 s, never minimized or in game), leaderboard only when opened or changed, at most once a minute. For your own placement only the account name is sent.",
-  "zh": "服务器的公开接口（admin.<服务器>/api/public/v1），无需登录：实时比赛仅在可见时获取（实时页面每 5 秒，开始游戏页面每 30 秒，最小化或游戏中从不获取），排行榜仅在打开或切换时获取，最多每分钟一次。查询自己的名次时只发送账号名。",
-  "ru": "Открытый интерфейс сервера (admin.<сервер>/api/public/v1), без входа: матчи в эфире только пока видны (страница «В эфире» каждые 5 с, «Играть» каждые 30 с, никогда в свёрнутом виде или в игре), рейтинг только при открытии и смене выбора, не чаще раза в минуту. Для своего места отправляется только имя аккаунта.",
-  "ar": "الواجهة العامة للخادم (admin.<الخادم>/api/public/v1) دون تسجيل دخول: المباريات المباشرة فقط أثناء ظهورها (صفحة مباشر كل 5 ث، صفحة اللعب كل 30 ث، وأبدًا عند التصغير أو أثناء اللعب)، والترتيب فقط عند الفتح أو التغيير، مرة في الدقيقة كحد أقصى. لمعرفة مركزك يُرسَل اسم الحساب فقط."
+  "de": "Öffentliche Schnittstelle des Servers (admin.<Server>/api/public/v1), ohne Anmeldung: Matches nur solange sichtbar (Seite „Matches“ alle 5 s, Spielen-Seite alle 30 s, nie minimiert oder im Spiel), Rangliste nur beim Öffnen und Wechseln, höchstens jede Minute. Für die eigene Platzierung wird nur der Kontoname gesendet.",
+  "en": "The server's public interface (admin.<server>/api/public/v1), without login: matches only while visible (Matches page every 5 s, Play page every 30 s, never minimized or in game), leaderboard only when opened or changed, at most once a minute. For your own placement only the account name is sent.",
+  "zh": "服务器的公开接口（admin.<服务器>/api/public/v1），无需登录：比赛信息仅在可见时获取（比赛页面每 5 秒，开始游戏页面每 30 秒，最小化或游戏中从不获取），排行榜仅在打开或切换时获取，最多每分钟一次。查询自己的名次时只发送账号名。",
+  "ru": "Открытый интерфейс сервера (admin.<сервер>/api/public/v1), без входа: матчи только пока видны (страница «Матчи» каждые 5 с, «Играть» каждые 30 с, никогда в свёрнутом виде или в игре), рейтинг только при открытии и смене выбора, не чаще раза в минуту. Для своего места отправляется только имя аккаунта.",
+  "ar": "الواجهة العامة للخادم (admin.<الخادم>/api/public/v1) دون تسجيل دخول: المباريات فقط أثناء ظهورها (صفحة المباريات كل 5 ث، صفحة اللعب كل 30 ث، وأبدًا عند التصغير أو أثناء اللعب)، والترتيب فقط عند الفتح أو التغيير، مرة في الدقيقة كحد أقصى. لمعرفة مركزك يُرسَل اسم الحساب فقط."
  },
  "tr_net16_h": {
   "de": "Roadmap (Support-Seite)",
