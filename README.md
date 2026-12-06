@@ -65,6 +65,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.25.7 | Während des Spiels aktualisiert sich der Launcher, sobald man ihn nach vorn holt (Alt+Tab); Aktualisieren-Knöpfe gehen immer. Im Hintergrund bleibt er im Spiel weiter ruhig |
 | 0.25.8 | Matches: die drei Kacheln oben (Online, Queue, Matches) sind gleich hoch und gleich breit |
 | 0.25.9 | Symbole in Knöpfen mittig (Freundesliste, Senden, Aktualisieren, Pfeil, Reiter), Raum-Editor-Knopf optisch mittig, Knöpfe in der Seitenleiste abgerundet |
+| 0.25.10 | Minimieren und Schließen oben rechts mit abgerundetem Hover |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
