@@ -616,16 +616,16 @@
        <TextBlock x:Name="LiveEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,12"/>
        <StackPanel x:Name="LiveBody">
         <WrapPanel x:Name="LiveRegionChips" Margin="0,0,0,12"/>
-        <UniformGrid Columns="3" Margin="0,0,0,16">
-         <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,0,10,0">
+        <UniformGrid Columns="3" Margin="-5,0,-5,16">
+         <Border Style="{StaticResource Card}" Padding="16,12" Margin="5,0">
           <DockPanel><TextBlock Text="&#xf0c0;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" Margin="0,0,14,0" VerticalAlignment="Center"/>
            <StackPanel><TextBlock x:Name="LiveStatOnline" Text="–" FontSize="24" FontWeight="Black"/><TextBlock Text="{loc:T stat_online}" Style="{StaticResource StatLabel}"/></StackPanel></DockPanel>
          </Border>
-         <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,0,10,0">
+         <Border Style="{StaticResource Card}" Padding="16,12" Margin="5,0">
           <DockPanel><TextBlock Text="&#xf002;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" Margin="0,0,14,0" VerticalAlignment="Center"/>
            <StackPanel><TextBlock x:Name="LiveStatSearching" Text="–" FontSize="24" FontWeight="Black"/><TextBlock Text="{loc:T stat_queue}" Style="{StaticResource StatLabel}"/></StackPanel></DockPanel>
          </Border>
-         <Border Style="{StaticResource Card}" Padding="16,12">
+         <Border Style="{StaticResource Card}" Padding="16,12" Margin="5,0">
           <DockPanel><TextBlock Text="&#xf05b;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" Margin="0,0,14,0" VerticalAlignment="Center"/>
            <StackPanel><TextBlock x:Name="LiveStatMatches" Text="–" FontSize="24" FontWeight="Black"/><TextBlock Text="{loc:T stat_matches}" Style="{StaticResource StatLabel}"/></StackPanel></DockPanel>
          </Border>
