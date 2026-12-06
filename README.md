@@ -69,6 +69,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.25.11 | News-Kacheln neu (Titelbild mit Typ, gleich hoch, Knopf „Weiterlesen“, Datum), Artikel mittig und breiter mit ganzem Titelbild, schmalere Scrollleisten |
 | 0.25.12 | Symbole und Schrift in Knöpfen und Reitern auf einer Linie, Inhalt der Knöpfe optisch mittig |
 | 0.25.13 | Knopfinhalte wieder exakt mittig, Abstand zwischen Scrollleiste und Freundesliste bzw. Chat, Symbole in den Reitern 1 px tiefer |
+| 0.25.14 | Startseite: Regionen zum Aufklappen mit laufenden Matches, Custom-Lobbys (Modus, Füllstand) und Suchenden; Marke bei laufenden Custom-Lobbys |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |

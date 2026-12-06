@@ -19,7 +19,23 @@ public sealed record ModeChip(string Mode, string Count, string Extra, Visibilit
 /// <summary>Anzeige einer Region im Serverstatus.</summary>
 public sealed record RegionVm(string Title, string State, Brush Accent, double Dim, string Online, string OnlineLabel,
     string Queue, string QueueLabel, string Matches, string MatchesLabel,
-    string ModesLabel, List<ModeChip> Modes, string NoModes, Visibility ModesVisibility, Visibility NoModesVisibility);
+    string ModesLabel, List<ModeChip> Modes, string NoModes, Visibility ModesVisibility, Visibility NoModesVisibility)
+{
+    /// <summary>Kürzel (eu, as, na) zum Zuordnen der Live-Daten.</summary>
+    public string Key { get; init; } = "";
+    public string CustomBadge { get; init; } = "";
+    public Visibility CustomBadgeVisibility { get; init; } = Visibility.Collapsed;
+    public string Chevron { get; init; } = "";
+    public Visibility ChevronVisibility { get; init; } = Visibility.Collapsed;
+    public Visibility DetailVisibility { get; init; } = Visibility.Collapsed;
+    public List<RegionEntry> Entries { get; init; } = new();
+    public string DetailEmpty { get; init; } = "";
+    public Visibility DetailEmptyVisibility { get; init; } = Visibility.Collapsed;
+    public string ShowAll { get; init; } = "";
+}
+
+/// <summary>Eine Zeile in der aufgeklappten Region: laufendes Match, Custom-Lobby, Raum oder Suche.</summary>
+public sealed record RegionEntry(string Icon, string Title, string Sub, string Right, Brush RightBrush, Visibility SubVisibility);
 
 /// <summary>Anzeige eines News-Eintrags (Kachel und Artikel).</summary>
 public sealed record NewsVm(string Title, string Body, Visibility BodyVisibility, string TypeLabel, Brush Accent, string DateLabel,
@@ -366,7 +382,7 @@ public partial class MainWindow : Window
 
         var muted = (Brush)FindResource("MutedBrush");
         var orange = (Brush)FindResource("OrangeBrush");
-        RegionList.ItemsSource = regions.Select(r => new RegionVm(
+        RegionList.ItemsSource = regions.Select(r => WithLive(new RegionVm(
             r.Title,
             Loc.T(r.Down ? "stat_offline" : "stat_online"),
             r.Down ? BadBrush : r.Online > 0 ? orange : muted,
@@ -378,7 +394,7 @@ public partial class MainWindow : Window
             r.ModeList.Select(m => new ModeChip(m.Mode, m.Count.ToString("N0"), "", Visibility.Collapsed)).ToList(),
             Loc.T("stat_nosearch"),
             r.Down || r.ModeList.Count == 0 ? Visibility.Collapsed : Visibility.Visible,
-            !r.Down && r.ModeList.Count == 0 ? Visibility.Visible : Visibility.Collapsed)).ToList();
+            !r.Down && r.ModeList.Count == 0 ? Visibility.Visible : Visibility.Collapsed) { Key = RegionKey(r.Title) })).ToList();
 
         // Warteschlangen des ganzen Servers (aus INFO): Modus, Suchende, maximale Wartezeit
         var queues = AccountClient.InfoQueues(info);

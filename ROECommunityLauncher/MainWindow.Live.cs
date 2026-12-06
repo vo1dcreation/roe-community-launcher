@@ -46,7 +46,7 @@ public partial class MainWindow
         if (b == null || _liveLoading || WindowState == WindowState.Minimized || !IsVisible || (_gameRunning && !IsActive && !force)) return;
         bool onLive = LivePage.Visibility == Visibility.Visible, onPlay = PlayPage.Visibility == Visibility.Visible;
         if (!onLive && !onPlay) return;
-        var every = onLive ? TimeSpan.FromSeconds(5) : TimeSpan.FromSeconds(30);
+        var every = onLive ? TimeSpan.FromSeconds(5) : _openRegions.Count > 0 ? TimeSpan.FromSeconds(10) : TimeSpan.FromSeconds(30);
         if (!force && DateTime.UtcNow - _liveAt < every - TimeSpan.FromMilliseconds(500)) return;
         _liveLoading = true;
         try
@@ -68,6 +68,7 @@ public partial class MainWindow
             LiveUpdated.Text = state.Updated is { } u ? Loc.T("live_updated", u.ToLocalTime().ToString("T")) : "";
             _liveState = state;
             RenderLive();
+            RefreshRegionRows();
         }
         finally { _liveLoading = false; }
     }

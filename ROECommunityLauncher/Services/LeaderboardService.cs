@@ -114,6 +114,8 @@ public sealed class LiveQueue
 public sealed class LiveRegion
 {
     public string Name { get; init; } = "";
+    /// <summary>Kürzel der Region (eu, na, as), zum Zuordnen der Zeilen auf der Spielen-Seite.</summary>
+    public string Code { get; init; } = "";
     public bool Up { get; init; }
     public int Online { get; init; }
     public int Searching { get; init; }
@@ -377,6 +379,7 @@ public static class LeaderboardService
                     regions.Add(new LiveRegion
                     {
                         Name = Str(g, "name", 40) is { Length: > 0 } rn ? rn : Up(Str(g, "region", 16)),
+                        Code = Str(g, "region", 16).ToLowerInvariant(),
                         Up = !(g.TryGetProperty("up", out var u) && u.ValueKind == JsonValueKind.False),
                         Online = (int)Num(g, "online"), Searching = (int)Num(g, "searching"), Matches = matches, Rooms = rooms, Customs = customs, Queues = queues
                     });

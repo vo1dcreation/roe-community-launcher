@@ -822,6 +822,11 @@ internal static class Strings
         ["trf_steam_play"] = "Über Steam spielen",
         ["upd_checking"] = "Suche nach Updates …",
         ["set_autostart_open"] = "Dabei das Fenster mit Ladebildschirm öffnen (sonst nur unauffällig neben der Uhr)",
+        ["reg_custom_badge"] = "{0} Custom",
+        ["reg_lobby_open"] = "Lobby offen",
+        ["reg_detail_empty"] = "Gerade läuft hier nichts.",
+        ["reg_show_all"] = "Alle Matches dieser Region ansehen →",
+        ["reg_show_all_more"] = "{0} weitere, alle Matches dieser Region ansehen →",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1641,6 +1646,11 @@ internal static class Strings
         ["trf_steam_play"] = "Play via Steam",
         ["upd_checking"] = "Checking for updates …",
         ["set_autostart_open"] = "Open the window with the loading screen (otherwise only quietly next to the clock)",
+        ["reg_custom_badge"] = "{0} custom",
+        ["reg_lobby_open"] = "Lobby open",
+        ["reg_detail_empty"] = "Nothing running here right now.",
+        ["reg_show_all"] = "See all matches in this region →",
+        ["reg_show_all_more"] = "{0} more, see all matches in this region →",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2460,6 +2470,11 @@ internal static class Strings
         ["trf_steam_play"] = "通过 Steam 开始游戏",
         ["upd_checking"] = "正在检查更新……",
         ["set_autostart_open"] = "同时打开带加载画面的窗口（否则只在时钟旁安静运行）",
+        ["reg_custom_badge"] = "{0} 个自定义",
+        ["reg_lobby_open"] = "房间开放",
+        ["reg_detail_empty"] = "这里目前没有进行中的内容。",
+        ["reg_show_all"] = "查看该地区所有对局 →",
+        ["reg_show_all_more"] = "还有 {0} 个，查看该地区所有对局 →",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3279,6 +3294,11 @@ internal static class Strings
         ["trf_steam_play"] = "Играть через Steam",
         ["upd_checking"] = "Поиск обновлений …",
         ["set_autostart_open"] = "При этом открывать окно с экраном загрузки (иначе только тихо рядом с часами)",
+        ["reg_custom_badge"] = "{0} польз.",
+        ["reg_lobby_open"] = "Лобби открыто",
+        ["reg_detail_empty"] = "Сейчас здесь ничего не идёт.",
+        ["reg_show_all"] = "Все матчи этого региона →",
+        ["reg_show_all_more"] = "Ещё {0}, все матчи этого региона →",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -4098,6 +4118,11 @@ internal static class Strings
         ["trf_steam_play"] = "العب عبر Steam",
         ["upd_checking"] = "جارٍ البحث عن تحديثات …",
         ["set_autostart_open"] = "فتح النافذة مع شاشة التحميل (وإلا بهدوء بجوار الساعة فقط)",
+        ["reg_custom_badge"] = "{0} مخصص",
+        ["reg_lobby_open"] = "الردهة مفتوحة",
+        ["reg_detail_empty"] = "لا يوجد شيء قيد التشغيل هنا حاليًا.",
+        ["reg_show_all"] = "عرض كل مباريات هذه المنطقة ←",
+        ["reg_show_all_more"] = "{0} أخرى، عرض كل مباريات هذه المنطقة ←",
     };
 
 }

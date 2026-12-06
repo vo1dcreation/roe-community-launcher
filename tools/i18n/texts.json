@@ -5703,5 +5703,40 @@
   "zh": "同时打开带加载画面的窗口（否则只在时钟旁安静运行）",
   "ru": "При этом открывать окно с экраном загрузки (иначе только тихо рядом с часами)",
   "ar": "فتح النافذة مع شاشة التحميل (وإلا بهدوء بجوار الساعة فقط)"
+ },
+ "reg_custom_badge": {
+  "de": "{0} Custom",
+  "en": "{0} custom",
+  "zh": "{0} 个自定义",
+  "ru": "{0} польз.",
+  "ar": "{0} مخصص"
+ },
+ "reg_lobby_open": {
+  "de": "Lobby offen",
+  "en": "Lobby open",
+  "zh": "房间开放",
+  "ru": "Лобби открыто",
+  "ar": "الردهة مفتوحة"
+ },
+ "reg_detail_empty": {
+  "de": "Gerade läuft hier nichts.",
+  "en": "Nothing running here right now.",
+  "zh": "这里目前没有进行中的内容。",
+  "ru": "Сейчас здесь ничего не идёт.",
+  "ar": "لا يوجد شيء قيد التشغيل هنا حاليًا."
+ },
+ "reg_show_all": {
+  "de": "Alle Matches dieser Region ansehen →",
+  "en": "See all matches in this region →",
+  "zh": "查看该地区所有对局 →",
+  "ru": "Все матчи этого региона →",
+  "ar": "عرض كل مباريات هذه المنطقة ←"
+ },
+ "reg_show_all_more": {
+  "de": "{0} weitere, alle Matches dieser Region ansehen →",
+  "en": "{0} more, see all matches in this region →",
+  "zh": "还有 {0} 个，查看该地区所有对局 →",
+  "ru": "Ещё {0}, все матчи этого региона →",
+  "ar": "{0} أخرى، عرض كل مباريات هذه المنطقة ←"
  }
 }
