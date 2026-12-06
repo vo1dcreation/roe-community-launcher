@@ -6,7 +6,7 @@ namespace ROECommunityLauncher;
 /// <summary>
 /// Kleine Hilfen für die Oberfläche:
 /// <list type="bullet">
-/// <item><c>Ui.Radius</c>: Eckenradius für Knöpfe (Standard 5, in der Seitenleiste 0).</item>
+/// <item><c>Ui.Radius</c>: Eckenradius für Knöpfe (Standard 5).</item>
 /// <item><c>Ui.Clip</c>: schneidet Inhalt (z. B. Titelbilder) mit abgerundeten Ecken zu, damit nichts über die Rundung hinausragt.</item>
 /// </list>
 /// </summary>

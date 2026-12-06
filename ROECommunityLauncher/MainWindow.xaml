@@ -96,7 +96,7 @@
        </RadioButton>
       </StackPanel>
 
-      <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20" ui:Ui.Radius="0">
+      <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20">
        <Button x:Name="SideUpdateButton" Visibility="Collapsed" Click="UpdateNow_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" Padding="12,10" FontSize="11"/>
        <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,8" Padding="12,10" FontSize="11" Background="#335865F2" BorderBrush="#995865F2" ToolTip="Discord">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf392;" Style="{StaticResource BrandIcon}" FontSize="14"/><TextBlock Text="{loc:T btn_discord}" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel>
@@ -163,7 +163,7 @@
        <!-- Kopf: eigenes Profil -->
        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
         <Button DockPanel.Dock="Right" Click="SocialPill_Click" Padding="8,5" VerticalAlignment="Top" ToolTip="{loc:T sp_close}" AutomationProperties.Name="{loc:T sp_close}">
-         <TextBlock Text="&#xf054;" Style="{StaticResource Icon}" FontSize="11"/>
+         <TextBlock Text="&#xf054;" Style="{StaticResource Icon}" FontSize="11" Margin="0"/>
         </Button>
         <Grid x:Name="SpAvatarHost" Width="38" Height="38" Margin="0,0,10,0" Cursor="Hand" Background="Transparent" MouseLeftButtonUp="SpAvatar_Click" ToolTip="{loc:T av_change}">
          <Rectangle x:Name="SpAvatar" Fill="#2A3746" RadiusX="7" RadiusY="7"/>
@@ -178,15 +178,15 @@
        <!-- Reiter -->
        <Border DockPanel.Dock="Top" Background="#14FFFFFF" CornerRadius="3" Padding="4" Margin="0,0,0,12">
         <UniformGrid Columns="3">
-         <RadioButton x:Name="SpTabList" GroupName="sptab" IsChecked="True" Click="SpTab_Click" Tag="list" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_list}" AutomationProperties.Name="{loc:T sp_tab_list}"><TextBlock Text="&#xf0ca;" Style="{StaticResource Icon}" FontSize="14"/></RadioButton>
+         <RadioButton x:Name="SpTabList" GroupName="sptab" IsChecked="True" Click="SpTab_Click" Tag="list" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_list}" AutomationProperties.Name="{loc:T sp_tab_list}"><TextBlock Text="&#xf0ca;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/></RadioButton>
          <RadioButton x:Name="SpTabChat" GroupName="sptab" Click="SpTab_Click" Tag="chat" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_chat}" AutomationProperties.Name="{loc:T sp_tab_chat}">
-          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf086;" Style="{StaticResource Icon}" FontSize="14"/>
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf086;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/>
            <Ellipse x:Name="SpChatDot" Visibility="Collapsed" Width="7" Height="7" Fill="{StaticResource OrangeBrush}" Margin="5,0,0,0" VerticalAlignment="Center" ToolTip="{loc:T chat_world_new}"/>
            <Border x:Name="SpChatBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpChatBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
           </StackPanel>
          </RadioButton>
          <RadioButton x:Name="SpTabAdd" GroupName="sptab" Click="SpTab_Click" Tag="add" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_add}" AutomationProperties.Name="{loc:T sp_tab_add}">
-          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}" FontSize="14"/>
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/>
            <Border x:Name="SpReqBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpReqBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
           </StackPanel>
          </RadioButton>
@@ -208,7 +208,7 @@
          <WrapPanel x:Name="SpChannelHost" DockPanel.Dock="Top" Margin="0,0,0,8"/>
          <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
           <DockPanel>
-           <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Tag="panel" Padding="12,8" Margin="6,0,0,0" ToolTip="{loc:T chat_send}" AutomationProperties.Name="{loc:T chat_send}"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+           <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Tag="panel" Padding="12,8" Margin="6,0,0,0" ToolTip="{loc:T chat_send}" AutomationProperties.Name="{loc:T chat_send}"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
            <TextBox x:Name="SpChatInput" MaxLength="300" KeyDown="ChatInput_KeyDown" Tag="panel"/>
           </DockPanel>
           <TextBlock x:Name="SpChatHint" Foreground="#718396" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
@@ -306,7 +306,7 @@
           <StackPanel>
            <DockPanel Margin="0,0,0,10">
             <Button DockPanel.Dock="Right" Content="{loc:T btn_add_server}" Click="AddServer_Click" Padding="10,4" FontSize="11" Margin="6,0,0,0"/>
-            <Button x:Name="RemoveServerButton" DockPanel.Dock="Right" Click="RemoveServer_Click" Padding="9,4" FontSize="11" Margin="6,0,0,0" ToolTip="{loc:T btn_remove_server}" Visibility="Collapsed"><TextBlock Text="&#xf1f8;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+            <Button x:Name="RemoveServerButton" DockPanel.Dock="Right" Click="RemoveServer_Click" Padding="9,4" FontSize="11" Margin="6,0,0,0" ToolTip="{loc:T btn_remove_server}" Visibility="Collapsed"><TextBlock Text="&#xf1f8;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
             <Button DockPanel.Dock="Right" Click="Diagnose_Click" Padding="10,4" FontSize="11" Margin="0"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0f1;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"/><TextBlock Text="{loc:T btn_diag}" VerticalAlignment="Center"/></StackPanel></Button>
             <TextBlock Text="{loc:T lbl_server}" Style="{StaticResource SectionLabel}" Margin="0" VerticalAlignment="Center"/>
            </DockPanel>
@@ -488,9 +488,9 @@
         </StackPanel>
         <!-- Raum-Editor bzw. Admin-Seite: gleich neben dem Spielen-Knopf, nur für Konten mit passender Rolle -->
         <Button x:Name="AdminButton" Grid.Column="1" Style="{StaticResource SkewOutlineButton}" Height="60" MinWidth="210" Margin="0,0,14,0" Click="Admin_Click" Visibility="Collapsed">
-         <StackPanel Orientation="Horizontal" Margin="24,0">
+         <StackPanel Orientation="Horizontal" Margin="24,2,24,0" HorizontalAlignment="Center">
           <TextBlock Text="&#xf1de;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-          <TextBlock x:Name="AdminButtonText" FontSize="16" FontWeight="Black" VerticalAlignment="Center"/>
+          <TextBlock x:Name="AdminButtonText" FontSize="16" FontWeight="Black" VerticalAlignment="Center" Margin="0,2,0,0"/>
          </StackPanel>
         </Button>
         <Button x:Name="SteamPlayButton" Grid.Column="2" Style="{StaticResource SkewOutlineButton}" ToolTip="{loc:T steam_play_tip}" AutomationProperties.Name="{loc:T btn_steam_play}" Width="74" Height="60" Margin="0,0,14,0" Click="SteamPlay_Click" Visibility="Collapsed"><TextBlock Text="&#xf1b6;" Style="{StaticResource BrandIcon}" FontSize="26" Margin="0"/></Button>
@@ -849,9 +849,9 @@
             </WrapPanel>
             <DockPanel Margin="0,10,0,0">
              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
-              <Button x:Name="RmUp" Click="RmVote_Click" Tag="1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_up}"><TextBlock x:Name="RmUpIcon" Text="&#xf062;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+              <Button x:Name="RmUp" Click="RmVote_Click" Tag="1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_up}"><TextBlock x:Name="RmUpIcon" Text="&#xf062;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
               <TextBlock x:Name="RmScore" FontWeight="Black" FontSize="18" MinWidth="44" TextAlignment="Center" VerticalAlignment="Center"/>
-              <Button x:Name="RmDown" Click="RmVote_Click" Tag="-1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_down}"><TextBlock x:Name="RmDownIcon" Text="&#xf063;" Style="{StaticResource Icon}" FontSize="12"/></Button>
+              <Button x:Name="RmDown" Click="RmVote_Click" Tag="-1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_down}"><TextBlock x:Name="RmDownIcon" Text="&#xf063;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
              </StackPanel>
              <StackPanel>
               <TextBlock x:Name="RmTitle" FontSize="22" FontWeight="Black" TextWrapping="Wrap"/>

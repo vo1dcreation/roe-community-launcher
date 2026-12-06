@@ -478,7 +478,7 @@ public partial class MainWindow
         var mi = new MenuItem
         {
             Header = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, MaxWidth = 280 },
-            Icon = new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Foreground = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Center }
+            Icon = new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Foreground = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0) }
         };
         if (act != null) mi.Click += (_, _) => act(); else mi.IsHitTestVisible = false;
         return mi;
@@ -706,7 +706,7 @@ public partial class MainWindow
     private Button FrIconButton(string glyph, string tip, Func<Task> act)
     {
         var b = new Button { Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(4, 0, 0, 0), ToolTip = tip, FontSize = 11 };
-        b.Content = new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 11 };
+        b.Content = new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center };
         System.Windows.Automation.AutomationProperties.SetName(b, tip);
         b.Click += async (_, _) => { b.IsEnabled = false; try { await act(); } finally { b.IsEnabled = true; } };
         return b;
