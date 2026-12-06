@@ -35,7 +35,7 @@ public partial class MainWindow
         object T(string icon, string key, string view)
         {
             var p = new StackPanel { Orientation = Orientation.Horizontal };
-            p.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0, 0, 7, 2), VerticalAlignment = VerticalAlignment.Center });
+            p.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
             p.Children.Add(new TextBlock { Text = counts != null && counts.TryGetValue(view, out var n) ? $"{Loc.T(key)}  {n}" : Loc.T(key), VerticalAlignment = VerticalAlignment.Center });
             return p;
         }

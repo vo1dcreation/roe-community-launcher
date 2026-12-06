@@ -31,7 +31,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="{Binding (ui:Ui.Radius), RelativeSource={RelativeSource TemplatedParent}}" x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"><ContentPresenter.RenderTransform><TranslateTransform X="-2"/></ContentPresenter.RenderTransform></ContentPresenter>
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#40FFFFFF"/><Setter TargetName="Bd" Property="BorderBrush" Value="#66FF9900"/></Trigger>
@@ -50,7 +50,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="{Binding (ui:Ui.Radius), RelativeSource={RelativeSource TemplatedParent}}" x:Name="Bd" Background="{StaticResource OrangeBrush}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter.RenderTransform><TranslateTransform X="-2"/></ContentPresenter.RenderTransform></ContentPresenter>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource OrangeHoverBrush}"/></Trigger>
