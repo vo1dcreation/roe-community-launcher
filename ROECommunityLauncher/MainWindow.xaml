@@ -516,25 +516,57 @@
          <ItemsControl.ItemsPanel><ItemsPanelTemplate><ctl:AutoGrid MinItemWidth="290" MaxColumns="5"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
          <ItemsControl.ItemTemplate>
           <DataTemplate>
-           <Button Style="{StaticResource TileButton}" Click="NewsTile_Click" Margin="0,0,14,14">
-            <StackPanel>
-             <Border Height="3" Background="{Binding Accent}"/>
-             <Grid Height="150" ClipToBounds="True" Visibility="{Binding CoverVisibility}">
-              <Image FlowDirection="LeftToRight" Source="{Binding Cover}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-             </Grid>
-             <StackPanel Margin="14,12,14,14">
-              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-               <Border Style="{StaticResource Chip}" Background="{Binding Accent}">
+           <Button Style="{StaticResource TileButton}" Click="NewsTile_Click" Margin="0,0,14,14" Height="348">
+            <DockPanel>
+             <!-- Titelbild mit Typ oben links, Verlauf und Farbkante unten -->
+             <Grid DockPanel.Dock="Top" Height="164" ClipToBounds="True">
+              <Border Background="{Binding Accent}" Opacity="0.14"/>
+              <TextBlock Text="&#xf1ea;" Style="{StaticResource Icon}" Margin="0" FontSize="46" Foreground="#33FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Image FlowDirection="LeftToRight" Source="{Binding Cover}" Visibility="{Binding CoverVisibility}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Border VerticalAlignment="Bottom" Height="70">
+               <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#D90E1621" Offset="1"/></LinearGradientBrush></Border.Background>
+              </Border>
+              <StackPanel Orientation="Horizontal" Margin="12,12,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+               <Border Style="{StaticResource Chip}" Background="{Binding Accent}" CornerRadius="5" Padding="9,4">
+                <Border.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.5" Color="Black"/></Border.Effect>
                 <TextBlock Text="{Binding TypeLabel}" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
                </Border>
-               <TextBlock Text="📌" FontSize="10" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="{Binding PinnedVisibility}" ToolTip="{Binding PinnedLabel}"/>
-               <TextBlock Text="{Binding ShortDate}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
+               <Border CornerRadius="5" Background="#CC0E1621" Padding="7,3" VerticalAlignment="Center" Visibility="{Binding PinnedVisibility}" ToolTip="{Binding PinnedLabel}">
+                <TextBlock Text="&#xf08d;" Style="{StaticResource Icon}" Margin="0" FontSize="10" Foreground="{StaticResource OrangeBrush}"/>
+               </Border>
               </StackPanel>
-              <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="40"/>
-              <TextBlock Text="{Binding Excerpt}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="50" Margin="0,6,0,0" Visibility="{Binding BodyVisibility}"/>
-              <TextBlock Text="{Binding ReadLabel}" Foreground="{StaticResource OrangeBrush}" FontSize="11" FontWeight="SemiBold" Margin="0,10,0,0"/>
+              <Border Height="3" VerticalAlignment="Bottom" Background="{Binding Accent}"/>
+             </Grid>
+             <!-- Fuß: Weiterlesen und Datum -->
+             <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+               <TextBlock Text="&#xf133;" Style="{StaticResource Icon}" FontSize="10" Margin="0,0,6,0" Foreground="#718396"/>
+               <TextBlock Text="{Binding ShortDate}" Foreground="#8C9BAB" FontSize="11" VerticalAlignment="Center"/>
+              </StackPanel>
+              <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="12,6">
+               <Border.Style>
+                <Style TargetType="Border">
+                 <Setter Property="Background" Value="#1FFF9900"/>
+                 <Setter Property="BorderBrush" Value="#80FF9900"/>
+                 <Setter Property="TextElement.Foreground" Value="{StaticResource OrangeBrush}"/>
+                 <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                   <Setter Property="Background" Value="{StaticResource OrangeBrush}"/>
+                   <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
+                   <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+                  </DataTrigger>
+                 </Style.Triggers>
+                </Style>
+               </Border.Style>
+               <TextBlock Text="{Binding ReadLabel}" FontSize="11" FontWeight="Bold"/>
+              </Border>
+             </DockPanel>
+             <!-- Titel und Anriss -->
+             <StackPanel Margin="16,14,16,10">
+              <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="44" LineHeight="21" LineStackingStrategy="BlockLineHeight"/>
+              <TextBlock Text="{Binding Excerpt}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" LineHeight="18" LineStackingStrategy="BlockLineHeight" Margin="0,7,0,0" Visibility="{Binding BodyVisibility}"/>
              </StackPanel>
-            </StackPanel>
+            </DockPanel>
            </Button>
           </DataTemplate>
          </ItemsControl.ItemTemplate>
@@ -542,23 +574,23 @@
        </StackPanel>
 
        <!-- Artikel -->
-       <StackPanel x:Name="NewsArticle" Visibility="Collapsed" MaxWidth="900" HorizontalAlignment="Left">
+       <StackPanel x:Name="NewsArticle" Visibility="Collapsed" MaxWidth="1060" HorizontalAlignment="Center" Margin="0,0,14,0">
         <Button Content="{loc:T news_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="NewsBack_Click" HorizontalAlignment="Left" Margin="0,4,0,16"/>
         <Border CornerRadius="5" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1">
          <StackPanel ui:Ui.Clip="4">
           <Border x:Name="ArticleAccent" Height="3"/>
-          <Grid x:Name="ArticleCoverBox" Height="300" ClipToBounds="True">
-           <Image FlowDirection="LeftToRight" x:Name="ArticleCover" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Grid x:Name="ArticleCoverBox" ClipToBounds="True" Background="#0A0F16">
+           <Image FlowDirection="LeftToRight" x:Name="ArticleCover" Stretch="Uniform" MaxHeight="600" HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Grid>
-          <StackPanel Margin="30,22,30,28">
+          <StackPanel Margin="36,24,36,32">
            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-            <Border x:Name="ArticleChip" Style="{StaticResource Chip}">
+            <Border x:Name="ArticleChip" Style="{StaticResource Chip}" CornerRadius="5" Padding="9,4">
              <TextBlock x:Name="ArticleType" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
             </Border>
             <TextBlock x:Name="ArticleDate" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
            </StackPanel>
            <TextBlock x:Name="ArticleTitle" FontSize="28" FontWeight="Black" TextWrapping="Wrap"/>
-           <TextBlock x:Name="ArticleBody" Foreground="#D5DEE8" FontSize="14" TextWrapping="Wrap" LineHeight="23" Margin="0,14,0,0"/>
+           <TextBlock x:Name="ArticleBody" Foreground="#D5DEE8" FontSize="14.5" TextWrapping="Wrap" LineHeight="24" Margin="0,16,0,0"/>
            <Button x:Name="ArticleLink" Click="NewsLink_Click" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Padding="16,8" FontSize="11" Margin="0,22,0,0"/>
           </StackPanel>
          </StackPanel>
