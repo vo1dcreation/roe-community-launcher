@@ -827,6 +827,7 @@ internal static class Strings
         ["reg_detail_empty"] = "Gerade läuft hier nichts.",
         ["reg_show_all"] = "Alle Matches dieser Region ansehen →",
         ["reg_show_all_more"] = "{0} weitere, alle Matches dieser Region ansehen →",
+        ["chat_close"] = "Chat schließen (der Verlauf bleibt erhalten)",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1651,6 +1652,7 @@ internal static class Strings
         ["reg_detail_empty"] = "Nothing running here right now.",
         ["reg_show_all"] = "See all matches in this region →",
         ["reg_show_all_more"] = "{0} more, see all matches in this region →",
+        ["chat_close"] = "Close chat (history is kept)",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2475,6 +2477,7 @@ internal static class Strings
         ["reg_detail_empty"] = "这里目前没有进行中的内容。",
         ["reg_show_all"] = "查看该地区所有对局 →",
         ["reg_show_all_more"] = "还有 {0} 个，查看该地区所有对局 →",
+        ["chat_close"] = "关闭聊天（保留记录）",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3299,6 +3302,7 @@ internal static class Strings
         ["reg_detail_empty"] = "Сейчас здесь ничего не идёт.",
         ["reg_show_all"] = "Все матчи этого региона →",
         ["reg_show_all_more"] = "Ещё {0}, все матчи этого региона →",
+        ["chat_close"] = "Закрыть чат (история сохранится)",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -4123,6 +4127,7 @@ internal static class Strings
         ["reg_detail_empty"] = "لا يوجد شيء قيد التشغيل هنا حاليًا.",
         ["reg_show_all"] = "عرض كل مباريات هذه المنطقة ←",
         ["reg_show_all_more"] = "{0} أخرى، عرض كل مباريات هذه المنطقة ←",
+        ["chat_close"] = "إغلاق الدردشة (يبقى السجل محفوظًا)",
     };
 
 }

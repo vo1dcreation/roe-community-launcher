@@ -54,6 +54,8 @@ public sealed class UserSettings
     public bool MinimizeOnPlay { get; set; } = true;
     /// <summary>Beim Start mit Windows das Fenster mit Ladebildschirm öffnen (sonst nur im Infobereich).</summary>
     public bool AutostartOpen { get; set; } = true;
+    /// <summary>Geschlossene Flüster-Chats (Name klein → Zeitpunkt der letzten Nachricht beim Schließen). Neue Nachrichten öffnen sie wieder.</summary>
+    public Dictionary<string, long> ClosedChats { get; set; } = new();
     public bool TrayHintShown { get; set; }
     /// <summary>Discord-Status („Spielt Ring of Elysium …“), nur mit App-ID in launcher.json.</summary>
     public bool DiscordStatus { get; set; } = true;

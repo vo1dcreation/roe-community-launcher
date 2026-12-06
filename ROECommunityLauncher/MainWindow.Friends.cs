@@ -515,6 +515,7 @@ public partial class MainWindow
     // ---------- Chat (Seite und Leiste) ----------
     private void OpenChannel(string name)
     {
+        if (name != "" && _u.ClosedChats.Remove(name.ToLowerInvariant())) SettingsService.Save(_u);
         _channel = name;
         if (name == "") _worldUnread = 0; else _unread.Remove(name);
         if (PanelOpen && _spTab != "chat") ShowSpTab("chat");
@@ -528,7 +529,8 @@ public partial class MainWindow
     {
         if (!IsInitialized) return;
         var partners = _chat.Where(l => l.Channel == "whisper").Select(l => l.Own ? l.To : l.From)
-            .Where(n => n != "" && !IsHidden(n)).Reverse().Distinct(StringComparer.OrdinalIgnoreCase).Take(8).ToList();
+            .Where(n => n != "" && !IsHidden(n)).Reverse().Distinct(StringComparer.OrdinalIgnoreCase)
+            .Where(n => !ChatClosed(n)).Take(8).ToList();
         if (_channel != "" && !partners.Contains(_channel, StringComparer.OrdinalIgnoreCase)) partners.Insert(0, _channel);
         foreach (var (host, group) in new[] { (ChannelHost, "chatch"), (SpChannelHost, "spchatch") })
         {
@@ -549,8 +551,41 @@ public partial class MainWindow
     private RadioButton FrChip(string text, string channel, bool on, string group)
     {
         var b = new RadioButton { Content = text, GroupName = group, IsChecked = on, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
+        if (channel != "")
+        {
+            // Flüster-Chat: mit × schließen (Verlauf bleibt; eine neue Nachricht öffnet ihn wieder)
+            var x = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), FontSize = 10, Margin = new Thickness(10, 0, -4, 0),
+                Opacity = 0.6, Cursor = Cursors.Hand, ToolTip = Loc.T("chat_close"), Background = Brushes.Transparent };
+            x.MouseEnter += (_, _) => x.Opacity = 1;
+            x.MouseLeave += (_, _) => x.Opacity = 0.6;
+            x.PreviewMouseLeftButtonDown += (_, e) => { e.Handled = true; CloseChannel(channel); };
+            var row = new StackPanel { Orientation = Orientation.Horizontal };
+            row.Children.Add(new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center });
+            row.Children.Add(x);
+            b.Content = row;
+            b.Padding = new Thickness(0);
+        }
         b.Click += (_, _) => OpenChannel(channel);
         return b;
+    }
+
+    private long LastWhisperAt(string name) =>
+        _chat.Where(l => l.Channel == "whisper" && (l.Own ? l.To : l.From).Equals(name, StringComparison.OrdinalIgnoreCase))
+             .Select(l => l.At).DefaultIfEmpty(0).Max();
+
+    /// <summary>Geschlossen und seitdem keine neue Nachricht.</summary>
+    private bool ChatClosed(string name) =>
+        _u.ClosedChats.TryGetValue(name.ToLowerInvariant(), out var at) && LastWhisperAt(name) <= at;
+
+    private void CloseChannel(string name)
+    {
+        _u.ClosedChats[name.ToLowerInvariant()] = LastWhisperAt(name);
+        SettingsService.Save(_u);
+        _unread.Remove(name);
+        if (_channel.Equals(name, StringComparison.OrdinalIgnoreCase)) _channel = "";
+        UpdateFriendsBadge();
+        RenderChannels();
+        RenderChat(scrollToEnd: true);
     }
 
     private void RenderChat(bool scrollToEnd = false)
