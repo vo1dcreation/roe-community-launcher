@@ -943,17 +943,18 @@
 
      <!-- ===== EINSTELLUNGEN ===== -->
      <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="36,0,36,30" MaxWidth="1040" HorizontalAlignment="Left">
-       <TextBlock Text="{loc:T set_title}" FontSize="34" FontWeight="Black" Margin="0,0,0,18"/>
+      <StackPanel x:Name="SettingsStack" Margin="36,0,36,30" MaxWidth="1040" HorizontalAlignment="Left">
+       <TextBlock Text="{loc:T set_title}" FontSize="34" FontWeight="Black" Margin="0,0,0,14"/>
+       <WrapPanel x:Name="SettingsTabs" Margin="0,0,0,10"/>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="general">
         <StackPanel>
          <TextBlock Text="{loc:T set_language}" Style="{StaticResource SectionLabel}"/>
          <WrapPanel x:Name="LangPanel"/>
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="game">
         <StackPanel>
          <TextBlock Text="{loc:T set_folder}" Style="{StaticResource SectionLabel}"/>
          <DockPanel><Button DockPanel.Dock="Right" Content="{loc:T btn_change}" Click="ChangeFolder_Click" Margin="8,0,0,0"/><TextBox x:Name="FolderBox" FlowDirection="LeftToRight" IsReadOnly="True"/></DockPanel>
@@ -961,7 +962,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="game">
         <StackPanel>
          <TextBlock Text="{loc:T set_security}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="FirewallBox" Content="{loc:T set_fw}" Checked="Firewall_Changed" Unchecked="Firewall_Changed" Margin="0,0,0,10"/>
@@ -973,7 +974,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="social">
         <StackPanel>
          <TextBlock Text="{loc:T set_chat_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="ChatFlashBox" Content="{loc:T set_chat_flash}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
@@ -986,7 +987,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="social">
         <StackPanel>
          <TextBlock Text="{loc:T set_notify_h}" Style="{StaticResource SectionLabel}"/>
          <TextBlock Text="{loc:T set_notify_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
@@ -1000,7 +1001,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="general">
         <StackPanel>
          <TextBlock Text="{loc:T set_app_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="MinimizePlayBox" Content="{loc:T set_minplay}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
@@ -1012,7 +1013,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="updates">
         <StackPanel>
          <TextBlock Text="{loc:T set_updates_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="UpdateBox" Content="{loc:T set_updates}" Checked="UpdateBox_Changed" Unchecked="UpdateBox_Changed" Margin="0,0,0,10"/>
@@ -1024,7 +1025,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="game">
         <StackPanel>
          <TextBlock Text="{loc:T steam_h}" Style="{StaticResource SectionLabel}"/>
          <TextBlock Text="{loc:T steam_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
@@ -1037,7 +1038,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="help">
         <StackPanel>
          <TextBlock Text="{loc:T set_accounts}" Style="{StaticResource SectionLabel}"/>
          <TextBlock Text="{loc:T set_backup_note}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
@@ -1048,7 +1049,7 @@
         </StackPanel>
        </Border>
 
-       <Border Style="{StaticResource Card}">
+       <Border Style="{StaticResource Card}" Tag="help">
         <StackPanel>
          <TextBlock Text="{loc:T set_help}" Style="{StaticResource SectionLabel}"/>
          <WrapPanel>

@@ -11,7 +11,7 @@ using ROECommunityLauncher.Services;
 namespace ROECommunityLauncher;
 
 /// <summary>Ein Eintrag im Menü des Infobereichs.</summary>
-public sealed record TrayAction(string Icon, string Text, Action Run, bool Enabled = true, string? Hint = null);
+public sealed record TrayAction(string Icon, string Text, Action Run, bool Enabled = true, string? Hint = null, bool Brand = false);
 
 /// <summary>Was oben im Menü steht: Profil und kurzer Serverstand.</summary>
 public sealed record TrayProfile(string Name, string Server, string Status, ImageSource? Avatar, string? Online, string? Matches, string? Friends);
@@ -108,7 +108,7 @@ public sealed class TrayFlyout : Window
             var row = new Border { CornerRadius = new CornerRadius(5), Padding = new Thickness(10, 8, 10, 8), Background = Brushes.Transparent, Cursor = a.Enabled ? Cursors.Hand : Cursors.Arrow, Opacity = a.Enabled ? 1 : 0.45 };
             var dp = new DockPanel();
             if (a.Hint != null) { var h = new TextBlock { Text = a.Hint, Foreground = Muted, FontSize = 11, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(h, Dock.Right); dp.Children.Add(h); }
-            dp.Children.Add(new TextBlock { Text = a.Icon, Style = (Style)Application.Current.FindResource("Icon"), FontSize = 13, Foreground = orange, Width = 22, VerticalAlignment = VerticalAlignment.Center });
+            dp.Children.Add(new TextBlock { Text = a.Icon, Style = (Style)Application.Current.FindResource(a.Brand ? "BrandIcon" : "Icon"), FontSize = 13, Foreground = orange, Width = 22, VerticalAlignment = VerticalAlignment.Center });
             dp.Children.Add(new TextBlock { Text = a.Text, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) });
             row.Child = dp;
             if (a.Enabled)

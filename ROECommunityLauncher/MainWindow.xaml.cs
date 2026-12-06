@@ -648,12 +648,17 @@ public partial class MainWindow : Window
             if (manual) UpdateState.Text = Loc.T("upd_off");
             return;
         }
-        if (manual) { UpdateCheckButton.IsEnabled = false; UpdateState.Text = "…"; }
+        if (manual) { UpdateCheckButton.IsEnabled = false; UpdateState.Text = Loc.T("upd_checking"); UpdateState.SetResourceReference(TextBlock.ForegroundProperty, "MutedBrush"); }
         try
         {
             _update = await UpdateService.CheckAsync(_cfg.UpdateRepo);
             ShowUpdate();
-            if (manual) UpdateState.Text = _update != null ? Loc.T("upd_available", _update.Latest.ToString(3)) : Loc.T("upd_uptodate", UpdateService.Current.ToString(3));
+            if (manual)
+            {
+                UpdateState.Text = _update != null ? Loc.T("upd_available", _update.Latest.ToString(3)) : "\u2714  " + Loc.T("upd_uptodate", UpdateService.Current.ToString(3));
+                UpdateState.Foreground = _update != null ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromRgb(0x7F, 0xD6, 0xA0));
+                if (_update == null && Away) Toast.Show("RoE Community Launcher", Loc.T("upd_uptodate", UpdateService.Current.ToString(3)), "R", BringToFront, null, Toast.Green);
+            }
 
             // Einmal je Version beim Start nachfragen (manuell immer)
             if (_update != null && _update.CanInstall && !_busy && (manual || _u.UpdatePrompted != _update.Latest.ToString(3)))
@@ -933,6 +938,7 @@ public partial class MainWindow : Window
     // ---------- Einstellungen ----------
     private void LoadSettingsPage()
     {
+        RenderSettingsTabs();
         ShowSteamState();
         _updating = true;
         try

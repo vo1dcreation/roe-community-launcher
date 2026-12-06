@@ -814,6 +814,13 @@ internal static class Strings
         ["trf_settings"] = "Einstellungen",
         ["trf_updates"] = "Nach Updates suchen",
         ["trf_unread"] = "{0} neu",
+        ["set_tab_general"] = "Allgemein",
+        ["set_tab_game"] = "Spiel",
+        ["set_tab_social"] = "Benachrichtigungen & Chat",
+        ["set_tab_updates"] = "Updates",
+        ["set_tab_help"] = "Konten & Hilfe",
+        ["trf_steam_play"] = "Über Steam spielen",
+        ["upd_checking"] = "Suche nach Updates …",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1625,6 +1632,13 @@ internal static class Strings
         ["trf_settings"] = "Settings",
         ["trf_updates"] = "Check for updates",
         ["trf_unread"] = "{0} new",
+        ["set_tab_general"] = "General",
+        ["set_tab_game"] = "Game",
+        ["set_tab_social"] = "Notifications & chat",
+        ["set_tab_updates"] = "Updates",
+        ["set_tab_help"] = "Accounts & help",
+        ["trf_steam_play"] = "Play via Steam",
+        ["upd_checking"] = "Checking for updates …",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2436,6 +2450,13 @@ internal static class Strings
         ["trf_settings"] = "设置",
         ["trf_updates"] = "检查更新",
         ["trf_unread"] = "{0} 条新消息",
+        ["set_tab_general"] = "常规",
+        ["set_tab_game"] = "游戏",
+        ["set_tab_social"] = "通知和聊天",
+        ["set_tab_updates"] = "更新",
+        ["set_tab_help"] = "账户和帮助",
+        ["trf_steam_play"] = "通过 Steam 开始游戏",
+        ["upd_checking"] = "正在检查更新……",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3247,6 +3268,13 @@ internal static class Strings
         ["trf_settings"] = "Настройки",
         ["trf_updates"] = "Проверить обновления",
         ["trf_unread"] = "новых: {0}",
+        ["set_tab_general"] = "Общие",
+        ["set_tab_game"] = "Игра",
+        ["set_tab_social"] = "Уведомления и чат",
+        ["set_tab_updates"] = "Обновления",
+        ["set_tab_help"] = "Аккаунты и помощь",
+        ["trf_steam_play"] = "Играть через Steam",
+        ["upd_checking"] = "Поиск обновлений …",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -4058,6 +4086,13 @@ internal static class Strings
         ["trf_settings"] = "الإعدادات",
         ["trf_updates"] = "البحث عن تحديثات",
         ["trf_unread"] = "{0} جديدة",
+        ["set_tab_general"] = "عام",
+        ["set_tab_game"] = "اللعبة",
+        ["set_tab_social"] = "الإشعارات والدردشة",
+        ["set_tab_updates"] = "التحديثات",
+        ["set_tab_help"] = "الحسابات والمساعدة",
+        ["trf_steam_play"] = "العب عبر Steam",
+        ["upd_checking"] = "جارٍ البحث عن تحديثات …",
     };
 
 }

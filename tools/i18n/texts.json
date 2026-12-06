@@ -5647,5 +5647,54 @@
   "zh": "{0} 条新消息",
   "ru": "новых: {0}",
   "ar": "{0} جديدة"
+ },
+ "set_tab_general": {
+  "de": "Allgemein",
+  "en": "General",
+  "zh": "常规",
+  "ru": "Общие",
+  "ar": "عام"
+ },
+ "set_tab_game": {
+  "de": "Spiel",
+  "en": "Game",
+  "zh": "游戏",
+  "ru": "Игра",
+  "ar": "اللعبة"
+ },
+ "set_tab_social": {
+  "de": "Benachrichtigungen & Chat",
+  "en": "Notifications & chat",
+  "zh": "通知和聊天",
+  "ru": "Уведомления и чат",
+  "ar": "الإشعارات والدردشة"
+ },
+ "set_tab_updates": {
+  "de": "Updates",
+  "en": "Updates",
+  "zh": "更新",
+  "ru": "Обновления",
+  "ar": "التحديثات"
+ },
+ "set_tab_help": {
+  "de": "Konten & Hilfe",
+  "en": "Accounts & help",
+  "zh": "账户和帮助",
+  "ru": "Аккаунты и помощь",
+  "ar": "الحسابات والمساعدة"
+ },
+ "trf_steam_play": {
+  "de": "Über Steam spielen",
+  "en": "Play via Steam",
+  "zh": "通过 Steam 开始游戏",
+  "ru": "Играть через Steam",
+  "ar": "العب عبر Steam"
+ },
+ "upd_checking": {
+  "de": "Suche nach Updates …",
+  "en": "Checking for updates …",
+  "zh": "正在检查更新……",
+  "ru": "Поиск обновлений …",
+  "ar": "جارٍ البحث عن تحديثات …"
  }
 }

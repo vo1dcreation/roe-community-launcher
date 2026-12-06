@@ -81,6 +81,10 @@ public partial class MainWindow
         {
             new TrayAction("\uf04b", _gameRunning ? Loc.T("play_running") : Loc.T("trf_play"), () => { Front(); ShowPage("play"); Play_Click(this, new RoutedEventArgs()); },
                 !_gameRunning && PlayButton.IsEnabled),
+            SteamPlayButton.Visibility == Visibility.Visible
+                ? new TrayAction("\uf1b6", Loc.T("trf_steam_play"), () => { Front(); ShowPage("play"); SteamPlay_Click(this, new RoutedEventArgs()); },
+                    !_gameRunning && PlayButton.IsEnabled && SteamPlayButton.IsEnabled, Brand: true)
+                : null,
             new TrayAction("\uf0c0", Loc.T("trf_open_friends"), () => { Front(); SetPanel(true); }, _social != null,
                 _unread.Values.Sum() + _worldUnread is > 0 and var unread ? Loc.T("trf_unread", unread) : null),
             LiveNav.Visibility == Visibility.Visible ? new TrayAction("\uf05b", Loc.T("trf_matches_open"), () => { Front(); LiveNav_Click(this, new RoutedEventArgs()); }) : null,
@@ -88,7 +92,7 @@ public partial class MainWindow
             null,
             new TrayAction("\uf188", Loc.T("trf_report"), () => { Front(); OpenReport(""); }),
             new TrayAction("\uf013", Loc.T("trf_settings"), () => { Front(); ShowPage("settings"); }),
-            new TrayAction("\uf019", Loc.T("trf_updates"), async () => { Front(); ShowPage("settings"); await CheckUpdatesAsync(true); }),
+            new TrayAction("\uf019", Loc.T("trf_updates"), async () => { Front(); ShowSettingsTab("updates"); await CheckUpdatesAsync(true); }),
             null,
             new TrayAction("\uf011", Loc.T("tray_exit"), ExitLauncher)
         };
