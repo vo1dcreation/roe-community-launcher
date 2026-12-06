@@ -428,20 +428,29 @@ public partial class MainWindow : Window
 
     private async void StatsRefresh_Click(object sender, RoutedEventArgs e)
     {
-        if (_busy) { await StatsTickAsync(); return; }
+        if (_busy) { await StatsTickAsync(true); return; }
         await RefreshServerAsync();
     }
 
+    /// <summary>
+    /// Spielmodus: Während das Spiel läuft, fragt der Launcher im Hintergrund nichts ab (kein Ruckeln auf schwächeren PCs).
+    /// Holt man den Launcher aber nach vorn (Alt+Tab), aktualisiert er sich wie gewohnt; Knöpfe zum Aktualisieren gehen immer.
+    /// </summary>
+    private bool LookingDuringGame => _gameRunning && IsActive && WindowState != WindowState.Minimized;
+
+    /// <summary>Gerade beim Beitreten oder im Spiel ohne dass der Launcher vorne ist: nichts abfragen.</summary>
+    private bool HoldPolling => _busy && !LookingDuringGame;
+
     /// <summary>Alle 15 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
-    private async Task StatsTickAsync()
+    private async Task StatsTickAsync(bool force = false)
     {
-        if (_busy || Away || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
+        if ((_busy && !(force && _gameRunning) && !LookingDuringGame) || Away || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
         try
         {
             var folder = RoePaths.AccountFolder(_serverAddress!);
             var info = await AccountClient.InvokeAsync(_serverIp, folder, "INFO");
             var stats = await AccountClient.StatsAsync(_serverIp, folder);
-            if (!_busy && SelectedServer?.Address == _serverAddress)
+            if ((!_busy || _gameRunning) && SelectedServer?.Address == _serverAddress)
             {
                 if (ServerStatus.Text == Loc.T("stat_restarting")) ServerStatus.Text = Loc.T("stat_reachable");   // wieder da
                 ShowStats(info, AccountClient.ParseStats(stats));

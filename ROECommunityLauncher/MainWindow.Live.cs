@@ -43,7 +43,7 @@ public partial class MainWindow
     private async Task RefreshLiveAsync(bool force)
     {
         var b = LeaderboardService.Base(SelectedServer?.Address);
-        if (b == null || _liveLoading || WindowState == WindowState.Minimized || !IsVisible || _gameRunning) return;
+        if (b == null || _liveLoading || WindowState == WindowState.Minimized || !IsVisible || (_gameRunning && !IsActive && !force)) return;
         bool onLive = LivePage.Visibility == Visibility.Visible, onPlay = PlayPage.Visibility == Visibility.Visible;
         if (!onLive && !onPlay) return;
         var every = onLive ? TimeSpan.FromSeconds(5) : TimeSpan.FromSeconds(30);

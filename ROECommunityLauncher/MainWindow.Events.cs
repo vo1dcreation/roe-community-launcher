@@ -24,7 +24,14 @@ public partial class MainWindow
         _eventTimer.Tick += (_, _) => RenderEvent();
         _steamTimer.Tick += (_, _) => SteamTick();
         // Minimiert: keine Serverabfragen (siehe StatsTickAsync); beim Wiederherstellen sofort aktualisieren
-        StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized && !_busy) await StatsTickAsync(); };
+        StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized && !HoldPolling) await StatsTickAsync(); };
+        // Im Spiel per Alt+Tab nach vorn geholt: sofort aktuelle Zahlen und Matches zeigen
+        Activated += async (_, _) =>
+        {
+            if (!_gameRunning) return;
+            await StatsTickAsync();
+            await RefreshLiveAsync(true);
+        };
         SteamLineBox.Text = $"\"{Environment.ProcessPath ?? UpdateInstaller.ExePath}\" {SteamArg} %command%";
 
         // Ein zweiter Start (Doppelklick oder Steams „Spielen“), während der Launcher schon offen ist
