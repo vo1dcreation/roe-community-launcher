@@ -24,6 +24,7 @@ public partial class MainWindow
     private void InitNotify()
     {
         UpdateTray();
+        InitRenderGuard();
         Autostart.Repair();
         if (DiscordPresence.ValidId(_cfg.DiscordAppId)) _discord = new DiscordPresence(_cfg.DiscordAppId);
         _presenceTimer.Tick += async (_, _) => { if (_discord != null && _u.DiscordStatus) await _discord.RetryAsync(); };
@@ -34,6 +35,7 @@ public partial class MainWindow
             // Mit Windows gestartet: in den Infobereich. Gibt es dort (noch) kein Symbol, wäre der Launcher unerreichbar: dann minimiert in die Taskleiste.
             if (Environment.GetCommandLineArgs().Contains(Autostart.TrayArg))
             {
+                RenderQuietly();
                 if (_tray?.Visible == true) Hide();
                 else WindowState = WindowState.Minimized;
             }
