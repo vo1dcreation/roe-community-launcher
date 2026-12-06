@@ -31,7 +31,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="{Binding (ui:Ui.Radius), RelativeSource={RelativeSource TemplatedParent}}" x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"><ContentPresenter.RenderTransform><TranslateTransform X="-2"/></ContentPresenter.RenderTransform></ContentPresenter>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#40FFFFFF"/><Setter TargetName="Bd" Property="BorderBrush" Value="#66FF9900"/></Trigger>
@@ -50,7 +50,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="{Binding (ui:Ui.Radius), RelativeSource={RelativeSource TemplatedParent}}" x:Name="Bd" Background="{StaticResource OrangeBrush}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter.RenderTransform><TranslateTransform X="-2"/></ContentPresenter.RenderTransform></ContentPresenter>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource OrangeHoverBrush}"/></Trigger>
@@ -309,7 +309,7 @@
       <Setter Property="FontSize" Value="13"/>
       <Setter Property="FontWeight" Value="Normal"/>
       <Setter Property="VerticalAlignment" Value="Center"/>
-      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Margin" Value="0,0,8,2"/>
     </Style>
     <Style x:Key="BrandIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
       <Setter Property="FontFamily" Value="{StaticResource BrandFont}"/>
