@@ -23,7 +23,7 @@ public partial class MainWindow
     {
         _ticketTimer.Tick += async (_, _) => await CheckTicketsAsync();
         _ticketTimer.Start();
-        Loaded += async (_, _) => { await Task.Delay(TimeSpan.FromSeconds(6)); await CheckTicketsAsync(); };
+        OnReady(async () => { await Task.Delay(TimeSpan.FromSeconds(6)); await CheckTicketsAsync(); });
         Activated += async (_, _) => { if (DateTime.UtcNow - _ticketAt > TimeSpan.FromMinutes(2)) await CheckTicketsAsync(); };
         Loc.Changed += ShowTicketButton;
     }

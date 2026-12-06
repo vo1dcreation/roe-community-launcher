@@ -23,7 +23,7 @@ public partial class MainWindow
         _liveTimer.Tick += async (_, _) => await RefreshLiveAsync(false);
         _liveTimer.Start();
         ServerBox.SelectionChanged += (_, _) => { _liveAvailable = null; _liveAt = DateTime.MinValue; LiveLink.Visibility = Visibility.Collapsed; UpdateLiveNav(); };
-        Loaded += (_, _) => UpdateLiveNav();
+        OnReady(UpdateLiveNav);
     }
 
     private void UpdateLiveNav() =>

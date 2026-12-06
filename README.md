@@ -60,6 +60,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.24 | Matches je Region (laufend, Räume, Custom-Räume, Suchen), Rangliste (Solo/Squad, TPP/FPP, Wertung/Kills/Platzierung, Seasons, Suche, eigene Platzierung) über die öffentliche Schnittstelle des Servers, Roadmap mit Bugs & Ideen, Abstimmung und Kommentaren |
 | 0.25 | Neues Design RoE OS: Logo in der Seitenleiste, neues Programmsymbol, neuer Hintergrund und ein Ladebildschirm mit leichtem Schneesturm beim Start |
 | 0.25.4 | Kein schwarzes Fenster mehr nach dem Start mit Windows, nach dem Ruhezustand oder nach einem Bildschirmwechsel; Einstellungen in Reitern (Allgemein, Spiel, Benachrichtigungen & Chat, Updates, Konten & Hilfe); „Über Steam spielen“ im Menü im Infobereich; „Nach Updates suchen“ öffnet den Reiter Updates und zeigt das Ergebnis an |
+| 0.25.5 | Start mit Windows: Das Fenster wird erst beim Öffnen gezeichnet (vorher konnte es nach dem Hochfahren schwarz bleiben), mit Wächter, der die Grafik bei Bedarf neu anlegt oder den Launcher einmal neu startet |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |

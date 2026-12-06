@@ -1,5 +1,7 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using ROECommunityLauncher.Services;
@@ -7,16 +9,54 @@ using ROECommunityLauncher.Services;
 namespace ROECommunityLauncher;
 
 /// <summary>
-/// Schutz gegen ein schwarzes Fenster. Beim Start mit Windows legt WPF die Grafikausgabe an, bevor Grafiktreiber
-/// und Bildschirm ganz bereit sind; nach Ruhezustand oder Bildschirmwechsel kann dasselbe passieren. Solange das
-/// Fenster versteckt ist, zeichnet es deshalb in Software, und beim Anzeigen wird die Grafikausgabe frisch angelegt.
+/// Schutz gegen ein schwarzes Fenster.
+/// Beim Start mit Windows wurde das Fenster früher sofort angelegt; direkt nach dem Hochfahren schafft WPF dabei manchmal
+/// den ersten Zeichendurchlauf nie (Fenster bleibt schwarz, Knöpfe reagieren nicht, „Loaded“ kommt nie).
+/// Jetzt: Beim Autostart wird nur das Fensterhandle vorbereitet und alles im Hintergrund gestartet; gezeichnet wird erst
+/// beim Öffnen. Ein Wächter prüft nach dem Öffnen, ob das Fenster fertig wird, legt sonst die Grafik neu an und
+/// startet als letzte Möglichkeit den Launcher neu. Nach Ruhezustand, Entsperren oder Bildschirmwechsel wird die
+/// Grafikausgabe ebenfalls frisch angelegt.
 /// </summary>
 public partial class MainWindow
 {
-    private bool _renderPending;
+    private readonly List<Action> _ready = new();
+    private bool _readyDone, _renderPending, _watching;
+
+    /// <summary>Statt „Loaded“: läuft einmal, sobald der Launcher bereit ist, auch wenn das Fenster noch nicht angezeigt wird.</summary>
+    private void OnReady(Action a) => _ready.Add(a);
+
+    private void RunReady()
+    {
+        if (_readyDone) return;
+        _readyDone = true;
+        foreach (var a in _ready)
+            try { a(); } catch (Exception ex) { Log.Write("ready: " + ex); }
+    }
+
+    /// <summary>Start mit Windows: Fenster nicht anzeigen, nur vorbereiten; alles andere läuft sofort.</summary>
+    public void StartQuiet()
+    {
+        new WindowInteropHelper(this).EnsureHandle();
+        Log.Write("Start mit Windows: Fenster wird erst beim Öffnen gezeichnet");
+        RunReady();
+        _ = EnsureReachableAsync();
+    }
+
+    /// <summary>Ohne Symbol im Infobereich wäre der Launcher unerreichbar: dann nach kurzer Wartezeit minimiert in die Taskleiste.</summary>
+    private async Task EnsureReachableAsync()
+    {
+        var tries = _tray == null ? 4 : 12;
+        for (var i = 0; i < tries && _tray?.Visible != true && !IsVisible; i++) await Task.Delay(5000);
+        if (_tray?.Visible == true || IsVisible) return;
+        Log.Write("Kein Symbol im Infobereich: minimiert in die Taskleiste");
+        ShowActivated = false;
+        WindowState = WindowState.Minimized;
+        Show();
+    }
 
     private void InitRenderGuard()
     {
+        Loaded += (_, _) => RunReady();
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
         SystemEvents.SessionSwitch += OnSessionSwitch;
@@ -26,15 +66,48 @@ public partial class MainWindow
             SystemEvents.DisplaySettingsChanged -= OnDisplayChanged;
             SystemEvents.SessionSwitch -= OnSessionSwitch;
         };
-        IsVisibleChanged += (_, _) => { if (IsVisible && WindowState != WindowState.Minimized) RenderOnShow(); };
-        StateChanged += (_, _) => { if (IsVisible && WindowState != WindowState.Minimized) RenderOnShow(); };
+        IsVisibleChanged += (_, _) => OnShown();
+        StateChanged += (_, _) => OnShown();
     }
 
-    /// <summary>Für den versteckten Start: bis zum ersten Anzeigen nur in Software zeichnen.</summary>
-    private void RenderQuietly()
+    private void OnShown()
     {
-        _renderPending = true;
-        SetRenderMode(RenderMode.SoftwareOnly);
+        if (!IsVisible || WindowState == WindowState.Minimized) return;
+        RenderOnShow();
+        WatchFirstRender();
+    }
+
+    /// <summary>Wächter: Wird das Fenster nach dem Öffnen nicht fertig, Grafik neu anlegen, notfalls neu starten.</summary>
+    private async void WatchFirstRender()
+    {
+        if (IsLoaded || _watching) return;
+        _watching = true;
+        try
+        {
+            await Task.Delay(5000);
+            if (IsLoaded || !IsVisible) return;
+            Log.Write("Fenster nach 5 s nicht gezeichnet: Grafikausgabe wird neu angelegt");
+            SetRenderMode(RenderMode.SoftwareOnly);
+            InvalidateVisual();
+            UpdateLayout();
+            await Task.Delay(4000);
+            if (IsLoaded || !IsVisible) { if (IsLoaded) Log.Write("Fenster jetzt gezeichnet (Software)"); return; }
+            if (_busy || _gameRunning) { Log.Write("Fenster weiterhin nicht gezeichnet, Spiel läuft: kein Neustart"); return; }
+            Log.Write("Fenster weiterhin nicht gezeichnet: Launcher startet neu");
+            RestartSelf();
+        }
+        finally { _watching = false; }
+    }
+
+    private void RestartSelf()
+    {
+        try
+        {
+            ((App)Application.Current).ReleaseSingleInstance();
+            Process.Start(new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false, WorkingDirectory = AppContext.BaseDirectory });
+        }
+        catch (Exception ex) { Log.Write("restart: " + ex.Message); return; }
+        Application.Current.Shutdown();
     }
 
     private void RenderOnShow()
@@ -53,7 +126,9 @@ public partial class MainWindow
     /// <summary>Nach Ruhezustand, Entsperren oder Bildschirmwechsel: sofort neu anlegen, wenn sichtbar, sonst beim nächsten Anzeigen.</summary>
     private void ResetRendering() => Dispatcher.BeginInvoke(() =>
     {
-        RenderQuietly();
+        if (!IsLoaded) return;
+        _renderPending = true;
+        SetRenderMode(RenderMode.SoftwareOnly);
         if (IsVisible && WindowState != WindowState.Minimized) RenderOnShow();
     });
 

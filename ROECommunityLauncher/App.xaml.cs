@@ -47,7 +47,7 @@ public partial class App : Application
         {
             var quiet = new MainWindow();
             MainWindow = quiet;
-            quiet.Show();
+            quiet.StartQuiet();
             return;
         }
         var splash = new SplashWindow();

@@ -21,7 +21,7 @@ public partial class MainWindow
         if (url == null) return;
         _streamTimer.Tick += async (_, _) => await RefreshStreamsAsync();
         _streamTimer.Start();
-        Loaded += async (_, _) => await RefreshStreamsAsync();
+        OnReady(async () => await RefreshStreamsAsync());
     }
 
     private async Task RefreshStreamsAsync(bool force = false)

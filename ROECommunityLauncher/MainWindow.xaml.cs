@@ -84,7 +84,7 @@ public partial class MainWindow : Window
         InitRoadmap();
         InitFriends(); InitTickets(); InitNotify();
         FitToScreen();
-        Loaded += async (_, _) =>
+        OnReady(async () =>
         {
             await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
             await ChatMarker.RemoveAllAsync();           // ebenso die Chat-Datei im Spielordner
@@ -113,7 +113,7 @@ public partial class MainWindow : Window
             _ = Task.Run(() => UpdateInstaller.Cleanup(afterUpdate));
             if (_u.CheckUpdates) await CheckUpdatesAsync(false);
             if (Environment.GetCommandLineArgs().Contains(SteamArg)) StartSteamCountdown(closeAfterGame: true);
-        };
+        });
     }
 
     // ---------- Fensterrahmen ----------

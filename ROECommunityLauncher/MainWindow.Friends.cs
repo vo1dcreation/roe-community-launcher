@@ -74,7 +74,7 @@ public partial class MainWindow
         Loc.Changed += RenderAllSocial;
         // Zurück im Launcher: das sichtbare Gespräch ist jetzt gelesen
         Activated += (_, _) => { if (!IsInitialized) return; MarkChannelRead(); RenderChannels(); UpdateFriendsBadge(); };
-        Loaded += async (_, _) => await PollSocialAsync(false, forceFriends: true);
+        OnReady(async () => await PollSocialAsync(false, forceFriends: true));
     }
 
     private void RenderAllSocial() { RenderFriends(); RenderChannels(); RenderChat(); UpdateFriendsBadge(); }

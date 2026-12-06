@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>ROECommunityLauncher</AssemblyName>
     <RootNamespace>ROECommunityLauncher</RootNamespace>
-    <Version>0.25.4</Version>
+    <Version>0.25.5</Version>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <!-- Nur englische Framework-Ressourcen: die Oberflächentexte kommen aus Services/Strings.cs -->
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

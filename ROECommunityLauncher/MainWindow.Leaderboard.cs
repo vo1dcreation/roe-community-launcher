@@ -22,7 +22,7 @@ public partial class MainWindow
     private void InitLeaderboard()
     {
         ServerBox.SelectionChanged += (_, _) => UpdateLeaderboardNav();
-        Loaded += (_, _) => UpdateLeaderboardNav();
+        OnReady(UpdateLeaderboardNav);
     }
 
     private void UpdateLeaderboardNav()
