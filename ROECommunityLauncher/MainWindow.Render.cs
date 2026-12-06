@@ -42,6 +42,14 @@ public partial class MainWindow
         _ = EnsureReachableAsync();
     }
 
+    public bool TrayReady => _tray == null || _tray.Visible;
+
+    /// <summary>Nach dem Hochfahren mit Ladebildschirm öffnen.</summary>
+    public void OpenFromBoot()
+    {
+        if (!IsVisible || WindowState == WindowState.Minimized) BringToFront();
+    }
+
     /// <summary>Ohne Symbol im Infobereich wäre der Launcher unerreichbar: dann nach kurzer Wartezeit minimiert in die Taskleiste.</summary>
     private async Task EnsureReachableAsync()
     {

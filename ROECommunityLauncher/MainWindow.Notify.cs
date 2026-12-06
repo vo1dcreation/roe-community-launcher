@@ -193,6 +193,8 @@ public partial class MainWindow
         TrayBox.IsChecked = _u.TrayOnClose;
         MinimizePlayBox.IsChecked = _u.MinimizeOnPlay;
         AutostartBox.IsChecked = Autostart.Enabled;
+        AutostartOpenBox.IsChecked = _u.AutostartOpen;
+        AutostartOpenBox.IsEnabled = Autostart.Enabled;
         DiscordBox.IsChecked = _u.DiscordStatus;
         DiscordBox.IsEnabled = _discord != null;
         DiscordHint.Text = Loc.T(_discord != null ? "set_discord_d" : "set_discord_off");
@@ -217,6 +219,8 @@ public partial class MainWindow
         _u.MinimizeOnPlay = MinimizePlayBox.IsChecked == true;
         var auto = AutostartBox.IsChecked == true;
         if (auto != Autostart.Enabled) Autostart.Set(auto);
+        AutostartOpenBox.IsEnabled = auto;
+        _u.AutostartOpen = AutostartOpenBox.IsChecked == true;
         var discord = DiscordBox.IsChecked == true;
         var discordChanged = discord != _u.DiscordStatus;
         _u.DiscordStatus = discord;

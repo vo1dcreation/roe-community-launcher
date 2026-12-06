@@ -618,7 +618,7 @@ internal static class Strings
         ["btn_nt_test"] = "Beispiel zeigen",
         ["set_app_h"] = "Programm",
         ["set_tray"] = "Beim Schließen neben der Uhr weiterlaufen (Nachrichten und Hinweise kommen weiter an)",
-        ["set_autostart"] = "Mit Windows starten (unauffällig neben der Uhr)",
+        ["set_autostart"] = "Mit Windows starten",
         ["set_discord"] = "Discord-Status zeigen (\"Spielt Ring of Elysium\")",
         ["set_discord_d"] = "Nur wenn Discord auf diesem PC läuft. Der Launcher sagt dem Discord-Programm, ob du im Launcher oder im Spiel bist und auf welchem Server, sonst nichts.",
         ["set_discord_off"] = "In dieser Version noch nicht eingerichtet.",
@@ -821,6 +821,7 @@ internal static class Strings
         ["set_tab_help"] = "Konten & Hilfe",
         ["trf_steam_play"] = "Über Steam spielen",
         ["upd_checking"] = "Suche nach Updates …",
+        ["set_autostart_open"] = "Dabei das Fenster mit Ladebildschirm öffnen (sonst nur unauffällig neben der Uhr)",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1436,7 +1437,7 @@ internal static class Strings
         ["btn_nt_test"] = "Show example",
         ["set_app_h"] = "Application",
         ["set_tray"] = "Keep running next to the clock when closed (messages and notifications still arrive)",
-        ["set_autostart"] = "Start with Windows (quietly next to the clock)",
+        ["set_autostart"] = "Start with Windows",
         ["set_discord"] = "Show Discord status (\"Playing Ring of Elysium\")",
         ["set_discord_d"] = "Only when Discord is running on this PC. The launcher tells the Discord app whether you're in the launcher or in game and on which server, nothing else.",
         ["set_discord_off"] = "Not set up in this version yet.",
@@ -1639,6 +1640,7 @@ internal static class Strings
         ["set_tab_help"] = "Accounts & help",
         ["trf_steam_play"] = "Play via Steam",
         ["upd_checking"] = "Checking for updates …",
+        ["set_autostart_open"] = "Open the window with the loading screen (otherwise only quietly next to the clock)",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2254,7 +2256,7 @@ internal static class Strings
         ["btn_nt_test"] = "显示示例",
         ["set_app_h"] = "程序",
         ["set_tray"] = "关闭时在时钟旁继续运行（仍可接收消息和提示）",
-        ["set_autostart"] = "随 Windows 启动（安静地在时钟旁运行）",
+        ["set_autostart"] = "随 Windows 启动",
         ["set_discord"] = "显示 Discord 状态（“正在玩 Ring of Elysium”）",
         ["set_discord_d"] = "仅当此电脑上运行 Discord 时生效。启动器只会告诉 Discord 程序你是在启动器中还是在游戏中以及在哪个服务器上，不会发送其他内容。",
         ["set_discord_off"] = "此版本尚未设置。",
@@ -2457,6 +2459,7 @@ internal static class Strings
         ["set_tab_help"] = "账户和帮助",
         ["trf_steam_play"] = "通过 Steam 开始游戏",
         ["upd_checking"] = "正在检查更新……",
+        ["set_autostart_open"] = "同时打开带加载画面的窗口（否则只在时钟旁安静运行）",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3072,7 +3075,7 @@ internal static class Strings
         ["btn_nt_test"] = "Показать пример",
         ["set_app_h"] = "Программа",
         ["set_tray"] = "При закрытии продолжать работать рядом с часами (сообщения и уведомления продолжают приходить)",
-        ["set_autostart"] = "Запускать вместе с Windows (тихо рядом с часами)",
+        ["set_autostart"] = "Запускать вместе с Windows",
         ["set_discord"] = "Показывать статус в Discord («Играет в Ring of Elysium»)",
         ["set_discord_d"] = "Только если Discord запущен на этом ПК. Лаунчер сообщает программе Discord лишь то, в лаунчере вы или в игре и на каком сервере.",
         ["set_discord_off"] = "В этой версии ещё не настроено.",
@@ -3275,6 +3278,7 @@ internal static class Strings
         ["set_tab_help"] = "Аккаунты и помощь",
         ["trf_steam_play"] = "Играть через Steam",
         ["upd_checking"] = "Поиск обновлений …",
+        ["set_autostart_open"] = "При этом открывать окно с экраном загрузки (иначе только тихо рядом с часами)",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -3890,7 +3894,7 @@ internal static class Strings
         ["btn_nt_test"] = "عرض مثال",
         ["set_app_h"] = "البرنامج",
         ["set_tray"] = "الاستمرار بجوار الساعة عند الإغلاق (تستمر الرسائل والتنبيهات في الوصول)",
-        ["set_autostart"] = "التشغيل مع Windows (بهدوء بجوار الساعة)",
+        ["set_autostart"] = "التشغيل مع Windows",
         ["set_discord"] = "إظهار حالة Discord (\"يلعب Ring of Elysium\")",
         ["set_discord_d"] = "فقط عندما يعمل Discord على هذا الحاسوب. يخبر المشغّل برنامج Discord فقط ما إذا كنت في المشغّل أو في اللعبة وعلى أي خادم، ولا شيء غير ذلك.",
         ["set_discord_off"] = "لم يتم إعداده في هذا الإصدار بعد.",
@@ -4093,6 +4097,7 @@ internal static class Strings
         ["set_tab_help"] = "الحسابات والمساعدة",
         ["trf_steam_play"] = "العب عبر Steam",
         ["upd_checking"] = "جارٍ البحث عن تحديثات …",
+        ["set_autostart_open"] = "فتح النافذة مع شاشة التحميل (وإلا بهدوء بجوار الساعة فقط)",
     };
 
 }

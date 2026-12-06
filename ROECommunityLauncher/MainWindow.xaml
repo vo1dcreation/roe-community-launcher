@@ -1007,6 +1007,7 @@
          <CheckBox x:Name="MinimizePlayBox" Content="{loc:T set_minplay}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="TrayBox" Content="{loc:T set_tray}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="AutostartBox" Content="{loc:T set_autostart}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="AutostartOpenBox" Content="{loc:T set_autostart_open}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="26,0,0,8"/>
          <CheckBox x:Name="DiscordBox" Content="{loc:T set_discord}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,6"/>
          <TextBlock x:Name="DiscordHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,12"/>
          <Button Content="{loc:T av_change}" Click="SpAvatar_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="11"/>

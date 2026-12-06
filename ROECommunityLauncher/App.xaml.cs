@@ -48,6 +48,7 @@ public partial class App : Application
             var quiet = new MainWindow();
             MainWindow = quiet;
             quiet.StartQuiet();
+            if (SettingsService.Load().AutostartOpen) _ = OpenAfterBootAsync(quiet);
             return;
         }
         var splash = new SplashWindow();
@@ -68,6 +69,34 @@ public partial class App : Application
     }
 
     /// <summary>Vor der Übergabe an Steam: Sperre freigeben, damit der von Steam gestartete Launcher sofort übernehmen kann.</summary>
+    /// <summary>
+    /// Start mit Windows: warten, bis Windows fertig ist (Symbol im Infobereich da, Rechner mindestens 40 s an), dann
+    /// Ladebildschirm abspielen und das Fenster öffnen. Zu früh angelegt bliebe es sonst schwarz.
+    /// </summary>
+    private static async Task OpenAfterBootAsync(MainWindow main)
+    {
+        for (var i = 0; i < 24 && !main.TrayReady; i++) await Task.Delay(2500);
+        var rest = TimeSpan.FromSeconds(40) - TimeSpan.FromMilliseconds(Environment.TickCount64);
+        if (rest > TimeSpan.Zero) await Task.Delay(rest);
+        await Task.Delay(3000);
+        if (main.IsVisible && main.WindowState != WindowState.Minimized) return;   // schon selbst geöffnet
+
+        Log.Write("Start mit Windows: Ladebildschirm und Fenster öffnen");
+        var opened = false;
+        void Open() { if (opened) return; opened = true; main.OpenFromBoot(); }
+        var splash = new SplashWindow();
+        splash.ContentRendered += async (_, _) =>
+        {
+            await Task.Delay(SplashWindow.MinDuration);
+            Open();
+            splash.Finish();
+        };
+        splash.Show();
+        // Falls der Ladebildschirm nicht zeichnet: Fenster trotzdem öffnen
+        await Task.Delay(SplashWindow.MinDuration + TimeSpan.FromSeconds(4));
+        if (!opened) { Open(); try { splash.Close(); } catch { } }
+    }
+
     public void ReleaseSingleInstance()
     {
         try { if (_owned) { _single?.ReleaseMutex(); _owned = false; } } catch { }
