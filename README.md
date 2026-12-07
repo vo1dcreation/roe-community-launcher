@@ -74,6 +74,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.25.16 | Hinweis beim Start direkt aus dem ZIP/RAR-Archiv (statt späterem Absturz) |
 | 0.26 | Lounge mit Solitär: Tages-Challenge mit garantiert lösbaren Karten, freies Spiel, Ziehen und Ablegen, Statistik (lokal) |
 | 0.26.1 | Startseite lädt die Matches und Custom-Lobbys der Regionen sofort beim Öffnen statt erst nach einigen Sekunden |
+| 0.27 | Solitär mit anderen: Tages-Bestenliste je Server (Züge werden auf der Support-Seite nachgespielt), „Spielt Solitär“ in der Freundesliste (abschaltbar), Herausforderungen per Flüstern, Eintrag im Menü neben der Uhr |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
