@@ -1091,7 +1091,7 @@ public partial class MainWindow : Window
         catch (Exception ex) { Services.Log.Write("open folder: " + ex.Message); }
     }
 
-    /// <summary>Standard 1440 × 860; auf kleineren Bildschirmen so groß, wie der Arbeitsbereich erlaubt.</summary>
+    /// <summary>Standard 1440 × 900; auf kleineren Bildschirmen so groß, wie der Arbeitsbereich erlaubt.</summary>
     private void FitToScreen()
     {
         var wa = SystemParameters.WorkArea;

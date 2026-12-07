@@ -5,7 +5,7 @@
         xmlns:loc="clr-namespace:ROECommunityLauncher.Services"
         xmlns:ui="clr-namespace:ROECommunityLauncher"
         xmlns:ctl="clr-namespace:ROECommunityLauncher.Controls"
-        Title="RoE Community Launcher" Icon="/Assets/app.ico" Height="860" Width="1440"
+        Title="RoE Community Launcher" Icon="/Assets/app.ico" Height="900" Width="1440"
         ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}" Foreground="White" FontFamily="{StaticResource AppFont}"
         UseLayoutRounding="True" SnapsToDevicePixels="True" FlowDirection="{Binding Flow, Source={x:Static loc:Loc.I}}">
