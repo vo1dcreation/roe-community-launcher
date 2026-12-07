@@ -22,19 +22,53 @@ public partial class MainWindow
 
     private void LoungeNav_Click(object sender, RoutedEventArgs e) => ShowPage("lounge");
 
+    private string _lgView = "home";
+
     private void OnLoungeShown(bool shown)
     {
-        if (!shown) { SaveLounge(); if (_solPresenceOn) _ = SendSolPresenceAsync(false); return; }
+        if (!shown) { SaveLounge(); SaveMines(); if (_solPresenceOn) _ = SendSolPresenceAsync(false); return; }
         _lg ??= SolitaireStore.Load();
+        if (!_lgTimerHooked) { _lgTimer.Tick += (_, _) => { TickLounge(); TickMines(); }; _lgTimerHooked = true; }
+        _lgTimer.Start();
+        _lgClock.Restart();
+        ShowLoungeView(_lgView);
+    }
+    private bool _lgTimerHooked;
+
+    /// <summary>Lounge-Ansicht: Übersicht (Spielkacheln), Solitär oder Minesweeper.</summary>
+    private void ShowLoungeView(string view)
+    {
+        _lgView = view;
+        LgHome.Visibility = view == "home" ? Visibility.Visible : Visibility.Collapsed;
+        LgSolView.Visibility = view == "solitaire" ? Visibility.Visible : Visibility.Collapsed;
+        LgMsView.Visibility = view == "mines" ? Visibility.Visible : Visibility.Collapsed;
+        LoungePage.ScrollToTop();
+        if (view != "solitaire" && _solPresenceOn) _ = SendSolPresenceAsync(false);
+        if (view == "solitaire") OpenSolitaireView();
+        else if (view == "mines") OpenMinesView();
+        else UpdateLoungeHome();
+    }
+
+    private void UpdateLoungeHome()
+    {
+        if (_lg == null) return;
+        LgSolStat.Text = _lg.DailyDate == SolitaireStore.Today && _lg.DailyBestMs > 0 ? Loc.T("lg_home_sol_done", Clock(_lg.DailyBestMs)) : Loc.T("trf_sol_daily");
+        LgMsStat.Text = _lg.MsBest.TryGetValue("easy", out var b) && b > 0 ? Loc.T("ms_home_best", Clock(b)) : "";
+    }
+
+    private void LgOpenSol_Click(object sender, RoutedEventArgs e) => ShowLoungeView("solitaire");
+    private void LgOpenMs_Click(object sender, RoutedEventArgs e) => ShowLoungeView("mines");
+    private void LgBack_Click(object sender, RoutedEventArgs e) { SaveLounge(); SaveMines(); ShowLoungeView("home"); }
+
+    private void OpenSolitaireView()
+    {
+        if (_lg == null) return;
         if (_board == null)
         {
             _board = new SolitaireBoard { SuitNames = new[] { Loc.T("lg_spades"), Loc.T("lg_hearts"), Loc.T("lg_diamonds"), Loc.T("lg_clubs") } };
             _board.Moved += OnBoardMoved;
             LgBoardHost.Children.Add(_board);
-            _lgTimer.Tick += (_, _) => TickLounge();
         }
-        _lgTimer.Start();
-        _lgClock.Restart();
         _ = RefreshSolBoardAsync();
         if (_lg.Pending != "") _ = SubmitPendingAsync(false);
         RenderLoungeModes();
@@ -150,7 +184,7 @@ public partial class MainWindow
         var g = _board?.Game;
         var paused = _gameRunning;
         LgPaused.Visibility = paused && g is { Started: true, Won: false } ? Visibility.Visible : Visibility.Collapsed;
-        if (g == null || !g.Started || g.Won || paused || LoungePage.Visibility != Visibility.Visible || WindowState == WindowState.Minimized || !IsVisible) return;
+        if (g == null || !g.Started || g.Won || paused || LoungePage.Visibility != Visibility.Visible || LgSolView.Visibility != Visibility.Visible || WindowState == WindowState.Minimized || !IsVisible) return;
         g.ElapsedMs += dt;
         LgTime.Text = Clock(g.ElapsedMs);
         // „spielt gerade Solitär“ alle 60 s auffrischen (nur wenn erlaubt)

@@ -848,7 +848,88 @@
      <!-- ===== ROADMAP ===== -->
      <!-- Lounge: Solitär -->
      <ScrollViewer x:Name="LoungePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-      <StackPanel Margin="36,0,36,24">
+      <Grid Margin="36,0,36,24">
+      <!-- Übersicht: Spiele als Kacheln wie bei den News -->
+      <StackPanel x:Name="LgHome">
+       <TextBlock Text="{loc:T lg_home_title}" FontSize="34" FontWeight="Black"/>
+       <TextBlock Text="{loc:T lg_home_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,22" TextWrapping="Wrap"/>
+       <ctl:AutoGrid MinItemWidth="320" MaxColumns="3">
+        <Button Style="{StaticResource TileButton}" Click="LgOpenSol_Click" Margin="0,0,14,14" Height="372">
+         <DockPanel>
+          <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
+           <Image FlowDirection="LeftToRight" Source="/Assets/lounge/solitaire.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+           <Border VerticalAlignment="Bottom" Height="60">
+            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#D90E1621" Offset="1"/></LinearGradientBrush></Border.Background>
+           </Border>
+           <Border Height="3" VerticalAlignment="Bottom" Background="{StaticResource OrangeBrush}"/>
+          </Grid>
+          <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
+           <TextBlock x:Name="LgSolStat" DockPanel.Dock="Right" Foreground="#8C9BAB" FontSize="11" VerticalAlignment="Center"/>
+           <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="14,6">
+            <Border.Style>
+             <Style TargetType="Border">
+              <Setter Property="Background" Value="#1FFF9900"/>
+              <Setter Property="BorderBrush" Value="#80FF9900"/>
+              <Setter Property="TextElement.Foreground" Value="{StaticResource OrangeBrush}"/>
+              <Style.Triggers>
+               <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                <Setter Property="Background" Value="{StaticResource OrangeBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
+                <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+               </DataTrigger>
+              </Style.Triggers>
+             </Style>
+            </Border.Style>
+            <TextBlock Text="{loc:T lg_play}" FontSize="11" FontWeight="Bold"/>
+           </Border>
+          </DockPanel>
+          <StackPanel Margin="16,14,16,10">
+           <TextBlock Text="{loc:T lg_title}" FontSize="17" FontWeight="Bold"/>
+           <TextBlock Text="{loc:T lg_sol_desc}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" LineHeight="18" LineStackingStrategy="BlockLineHeight" Margin="0,6,0,0"/>
+          </StackPanel>
+         </DockPanel>
+        </Button>
+        <Button Style="{StaticResource TileButton}" Click="LgOpenMs_Click" Margin="0,0,14,14" Height="372">
+         <DockPanel>
+          <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
+           <Image FlowDirection="LeftToRight" Source="/Assets/lounge/minesweeper.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+           <Border VerticalAlignment="Bottom" Height="60">
+            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#D90E1621" Offset="1"/></LinearGradientBrush></Border.Background>
+           </Border>
+           <Border Height="3" VerticalAlignment="Bottom" Background="{StaticResource OrangeBrush}"/>
+          </Grid>
+          <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
+           <TextBlock x:Name="LgMsStat" DockPanel.Dock="Right" Foreground="#8C9BAB" FontSize="11" VerticalAlignment="Center"/>
+           <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="14,6">
+            <Border.Style>
+             <Style TargetType="Border">
+              <Setter Property="Background" Value="#1FFF9900"/>
+              <Setter Property="BorderBrush" Value="#80FF9900"/>
+              <Setter Property="TextElement.Foreground" Value="{StaticResource OrangeBrush}"/>
+              <Style.Triggers>
+               <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                <Setter Property="Background" Value="{StaticResource OrangeBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
+                <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+               </DataTrigger>
+              </Style.Triggers>
+             </Style>
+            </Border.Style>
+            <TextBlock Text="{loc:T lg_play}" FontSize="11" FontWeight="Bold"/>
+           </Border>
+          </DockPanel>
+          <StackPanel Margin="16,14,16,10">
+           <TextBlock Text="{loc:T ms_title}" FontSize="17" FontWeight="Bold"/>
+           <TextBlock Text="{loc:T ms_desc}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" LineHeight="18" LineStackingStrategy="BlockLineHeight" Margin="0,6,0,0"/>
+          </StackPanel>
+         </DockPanel>
+        </Button>
+       </ctl:AutoGrid>
+      </StackPanel>
+
+      <!-- Solitär -->
+      <StackPanel x:Name="LgSolView" Visibility="Collapsed">
+       <Button Content="{loc:T lg_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="LgBack_Click" HorizontalAlignment="Left" Margin="0,4,0,10"/>
        <DockPanel Margin="0,0,0,18">
         <WrapPanel x:Name="LgModeChips" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
         <StackPanel>
@@ -935,6 +1016,62 @@
         </StackPanel>
        </WrapPanel>
       </StackPanel>
+
+      <!-- Minesweeper -->
+      <StackPanel x:Name="LgMsView" Visibility="Collapsed">
+       <Button Content="{loc:T lg_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="LgBack_Click" HorizontalAlignment="Left" Margin="0,4,0,10"/>
+       <DockPanel Margin="0,0,0,18">
+        <WrapPanel x:Name="MsLevelChips" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
+        <StackPanel>
+         <TextBlock Text="{loc:T lg_eyebrow}" Foreground="{StaticResource OrangeBrush}" FontSize="11" FontWeight="Bold"/>
+         <TextBlock Text="{loc:T ms_title}" FontSize="34" FontWeight="Black"/>
+        </StackPanel>
+       </DockPanel>
+       <WrapPanel>
+        <StackPanel Margin="0,0,40,0">
+         <DockPanel Margin="0,0,0,16" LastChildFill="False">
+          <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+           <TextBlock Text="&#xf024;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}" FontSize="13"/>
+           <TextBlock x:Name="MsMinesLeft" FontSize="16" FontWeight="Bold" Margin="0,0,20,0"/>
+           <TextBlock Text="&#xf017;" Style="{StaticResource Icon}" Foreground="{StaticResource MutedBrush}" FontSize="13"/>
+           <TextBlock x:Name="MsTime" FontSize="16" FontWeight="Bold" Text="0:00"/>
+           <TextBlock x:Name="MsPaused" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Text="{loc:T lg_paused}"/>
+          </StackPanel>
+          <Button DockPanel.Dock="Right" Click="MsNew_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_new}"/></StackPanel>
+          </Button>
+         </DockPanel>
+         <Grid>
+          <Grid x:Name="MsBoardHost" HorizontalAlignment="Left"/>
+          <Border x:Name="MsEnd" Visibility="Collapsed" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10" Background="#F70D141C" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="28,22">
+           <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.6" Color="Black"/></Border.Effect>
+           <StackPanel>
+            <TextBlock x:Name="MsEndIcon" Style="{StaticResource Icon}" FontSize="34" HorizontalAlignment="Center" Margin="0"/>
+            <TextBlock x:Name="MsEndTitle" FontSize="30" FontWeight="Black" HorizontalAlignment="Center" Margin="0,10,0,2"/>
+            <TextBlock x:Name="MsEndText" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+             <Button Style="{StaticResource PrimaryButton}" Click="MsNew_Click" Padding="18,9" FontSize="12" Content="{loc:T lg_again}"/>
+             <Button Click="MsShowBoard_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Content="{loc:T ms_show_board}"/>
+            </StackPanel>
+           </StackPanel>
+          </Border>
+         </Grid>
+         <TextBlock Text="{loc:T ms_status}" Foreground="#718396" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap" MaxWidth="820" HorizontalAlignment="Left"/>
+        </StackPanel>
+        <StackPanel Width="250">
+         <TextBlock Text="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,0,0,12"/>
+         <UniformGrid Columns="2">
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="MsPlayed" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_played}" Foreground="#718396" FontSize="12"/></StackPanel>
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="MsWonPct" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_wonpct}" Foreground="#718396" FontSize="12"/></StackPanel>
+         </UniformGrid>
+         <TextBlock Text="{loc:T ms_best_h}" Style="{StaticResource SectionLabel}" Margin="0,14,0,8"/>
+         <StackPanel x:Name="MsBestList"/>
+         <TextBlock Text="{loc:T lg_local}" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,24,0,0"/>
+        </StackPanel>
+       </WrapPanel>
+      </StackPanel>
+
+      </Grid>
      </ScrollViewer>
 
      <Grid x:Name="RoadmapPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">

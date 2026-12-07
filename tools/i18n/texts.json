@@ -6116,5 +6116,145 @@
   "zh": "挑战未完成",
   "ru": "Испытание ждёт",
   "ar": "التحدي متاح"
+ },
+ "lg_home_title": {
+  "de": "Lounge",
+  "en": "Lounge",
+  "zh": "休息室",
+  "ru": "Лаунж",
+  "ar": "الاستراحة"
+ },
+ "lg_home_intro": {
+  "de": "Kleine Spiele für die Wartezeit. Startet RoE, wird pausiert.",
+  "en": "Small games for the wait. When RoE starts, everything pauses.",
+  "zh": "等待时的小游戏。RoE 启动时会自动暂停。",
+  "ru": "Мини-игры, чтобы скоротать ожидание. При запуске RoE всё ставится на паузу.",
+  "ar": "ألعاب صغيرة لوقت الانتظار. عند تشغيل RoE يتوقف كل شيء مؤقتًا."
+ },
+ "lg_back": {
+  "de": "← LOUNGE",
+  "en": "← LOUNGE",
+  "zh": "← 休息室",
+  "ru": "← ЛАУНЖ",
+  "ar": "← الاستراحة"
+ },
+ "lg_play": {
+  "de": "Spielen →",
+  "en": "Play →",
+  "zh": "开始 →",
+  "ru": "Играть →",
+  "ar": "العب ←"
+ },
+ "lg_sol_desc": {
+  "de": "Klondike mit Tages-Challenge, Bestenliste und Herausforderungen unter Freunden.",
+  "en": "Klondike with a daily challenge, leaderboard and challenges between friends.",
+  "zh": "克朗代克纸牌，含每日挑战、排行榜和好友对战。",
+  "ru": "Косынка с испытанием дня, таблицей лидеров и вызовами друзьям.",
+  "ar": "كلوندايك مع تحدٍّ يومي وقائمة متصدرين وتحديات بين الأصدقاء."
+ },
+ "lg_home_sol_done": {
+  "de": "Heute: {0}",
+  "en": "Today: {0}",
+  "zh": "今日：{0}",
+  "ru": "Сегодня: {0}",
+  "ar": "اليوم: {0}"
+ },
+ "ms_title": {
+  "de": "Minesweeper",
+  "en": "Minesweeper",
+  "zh": "扫雷",
+  "ru": "Сапёр",
+  "ar": "كاسحة الألغام"
+ },
+ "ms_desc": {
+  "de": "Gebiet räumen im RoE-Stil: drei Schwierigkeiten, das erste Feld ist immer sicher.",
+  "en": "Clear the area, RoE style: three difficulties, the first tile is always safe.",
+  "zh": "RoE 风格的扫雷：三种难度，第一格永远安全。",
+  "ru": "Разминирование в стиле RoE: три уровня сложности, первая клетка всегда безопасна.",
+  "ar": "تطهير المنطقة بأسلوب RoE: ثلاث مستويات صعوبة، والمربع الأول آمن دائمًا."
+ },
+ "ms_home_best": {
+  "de": "Bestzeit leicht: {0}",
+  "en": "Best easy: {0}",
+  "zh": "简单最佳：{0}",
+  "ru": "Лучшее (лёгкий): {0}",
+  "ar": "الأفضل (سهل): {0}"
+ },
+ "ms_easy": {
+  "de": "Leicht",
+  "en": "Easy",
+  "zh": "简单",
+  "ru": "Лёгкий",
+  "ar": "سهل"
+ },
+ "ms_medium": {
+  "de": "Mittel",
+  "en": "Medium",
+  "zh": "中等",
+  "ru": "Средний",
+  "ar": "متوسط"
+ },
+ "ms_hard": {
+  "de": "Schwer",
+  "en": "Hard",
+  "zh": "困难",
+  "ru": "Сложный",
+  "ar": "صعب"
+ },
+ "ms_show_board": {
+  "de": "Feld ansehen",
+  "en": "View board",
+  "zh": "查看棋盘",
+  "ru": "Посмотреть поле",
+  "ar": "عرض اللوحة"
+ },
+ "ms_status": {
+  "de": "Linksklick deckt auf, Rechtsklick setzt eine Flagge. Klick auf eine Zahl mit passend vielen Flaggen deckt die Nachbarn auf.",
+  "en": "Left click reveals, right click places a flag. Clicking a number with the right number of flags reveals its neighbours.",
+  "zh": "左键翻开，右键插旗。点击已插满旗的数字会翻开周围的格子。",
+  "ru": "Левый клик открывает, правый ставит флаг. Клик по цифре с нужным числом флагов открывает соседей.",
+  "ar": "النقر الأيسر يكشف، والأيمن يضع علمًا. النقر على رقم حوله العدد الصحيح من الأعلام يكشف ما حوله."
+ },
+ "ms_best_h": {
+  "de": "BESTZEITEN",
+  "en": "BEST TIMES",
+  "zh": "最佳用时",
+  "ru": "ЛУЧШЕЕ ВРЕМЯ",
+  "ar": "أفضل الأوقات"
+ },
+ "ms_win_title": {
+  "de": "GEBIET GESICHERT!",
+  "en": "AREA SECURED!",
+  "zh": "区域已清理！",
+  "ru": "ЗОНА ЗАЧИЩЕНА!",
+  "ar": "تم تأمين المنطقة!"
+ },
+ "ms_win_text": {
+  "de": "Alle Minen gefunden in {0}.",
+  "en": "All mines found in {0}.",
+  "zh": "用时 {0} 找出全部地雷。",
+  "ru": "Все мины найдены за {0}.",
+  "ar": "عُثر على كل الألغام في {0}."
+ },
+ "ms_win_record": {
+  "de": "Neue Bestzeit: {0}!",
+  "en": "New best time: {0}!",
+  "zh": "新纪录：{0}！",
+  "ru": "Новый рекорд: {0}!",
+  "ar": "أفضل وقت جديد: {0}!"
+ },
+ "ms_lose_title": {
+  "de": "MINE AUSGELÖST",
+  "en": "MINE TRIGGERED",
+  "zh": "触雷了",
+  "ru": "МИНА СРАБОТАЛА",
+  "ar": "انفجر لغم"
+ },
+ "ms_lose_text": {
+  "de": "Das war knapp. Nächste Runde wird besser!",
+  "en": "That was close. Next round will be better!",
+  "zh": "差一点！下一局会更好！",
+  "ru": "Почти получилось. Следующий раунд будет лучше!",
+  "ar": "كان ذلك قريبًا. الجولة القادمة ستكون أفضل!"
  }
 }

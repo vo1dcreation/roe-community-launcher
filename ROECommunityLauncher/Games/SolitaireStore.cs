@@ -26,6 +26,13 @@ public sealed class SolitaireData
     /// <summary>Laufende Herausforderung im freien Spiel: von/an wen und mit welchem Seed.</summary>
     public string ChallengeWith { get; set; } = "";
     public int ChallengeSeed { get; set; }
+
+    // Minesweeper
+    public string MsLevel { get; set; } = "easy";
+    public int MsPlayed { get; set; }
+    public int MsWon { get; set; }
+    /// <summary>Bestzeit je Schwierigkeit (easy, medium, hard) in ms.</summary>
+    public Dictionary<string, long> MsBest { get; set; } = new();
 }
 
 public static class SolitaireStore

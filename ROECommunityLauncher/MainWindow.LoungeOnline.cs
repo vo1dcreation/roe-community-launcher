@@ -131,6 +131,7 @@ public partial class MainWindow
 
     private Task StartChallengeAsync(string with, int seed)
     {
+        _lgView = "solitaire";
         ShowPage("lounge");
         if (_lg == null || _board == null) return Task.CompletedTask;
         SaveLounge();
