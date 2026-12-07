@@ -6011,5 +6011,110 @@
   "zh": "梅花",
   "ru": "трефы",
   "ar": "سباتي"
+ },
+ "set_sol_status": {
+  "de": "Freunden zeigen, wenn ich in der Lounge Solitär spiele",
+  "en": "Show friends when I'm playing Solitaire in the Lounge",
+  "zh": "在休息室玩纸牌时让好友看到",
+  "ru": "Показывать друзьям, что я играю в пасьянс в лаунже",
+  "ar": "أظهر لأصدقائي عندما ألعب سوليتير في الاستراحة"
+ },
+ "fr_st_solitaire": {
+  "de": "Spielt Solitär",
+  "en": "Playing Solitaire",
+  "zh": "正在玩纸牌接龙",
+  "ru": "Играет в пасьянс",
+  "ar": "يلعب سوليتير"
+ },
+ "lg_ch_menu": {
+  "de": "Zu Solitär herausfordern",
+  "en": "Challenge to Solitaire",
+  "zh": "发起纸牌挑战",
+  "ru": "Вызвать на пасьянс",
+  "ar": "تحدٍّ في سوليتير"
+ },
+ "lg_ch_accept": {
+  "de": "Herausforderung annehmen",
+  "en": "Accept challenge",
+  "zh": "接受挑战",
+  "ru": "Принять вызов",
+  "ar": "اقبل التحدي"
+ },
+ "lg_ch_bar": {
+  "de": "Herausforderung mit {0}: ihr spielt dieselben Karten",
+  "en": "Challenge with {0}: you're playing the same cards",
+  "zh": "与 {0} 的挑战：你们使用相同的牌",
+  "ru": "Вызов с {0}: у вас одинаковые карты",
+  "ar": "تحدٍّ مع {0}: تلعبان الأوراق نفسها"
+ },
+ "lg_ch_send": {
+  "de": "Ergebnis an {0} senden",
+  "en": "Send result to {0}",
+  "zh": "把成绩发给 {0}",
+  "ru": "Отправить результат {0}",
+  "ar": "أرسل النتيجة إلى {0}"
+ },
+ "lg_board_h": {
+  "de": "BESTENLISTE HEUTE",
+  "en": "TODAY'S LEADERBOARD",
+  "zh": "今日排行",
+  "ru": "ЛУЧШИЕ ЗА СЕГОДНЯ",
+  "ar": "متصدرو اليوم"
+ },
+ "lg_board_you": {
+  "de": "(du)",
+  "en": "(you)",
+  "zh": "（你）",
+  "ru": "(ты)",
+  "ar": "(أنت)"
+ },
+ "lg_board_empty": {
+  "de": "Heute hat noch niemand die Challenge gelöst. Sei der Erste!",
+  "en": "Nobody has solved today's challenge yet. Be the first!",
+  "zh": "今天还没有人完成挑战。来做第一个吧！",
+  "ru": "Сегодня испытание ещё никто не прошёл. Будь первым!",
+  "ar": "لم يحل أحد تحدي اليوم بعد. كن الأول!"
+ },
+ "lg_board_total": {
+  "de": "{0} Spieler haben heute gelöst.",
+  "en": "{0} players solved it today.",
+  "zh": "今天有 {0} 名玩家完成。",
+  "ru": "Сегодня решили: {0}.",
+  "ar": "حلّه اليوم {0} لاعبًا."
+ },
+ "lg_board_off": {
+  "de": "Bestenliste gerade nicht erreichbar.",
+  "en": "Leaderboard not reachable right now.",
+  "zh": "排行榜暂时无法访问。",
+  "ru": "Таблица сейчас недоступна.",
+  "ar": "قائمة المتصدرين غير متاحة حاليًا."
+ },
+ "lg_win_rank": {
+  "de": "Platz {0} von {1} heute",
+  "en": "Place {0} of {1} today",
+  "zh": "今日第 {0} 名（共 {1} 人）",
+  "ru": "Место {0} из {1} сегодня",
+  "ar": "المركز {0} من {1} اليوم"
+ },
+ "lg_win_offline": {
+  "de": "Zeit gespeichert, sie wird eingetragen, sobald die Bestenliste erreichbar ist.",
+  "en": "Time saved. It will be entered as soon as the leaderboard is reachable.",
+  "zh": "用时已保存，排行榜可用时会自动提交。",
+  "ru": "Время сохранено и попадёт в таблицу, как только она будет доступна.",
+  "ar": "تم حفظ الوقت، وسيُسجّل عندما تصبح القائمة متاحة."
+ },
+ "trf_solitaire": {
+  "de": "Solitär spielen",
+  "en": "Play Solitaire",
+  "zh": "玩纸牌接龙",
+  "ru": "Играть в пасьянс",
+  "ar": "العب سوليتير"
+ },
+ "trf_sol_daily": {
+  "de": "Challenge offen",
+  "en": "Challenge open",
+  "zh": "挑战未完成",
+  "ru": "Испытание ждёт",
+  "ar": "التحدي متاح"
  }
 }

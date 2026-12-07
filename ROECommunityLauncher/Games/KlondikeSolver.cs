@@ -40,7 +40,7 @@ public static class KlondikeSolver
     }
 
     private static string Key(State s) =>
-        string.Join("/", s.Tab.Select(c => string.Join(",", c)).OrderBy(x => x)) + "#" + string.Join(",", s.Talon.OrderBy(x => x)) + "#" + string.Join(",", s.Found);
+        string.Join("/", s.Tab.Select(c => string.Join(",", c)).OrderBy(x => x, StringComparer.Ordinal)) + "#" + string.Join(",", s.Talon.OrderBy(x => x)) + "#" + string.Join(",", s.Found);
 
     private static bool CanFound(State s, int id) => s.Found[Suit(id)] == Rank(id) - 1;
 

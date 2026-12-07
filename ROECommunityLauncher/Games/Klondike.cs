@@ -38,6 +38,10 @@ public sealed class Klondike
     public long ElapsedMs { get; set; }
     public int Seed { get; private set; }
     private readonly List<string> _history = new();
+    private List<string> _log = new();
+
+    /// <summary>Zugprotokoll zum Nachspielen auf der Support-Seite ("d" ziehen, "a" automatisch, "t3:5-f1" usw.).</summary>
+    public string MovesText => string.Join(" ", _log);
 
     public bool Won => Found.Sum(f => f.Count) == 52;
     public bool Started => Moves > 0;
@@ -114,6 +118,7 @@ public sealed class Klondike
         if (t.Foundation) { Found[t.Index].Add(cards[0]); pts = s.Kind == 'f' ? 0 : 10; }
         else { Tab[t.Index].AddRange(cards); pts = s.Kind == 'w' ? 5 : s.Kind == 'f' ? -15 : 0; }
         if (s.Kind == 't' && Tab[s.Index].Count > 0 && !Tab[s.Index][^1].Up) { Tab[s.Index][^1] = Tab[s.Index][^1].Flip(true); pts += 5; }
+        _log.Add((s.Kind == 't' ? $"t{s.Index}:{s.From}" : s.Kind == 'w' ? "w" : $"f{s.Index}") + "-" + (t.Foundation ? "f" : "t") + t.Index);
         Done(pts);
         return true;
     }
@@ -125,6 +130,7 @@ public sealed class Klondike
         Save();
         if (Stock.Count == 0) { Stock = Enumerable.Reverse(Waste).Select(c => c.Flip(false)).ToList(); Waste = new(); }
         else { Waste.Add(Stock[^1].Flip(true)); Stock.RemoveAt(Stock.Count - 1); }
+        _log.Add("d");
         Done(0);
         return true;
     }
@@ -157,6 +163,7 @@ public sealed class Klondike
                     if (FitsFoundation(Found[f], col[^1])) { Found[f].Add(col[^1]); col.RemoveAt(col.Count - 1); pts += 10; moved = true; break; }
             }
         }
+        _log.Add("a");
         Done(pts);
     }
 
@@ -179,7 +186,7 @@ public sealed class Klondike
     /// <summary>Spielstand als Text: Reihen|Stapel|Ablage|Fundamente|Züge|Punkte|Zeit|Seed.</summary>
     public string Encode() =>
         string.Join("|", Tab.Select(Enc).Concat(new[] { Enc(Stock), Enc(Waste) }).Concat(Found.Select(Enc))
-            .Concat(new[] { Moves.ToString(), Score.ToString(), ElapsedMs.ToString(), Seed.ToString() }));
+            .Concat(new[] { Moves.ToString(), Score.ToString(), ElapsedMs.ToString(), Seed.ToString(), string.Join(" ", _log) }));
 
     private void Load(string s)
     {
@@ -188,6 +195,7 @@ public sealed class Klondike
         Stock = Dec(p[7]); Waste = Dec(p[8]);
         Found = p.Skip(9).Take(4).Select(Dec).ToArray();
         Moves = int.Parse(p[13]); Score = int.Parse(p[14]); ElapsedMs = long.Parse(p[15]); Seed = int.Parse(p[16]);
+        _log = p.Length > 17 && p[17].Length > 0 ? p[17].Split(' ').ToList() : new();
     }
 
     public static Klondike? Decode(string? s)

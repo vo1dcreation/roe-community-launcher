@@ -24,7 +24,7 @@ public partial class MainWindow
 
     private void OnLoungeShown(bool shown)
     {
-        if (!shown) { SaveLounge(); return; }
+        if (!shown) { SaveLounge(); if (_solPresenceOn) _ = SendSolPresenceAsync(false); return; }
         _lg ??= SolitaireStore.Load();
         if (_board == null)
         {
@@ -35,6 +35,8 @@ public partial class MainWindow
         }
         _lgTimer.Start();
         _lgClock.Restart();
+        _ = RefreshSolBoardAsync();
+        if (_lg.Pending != "") _ = SubmitPendingAsync(false);
         RenderLoungeModes();
         if (_board.Game == null) _ = OpenModeAsync(_lg.Mode, false);
         UpdateLounge();
@@ -65,6 +67,10 @@ public partial class MainWindow
             {
                 int seed;
                 if (mode == "daily" && _lg.DailyDate == today && _lg.DailySeed != 0) seed = _lg.DailySeed;
+                else if (mode == "daily" && SolOnline && await SolitaireService.DayAsync(_cfg.SupportUrl!, today) is int serverSeed)
+                {
+                    seed = serverSeed; _lg.DailyDate = today; _lg.DailySeed = seed; _lg.DailyBestMs = 0;
+                }
                 else
                 {
                     var start = mode == "daily" ? int.Parse(today) % 1_000_000 * 100 : Random.Shared.Next(1, int.MaxValue / 2);
@@ -80,6 +86,7 @@ public partial class MainWindow
                 _board.Visibility = Visibility.Visible;
             }
         }
+        if (mode == "daily" || fresh) { if (mode == "daily" || _lg.ChallengeSeed != g.Seed) { _lg.ChallengeWith = ""; _lg.ChallengeSeed = 0; } }
         _board.SetGame(g);
         RenderLoungeModes();
         SaveLounge();
@@ -124,6 +131,12 @@ public partial class MainWindow
             }
         }
         LgWinText.Text = Loc.T(_lg.Mode == "daily" ? "lg_win_daily" : "lg_win_text");
+        LgWinRank.Visibility = Visibility.Collapsed;
+        var challenge = _lg.Mode == "free" && _lg.ChallengeWith != "" && _lg.ChallengeSeed == g.Seed;
+        LgWinSend.Content = challenge ? Loc.T("lg_ch_send", _lg.ChallengeWith) : "";
+        LgWinSend.Visibility = challenge ? Visibility.Visible : Visibility.Collapsed;
+        if (_lg.Mode == "daily") { _lg.Pending = string.Join("|", _lg.DailyDate, g.Seed, g.ElapsedMs, g.Score, g.MovesText); _ = SubmitPendingAsync(true); }
+        _ = SendSolPresenceAsync(false);
         LgWinTime.Text = Clock(g.ElapsedMs);
         LgWinMoves.Text = g.Moves.ToString();
         LgWinScore.Text = g.Score.ToString();
@@ -140,6 +153,9 @@ public partial class MainWindow
         if (g == null || !g.Started || g.Won || paused || LoungePage.Visibility != Visibility.Visible || WindowState == WindowState.Minimized || !IsVisible) return;
         g.ElapsedMs += dt;
         LgTime.Text = Clock(g.ElapsedMs);
+        // „spielt gerade Solitär“ alle 60 s auffrischen (nur wenn erlaubt)
+        if (_u.SolitaireStatus && DateTime.UtcNow - _solPresenceAt > TimeSpan.FromSeconds(60)) _ = SendSolPresenceAsync(true);
+        if (DateTime.UtcNow - _solBoardAt > TimeSpan.FromSeconds(60)) _ = RefreshSolBoardAsync();
     }
 
     private void UpdateLounge()
@@ -151,6 +167,9 @@ public partial class MainWindow
         LgUndoButton.IsEnabled = g?.CanUndo == true && !g.Won;
         LgAutoButton.Visibility = g?.CanAutoFinish == true ? Visibility.Visible : Visibility.Collapsed;
         if (g is not { Won: true }) LgWin.Visibility = Visibility.Collapsed;
+        var ch = _lg.Mode == "free" && _lg.ChallengeWith != "" && g != null && _lg.ChallengeSeed == g.Seed;
+        LgChallengeBar.Visibility = ch ? Visibility.Visible : Visibility.Collapsed;
+        if (ch) LgChallengeText.Text = Loc.T("lg_ch_bar", _lg.ChallengeWith);
         LgToday.Text = DateTime.Now.ToString("d");
         LgTodayBest.Text = _lg.DailyDate == SolitaireStore.Today && _lg.DailyBestMs > 0 ? Clock(_lg.DailyBestMs) : Loc.T("lg_today_open");
         LgPlayed.Text = _lg.Played.ToString();

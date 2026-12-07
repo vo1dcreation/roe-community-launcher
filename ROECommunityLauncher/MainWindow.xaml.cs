@@ -98,6 +98,7 @@ public partial class MainWindow : Window
         InitLive();
         InitLeaderboard();
         InitRoadmap();
+        InitSolitaireOnline();
         InitFriends(); InitTickets(); InitNotify();
         FitToScreen();
         OnReady(async () =>
@@ -788,6 +789,9 @@ public partial class MainWindow : Window
         if (!store && _u.ChatStore) { ChatHistory.Clear(); ChatStoreState.Text = Loc.T("chat_cleared"); }
         else if (store && !_u.ChatStore && _social != null && _social.Key != "") ChatHistory.Save(_social.Key, _chat);
         _u.ChatStore = store;
+        var sol = SolStatusBox.IsChecked == true;
+        if (!sol && _u.SolitaireStatus) _ = SendSolPresenceAsync(false);
+        _u.SolitaireStatus = sol;
         SettingsService.Save(_u);
         UpdateFriendsBadge();
         RenderChannels();
@@ -978,6 +982,7 @@ public partial class MainWindow : Window
             ChatFlashBox.IsChecked = _u.ChatFlash;
             ChatWorldBox.IsChecked = _u.ChatWorldHint;
             ChatStoreBox.IsChecked = _u.ChatStore;
+            SolStatusBox.IsChecked = _u.SolitaireStatus;
             LoadNotifySettings();
             UpdateState.Text = UpdateService.Configured(_cfg.UpdateRepo) ? Loc.T("upd_current", UpdateService.Current.ToString(3)) : Loc.T("upd_off");
 

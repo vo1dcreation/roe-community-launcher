@@ -345,6 +345,7 @@ public partial class MainWindow
         {
             var buttons = new List<UIElement>();
             if (_feat.Chat) buttons.Add(FrIconButton("", Loc.T("fr_whisper"), () => { OpenChannel(f.Name); return Task.CompletedTask; }));
+            if (_feat.Chat) buttons.Add(FrIconButton("", Loc.T("lg_ch_menu"), () => ChallengeAsync(f.Name)));
             buttons.Add(FrIconButton("", Loc.T("fr_remove"), () => ConfirmRemoveAsync(f.Name)));
             FriendsHost.Children.Add(FrRow(f.Name, FriendState(f), StateBrush(f), buttons.ToArray()));
         }
@@ -426,6 +427,7 @@ public partial class MainWindow
         if (_feat.Chat) b.Click += (_, _) => OpenChannel(f.Name);
         var menu = new ContextMenu();
         if (_feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("fr_whisper"), () => OpenChannel(f.Name)));
+        if (_feat.Chat) menu.Items.Add(MenuEntry("\uf522", Loc.T("lg_ch_menu"), async () => await ChallengeAsync(f.Name)));
         menu.Items.Add(MenuEntry("\uf235", Loc.T("fr_remove"), async () => await ConfirmRemoveAsync(f.Name)));
         b.ContextMenu = menu;
         return b;
@@ -450,8 +452,9 @@ public partial class MainWindow
 
     private void AddFriendButtonsEnabled(bool on) { FriendAddBox.IsEnabled = on; FriendAddButton.IsEnabled = on; SpAddBox.IsEnabled = on; }
 
-    private static string FriendState(SocialClient.Friend f)
+    private string FriendState(SocialClient.Friend f)
     {
+        if ((f.State is "lobby" || (f.State == "offline" && f.Launcher)) && _solPlaying.ContainsKey(f.Name)) return Loc.T("fr_st_solitaire");
         var s = f.State switch
         {
             "lobby" => Loc.T("fr_st_lobby"),
@@ -647,6 +650,14 @@ public partial class MainWindow
             Child = new TextBlock { Text = l.Text, TextWrapping = TextWrapping.Wrap, FontSize = 13 }
         };
         box.Children.Add(bubble);
+        if (!own && l.Channel == "whisper" && ChallengeSeed(l.Text) is int chSeed)
+        {
+            var accept = new Button { Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(12, 6, 12, 6), FontSize = 11, Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
+                Content = Loc.T("lg_ch_accept") };
+            var from = l.From;
+            accept.Click += async (_, _) => await AcceptChallengeAsync(from, chSeed);
+            box.Children.Add(accept);
+        }
         if (!own && l.From != "")
         {
             var menu = new ContextMenu();

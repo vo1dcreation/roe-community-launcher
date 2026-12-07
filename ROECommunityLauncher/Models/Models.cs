@@ -54,6 +54,8 @@ public sealed class UserSettings
     public bool MinimizeOnPlay { get; set; } = true;
     /// <summary>Beim Start mit Windows das Fenster mit Ladebildschirm öffnen (sonst nur im Infobereich).</summary>
     public bool AutostartOpen { get; set; } = true;
+    /// <summary>Freunden zeigen, wenn man in der Lounge Solitär spielt (Status über die Support-Seite).</summary>
+    public bool SolitaireStatus { get; set; } = true;
     /// <summary>Geschlossene Flüster-Chats (Name klein → Zeitpunkt der letzten Nachricht beim Schließen). Neue Nachrichten öffnen sie wieder.</summary>
     public Dictionary<string, long> ClosedChats { get; set; } = new();
     public bool TrayHintShown { get; set; }

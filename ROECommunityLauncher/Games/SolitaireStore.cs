@@ -21,6 +21,11 @@ public sealed class SolitaireData
     public string SavedDaily { get; set; } = "";
     public string SavedDailyDate { get; set; } = "";
     public string SavedFree { get; set; } = "";
+    /// <summary>Gelöste Tages-Challenge, die noch nicht eingereicht werden konnte: Tag|Seed|ms|Punkte|Züge.</summary>
+    public string Pending { get; set; } = "";
+    /// <summary>Laufende Herausforderung im freien Spiel: von/an wen und mit welchem Seed.</summary>
+    public string ChallengeWith { get; set; } = "";
+    public int ChallengeSeed { get; set; }
 }
 
 public static class SolitaireStore

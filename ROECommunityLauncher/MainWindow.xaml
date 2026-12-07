@@ -876,6 +876,12 @@
           </Button>
           <Button x:Name="LgAutoButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="LgAuto_Click" Padding="12,7" FontSize="11" Visibility="Collapsed" Content="{loc:T lg_auto}"/>
          </DockPanel>
+         <Border x:Name="LgChallengeBar" Visibility="Collapsed" CornerRadius="6" Background="#14FF9900" Padding="12,8" Margin="0,0,0,14">
+          <StackPanel Orientation="Horizontal">
+           <TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}" FontSize="12"/>
+           <TextBlock x:Name="LgChallengeText" FontSize="13" VerticalAlignment="Center"/>
+          </StackPanel>
+         </Border>
          <Grid>
           <Grid x:Name="LgBoardHost" HorizontalAlignment="Left"/>
           <TextBlock x:Name="LgPreparing" Text="{loc:T lg_preparing}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,40,0,0" Visibility="Collapsed"/>
@@ -885,6 +891,7 @@
             <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Height="70" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
             <TextBlock Text="{loc:T lg_win_title}" FontSize="34" FontWeight="Black" HorizontalAlignment="Center" Margin="0,12,0,2"/>
             <TextBlock x:Name="LgWinText" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+            <TextBlock x:Name="LgWinRank" Foreground="{StaticResource OrangeBrush}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
             <UniformGrid Columns="3" Margin="-5,18,-5,20">
              <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinTime" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_time}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
              <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinMoves" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_moves_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
@@ -893,6 +900,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
              <Button Style="{StaticResource PrimaryButton}" Click="LgAgain_Click" Padding="18,9" FontSize="12" Content="{loc:T lg_again}"/>
              <Button Click="LgFree_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Content="{loc:T lg_free_game}"/>
+             <Button x:Name="LgWinSend" Click="LgWinSend_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Visibility="Collapsed"/>
             </StackPanel>
            </StackPanel>
           </Border>
@@ -912,7 +920,9 @@
            <TextBlock x:Name="LgTodayBest" HorizontalAlignment="Right" FontSize="13" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
           </DockPanel>
          </Border>
-         <TextBlock Text="{loc:T lg_board_soon}" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"/>
+         <TextBlock Text="{loc:T lg_board_h}" Style="{StaticResource SectionLabel}" Margin="0,22,0,6"/>
+         <StackPanel x:Name="LgBoardList"/>
+         <TextBlock x:Name="LgBoardInfo" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
 
          <TextBlock Text="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,30,0,12"/>
          <UniformGrid Columns="2">
@@ -1140,7 +1150,8 @@
          <TextBlock Text="{loc:T set_chat_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="ChatFlashBox" Content="{loc:T set_chat_flash}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="ChatWorldBox" Content="{loc:T set_chat_world}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
-         <CheckBox x:Name="ChatStoreBox" Content="{loc:T set_chat_store}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,10"/>
+         <CheckBox x:Name="ChatStoreBox" Content="{loc:T set_chat_store}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="SolStatusBox" Content="{loc:T set_sol_status}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,10"/>
          <DockPanel>
           <Button DockPanel.Dock="Right" Content="{loc:T btn_chat_clear}" Click="ChatClear_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
           <TextBlock x:Name="ChatStoreState" Text="{loc:T set_chat_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
