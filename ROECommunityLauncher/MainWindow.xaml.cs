@@ -159,6 +159,7 @@ public partial class MainWindow : Window
         LeaderboardNav.IsChecked = page == "leaderboard";
         LiveNav.IsChecked = page == "live";
         OnLivePageShown(page == "live");
+        if (page == "play") RefreshLiveSoon();
         RoadmapNav.IsChecked = page == "roadmap";
         LoungeNav.IsChecked = page == "lounge";
         OnLoungeShown(page == "lounge");

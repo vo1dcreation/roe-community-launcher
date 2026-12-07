@@ -22,8 +22,22 @@ public partial class MainWindow
     {
         _liveTimer.Tick += async (_, _) => await RefreshLiveAsync(false);
         _liveTimer.Start();
-        ServerBox.SelectionChanged += (_, _) => { _liveAvailable = null; _liveAt = DateTime.MinValue; LiveLink.Visibility = Visibility.Collapsed; UpdateLiveNav(); };
-        OnReady(UpdateLiveNav);
+        ServerBox.SelectionChanged += (_, _) =>
+        {
+            _liveAvailable = null; _liveAt = DateTime.MinValue; _liveState = null;
+            LiveLink.Visibility = Visibility.Collapsed; UpdateLiveNav(); RefreshRegionRows();
+            RefreshLiveSoon();
+        };
+        // Sofort laden, sobald das Fenster sichtbar wird oder wieder hergestellt ist (nicht erst beim nächsten Takt)
+        IsVisibleChanged += (_, _) => { if (IsVisible) RefreshLiveSoon(); };
+        StateChanged += (_, _) => { if (WindowState != WindowState.Minimized) RefreshLiveSoon(); };
+        OnReady(() => { UpdateLiveNav(); RefreshLiveSoon(); });
+    }
+
+    /// <summary>Live-Daten jetzt holen, wenn die letzten älter als 3 s sind (Startseite oder Matches-Seite).</summary>
+    private void RefreshLiveSoon()
+    {
+        if (DateTime.UtcNow - _liveAt > TimeSpan.FromSeconds(3)) _ = RefreshLiveAsync(true);
     }
 
     private void UpdateLiveNav() =>
