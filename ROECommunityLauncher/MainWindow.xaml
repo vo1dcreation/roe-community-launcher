@@ -42,10 +42,41 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="232"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 
     <!-- ===== Seitenleiste ===== -->
-    <Border Grid.Column="0" Background="#D9060A10" BorderBrush="#1FFFFFFF" BorderThickness="0,0,1,0">
+    <Border Grid.Column="0" Background="#D9060A10" BorderThickness="0,0,1,0">
+     <!-- Feine Stahlkante rechts: oben heller, nach unten auslaufend -->
+     <Border.BorderBrush>
+      <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+       <GradientStop Color="#73C8D2E1" Offset="0"/>
+       <GradientStop Color="#1FFFFFFF" Offset="0.85"/>
+      </LinearGradientBrush>
+     </Border.BorderBrush>
      <DockPanel>
-      <StackPanel DockPanel.Dock="Top" Margin="0,14,0,0">
-       <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Height="100" HorizontalAlignment="Center" Margin="0,0,0,18" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <StackPanel DockPanel.Dock="Top" Margin="0,16,0,0">
+       <!-- Kopf mit Metall-Logo: kaltes Licht dahinter, Schriftzug, Stahl-Linie -->
+       <Grid>
+        <Ellipse Width="220" Height="190" Margin="0,-40,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" IsHitTestVisible="False">
+         <Ellipse.Fill>
+          <RadialGradientBrush>
+           <GradientStop Color="#3896AFCD" Offset="0"/>
+           <GradientStop Color="#1896AFCD" Offset="0.5"/>
+           <GradientStop Color="#0096AFCD" Offset="1"/>
+          </RadialGradientBrush>
+         </Ellipse.Fill>
+        </Ellipse>
+        <StackPanel>
+         <Image FlowDirection="LeftToRight" Source="/Assets/logo-metal.png" Height="104" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+         <TextBlock FlowDirection="LeftToRight" Text="C O M M U N I T Y  L A U N C H E R" FontSize="9" FontWeight="Bold" Foreground="#A0B0C2" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+         <Rectangle Height="1" Margin="20,12,20,16">
+          <Rectangle.Fill>
+           <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Color="#00C8D2E1" Offset="0"/>
+            <GradientStop Color="#B3DCE4EE" Offset="0.5"/>
+            <GradientStop Color="#00C8D2E1" Offset="1"/>
+           </LinearGradientBrush>
+          </Rectangle.Fill>
+         </Rectangle>
+        </StackPanel>
+       </Grid>
        <RadioButton x:Name="PlayNav" GroupName="nav" Click="PlayNav_Click" IsChecked="True">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf04b;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_play}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
@@ -969,7 +1000,7 @@
           <Border x:Name="LgWin" Visibility="Collapsed" Width="460" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,120,0,0" CornerRadius="10" Background="#F70D141C" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="30,26">
            <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.6" Color="Black"/></Border.Effect>
            <StackPanel>
-            <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Height="70" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <Image FlowDirection="LeftToRight" Source="/Assets/logo-metal.png" Height="74" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
             <TextBlock Text="{loc:T lg_win_title}" FontSize="34" FontWeight="Black" HorizontalAlignment="Center" Margin="0,12,0,2"/>
             <TextBlock x:Name="LgWinText" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
             <TextBlock x:Name="LgWinRank" Foreground="{StaticResource OrangeBrush}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>

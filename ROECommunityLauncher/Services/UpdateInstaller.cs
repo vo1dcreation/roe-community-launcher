@@ -8,13 +8,18 @@ namespace ROECommunityLauncher.Services;
 
 /// <summary>
 /// Update per Klick: Paket aus den GitHub-Releases dieses Projekts laden, gegen SHA256SUMS.txt prüfen,
-/// entpacken, Programmdateien austauschen (alte als *.old) und neu starten. Nichts davon ohne Bestätigung des Spielers.
-/// Bei einem Fehler bleibt die bisherige Version unverändert.
+/// entpacken, Programmdateien austauschen und neu starten. Nichts davon ohne Bestätigung des Spielers.
+/// Ab 0.27.1 tauscht nicht die laufende Version ihre eigenen Dateien aus (Umbenennen der laufenden exe wirkt auf
+/// Virenscanner wie Schadsoftware), sondern die bereits geprüfte neue Version: Sie startet aus dem Entpack-Ordner,
+/// wartet, bis die alte beendet ist, kopiert sich in den Programmordner und startet dort neu.
+/// Bei einem Fehler wird der vorherige Stand wiederhergestellt.
 /// </summary>
 public static class UpdateInstaller
 {
     private const long MaxZipBytes = 600L * 1024 * 1024, MaxUnpackedBytes = 2L * 1024 * 1024 * 1024;
     public const string UpdatedArg = "--updated";
+    /// <summary>Interner Aufruf der neuen Version aus dem Entpack-Ordner: --apply-update &lt;pid&gt; &lt;Programmordner&gt;</summary>
+    public const string ApplyArg = "--apply-update";
 
     private static readonly HttpClient Http = CreateClient();
 
@@ -29,7 +34,10 @@ public static class UpdateInstaller
     public static string ExePath => Path.Combine(AppDir, "ROECommunityLauncher.exe");
     /// <summary>Vom Update umbenannte Dateien (relativ zum Programmordner), die beim nächsten Start gelöscht werden.</summary>
     private static string OldListFile => Path.Combine(AppPaths.ConfigDir, "update-old-files.txt");
-    private static string WorkRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ROECommunityLauncher", "update");
+    /// <summary>Arbeitsordner im Programmordner (nicht in AppData): Laden, Prüfen, Entpacken, Sicherung beim Austausch.</summary>
+    private static string WorkRoot => Path.Combine(AppDir, "_update");
+    /// <summary>Arbeitsordner bis 0.27.0, wird nur noch aufgeräumt.</summary>
+    private static string LegacyWorkRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ROECommunityLauncher", "update");
 
     public sealed class UpdateFailed : Exception { public UpdateFailed(string m, Exception? inner = null) : base(m, inner) { } }
 
@@ -139,53 +147,96 @@ public static class UpdateInstaller
     }
 
     /// <summary>
-    /// Tauscht die Programmdateien aus: vorhandene werden zu *.old umbenannt (unter Windows auch bei laufenden Dateien möglich),
-    /// die neuen an ihre Stelle verschoben. Bei einem Fehler wird alles zurückgerollt.
+    /// Übergibt an die neue, bereits geprüfte Version im Entpack-Ordner. Sie wartet, bis dieser Prozess beendet ist,
+    /// und tauscht dann die Dateien aus. Danach muss sich die laufende Version beenden.
     /// </summary>
-    public static void Apply(string staging)
+    public static void StartApply(string staging)
     {
+        var exe = Path.Combine(staging, "ROECommunityLauncher.exe");
+        var psi = new ProcessStartInfo(exe) { UseShellExecute = false, WorkingDirectory = staging };
+        psi.ArgumentList.Add(ApplyArg);
+        psi.ArgumentList.Add(Environment.ProcessId.ToString());
+        psi.ArgumentList.Add(AppDir.TrimEnd(Path.DirectorySeparatorChar));
+        ActivityLog.Sys($"update: start {exe} {ApplyArg}");
+        Process.Start(psi);
+    }
+
+    /// <summary>
+    /// Läuft in der neuen Version aus dem Entpack-Ordner (&lt;Programmordner&gt;\_update\&lt;Version&gt;\new\).
+    /// Kopiert die eigenen Dateien in den Programmordner (Originale vorher gesichert) und startet dort neu.
+    /// Bei einem Fehler wird der vorherige Stand zurückkopiert und die bisherige Version gestartet.
+    /// </summary>
+    public static void RunApply(string[] args)
+    {
+        var sep = Path.DirectorySeparatorChar;
+        string target;
+        int pid;
+        try
+        {
+            var i = Array.IndexOf(args, ApplyArg);
+            pid = int.Parse(args[i + 1]);
+            target = Path.GetFullPath(args[i + 2]).TrimEnd(sep) + sep;
+        }
+        catch (Exception ex) { Log.Write("update apply: bad arguments " + ex.Message); return; }
+
+        var staging = AppDir;   // eigener Ordner = geprüfte neue Version
+        var work = Path.GetFullPath(Path.Combine(staging, "..")).TrimEnd(sep) + sep;
+        // Nur aus dem eigenen Arbeitsordner eines Launcher-Programmordners heraus
+        if (!staging.StartsWith(Path.Combine(target, "_update") + sep, StringComparison.OrdinalIgnoreCase)
+            || !File.Exists(Path.Combine(target, "ROECommunityLauncher.exe")))
+        {
+            Log.Write($"update apply: refused ({staging} → {target})");
+            return;
+        }
+
+        try { using var p = Process.GetProcessById(pid); p.WaitForExit(60000); } catch { /* schon beendet */ }
+        Thread.Sleep(300);
+
+        var backupDir = Path.Combine(work, "backup");
         var files = Directory.EnumerateFiles(staging, "*", SearchOption.AllDirectories)
             .Select(f => Path.GetRelativePath(staging, f)).ToList();
-        var backups = new List<string>();   // Ziele, deren Original jetzt *.old heißt
-        var placed = new List<string>();    // neu eingesetzte Dateien
+        var placed = new List<(string Target, string? Backup)>();
         try
         {
             foreach (var rel in files)
             {
-                var target = Path.GetFullPath(Path.Combine(AppDir, rel));
-                if (!target.StartsWith(AppDir, StringComparison.OrdinalIgnoreCase)) throw new UpdateFailed(Loc.T("upd_err_package"));
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                if (File.Exists(target))
+                var dest = Path.GetFullPath(Path.Combine(target, rel));
+                if (!dest.StartsWith(target, StringComparison.OrdinalIgnoreCase)) throw new UpdateFailed("path outside the program folder: " + rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                string? backup = null;
+                if (File.Exists(dest))
                 {
-                    File.Move(target, target + ".old", true);
-                    backups.Add(target);
+                    backup = Path.Combine(backupDir, rel);
+                    Directory.CreateDirectory(Path.GetDirectoryName(backup)!);
+                    Retry(() => File.Copy(dest, backup, true));
                 }
-                File.Move(Path.Combine(staging, rel), target, true);
-                placed.Add(target);
+                placed.Add((dest, backup));
+                Retry(() => File.Copy(Path.Combine(staging, rel), dest, true));
             }
-            ActivityLog.Disk($"update: {placed.Count} files replaced in {AppDir}");
-            // Beim nächsten Start nur genau diese *.old entfernen (nicht alle *.old im Ordner)
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(OldListFile)!);
-                File.AppendAllLines(OldListFile, backups.Select(t => Path.GetRelativePath(AppDir, t) + ".old"));
-            }
-            catch (Exception ex) { Log.Write("update old list: " + ex.Message); }
+            ActivityLog.Disk($"update: {placed.Count} files copied to {target}");
+            Process.Start(new ProcessStartInfo(Path.Combine(target, "ROECommunityLauncher.exe"), UpdatedArg) { UseShellExecute = false, WorkingDirectory = target });
         }
         catch (Exception ex)
         {
-            foreach (var t in placed) { try { if (!backups.Contains(t)) File.Delete(t); } catch { } }
-            foreach (var t in backups) { try { File.Move(t + ".old", t, true); } catch { } }
             Log.Write("update apply: " + ex);
-            throw ex as UpdateFailed ?? new UpdateFailed(ex.Message, ex);
+            foreach (var (dest, backup) in placed)
+            {
+                try { if (backup != null) Retry(() => File.Copy(backup, dest, true)); else File.Delete(dest); } catch { }
+            }
+            try { Process.Start(new ProcessStartInfo(Path.Combine(target, "ROECommunityLauncher.exe")) { UseShellExecute = false, WorkingDirectory = target }); }
+            catch (Exception ex2) { Log.Write("update apply restart: " + ex2.Message); }
         }
     }
 
-    /// <summary>Neue Version starten; die laufende beendet sich danach.</summary>
-    public static void Restart()
+    /// <summary>Dateien können kurz gesperrt sein (Virenscanner, Windows Explorer): ein paar Mal erneut versuchen.</summary>
+    private static void Retry(Action a)
     {
-        ActivityLog.Sys($"restart {ExePath} {UpdatedArg}");
-        Process.Start(new ProcessStartInfo(ExePath, UpdatedArg) { UseShellExecute = false, WorkingDirectory = AppDir });
+        for (var n = 1; ; n++)
+        {
+            try { a(); return; }
+            catch (IOException) when (n < 20) { Thread.Sleep(250); }
+            catch (UnauthorizedAccessException) when (n < 20) { Thread.Sleep(250); }
+        }
     }
 
     /// <summary>
@@ -213,7 +264,13 @@ public static class UpdateInstaller
             else if (File.Exists(OldListFile)) File.Delete(OldListFile);
         }
         catch (Exception ex) { Log.Write("cleanup: " + ex.Message); }
-        try { if (Directory.Exists(WorkRoot)) Directory.Delete(WorkRoot, true); } catch { }
+        // Arbeitsordner entfernen; die Hilfsinstanz aus dem Entpack-Ordner beendet sich evtl. gerade noch
+        foreach (var root in new[] { WorkRoot, LegacyWorkRoot })
+            for (var n = 0; n < 10 && Directory.Exists(root); n++)
+            {
+                try { Directory.Delete(root, true); }
+                catch { Thread.Sleep(1000); }
+            }
         RemoveOldLayout();
         RemoveOldRuntimes();
     }

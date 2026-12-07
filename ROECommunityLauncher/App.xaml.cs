@@ -11,6 +11,13 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Interner Schritt eines Updates: neue Version kopiert sich in den Programmordner, ohne Fenster
+        if (e.Args.Contains(UpdateInstaller.ApplyArg))
+        {
+            UpdateInstaller.RunApply(e.Args);
+            Shutdown();
+            return;
+        }
         Loc.Set(Loc.Detect(SettingsService.Load().Language));
 
         // Direkt aus dem ZIP/RAR gestartet (Windows/WinRAR/7-Zip entpacken dann nur Teile in einen Temp-Ordner):

@@ -754,10 +754,9 @@ public partial class MainWindow : Window
                 UpdateProgress.Value = SetUpdateProgress.Value = p.Percent;
             });
             var staging = await UpdateInstaller.PrepareAsync(_update, progress, CancellationToken.None);
-            await Task.Run(() => UpdateInstaller.Apply(staging));
             UpdateText.Text = UpdateState.Text = Loc.T("upd_restart");
             AddLog(Loc.T("upd_restart"));
-            UpdateInstaller.Restart();
+            UpdateInstaller.StartApply(staging);   // neue Version tauscht die Dateien aus, sobald diese beendet ist
             Application.Current.Shutdown();
         }
         catch (Exception ex)
