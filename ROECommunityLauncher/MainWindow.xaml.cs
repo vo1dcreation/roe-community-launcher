@@ -84,7 +84,7 @@ public partial class MainWindow : Window
             FirewallService.OwnerWindow = new System.Windows.Interop.WindowInteropHelper(this).Handle;
         };
         Loc.Changed += OnLanguageChanged;
-        Closed += (_, _) => Loc.Changed -= OnLanguageChanged;
+        Closed += (_, _) => { Loc.Changed -= OnLanguageChanged; SaveLounge(); };
         Closing += (_, e) =>
         {
             // Während eines Spiels nur nach Rückfrage schließen (die Sprachchat-DLL wäre sonst bis zum nächsten Start getauscht)
@@ -146,7 +146,7 @@ public partial class MainWindow : Window
     // ---------- Navigation ----------
     private void ShowPage(string page)
     {
-        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage) })
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("lounge", LoungePage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage) })
         {
             var show = name == page;
             if (show && el.Visibility != Visibility.Visible) FadeIn(el);
@@ -160,6 +160,8 @@ public partial class MainWindow : Window
         LiveNav.IsChecked = page == "live";
         OnLivePageShown(page == "live");
         RoadmapNav.IsChecked = page == "roadmap";
+        LoungeNav.IsChecked = page == "lounge";
+        OnLoungeShown(page == "lounge");
         SettingsNav.IsChecked = page == "settings";
         TransNav.IsChecked = page == "trans";
         SetupNav.IsChecked = false;

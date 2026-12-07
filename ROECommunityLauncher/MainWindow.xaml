@@ -85,6 +85,9 @@
        <RadioButton x:Name="RoadmapNav" GroupName="nav" Click="RoadmapNav_Click" Visibility="Collapsed">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf018;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_roadmap}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
+       <RadioButton x:Name="LoungeNav" GroupName="nav" Click="LoungeNav_Click">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_lounge}" VerticalAlignment="Center"/></StackPanel>
+       </RadioButton>
        <RadioButton x:Name="SetupNav" GroupName="nav" Click="SetupNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf019;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_setup}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
@@ -843,6 +846,87 @@
      </ScrollViewer>
 
      <!-- ===== ROADMAP ===== -->
+     <!-- Lounge: Solitär -->
+     <ScrollViewer x:Name="LoungePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="36,0,36,24">
+       <DockPanel Margin="0,0,0,18">
+        <WrapPanel x:Name="LgModeChips" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
+        <StackPanel>
+         <TextBlock Text="{loc:T lg_eyebrow}" Foreground="{StaticResource OrangeBrush}" FontSize="11" FontWeight="Bold"/>
+         <TextBlock Text="{loc:T lg_title}" FontSize="34" FontWeight="Black"/>
+        </StackPanel>
+       </DockPanel>
+       <WrapPanel>
+        <StackPanel Width="768" Margin="0,0,40,0">
+         <DockPanel Margin="0,0,0,16" LastChildFill="False">
+          <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+           <TextBlock x:Name="LgTime" FontSize="16" FontWeight="Bold" Text="0:00"/>
+           <TextBlock x:Name="LgMoves" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="18,0,0,0" VerticalAlignment="Center"/>
+           <TextBlock x:Name="LgScore" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="18,0,0,0" VerticalAlignment="Center"/>
+           <TextBlock x:Name="LgPaused" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Text="{loc:T lg_paused}"/>
+          </StackPanel>
+          <Button DockPanel.Dock="Right" Click="LgNew_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_new}"/></StackPanel>
+          </Button>
+          <Button DockPanel.Dock="Right" Click="LgHint_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_hint}"/></StackPanel>
+          </Button>
+          <Button x:Name="LgUndoButton" DockPanel.Dock="Right" Click="LgUndo_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e2;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_undo}"/></StackPanel>
+          </Button>
+          <Button x:Name="LgAutoButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="LgAuto_Click" Padding="12,7" FontSize="11" Visibility="Collapsed" Content="{loc:T lg_auto}"/>
+         </DockPanel>
+         <Grid>
+          <Grid x:Name="LgBoardHost" HorizontalAlignment="Left"/>
+          <TextBlock x:Name="LgPreparing" Text="{loc:T lg_preparing}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,40,0,0" Visibility="Collapsed"/>
+          <Border x:Name="LgWin" Visibility="Collapsed" Width="460" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,120,0,0" CornerRadius="10" Background="#F70D141C" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="30,26">
+           <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.6" Color="Black"/></Border.Effect>
+           <StackPanel>
+            <Image FlowDirection="LeftToRight" Source="/Assets/logo.png" Height="70" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="{loc:T lg_win_title}" FontSize="34" FontWeight="Black" HorizontalAlignment="Center" Margin="0,12,0,2"/>
+            <TextBlock x:Name="LgWinText" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+            <UniformGrid Columns="3" Margin="-5,18,-5,20">
+             <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinTime" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_time}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
+             <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinMoves" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_moves_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
+             <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinScore" FontSize="24" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_points_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
+            </UniformGrid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+             <Button Style="{StaticResource PrimaryButton}" Click="LgAgain_Click" Padding="18,9" FontSize="12" Content="{loc:T lg_again}"/>
+             <Button Click="LgFree_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Content="{loc:T lg_free_game}"/>
+            </StackPanel>
+           </StackPanel>
+          </Border>
+         </Grid>
+         <TextBlock Text="{loc:T lg_status}" Foreground="#718396" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <StackPanel Width="270">
+         <DockPanel>
+          <TextBlock Text="{loc:T lg_today_h}" Style="{StaticResource SectionLabel}" Margin="0"/>
+          <TextBlock x:Name="LgToday" HorizontalAlignment="Right" Foreground="#718396" FontSize="12"/>
+         </DockPanel>
+         <TextBlock Text="{loc:T lg_today_text}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,10"/>
+         <Border BorderBrush="#14FFFFFF" BorderThickness="0,1" Padding="0,10">
+          <DockPanel>
+           <TextBlock Text="{loc:T lg_today_yours}" FontSize="13"/>
+           <TextBlock x:Name="LgTodayBest" HorizontalAlignment="Right" FontSize="13" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
+          </DockPanel>
+         </Border>
+         <TextBlock Text="{loc:T lg_board_soon}" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"/>
+
+         <TextBlock Text="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,30,0,12"/>
+         <UniformGrid Columns="2">
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="LgPlayed" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_played}" Foreground="#718396" FontSize="12"/></StackPanel>
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="LgWonPct" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_wonpct}" Foreground="#718396" FontSize="12"/></StackPanel>
+          <StackPanel><TextBlock x:Name="LgBest" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_best}" Foreground="#718396" FontSize="12"/></StackPanel>
+          <StackPanel><TextBlock x:Name="LgStreak" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_streak}" Foreground="#718396" FontSize="12"/></StackPanel>
+         </UniformGrid>
+         <TextBlock Text="{loc:T lg_local}" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,24,0,0"/>
+        </StackPanel>
+       </WrapPanel>
+      </StackPanel>
+     </ScrollViewer>
+
      <Grid x:Name="RoadmapPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
       <DockPanel Margin="0,0,0,4">

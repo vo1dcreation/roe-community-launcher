@@ -1,0 +1,187 @@
+using System.Diagnostics;
+using System.Threading;
+using System.Windows;
+using System.Windows.Threading;
+using ROECommunityLauncher.Games;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>
+/// Lounge: Solitär für die Wartezeit. Tages-Challenge (für alle dieselbe, geprüft lösbare Mischung) oder freies Spiel.
+/// Die Zeit läuft nur, solange die Seite offen ist und RoE nicht läuft. Statistik und angefangene Spiele bleiben lokal
+/// in solitaire.json; es wird nichts gesendet.
+/// </summary>
+public partial class MainWindow
+{
+    private SolitaireData? _lg;
+    private SolitaireBoard? _board;
+    private readonly DispatcherTimer _lgTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private readonly Stopwatch _lgClock = new();
+    private bool _lgPreparing;
+
+    private void LoungeNav_Click(object sender, RoutedEventArgs e) => ShowPage("lounge");
+
+    private void OnLoungeShown(bool shown)
+    {
+        if (!shown) { SaveLounge(); return; }
+        _lg ??= SolitaireStore.Load();
+        if (_board == null)
+        {
+            _board = new SolitaireBoard { SuitNames = new[] { Loc.T("lg_spades"), Loc.T("lg_hearts"), Loc.T("lg_diamonds"), Loc.T("lg_clubs") } };
+            _board.Moved += OnBoardMoved;
+            LgBoardHost.Children.Add(_board);
+            _lgTimer.Tick += (_, _) => TickLounge();
+        }
+        _lgTimer.Start();
+        _lgClock.Restart();
+        RenderLoungeModes();
+        if (_board.Game == null) _ = OpenModeAsync(_lg.Mode, false);
+        UpdateLounge();
+    }
+
+    private void RenderLoungeModes() =>
+        FillChips(LgModeChips, "lgMode", new[] { ("daily", "", Loc.T("lg_daily")), ("free", "", Loc.T("lg_free")) }, _lg?.Mode ?? "daily",
+            id => Dispatcher.BeginInvoke(async () => await OpenModeAsync(id, false)));
+
+    /// <summary>Modus öffnen: angefangenes Spiel fortsetzen, sonst neu mischen (nur lösbare Mischungen).</summary>
+    private async Task OpenModeAsync(string mode, bool fresh)
+    {
+        if (_lg == null || _board == null || _lgPreparing) return;
+        SaveLounge();
+        _lg.Mode = mode;
+        var today = SolitaireStore.Today;
+        Klondike? g = null;
+        if (!fresh)
+            g = mode == "daily"
+                ? (_lg.SavedDailyDate == today ? Klondike.Decode(_lg.SavedDaily) : null)
+                : Klondike.Decode(_lg.SavedFree);
+        if (g == null || (g.Won && mode == "free"))
+        {
+            _lgPreparing = true;
+            LgPreparing.Visibility = Visibility.Visible;
+            _board.Visibility = Visibility.Hidden;
+            try
+            {
+                int seed;
+                if (mode == "daily" && _lg.DailyDate == today && _lg.DailySeed != 0) seed = _lg.DailySeed;
+                else
+                {
+                    var start = mode == "daily" ? int.Parse(today) % 1_000_000 * 100 : Random.Shared.Next(1, int.MaxValue / 2);
+                    seed = await RunSolver(start);
+                    if (mode == "daily") { _lg.DailyDate = today; _lg.DailySeed = seed; _lg.DailyBestMs = 0; }
+                }
+                g = Klondike.Deal(seed);
+            }
+            finally
+            {
+                _lgPreparing = false;
+                LgPreparing.Visibility = Visibility.Collapsed;
+                _board.Visibility = Visibility.Visible;
+            }
+        }
+        _board.SetGame(g);
+        RenderLoungeModes();
+        SaveLounge();
+        UpdateLounge();
+    }
+
+    /// <summary>Löser auf eigenem Thread mit großem Stack (tiefe Suche), damit die Oberfläche nicht hängt.</summary>
+    private static Task<int> RunSolver(int start)
+    {
+        var tcs = new TaskCompletionSource<int>();
+        var t = new Thread(() =>
+        {
+            try { tcs.SetResult(KlondikeSolver.FirstSolvableSeed(start)); }
+            catch (Exception ex) { Log.Write("solitaire solver: " + ex.Message); tcs.SetResult(start); }
+        }, 64 * 1024 * 1024) { IsBackground = true, Priority = ThreadPriority.BelowNormal };
+        t.Start();
+        return tcs.Task;
+    }
+
+    private void OnBoardMoved()
+    {
+        var g = _board?.Game; if (g == null || _lg == null) return;
+        if (g.Moves == 1) _lg.Played++;
+        if (g.Won) OnLoungeWon(g);
+        SaveLounge();
+        UpdateLounge();
+    }
+
+    private void OnLoungeWon(Klondike g)
+    {
+        if (_lg == null) return;
+        _lg.Won++;
+        if (_lg.BestMs == 0 || g.ElapsedMs < _lg.BestMs) _lg.BestMs = g.ElapsedMs;
+        if (_lg.Mode == "daily")
+        {
+            var today = SolitaireStore.Today;
+            if (_lg.DailyBestMs == 0 || g.ElapsedMs < _lg.DailyBestMs) _lg.DailyBestMs = g.ElapsedMs;
+            if (_lg.LastDailyWin != today)
+            {
+                _lg.Streak = _lg.LastDailyWin == DateTime.Now.AddDays(-1).ToString("yyyyMMdd") ? _lg.Streak + 1 : 1;
+                _lg.LastDailyWin = today;
+            }
+        }
+        LgWinText.Text = Loc.T(_lg.Mode == "daily" ? "lg_win_daily" : "lg_win_text");
+        LgWinTime.Text = Clock(g.ElapsedMs);
+        LgWinMoves.Text = g.Moves.ToString();
+        LgWinScore.Text = g.Score.ToString();
+        LgWin.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>Zeit läuft nur auf der offenen Seite, nicht minimiert und nicht, solange RoE läuft.</summary>
+    private void TickLounge()
+    {
+        var dt = _lgClock.ElapsedMilliseconds; _lgClock.Restart();
+        var g = _board?.Game;
+        var paused = _gameRunning;
+        LgPaused.Visibility = paused && g is { Started: true, Won: false } ? Visibility.Visible : Visibility.Collapsed;
+        if (g == null || !g.Started || g.Won || paused || LoungePage.Visibility != Visibility.Visible || WindowState == WindowState.Minimized || !IsVisible) return;
+        g.ElapsedMs += dt;
+        LgTime.Text = Clock(g.ElapsedMs);
+    }
+
+    private void UpdateLounge()
+    {
+        var g = _board?.Game; if (_lg == null) return;
+        LgTime.Text = Clock(g?.ElapsedMs ?? 0);
+        LgMoves.Text = Loc.T("lg_moves", g?.Moves ?? 0);
+        LgScore.Text = Loc.T("lg_points", g?.Score ?? 0);
+        LgUndoButton.IsEnabled = g?.CanUndo == true && !g.Won;
+        LgAutoButton.Visibility = g?.CanAutoFinish == true ? Visibility.Visible : Visibility.Collapsed;
+        if (g is not { Won: true }) LgWin.Visibility = Visibility.Collapsed;
+        LgToday.Text = DateTime.Now.ToString("d");
+        LgTodayBest.Text = _lg.DailyDate == SolitaireStore.Today && _lg.DailyBestMs > 0 ? Clock(_lg.DailyBestMs) : Loc.T("lg_today_open");
+        LgPlayed.Text = _lg.Played.ToString();
+        LgWonPct.Text = _lg.Played > 0 ? $"{Math.Round(100.0 * _lg.Won / _lg.Played)} %" : "–";
+        LgBest.Text = _lg.BestMs > 0 ? Clock(_lg.BestMs) : "–";
+        LgStreak.Text = _lg.Streak.ToString();
+    }
+
+    private static string Clock(long ms) { var s = ms / 1000; return $"{s / 60}:{s % 60:00}"; }
+
+    private void SaveLounge()
+    {
+        if (_lg == null) return;
+        var g = _board?.Game;
+        if (g != null)
+        {
+            if (_lg.Mode == "daily") { _lg.SavedDaily = g.Encode(); _lg.SavedDailyDate = SolitaireStore.Today; }
+            else _lg.SavedFree = g.Encode();
+        }
+        SolitaireStore.Save(_lg);
+    }
+
+    private void LgUndo_Click(object sender, RoutedEventArgs e) { _board?.Game?.Undo(); _board?.Render(); SaveLounge(); UpdateLounge(); }
+    private void LgHint_Click(object sender, RoutedEventArgs e) => _board?.ShowHint();
+    private void LgAuto_Click(object sender, RoutedEventArgs e) { if (_board?.Game is { } g) { g.AutoFinish(); _board.Render(); OnBoardMoved(); } }
+    private async void LgNew_Click(object sender, RoutedEventArgs e)
+    {
+        // Tages-Challenge: „Neu“ beginnt dieselben Karten von vorn; freies Spiel: neue Mischung
+        if (_lg?.Mode == "daily" && _lg.DailySeed != 0 && _board != null) { _board.SetGame(Klondike.Deal(_lg.DailySeed)); SaveLounge(); UpdateLounge(); return; }
+        await OpenModeAsync(_lg?.Mode ?? "free", true);
+    }
+    private void LgAgain_Click(object sender, RoutedEventArgs e) => LgNew_Click(sender, e);
+    private async void LgFree_Click(object sender, RoutedEventArgs e) => await OpenModeAsync("free", true);
+}

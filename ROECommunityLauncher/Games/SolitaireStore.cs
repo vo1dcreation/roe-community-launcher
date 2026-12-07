@@ -1,0 +1,50 @@
+using System.IO;
+using System.Text.Json;
+using ROECommunityLauncher.Models;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher.Games;
+
+/// <summary>Solitär-Daten auf diesem PC: Statistik, Tages-Challenge und angefangene Spiele. Bleibt lokal.</summary>
+public sealed class SolitaireData
+{
+    public int Played { get; set; }
+    public int Won { get; set; }
+    public long BestMs { get; set; }
+    public int Streak { get; set; }
+    public string LastDailyWin { get; set; } = "";
+    public string Mode { get; set; } = "daily";
+    /// <summary>Tag (yyyyMMdd) → geprüfte, lösbare Mischung.</summary>
+    public string DailyDate { get; set; } = "";
+    public int DailySeed { get; set; }
+    public long DailyBestMs { get; set; }
+    public string SavedDaily { get; set; } = "";
+    public string SavedDailyDate { get; set; } = "";
+    public string SavedFree { get; set; } = "";
+}
+
+public static class SolitaireStore
+{
+    private static string File => Path.Combine(AppPaths.ConfigDir, "solitaire.json");
+
+    public static SolitaireData Load()
+    {
+        try { if (System.IO.File.Exists(File)) return JsonSerializer.Deserialize<SolitaireData>(System.IO.File.ReadAllText(File), Json.Options) ?? new(); }
+        catch (Exception ex) { Log.Write("solitaire: " + ex.Message); }
+        return new();
+    }
+
+    public static void Save(SolitaireData d)
+    {
+        try
+        {
+            Directory.CreateDirectory(AppPaths.ConfigDir);
+            var tmp = File + ".tmp";
+            System.IO.File.WriteAllText(tmp, JsonSerializer.Serialize(d, Json.Options));
+            System.IO.File.Move(tmp, File, true);
+        }
+        catch (Exception ex) { Log.Write("solitaire: " + ex.Message); }
+    }
+
+    public static string Today => DateTime.Now.ToString("yyyyMMdd");
+}

@@ -5752,5 +5752,264 @@
   "zh": "启动器是直接从 ZIP 或 RAR 压缩包中启动的。这样会缺少文件，之后会崩溃。\n\n请先完整解压压缩包（右键 →“全部解压缩”或“解压到当前文件夹”），例如解压到桌面上的一个文件夹，然后从该文件夹启动 ROECommunityLauncher.exe。",
   "ru": "Лаунчер запущен прямо из ZIP- или RAR-архива. Так ему не хватает файлов, и позже он вылетит.\n\nСначала полностью распакуйте архив (правый клик → «Извлечь все» или «Извлечь в текущую папку»), например в папку на рабочем столе, и запустите ROECommunityLauncher.exe из этой папки.",
   "ar": "تم تشغيل المشغّل مباشرةً من أرشيف ZIP أو RAR. بهذه الطريقة تنقصه ملفات وسيتعطل لاحقًا.\n\nيرجى فك ضغط الأرشيف بالكامل أولاً (نقرة يمنى ← \"استخراج الكل\" أو \"استخراج هنا\")، مثلاً إلى مجلد على سطح المكتب، ثم شغّل ROECommunityLauncher.exe من ذلك المجلد."
+ },
+ "nav_lounge": {
+  "de": "LOUNGE",
+  "en": "LOUNGE",
+  "zh": "休息室",
+  "ru": "ЛАУНЖ",
+  "ar": "الاستراحة"
+ },
+ "lg_eyebrow": {
+  "de": "LOUNGE",
+  "en": "LOUNGE",
+  "zh": "休息室",
+  "ru": "ЛАУНЖ",
+  "ar": "الاستراحة"
+ },
+ "lg_title": {
+  "de": "Solitär",
+  "en": "Solitaire",
+  "zh": "纸牌接龙",
+  "ru": "Пасьянс",
+  "ar": "سوليتير"
+ },
+ "lg_daily": {
+  "de": "Tages-Challenge",
+  "en": "Daily challenge",
+  "zh": "每日挑战",
+  "ru": "Испытание дня",
+  "ar": "تحدي اليوم"
+ },
+ "lg_free": {
+  "de": "Freies Spiel",
+  "en": "Free game",
+  "zh": "自由游戏",
+  "ru": "Свободная игра",
+  "ar": "لعبة حرة"
+ },
+ "lg_moves": {
+  "de": "{0} Züge",
+  "en": "{0} moves",
+  "zh": "{0} 步",
+  "ru": "Ходов: {0}",
+  "ar": "{0} حركة"
+ },
+ "lg_points": {
+  "de": "{0} Punkte",
+  "en": "{0} points",
+  "zh": "{0} 分",
+  "ru": "Очков: {0}",
+  "ar": "{0} نقطة"
+ },
+ "lg_paused": {
+  "de": "Pausiert, solange RoE läuft",
+  "en": "Paused while RoE is running",
+  "zh": "RoE 运行期间已暂停",
+  "ru": "Пауза, пока запущена RoE",
+  "ar": "متوقفة مؤقتًا أثناء تشغيل RoE"
+ },
+ "lg_undo": {
+  "de": "Zurück",
+  "en": "Undo",
+  "zh": "撤销",
+  "ru": "Отменить",
+  "ar": "تراجع"
+ },
+ "lg_hint": {
+  "de": "Tipp",
+  "en": "Hint",
+  "zh": "提示",
+  "ru": "Подсказка",
+  "ar": "تلميح"
+ },
+ "lg_new": {
+  "de": "Neu",
+  "en": "New",
+  "zh": "重新开始",
+  "ru": "Заново",
+  "ar": "جديد"
+ },
+ "lg_auto": {
+  "de": "Automatisch ablegen",
+  "en": "Finish automatically",
+  "zh": "自动收牌",
+  "ru": "Доложить автоматически",
+  "ar": "إنهاء تلقائي"
+ },
+ "lg_preparing": {
+  "de": "Karten werden gemischt und auf Lösbarkeit geprüft …",
+  "en": "Shuffling and checking that the game can be solved …",
+  "zh": "正在洗牌并检查是否可解……",
+  "ru": "Тасуем карты и проверяем, что расклад решаем …",
+  "ar": "جارٍ خلط الأوراق والتحقق من إمكانية الحل …"
+ },
+ "lg_win_title": {
+  "de": "GIPFEL ERREICHT!",
+  "en": "SUMMIT REACHED!",
+  "zh": "登顶成功！",
+  "ru": "ВЕРШИНА ПОКОРЕНА!",
+  "ar": "وصلت إلى القمة!"
+ },
+ "lg_win_text": {
+  "de": "Alle 52 Karten liegen oben. Starke Runde!",
+  "en": "All 52 cards are up. Great round!",
+  "zh": "52 张牌全部归位。漂亮！",
+  "ru": "Все 52 карты наверху. Отличный раунд!",
+  "ar": "كل البطاقات الـ52 في الأعلى. جولة رائعة!"
+ },
+ "lg_win_daily": {
+  "de": "Tages-Challenge geschafft! Morgen gibt es neue Karten.",
+  "en": "Daily challenge done! New cards tomorrow.",
+  "zh": "每日挑战完成！明天有新牌。",
+  "ru": "Испытание дня пройдено! Завтра новые карты.",
+  "ar": "أنجزت تحدي اليوم! أوراق جديدة غدًا."
+ },
+ "lg_time": {
+  "de": "ZEIT",
+  "en": "TIME",
+  "zh": "时间",
+  "ru": "ВРЕМЯ",
+  "ar": "الوقت"
+ },
+ "lg_moves_label": {
+  "de": "ZÜGE",
+  "en": "MOVES",
+  "zh": "步数",
+  "ru": "ХОДЫ",
+  "ar": "الحركات"
+ },
+ "lg_points_label": {
+  "de": "PUNKTE",
+  "en": "POINTS",
+  "zh": "分数",
+  "ru": "ОЧКИ",
+  "ar": "النقاط"
+ },
+ "lg_again": {
+  "de": "Nochmal",
+  "en": "Play again",
+  "zh": "再来一局",
+  "ru": "Ещё раз",
+  "ar": "العب مجددًا"
+ },
+ "lg_free_game": {
+  "de": "Freies Spiel",
+  "en": "Free game",
+  "zh": "自由游戏",
+  "ru": "Свободная игра",
+  "ar": "لعبة حرة"
+ },
+ "lg_status": {
+  "de": "Karten ziehen und ablegen. Ein Klick legt eine Karte automatisch an den besten Platz. Der Stapel oben links deckt eine neue Karte auf.",
+  "en": "Drag and drop the cards. One click puts a card on the best spot. The pile at the top left turns over a new card.",
+  "zh": "拖放卡牌。单击可将卡牌自动放到最佳位置。左上角的牌堆可翻开新牌。",
+  "ru": "Перетаскивайте карты. Один клик кладёт карту на лучшее место. Колода слева вверху открывает новую карту.",
+  "ar": "اسحب البطاقات وأفلتها. نقرة واحدة تضع البطاقة في أفضل مكان. الكومة في الأعلى يسارًا تكشف بطاقة جديدة."
+ },
+ "lg_today_h": {
+  "de": "HEUTE",
+  "en": "TODAY",
+  "zh": "今日",
+  "ru": "СЕГОДНЯ",
+  "ar": "اليوم"
+ },
+ "lg_today_text": {
+  "de": "Bei der Tages-Challenge bekommen alle dieselben Karten. Sie sind garantiert lösbar.",
+  "en": "In the daily challenge everyone gets the same cards. They can always be solved.",
+  "zh": "每日挑战中所有人拿到相同的牌，并且保证可解。",
+  "ru": "В испытании дня у всех одни и те же карты. Расклад гарантированно решаем.",
+  "ar": "في تحدي اليوم يحصل الجميع على الأوراق نفسها، ويمكن حلها دائمًا."
+ },
+ "lg_today_yours": {
+  "de": "Deine Zeit",
+  "en": "Your time",
+  "zh": "你的用时",
+  "ru": "Твоё время",
+  "ar": "وقتك"
+ },
+ "lg_today_open": {
+  "de": "noch offen",
+  "en": "not solved yet",
+  "zh": "尚未完成",
+  "ru": "ещё не решено",
+  "ar": "لم تُحل بعد"
+ },
+ "lg_board_soon": {
+  "de": "Eine Bestenliste mit anderen Spielern kommt in einem späteren Update.",
+  "en": "A leaderboard with other players is coming in a later update.",
+  "zh": "与其他玩家的排行榜将在后续更新中推出。",
+  "ru": "Таблица лидеров с другими игроками появится в одном из следующих обновлений.",
+  "ar": "ستأتي قائمة متصدرين مع لاعبين آخرين في تحديث لاحق."
+ },
+ "lg_stats_h": {
+  "de": "STATISTIK",
+  "en": "STATISTICS",
+  "zh": "统计",
+  "ru": "СТАТИСТИКА",
+  "ar": "الإحصائيات"
+ },
+ "lg_played": {
+  "de": "Spiele",
+  "en": "Games",
+  "zh": "局数",
+  "ru": "Игр",
+  "ar": "ألعاب"
+ },
+ "lg_wonpct": {
+  "de": "gewonnen",
+  "en": "won",
+  "zh": "胜率",
+  "ru": "побед",
+  "ar": "فوز"
+ },
+ "lg_best": {
+  "de": "Bestzeit",
+  "en": "Best time",
+  "zh": "最佳用时",
+  "ru": "Лучшее время",
+  "ar": "أفضل وقت"
+ },
+ "lg_streak": {
+  "de": "Tage in Folge",
+  "en": "Days in a row",
+  "zh": "连续天数",
+  "ru": "Дней подряд",
+  "ar": "أيام متتالية"
+ },
+ "lg_local": {
+  "de": "Statistik und angefangene Spiele bleiben auf diesem PC. Startet RoE, hält die Zeit an.",
+  "en": "Statistics and unfinished games stay on this PC. When RoE starts, the clock stops.",
+  "zh": "统计数据和未完成的对局只保存在本机。RoE 启动时计时暂停。",
+  "ru": "Статистика и незаконченные игры остаются на этом ПК. Когда запускается RoE, время останавливается.",
+  "ar": "تبقى الإحصائيات والألعاب غير المكتملة على هذا الكمبيوتر. عند تشغيل RoE يتوقف الوقت."
+ },
+ "lg_spades": {
+  "de": "Pik",
+  "en": "spades",
+  "zh": "黑桃",
+  "ru": "пики",
+  "ar": "بستوني"
+ },
+ "lg_hearts": {
+  "de": "Herz",
+  "en": "hearts",
+  "zh": "红心",
+  "ru": "черви",
+  "ar": "كبة"
+ },
+ "lg_diamonds": {
+  "de": "Karo",
+  "en": "diamonds",
+  "zh": "方块",
+  "ru": "бубны",
+  "ar": "ديناري"
+ },
+ "lg_clubs": {
+  "de": "Kreuz",
+  "en": "clubs",
+  "zh": "梅花",
+  "ru": "трефы",
+  "ar": "سباتي"
  }
 }
