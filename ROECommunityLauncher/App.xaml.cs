@@ -13,6 +13,16 @@ public partial class App : Application
         base.OnStartup(e);
         Loc.Set(Loc.Detect(SettingsService.Load().Language));
 
+        // Direkt aus dem ZIP/RAR gestartet (Windows/WinRAR/7-Zip entpacken dann nur Teile in einen Temp-Ordner):
+        // Es fehlen Dateien der Laufzeit, der Launcher stürzt später ab. Gleich sagen, was zu tun ist.
+        if (RunsFromArchive())
+        {
+            Log.Write("Start aus einem Archiv/Temp-Ordner: " + AppContext.BaseDirectory);
+            Dlg.Show(Loc.T("app_from_archive"), "RoE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Shutdown();
+            return;
+        }
+
         DispatcherUnhandledException += (_, ex) =>
         {
             Log.Write("Unhandled: " + ex.Exception);
@@ -95,6 +105,22 @@ public partial class App : Application
         // Falls der Ladebildschirm nicht zeichnet: Fenster trotzdem öffnen
         await Task.Delay(SplashWindow.MinDuration + TimeSpan.FromSeconds(4));
         if (!opened) { Open(); try { splash.Close(); } catch { } }
+    }
+
+    private static bool RunsFromArchive()
+    {
+        try
+        {
+            var dir = Path.GetFullPath(AppContext.BaseDirectory);
+            var temp = Path.GetFullPath(Path.GetTempPath());
+            if (!dir.StartsWith(temp, StringComparison.OrdinalIgnoreCase)) return false;
+            var rest = dir[temp.Length..];
+            return rest.Contains("Rar$", StringComparison.OrdinalIgnoreCase) || rest.StartsWith("7z", StringComparison.OrdinalIgnoreCase)
+                || rest.Contains(".zip", StringComparison.OrdinalIgnoreCase) || rest.StartsWith("Temp1_", StringComparison.OrdinalIgnoreCase)
+                || !File.Exists(Path.Combine(dir, "runtime", "shared", "Microsoft.WindowsDesktop.App", Environment.Version.ToString(3), "Accessibility.dll"))
+                   && Directory.Exists(Path.Combine(dir, "runtime"));
+        }
+        catch { return false; }
     }
 
     public void ReleaseSingleInstance()

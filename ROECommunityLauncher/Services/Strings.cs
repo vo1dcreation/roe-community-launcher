@@ -828,6 +828,7 @@ internal static class Strings
         ["reg_show_all"] = "Alle Matches dieser Region ansehen →",
         ["reg_show_all_more"] = "{0} weitere, alle Matches dieser Region ansehen →",
         ["chat_close"] = "Chat schließen (der Verlauf bleibt erhalten)",
+        ["app_from_archive"] = "Der Launcher wurde direkt aus dem ZIP- oder RAR-Archiv gestartet. So fehlen ihm Dateien, und er würde später abstürzen.\n\nBitte das Archiv zuerst vollständig entpacken (Rechtsklick → „Alle extrahieren“ bzw. „Hier entpacken“), zum Beispiel in einen Ordner auf dem Desktop, und dann ROECommunityLauncher.exe aus diesem Ordner starten.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1653,6 +1654,7 @@ internal static class Strings
         ["reg_show_all"] = "See all matches in this region →",
         ["reg_show_all_more"] = "{0} more, see all matches in this region →",
         ["chat_close"] = "Close chat (history is kept)",
+        ["app_from_archive"] = "The launcher was started directly from the ZIP or RAR archive. That way it is missing files and would crash later.\n\nPlease extract the whole archive first (right click → \"Extract all\" or \"Extract here\"), for example into a folder on your desktop, and then start ROECommunityLauncher.exe from that folder.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2478,6 +2480,7 @@ internal static class Strings
         ["reg_show_all"] = "查看该地区所有对局 →",
         ["reg_show_all_more"] = "还有 {0} 个，查看该地区所有对局 →",
         ["chat_close"] = "关闭聊天（保留记录）",
+        ["app_from_archive"] = "启动器是直接从 ZIP 或 RAR 压缩包中启动的。这样会缺少文件，之后会崩溃。\n\n请先完整解压压缩包（右键 →“全部解压缩”或“解压到当前文件夹”），例如解压到桌面上的一个文件夹，然后从该文件夹启动 ROECommunityLauncher.exe。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3303,6 +3306,7 @@ internal static class Strings
         ["reg_show_all"] = "Все матчи этого региона →",
         ["reg_show_all_more"] = "Ещё {0}, все матчи этого региона →",
         ["chat_close"] = "Закрыть чат (история сохранится)",
+        ["app_from_archive"] = "Лаунчер запущен прямо из ZIP- или RAR-архива. Так ему не хватает файлов, и позже он вылетит.\n\nСначала полностью распакуйте архив (правый клик → «Извлечь все» или «Извлечь в текущую папку»), например в папку на рабочем столе, и запустите ROECommunityLauncher.exe из этой папки.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -4128,6 +4132,7 @@ internal static class Strings
         ["reg_show_all"] = "عرض كل مباريات هذه المنطقة ←",
         ["reg_show_all_more"] = "{0} أخرى، عرض كل مباريات هذه المنطقة ←",
         ["chat_close"] = "إغلاق الدردشة (يبقى السجل محفوظًا)",
+        ["app_from_archive"] = "تم تشغيل المشغّل مباشرةً من أرشيف ZIP أو RAR. بهذه الطريقة تنقصه ملفات وسيتعطل لاحقًا.\n\nيرجى فك ضغط الأرشيف بالكامل أولاً (نقرة يمنى ← \"استخراج الكل\" أو \"استخراج هنا\")، مثلاً إلى مجلد على سطح المكتب، ثم شغّل ROECommunityLauncher.exe من ذلك المجلد.",
     };
 
 }
