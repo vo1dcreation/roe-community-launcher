@@ -1139,10 +1139,10 @@
       <StackPanel Margin="36,0,36,24">
        <!-- Banner mit Avatar und Namen -->
        <Grid Height="250">
-        <Border CornerRadius="8" Height="180" VerticalAlignment="Top" ClipToBounds="True">
+        <Border x:Name="PfBanner" CornerRadius="8" Height="180" VerticalAlignment="Top" ClipToBounds="True">
          <Border.Background><ImageBrush ImageSource="/Assets/wallpaper.jpg" Stretch="UniformToFill" AlignmentY="Center" Opacity="0.85"/></Border.Background>
          <Border CornerRadius="8">
-          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#330A0F16" Offset="0"/><GradientStop Color="#F20A0F16" Offset="1"/></LinearGradientBrush></Border.Background>
+          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0A0F16" Offset="0"/><GradientStop Color="#1A0A0F16" Offset="0.45"/><GradientStop Color="#E60A0F16" Offset="1"/></LinearGradientBrush></Border.Background>
           <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" Margin="20,18,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
          </Border>
         </Border>
@@ -1205,16 +1205,9 @@
         <StackPanel Grid.Column="1">
          <Border Style="{StaticResource Card}">
           <StackPanel>
-           <DockPanel Margin="0,0,0,10">
-            <TextBlock x:Name="PfStatsBest" DockPanel.Dock="Right" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
-            <StackPanel>
-             <TextBlock Text="{loc:T prf_stats}" Style="{StaticResource SectionLabel}" Margin="0"/>
-             <TextBlock x:Name="PfStatsSub" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
-            </StackPanel>
-           </DockPanel>
-           <WrapPanel x:Name="PfRegions" Margin="0,0,0,4"/>
-           <WrapPanel x:Name="PfTeams" Margin="0,0,0,4"/>
-           <WrapPanel x:Name="PfViews" Margin="0,0,0,8"/>
+           <TextBlock Text="{loc:T prf_stats}" Style="{StaticResource SectionLabel}"/>
+           <TextBlock x:Name="PfPlacementsLabel" Text="{loc:T prf_placements}" Style="{StaticResource StatLabel}" Margin="0,0,0,8"/>
+           <WrapPanel x:Name="PfPlacements" Margin="0,0,0,6"/>
            <UniformGrid x:Name="PfStats" Columns="2"/>
            <TextBlock x:Name="PfStatsNone" Visibility="Collapsed" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
           </StackPanel>

@@ -170,6 +170,7 @@ public partial class MainWindow
         var friend = _friends?.Friends.FirstOrDefault(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         PfOnline.Visibility = me || friend != null ? Visibility.Visible : Visibility.Collapsed;
         PfOnline.Fill = me ? new SolidColorBrush(Color.FromRgb(0x7F, 0xD6, 0xA0)) : friend != null ? StateBrush(friend) : Brushes.Transparent;
+        PfBanner.Background = new ImageBrush(ProfileService.BannerImage(p?.Banner ?? "")) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center, Opacity = 0.9 };
         var country = p?.Country ?? "";
         PfFlag.Source = country != "" ? ProfileService.Flag(country) : null;
         PfFlag.Visibility = PfFlag.Source != null ? Visibility.Visible : Visibility.Collapsed;
@@ -275,12 +276,13 @@ public partial class MainWindow
     // Barrufets Server beim Hin- und Herklicken nicht jedes Mal gefragt wird.
     private readonly Dictionary<string, (DateTime At, Dictionary<string, LbRow?> Rows)> _pfStatCache = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, LbRow?> _pfRows = new();
-    private string _pfRegion = "", _pfTeam = "", _pfView = "", _pfSort = "rating", _pfSeason = "current";
+    private string _pfSort = "rating", _pfSeason = "current";
 
     private async Task LoadProfileStatsAsync(string name, int load)
     {
-        PfStats.Children.Clear(); PfRegions.Children.Clear(); PfTeams.Children.Clear(); PfViews.Children.Clear();
-        PfStatsNone.Visibility = Visibility.Collapsed; PfStatsSub.Text = ""; PfStatsBest.Text = "";
+        PfStats.Children.Clear(); PfPlacements.Children.Clear();
+        PfPlacementsLabel.Visibility = Visibility.Collapsed;
+        PfStatsNone.Visibility = Visibility.Collapsed;
         var b = LeaderboardService.Base(SelectedServer?.Address);
         if (b == null) { PfStatsNone.Text = Loc.T("prf_stats_none_server"); PfStatsNone.Visibility = Visibility.Visible; return; }
         PfStatsNone.Text = Loc.T("prf_loading"); PfStatsNone.Visibility = Visibility.Visible;
@@ -310,63 +312,39 @@ public partial class MainWindow
             _pfStatCache[key] = (DateTime.UtcNow, _pfRows);
         }
 
-        // Vorauswahl: beste Platzierung, sonst die Auswahl der Ranglisten-Seite
-        var best = _pfRows.Where(r => r.Value != null).OrderBy(r => r.Value!.Rank).FirstOrDefault();
-        if (best.Value != null)
-        {
-            var parts = best.Key.Split('|');
-            _pfRegion = parts[0]; _pfTeam = parts[1]; _pfView = parts[2];
-            var regionName = info.Regions.FirstOrDefault(r => r.Id == _pfRegion).Name ?? _pfRegion;
-            PfStatsBest.Text = Loc.T("prf_best", best.Value.Rank.ToString("N0"), $"{regionName} · {_pfTeam.ToUpperInvariant()} · {_pfView.ToUpperInvariant()}");
-        }
-        else
-        {
-            _pfRegion = info.Regions.Any(r => r.Id == _lbRegion) ? _lbRegion : info.Regions[0].Id;
-            _pfTeam = Pick(info.Teams, _lbTeam); _pfView = Pick(info.Views, _lbView);
-        }
-        BuildProfileStatChips(info);
-        RenderProfileStats(info);
-    }
-
-    private void BuildProfileStatChips(LbInfo info)
-    {
-        bool Has(string r, string t, string v) => _pfRows.GetValueOrDefault($"{r}|{t}|{v}") != null;
-        void Fill(WrapPanel panel, string group, IEnumerable<(string Id, string Icon, string Label)> items, string current, Func<string, bool> has, Action<string> pick)
-        {
-            panel.Children.Clear();
-            foreach (var (id, icon, label) in items)
-            {
-                var content = new StackPanel { Orientation = Orientation.Horizontal };
-                content.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
-                content.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
-                if (has(id)) content.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(7, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("prf_has_entry") });
-                var rb = new RadioButton { Content = content, GroupName = group, IsChecked = id == current, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
-                var v = id;
-                rb.Checked += (_, _) => { pick(v); BuildProfileStatChips(info); RenderProfileStats(info); };
-                panel.Children.Add(rb);
-            }
-        }
-        Fill(PfRegions, "pfRegion", info.Regions.Take(4).Select(r => (r.Id, "\uf0ac", r.Name)), _pfRegion,
-             r => info.Teams.Any(t => info.Views.Any(v => Has(r, t, v))), v => _pfRegion = v);
-        Fill(PfTeams, "pfTeam", info.Teams.Take(3).Select(t => (t, t == "solo" ? "\uf007" : "\uf0c0", t.ToUpperInvariant())), _pfTeam,
-             t => info.Views.Any(v => Has(_pfRegion, t, v)), v => _pfTeam = v);
-        Fill(PfViews, "pfView", info.Views.Take(2).Select(v => (v, "\uf06e", v.ToUpperInvariant())), _pfView,
-             v => Has(_pfRegion, _pfTeam, v), v => _pfView = v);
-    }
-
-    private void RenderProfileStats(LbInfo info)
-    {
-        PfStats.Children.Clear();
-        var row = _pfRows.GetValueOrDefault($"{_pfRegion}|{_pfTeam}|{_pfView}");
-        var region = info.Regions.FirstOrDefault(r => r.Id == _pfRegion).Name ?? _pfRegion;
-        PfStatsSub.Text = string.Join(" · ", new[] { region, _pfTeam.ToUpperInvariant(), _pfView.ToUpperInvariant() }.Where(s => s != ""));
-        if (row == null)
+        // Nur Kombinationen mit Platzierung, beste zuerst (Region, Team, Ansicht in der Reihenfolge des Servers)
+        var found = _pfRows.Where(r => r.Value != null).OrderBy(r => r.Value!.Rank).ToList();
+        if (found.Count == 0)
         {
             PfStatsNone.Text = Loc.T("prf_stats_none", _pfName);
             PfStatsNone.Visibility = Visibility.Visible;
             return;
         }
         PfStatsNone.Visibility = Visibility.Collapsed;
+        PfPlacementsLabel.Visibility = Visibility.Visible;
+        var first = true;
+        foreach (var (k, row) in found)
+        {
+            var parts = k.Split('|');
+            var region = info.Regions.FirstOrDefault(r => r.Id == parts[0]).Name ?? parts[0];
+            region = region.Replace(" SERVER", "", StringComparison.OrdinalIgnoreCase).Replace(" Server", "");
+            var label = new TextBlock { Text = $"{region} · {parts[1].ToUpperInvariant()} · {parts[2].ToUpperInvariant()}", VerticalAlignment = VerticalAlignment.Center };
+            var rank = new TextBlock { Text = "#" + row!.Rank.ToString("N0"), FontWeight = FontWeights.Black, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+                                       Foreground = (Brush)FindResource("OrangeBrush") };
+            var content = new StackPanel { Orientation = Orientation.Horizontal };
+            content.Children.Add(label); content.Children.Add(rank);
+            var rb = new RadioButton { Content = content, GroupName = "pfPlace", Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 8) };
+            var r0 = row;
+            rb.Checked += (_, _) => { rank.Foreground = (Brush)FindResource("InkBrush"); RenderProfileStats(r0); };
+            rb.Unchecked += (_, _) => rank.Foreground = (Brush)FindResource("OrangeBrush");
+            PfPlacements.Children.Add(rb);
+            if (first) { rb.IsChecked = true; first = false; }
+        }
+    }
+
+    private void RenderProfileStats(LbRow row)
+    {
+        PfStats.Children.Clear();
         PfStats.Children.Add(StatTile("\uf091", Loc.T("prf_rank"), "#" + row.Rank.ToString("N0"), true));
         PfStats.Children.Add(StatTile("\uf201", Loc.T("lb_sort_rating"), row.Rating.ToString("N0"), false));
         PfStats.Children.Add(StatTile("\uf05b", Loc.T("lb_sort_kills"), row.Kill.ToString("N0"), false));
@@ -432,11 +410,31 @@ public partial class MainWindow
     private void ShowProfileEditor(PlayerProfile src)
     {
         CloseProfileEditor();
-        var draft = new PlayerProfile { Name = src.Name, Country = src.Country, Langs = src.Langs.ToList(), Bio = src.Bio, Links = new(src.Links), Mail = src.Mail };
+        var draft = new PlayerProfile { Name = src.Name, Banner = src.Banner, Country = src.Country, Langs = src.Langs.ToList(), Bio = src.Bio, Links = new(src.Links), Mail = src.Mail };
         var muted = (Brush)FindResource("MutedBrush");
         TextBlock Label(string key) => new() { Text = Loc.T(key), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, 14, 0, 8) };
 
         var body = new StackPanel();
+        // Titelbild: Vorschaubilder, Standard = Wallpaper
+        var bannerLabel = Label("pfe_banner"); bannerLabel.Margin = new Thickness(0, 4, 0, 8);
+        body.Children.Add(bannerLabel);
+        var banners = new WrapPanel();
+        var bannerButtons = new List<(Border Frame, string Id)>();
+        void MarkBanner() { foreach (var (f, id) in bannerButtons) f.BorderBrush = id == draft.Banner ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)); }
+        foreach (var id in new[] { "" }.Concat(ProfileService.Banners))
+        {
+            var frame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), Padding = new Thickness(0), ClipToBounds = true,
+                                     Child = new Border { Width = 160, Height = 40, CornerRadius = new CornerRadius(3),
+                                                          Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill } } };
+            var b = new Button { Content = frame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Background = Brushes.Transparent, BorderThickness = new Thickness(0), Cursor = Cursors.Hand,
+                                 ToolTip = id == "" ? Loc.T("pfe_banner_default") : null, Style = (Style)FindResource("SpRow") };
+            var bid = id;
+            b.Click += (_, _) => { draft.Banner = bid; MarkBanner(); };
+            bannerButtons.Add((frame, id));
+            banners.Children.Add(b);
+        }
+        MarkBanner();
+        body.Children.Add(new ScrollViewer { Content = banners, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         // Herkunft: Suchfeld + Liste mit Flaggen
         body.Children.Add(Label("pfe_country"));
         var countryNow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };

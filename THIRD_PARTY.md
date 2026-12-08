@@ -12,7 +12,7 @@ Dateiformate (`roe-join.json`, `accounts.json`, `server.pin`, `backup.json`) und
 | `tools/voice/GCloudVoice.dll` | Projekt von Barrufet (Eigenbau „roe_server voice“, nicht die Originaldatei des Spiels) | `a5f1112a8f282c390348bbca7ce2d8056d017d6397a5919343deb55d39474b82` |
 
 ## Grafiken
-`Assets/logo.png` (Seitenleiste), `Assets/splash-logo.png` (Ladebildschirm), `Assets/app.ico` (Programmsymbol) , `Assets/wallpaper.jpg` (Hintergrund) und `Assets/lounge/*.jpg` (Spielgrafiken der Lounge) sind das RoE-OS-Design, © vo1dhaX. Sie sind wie die Avatare von der GPL-3.0 des Quellcodes ausgenommen und nur zur Verwendung im RoE Community Launcher bestimmt.
+`Assets/logo.png` (Seitenleiste), `Assets/splash-logo.png` (Ladebildschirm), `Assets/app.ico` (Programmsymbol) , `Assets/wallpaper.jpg` (Hintergrund) , `Assets/lounge/*.jpg` (Spielgrafiken der Lounge) und `Assets/Banners/*.jpg` (Titelbilder im Spielerprofil) sind das RoE-OS-Design, © vo1dhaX. Sie sind wie die Avatare von der GPL-3.0 des Quellcodes ausgenommen und nur zur Verwendung im RoE Community Launcher bestimmt.
 Im Logo stecken die Schriften „Feature“ (nur nicht kommerziell, funtypefonts.com) und Russo One (SIL Open Font License), jeweils als Pfade, nicht als Schriftdatei.
 „Ring of Elysium“ ist eine Marke von Tencent; RoE OS ist ein nicht kommerzielles Community-Projekt.
 

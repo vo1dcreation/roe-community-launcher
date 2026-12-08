@@ -14,6 +14,7 @@ public sealed class PlayerProfile
     public string Name = "";
     public bool Launcher;
     public string Country = "";
+    public string Banner = "";        // leer = Standard (Wallpaper)
     public List<string> Langs = new();
     public string Bio = "";
     public Dictionary<string, string> Links = new();
@@ -55,6 +56,33 @@ public static class ProfileService
         ("hr", "hr"), ("sr", "rs"), ("sl", "si"), ("ar", "sa"), ("he", "il"), ("fa", "ir"), ("hi", "in"), ("zh", "cn"),
         ("ja", "jp"), ("ko", "kr"), ("th", "th"), ("vi", "vn"), ("id", "id"), ("ms", "my"), ("tl", "ph"),
     };
+
+    /// <summary>Titelbilder (Assets/Banners, von vo1dhaX). Gleiche Liste wie auf der Support-Seite.</summary>
+    public static readonly string[] Banners =
+    {
+        "roe_polarnacht", "roe_gondel", "roe_helikopter", "roe_leuchtturm", "roe_polarlicht", "roe_lagerfeuer",
+        "neon_visier", "schiel_schleim", "hornkobold", "minzgeist", "chaos_alien", "glitch_schaedel", "raumfahrer", "feuergeist",
+        "pilzhueter", "einaugen_narr", "eisritter", "sonnenroboter", "pixelphantom", "robo_oktopus", "mutantenfrosch", "blitz_ninja",
+        "marshmallow_geist", "kristallwolf", "goblin_mechaniker", "wolkenengel", "aufzieh_ente", "glitch_tv", "schattenkoenigin", "axolotl_pilot"
+    };
+
+    private static readonly Dictionary<string, ImageSource> BannerCache = new();
+
+    /// <summary>Titelbild; leer oder unbekannt = Wallpaper. thumb = kleine Vorschau für die Auswahl.</summary>
+    public static ImageSource BannerImage(string id, bool thumb = false)
+    {
+        var path = Banners.Contains(id) ? $"Assets/Banners/{id}.jpg" : "Assets/wallpaper.jpg";
+        var key = path + (thumb ? "|t" : "");
+        if (BannerCache.TryGetValue(key, out var img)) return img;
+        var bmp = new BitmapImage();
+        bmp.BeginInit();
+        bmp.UriSource = new Uri("pack://application:,,,/" + path);
+        bmp.DecodePixelWidth = thumb ? 320 : 1600;
+        bmp.CacheOption = BitmapCacheOption.OnLoad;
+        bmp.EndInit();
+        bmp.Freeze();
+        return BannerCache[key] = bmp;
+    }
 
     static ProfileService()
     {
@@ -190,6 +218,7 @@ public static class ProfileService
             Launcher = p.TryGetProperty("launcher", out var l) && l.ValueKind == JsonValueKind.True,
             Country = Str(p, "country", 2) is var c && c.Length == 2 && c.All(char.IsAsciiLetterLower) ? c : "",
             Bio = Str(p, "bio", 400),
+            Banner = Str(p, "banner", 40) is var bn && Banners.Contains(bn) ? bn : "",
             Mail = Str(p, "mail", 10) is "friends" or "none" ? Str(p, "mail", 10) : "all",
             Since = DateTime.TryParseExact(Str(p, "since", 10), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null,
         };
@@ -222,7 +251,7 @@ public static class ProfileService
     public static async Task<string> SaveAsync(string supportUrl, RmIdentity who, PlayerProfile pr)
     {
         var b = Who(who);
-        b["country"] = pr.Country; b["langs"] = pr.Langs; b["bio"] = pr.Bio; b["links"] = pr.Links; b["mail"] = pr.Mail;
+        b["country"] = pr.Country; b["langs"] = pr.Langs; b["bio"] = pr.Bio; b["links"] = pr.Links; b["mail"] = pr.Mail; b["banner"] = pr.Banner;
         var j = await PostAsync(supportUrl, "save", b);
         return Ok(j) ? "" : Err(j);
     }

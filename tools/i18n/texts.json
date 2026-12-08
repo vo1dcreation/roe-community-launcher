@@ -6991,5 +6991,26 @@
   "zh": "{0} 条新消息",
   "ru": "{0} новых",
   "ar": "{0} جديدة"
+ },
+ "prf_placements": {
+  "de": "PLATZIERUNGEN",
+  "en": "PLACEMENTS",
+  "zh": "排名",
+  "ru": "МЕСТА В РЕЙТИНГЕ",
+  "ar": "المراكز"
+ },
+ "pfe_banner": {
+  "de": "TITELBILD",
+  "en": "BANNER",
+  "zh": "封面图",
+  "ru": "ОБЛОЖКА",
+  "ar": "صورة الغلاف"
+ },
+ "pfe_banner_default": {
+  "de": "Standard",
+  "en": "Default",
+  "zh": "默认",
+  "ru": "По умолчанию",
+  "ar": "الافتراضي"
  }
 }

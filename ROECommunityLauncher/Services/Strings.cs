@@ -1006,6 +1006,9 @@ internal static class Strings
         ["trf_profile"] = "Mein Profil bearbeiten",
         ["trf_mail"] = "Postfach",
         ["trf_mail_new"] = "{0} neu",
+        ["prf_placements"] = "PLATZIERUNGEN",
+        ["pfe_banner"] = "TITELBILD",
+        ["pfe_banner_default"] = "Standard",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2009,6 +2012,9 @@ internal static class Strings
         ["trf_profile"] = "Edit my profile",
         ["trf_mail"] = "Mailbox",
         ["trf_mail_new"] = "{0} new",
+        ["prf_placements"] = "PLACEMENTS",
+        ["pfe_banner"] = "BANNER",
+        ["pfe_banner_default"] = "Default",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3012,6 +3018,9 @@ internal static class Strings
         ["trf_profile"] = "编辑我的资料",
         ["trf_mail"] = "信箱",
         ["trf_mail_new"] = "{0} 条新消息",
+        ["prf_placements"] = "排名",
+        ["pfe_banner"] = "封面图",
+        ["pfe_banner_default"] = "默认",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4015,6 +4024,9 @@ internal static class Strings
         ["trf_profile"] = "Изменить мой профиль",
         ["trf_mail"] = "Почта",
         ["trf_mail_new"] = "{0} новых",
+        ["prf_placements"] = "МЕСТА В РЕЙТИНГЕ",
+        ["pfe_banner"] = "ОБЛОЖКА",
+        ["pfe_banner_default"] = "По умолчанию",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5018,6 +5030,9 @@ internal static class Strings
         ["trf_profile"] = "تعديل ملفي الشخصي",
         ["trf_mail"] = "صندوق البريد",
         ["trf_mail_new"] = "{0} جديدة",
+        ["prf_placements"] = "المراكز",
+        ["pfe_banner"] = "صورة الغلاف",
+        ["pfe_banner_default"] = "الافتراضي",
     };
 
 }
