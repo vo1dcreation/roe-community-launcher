@@ -77,7 +77,7 @@ public static class ProfileService
         var bmp = new BitmapImage();
         bmp.BeginInit();
         bmp.UriSource = new Uri("pack://application:,,,/" + path);
-        bmp.DecodePixelWidth = thumb ? 320 : 1600;
+        bmp.DecodePixelWidth = thumb ? 520 : 1600;
         bmp.CacheOption = BitmapCacheOption.OnLoad;
         bmp.EndInit();
         bmp.Freeze();

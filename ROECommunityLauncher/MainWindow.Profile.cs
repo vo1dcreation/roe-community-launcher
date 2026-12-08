@@ -610,7 +610,7 @@ public partial class MainWindow
         foreach (var id in new[] { "" }.Concat(ProfileService.Banners))
         {
             var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), ClipToBounds = true,
-                                          Child = new Border { Width = 160, Height = 40, CornerRadius = new CornerRadius(3),
+                                          Child = new Border { Width = 252, Height = 63, CornerRadius = new CornerRadius(3),
                                                                Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill } } };
             var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Cursor = Cursors.Hand,
                                  ToolTip = id == "" ? Loc.T("pfe_banner_default") : null, Style = (Style)FindResource("SpRow") };
@@ -620,7 +620,7 @@ public partial class MainWindow
             banners.Children.Add(b);
         }
         Mark();
-        return new ScrollViewer { Content = banners, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        return new ScrollViewer { Content = banners, MaxHeight = 230, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
     }
 
     private void PfAvatar_Click(object sender, MouseButtonEventArgs e) { if (IsMe(_pfName)) SpAvatar_Click(this, new RoutedEventArgs()); }
@@ -641,7 +641,7 @@ public partial class MainWindow
             if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); }
             else status.Text = "";
         });
-        picker.MaxHeight = 330;
+        picker.MaxHeight = 480;
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
         var close = new Button { Content = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), Margin = new Thickness(0) }, Padding = new Thickness(10, 6, 10, 6), ToolTip = Loc.T("pfe_close") };
         close.Click += (_, _) => CloseProfileEditor();
