@@ -6419,11 +6419,11 @@
   "ar": "تعذّر الوصول إلى موقع الدعم الآن. حاول مرة أخرى بعد قليل."
  },
  "prf_no_launcher": {
-  "de": "{0} nutzt den Community Launcher (noch) nicht. Ein Profil und Nachrichten gibt es erst, wenn {0} ihn einmal benutzt hat.",
-  "en": "{0} does not use the Community Launcher (yet). A profile and messages are only available once {0} has used it.",
-  "zh": "{0}（还）没有使用社区启动器。{0} 使用过一次后才会有个人资料并能接收消息。",
-  "ru": "{0} (пока) не пользуется Community Launcher. Профиль и сообщения появятся, когда {0} хотя бы раз его запустит.",
-  "ar": "{0} لا يستخدم مشغّل المجتمع (بعد). يتوفر الملف الشخصي والرسائل فقط بعد أن يستخدمه {0} مرة واحدة."
+  "de": "{0} hat noch kein Profil. Es entsteht automatisch, sobald {0} den Community Launcher ab Version 0.28 mit eingeschalteten Community-Funktionen startet. Bis dahin können keine Nachrichten zugestellt werden.",
+  "en": "{0} has no profile yet. It is created automatically once {0} starts the Community Launcher 0.28 or newer with community features turned on. Until then, messages cannot be delivered.",
+  "zh": "{0} 还没有个人资料。{0} 使用 0.28 或更高版本的社区启动器并开启社区功能后，会自动创建个人资料。在此之前无法发送消息。",
+  "ru": "У {0} пока нет профиля. Он появится автоматически, когда {0} запустит Community Launcher версии 0.28 или новее с включёнными функциями сообщества. До этого сообщения доставить нельзя.",
+  "ar": "ليس لدى {0} ملف شخصي بعد. يُنشأ تلقائيًا عندما يشغّل {0} مشغّل المجتمع بالإصدار 0.28 أو أحدث مع تفعيل ميزات المجتمع. حتى ذلك الحين لا يمكن توصيل الرسائل."
  },
  "prf_no_actions": {
   "de": "Keine weiteren Aktionen",
@@ -6902,11 +6902,11 @@
   "ar": "الرسالة فارغة."
  },
  "mbx_err_no_launcher": {
-  "de": "{0} nutzt den Community Launcher (noch) nicht und kann keine Nachrichten bekommen. Prüf auch die Schreibweise.",
-  "en": "{0} does not use the Community Launcher (yet) and cannot receive messages. Please also check the spelling.",
-  "zh": "{0}（还）没有使用社区启动器，无法接收消息。请同时检查拼写。",
-  "ru": "{0} (пока) не пользуется Community Launcher и не может получать сообщения. Проверь также написание имени.",
-  "ar": "{0} لا يستخدم مشغّل المجتمع (بعد) ولا يمكنه استقبال الرسائل. تحقق أيضًا من كتابة الاسم."
+  "de": "{0} hat noch kein Profil im Community Launcher (alte Version oder Community-Funktionen aus) und kann noch keine Nachrichten bekommen. Prüf auch die Schreibweise.",
+  "en": "{0} has no Community Launcher profile yet (older version or community features turned off) and cannot receive messages yet. Please also check the spelling.",
+  "zh": "{0} 还没有社区启动器个人资料（旧版本或已关闭社区功能），暂时无法接收消息。请同时检查拼写。",
+  "ru": "У {0} пока нет профиля в Community Launcher (старая версия или функции сообщества выключены), поэтому сообщения пока не доставляются. Проверь также написание имени.",
+  "ar": "ليس لدى {0} ملف شخصي في مشغّل المجتمع بعد (إصدار قديم أو ميزات المجتمع متوقفة) ولا يمكنه استقبال الرسائل بعد. تحقق أيضًا من كتابة الاسم."
  },
  "mbx_err_banned": {
   "de": "Du kannst gerade keine Nachrichten senden.",
