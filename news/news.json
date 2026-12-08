@@ -48,6 +48,27 @@
       "link": "https://discord.com/events/1569865030730522695/1579691854281183444"
     },
     {
+      "id": "launcher-0.28",
+      "type": "patch",
+      "date": "2026-12-08",
+      "image": "images/launcher-0.28.jpg",
+      "title": {
+        "de": "Launcher 0.28: Spielerprofile und Postfach",
+        "en": "Launcher 0.28: Player profiles and mailbox",
+        "zh": "启动器 0.28：玩家资料与信箱",
+        "ru": "Лаунчер 0.28: профили игроков и почта",
+        "ar": "المشغّل 0.28: الملفات الشخصية وصندوق البريد"
+      },
+      "text": {
+        "de": "Jeder Launcher-Spieler hat jetzt ein eigenes Profil, und Nachrichten kommen auch an, wenn jemand offline ist.\n\nProfile\n• Klick auf einen Namen in der Freundesliste, der Rangliste oder im Chat und wähle „Profil ansehen“\n• 30 Titelbilder zur Auswahl, Herkunft mit Flagge, Sprachen, „Über mich“ und Links zu Twitch, YouTube, TikTok, X, Instagram, Steam und Discord\n• Alle Platzierungen aus der Rangliste auf einen Blick, die beste zuerst\n• Solitär der letzten 30 Tage: Bestzeit und gelöste Tages-Challenges\n• Dein eigenes Profil findest du in der Freundesleiste unter „Mein Profil“ oder im Menü im Infobereich\n\nPostfach\n• Schreib anderen Launcher-Spielern, auch wenn sie gerade offline sind\n• Neue Nachrichten zeigt der Briefumschlag oben rechts, auf Wunsch auch mit Benachrichtigung\n• Du entscheidest, wer dir schreiben darf: alle, nur Freunde oder niemand\n• Blockieren und Melden sind eingebaut, Nachrichten werden nach 90 Tagen gelöscht\n\nAußerdem\n• Bei niedrigen Fenstern, zum Beispiel auf Laptops, rückt das Menü zusammen\n• Updates tauschen die Programmdatei nicht mehr per Umbenennen aus, das vermeidet Fehlalarme mancher Virenscanner\n• Neues Metall-Logo in der Seitenleiste",
+        "en": "Every launcher player now has a profile, and messages arrive even when someone is offline.\n\nProfiles\n• Click a name in the friend list, the leaderboard or the chat and choose \"View profile\"\n• 30 banners to choose from, country flag, languages, about me and links to Twitch, YouTube, TikTok, X, Instagram, Steam and Discord\n• All leaderboard placements at a glance, best first\n• Solitaire of the last 30 days: best time and solved daily challenges\n• Find your own profile in the friends panel under \"My profile\" or in the tray menu\n\nMailbox\n• Write to other launcher players, even when they are offline\n• The envelope at the top right shows new messages, with a notification if you like\n• You decide who may write to you: everyone, friends only or nobody\n• Block and report are built in, messages are deleted after 90 days\n\nAlso\n• On low windows, for example on laptops, the menu moves closer together\n• Updates no longer replace the program file by renaming it, which avoids false alarms from some antivirus programs\n• New metal logo in the sidebar",
+        "zh": "现在每位启动器玩家都有自己的资料页，即使对方离线也能收到消息。\n\n资料\n• 在好友列表、排行榜或聊天中点击名字，选择“查看资料”\n• 30 张封面图可选，国家/地区旗帜、语言、自我介绍，以及 Twitch、YouTube、TikTok、X、Instagram、Steam 和 Discord 链接\n• 一目了然地查看所有排行榜排名，最佳排名在前\n• 最近 30 天的纸牌：最佳时间和完成的每日挑战\n• 你的资料在好友栏的“我的资料”或托盘菜单中\n\n信箱\n• 给其他启动器玩家写信，即使对方离线\n• 右上角的信封显示新消息，也可以开启通知\n• 由你决定谁可以给你发消息：所有人、仅好友或任何人都不行\n• 支持屏蔽和举报，消息在 90 天后删除\n\n此外\n• 窗口较矮时（例如笔记本电脑），菜单会更紧凑\n• 更新不再通过重命名替换程序文件，避免部分杀毒软件误报\n• 侧栏换上新的金属徽标",
+        "ru": "Теперь у каждого игрока лаунчера есть свой профиль, а сообщения доходят, даже если человек не в сети.\n\nПрофили\n• Нажми на имя в списке друзей, рейтинге или чате и выбери «Открыть профиль»\n• 30 обложек на выбор, флаг страны, языки, «О себе» и ссылки на Twitch, YouTube, TikTok, X, Instagram, Steam и Discord\n• Все места в рейтинге сразу, лучшее первым\n• Пасьянс за последние 30 дней: лучшее время и решённые ежедневные задачи\n• Свой профиль ты найдёшь в панели друзей под «Мой профиль» или в меню в трее\n\nПочта\n• Пиши другим игрокам лаунчера, даже если они не в сети\n• Конверт справа вверху показывает новые сообщения, по желанию с уведомлением\n• Ты решаешь, кто может тебе писать: все, только друзья или никто\n• Есть блокировка и жалобы, сообщения удаляются через 90 дней\n\nКроме того\n• В невысоких окнах, например на ноутбуках, меню становится компактнее\n• Обновления больше не заменяют файл программы переименованием, это убирает ложные срабатывания некоторых антивирусов\n• Новый металлический логотип на боковой панели",
+        "ar": "أصبح لكل لاعب في المشغّل ملف شخصي خاص به، وتصل الرسائل حتى عندما يكون الشخص غير متصل.\n\nالملفات الشخصية\n• انقر على اسم في قائمة الأصدقاء أو قائمة الترتيب أو الدردشة واختر «عرض الملف الشخصي»\n• 30 صورة غلاف للاختيار، علم البلد، اللغات، «نبذة عني» وروابط إلى Twitch وYouTube وTikTok وX وInstagram وSteam وDiscord\n• كل المراكز في قائمة الترتيب بنظرة واحدة، الأفضل أولًا\n• السوليتير في آخر 30 يومًا: أفضل وقت والتحديات اليومية المحلولة\n• تجد ملفك الشخصي في لوحة الأصدقاء تحت «ملفي الشخصي» أو في قائمة شريط المهام\n\nصندوق البريد\n• راسل لاعبي المشغّل الآخرين حتى عندما يكونون غير متصلين\n• يعرض الظرف في الأعلى يمينًا الرسائل الجديدة، ومع إشعار إن أردت\n• أنت تقرر من يمكنه مراسلتك: الجميع أو الأصدقاء فقط أو لا أحد\n• الحظر والإبلاغ مدمجان، وتُحذف الرسائل بعد 90 يومًا\n\nأيضًا\n• في النوافذ المنخفضة، مثل الحواسيب المحمولة، تصبح القائمة أكثر إحكامًا\n• لم تعد التحديثات تستبدل ملف البرنامج بإعادة التسمية، مما يتجنب الإنذارات الكاذبة لبعض برامج مكافحة الفيروسات\n• شعار معدني جديد في الشريط الجانبي"
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+    },
+    {
       "id": "launcher-0.27",
       "type": "patch",
       "date": "2026-12-07",
