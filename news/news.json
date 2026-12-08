@@ -2,6 +2,52 @@
   "version": 1,
   "items": [
     {
+      "id": "game-night-2",
+      "type": "event",
+      "date": "2026-12-08",
+      "start": "2026-12-12 20:00",
+      "end": "2026-12-12 23:59",
+      "image": "images/game-night.jpg",
+      "title": {
+        "de": "Game Night #2",
+        "en": "Game Night #2",
+        "zh": "游戏之夜 #2",
+        "ru": "Игровой вечер #2",
+        "ar": "ليلة الألعاب #2"
+      },
+      "text": {
+        "de": "Am Samstag, 12. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
+        "en": "On Saturday, 12 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
+        "zh": "12 月 12 日（周六）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
+        "ru": "В субботу, 12 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
+        "ar": "يوم السبت 12 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
+      },
+      "link": "https://discord.com/events/1569865030730522695/1579692423444172941"
+    },
+    {
+      "id": "game-night-1",
+      "type": "event",
+      "date": "2026-12-08",
+      "start": "2026-12-11 20:00",
+      "end": "2026-12-11 23:59",
+      "image": "images/game-night.jpg",
+      "title": {
+        "de": "Game Night #1",
+        "en": "Game Night #1",
+        "zh": "游戏之夜 #1",
+        "ru": "Игровой вечер #1",
+        "ar": "ليلة الألعاب #1"
+      },
+      "text": {
+        "de": "Am Freitag, 11. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
+        "en": "On Friday, 11 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
+        "zh": "12 月 11 日（周五）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
+        "ru": "В пятницу, 11 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
+        "ar": "يوم الجمعة 11 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
+      },
+      "link": "https://discord.com/events/1569865030730522695/1579691854281183444"
+    },
+    {
       "id": "launcher-0.27",
       "type": "patch",
       "date": "2026-12-07",
