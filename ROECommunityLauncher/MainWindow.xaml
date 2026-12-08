@@ -1512,7 +1512,9 @@
          <CheckBox x:Name="ChatFlashBox" Content="{loc:T set_chat_flash}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="ChatWorldBox" Content="{loc:T set_chat_world}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="ChatStoreBox" Content="{loc:T set_chat_store}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
-         <CheckBox x:Name="SolStatusBox" Content="{loc:T set_sol_status}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,10"/>
+         <CheckBox x:Name="SolStatusBox" Content="{loc:T set_sol_status}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="CommunityBox" Content="{loc:T set_community}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,4"/>
+         <TextBlock Text="{loc:T set_community_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,10"/>
          <DockPanel>
           <Button DockPanel.Dock="Right" Content="{loc:T btn_chat_clear}" Click="ChatClear_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
           <TextBlock x:Name="ChatStoreState" Text="{loc:T set_chat_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>

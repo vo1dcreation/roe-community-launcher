@@ -26,6 +26,7 @@ public static class SolitaireService
 
     private static async Task<JsonElement?> PostAsync(string supportUrl, string what, Dictionary<string, object?> body)
     {
+        if (!ReportService.Community(supportUrl)) return null;
         var url = supportUrl.TrimEnd('/') + "/api/solitaire.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · solitaire {what}");
         try

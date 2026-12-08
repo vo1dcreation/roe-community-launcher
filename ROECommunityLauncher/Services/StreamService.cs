@@ -46,7 +46,7 @@ public static class StreamService
 
     /// <summary>Adresse der Liste: {supportUrl}/api/streams.php (nur HTTPS). null = aus.</summary>
     public static string? FeedUrl(string? supportUrl) =>
-        ReportService.Configured(supportUrl) ? supportUrl!.TrimEnd('/') + "/api/streams.php" : null;
+        ReportService.Community(supportUrl) ? supportUrl!.TrimEnd('/') + "/api/streams.php" : null;
 
     /// <summary>Liste holen. null bei Fehler (dann bleibt die bisherige Anzeige).</summary>
     public static async Task<List<LiveStream>?> FetchAsync(string feedUrl)

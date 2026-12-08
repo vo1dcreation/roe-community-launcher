@@ -66,7 +66,7 @@ public static class RoadmapService
         Http.DefaultRequestHeaders.Add("X-RoE-Launcher", UpdateService.Current.ToString(3));
     }
 
-    public static bool Enabled(string? supportUrl) => ReportService.Configured(supportUrl);
+    public static bool Enabled(string? supportUrl) => ReportService.Community(supportUrl);
 
     public static RmIdentity? Identity(string? server, RoeAccount? account) =>
         server is { Length: > 0 } && account is { Name.Length: > 0, Token.Length: > 0 }

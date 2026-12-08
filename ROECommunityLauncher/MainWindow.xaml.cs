@@ -76,6 +76,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _u = SettingsService.Load();
+        ReportService.CommunityOff = !_u.CommunityOnline;
         _s = RoeSettings.Load();
         if (string.IsNullOrEmpty(_s.Client) && RoePaths.IsClient(_u.GameFolder)) { _s.Client = _u.GameFolder; _s.Save(); }
         SourceInitialized += (_, _) =>
@@ -794,6 +795,13 @@ public partial class MainWindow : Window
         var sol = SolStatusBox.IsChecked == true;
         if (!sol && _u.SolitaireStatus) _ = SendSolPresenceAsync(false);
         _u.SolitaireStatus = sol;
+        var community = CommunityBox.IsChecked == true;
+        if (community != _u.CommunityOnline)
+        {
+            _u.CommunityOnline = community;
+            ReportService.CommunityOff = !community;
+            AddLog(Loc.T(community ? "set_community_on" : "set_community_off"));
+        }
         SettingsService.Save(_u);
         UpdateFriendsBadge();
         RenderChannels();
@@ -985,6 +993,7 @@ public partial class MainWindow : Window
             ChatWorldBox.IsChecked = _u.ChatWorldHint;
             ChatStoreBox.IsChecked = _u.ChatStore;
             SolStatusBox.IsChecked = _u.SolitaireStatus;
+            CommunityBox.IsChecked = _u.CommunityOnline;
             LoadNotifySettings();
             UpdateState.Text = UpdateService.Configured(_cfg.UpdateRepo) ? Loc.T("upd_current", UpdateService.Current.ToString(3)) : Loc.T("upd_off");
 

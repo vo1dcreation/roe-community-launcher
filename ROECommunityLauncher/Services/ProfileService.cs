@@ -177,7 +177,7 @@ public static class ProfileService
 
     private static async Task<JsonElement?> PostAsync(string supportUrl, string action, Dictionary<string, object?> body)
     {
-        if (!ReportService.Configured(supportUrl)) return null;
+        if (!ReportService.Community(supportUrl)) return null;
         var url = supportUrl.TrimEnd('/') + "/api/profile.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · profile {action}");
         body["action"] = action;

@@ -14,6 +14,7 @@ permissions:
   contents: write       # Release anlegen
   id-token: write       # Build-Bescheinigung signieren
   attestations: write   # Build-Bescheinigung speichern
+  actions: read         # SignPath holt das unsignierte Artefakt
 
 jobs:
   build:
@@ -86,6 +87,50 @@ jobs:
           if (-not $usesLocal) { throw 'Der Launcher verwendet nicht die mitgelieferte Laufzeit aus runtime\.' }
           'Starttest bestanden.'
 
+      # ---------- Code-Signing über SignPath (kostenlos für Open Source, Zertifikat der SignPath Foundation) ----------
+      # Aktiv erst, wenn die Repository-Variable SIGNPATH_ORGANIZATION_ID gesetzt ist (nach Zusage von SignPath) und
+      # das Secret SIGNPATH_API_TOKEN existiert. Nur bei echten Releases: jede Signierung wird auf SignPath von Hand
+      # freigegeben (siehe CODE_SIGNING_POLICY.md). Signiert werden nur unsere eigenen Dateien (exe und dll).
+      - name: Unsignierte Programmdateien für SignPath
+        id: unsigned
+        if: github.event_name == 'release' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unsigned-launcher
+          path: |
+            publish/ROECommunityLauncher/ROECommunityLauncher.exe
+            publish/ROECommunityLauncher/ROECommunityLauncher.dll
+          if-no-files-found: error
+
+      - name: Signieren (SignPath, wartet auf Freigabe)
+        if: github.event_name == 'release' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
+          organization-id: '${{ vars.SIGNPATH_ORGANIZATION_ID }}'
+          project-slug: "${{ vars.SIGNPATH_PROJECT_SLUG || 'roe-community-launcher' }}"
+          signing-policy-slug: "${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}"
+          github-artifact-id: '${{ steps.unsigned.outputs.artifact-id }}'
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 18000   # bis zu 5 Stunden Zeit zum Freigeben (GitHub-Jobs laufen höchstens 6 Stunden)
+          parameters: |
+            version: "${{ env.VERSION }}"
+          output-artifact-directory: signed
+
+      - name: Signierte Dateien übernehmen und prüfen
+        if: github.event_name == 'release' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($f in 'ROECommunityLauncher.exe', 'ROECommunityLauncher.dll') {
+            $src = Get-ChildItem signed -Recurse -Filter $f | Select-Object -First 1
+            if (-not $src) { throw "Signierte Datei fehlt: $f" }
+            $sig = Get-AuthenticodeSignature $src.FullName
+            "$f : $($sig.Status) · $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne 'Valid') { throw "Signatur ungültig: $f ($($sig.Status))" }
+            Copy-Item $src.FullName "publish/ROECommunityLauncher/$f" -Force
+          }
+
       - name: Paket und Prüfsummen
         shell: pwsh
         run: |
@@ -111,6 +156,21 @@ jobs:
         shell: pwsh
         run: |
           gh release upload "${{ github.event.release.tag_name }}" "ROECommunityLauncher-$env:VERSION-windows.zip" SHA256SUMS.txt --clobber --repo "${{ github.repository }}"
+
+      - name: Hinweis zur Code-Signing-Richtlinie im Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          # SignPath verlangt den Begriff „Code signing policy“ auf der Download-Seite: einmal unten an die Release-Notizen hängen
+          $tag = "${{ github.event.release.tag_name }}"
+          $body = gh release view $tag --repo "${{ github.repository }}" --json body --jq .body
+          if ($body -notmatch 'Code signing policy') {
+            $line = "`n`n---`n[Code signing policy](https://github.com/${{ github.repository }}#code-signing-policy) · [Transparency](https://github.com/${{ github.repository }}/blob/main/TRANSPARENCY.md)"
+            Set-Content notes.md ($body + $line) -Encoding utf8
+            gh release edit $tag --repo "${{ github.repository }}" --notes-file notes.md
+          }
 
       - name: Build-Ergebnis bei manuellem Start aufbewahren
         if: github.event_name == 'workflow_dispatch'

@@ -47,7 +47,7 @@ public sealed class AvatarService
 
     public AvatarService(string supportUrl) => _supportUrl = supportUrl.TrimEnd('/');
 
-    private bool Enabled => ReportService.Configured(_supportUrl);
+    private bool Enabled => ReportService.Community(_supportUrl);
 
     /// <summary>Servername wie auf der Support-Seite: klein, ohne Port 8001.</summary>
     public static string ServerKey(string address) => System.Text.RegularExpressions.Regex.Replace(address.Trim().ToLowerInvariant(), ":8001$", "");

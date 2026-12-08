@@ -8,6 +8,12 @@
     <AssemblyName>ROECommunityLauncher</AssemblyName>
     <RootNamespace>ROECommunityLauncher</RootNamespace>
     <Version>0.28.0</Version>
+    <Product>RoE Community Launcher</Product>
+    <AssemblyTitle>RoE Community Launcher</AssemblyTitle>
+    <Company>vo1dhaX</Company>
+    <Authors>vo1dhaX</Authors>
+    <Copyright>Copyright (C) 2026 vo1dhaX · GPL-3.0</Copyright>
+    <Description>Community launcher for Ring of Elysium (RoE OS)</Description>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <!-- Nur englische Framework-Ressourcen: die Oberflächentexte kommen aus Services/Strings.cs -->
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

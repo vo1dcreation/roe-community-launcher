@@ -36,12 +36,28 @@ public partial class MainWindow
     {
         _mailTimer.Tick += async (_, _) => { if (!HoldPolling) await RefreshMailCountAsync(true); };
         SizeChanged += (_, _) => UpdateCompactNav();
+        Activated += (_, _) => ShowPrivacyOnce();
         OnReady(async () =>
         {
+            ShowPrivacyOnce();
             UpdateCompactNav();
             _mailTimer.Start();
             await RefreshMailCountAsync(false);
         });
+    }
+
+    /// <summary>
+    /// Einmal beim ersten Start (bzw. nach dem Update auf diese Version): was der Launcher wohin sendet und dass sich
+    /// die Community-Funktionen abschalten lassen. Erst, wenn das Fenster sichtbar ist (nicht beim Autostart im Infobereich).
+    /// </summary>
+    private void ShowPrivacyOnce()
+    {
+        if (_u.PrivacyShown || !IsVisible || WindowState == WindowState.Minimized) return;
+        _u.PrivacyShown = true;
+        SettingsService.Save(_u);
+        var host = Uri.TryCreate(_cfg.SupportUrl, UriKind.Absolute, out var u) ? u.Host : "–";
+        var r = Dlg.Show(this, Loc.T("privacy_first", host), Loc.T("privacy_first_title"), MessageBoxButton.YesNo, MessageBoxImage.Information);
+        if (r == MessageBoxResult.No) ShowPage("trans");
     }
 
     /// <summary>Server oder Konto gewechselt: Postfach neu zählen, offene Profil-/Postfach-Seite schließen.</summary>

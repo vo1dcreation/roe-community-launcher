@@ -25,6 +25,12 @@ public static class ReportService
     public static bool Configured(string? supportUrl) =>
         Uri.TryCreate(supportUrl, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps;
 
+    /// <summary>Einstellung „Community-Funktionen der Support-Seite“ aus: keine Avatare, Roadmap, Solitär online,
+    /// Profile, Postfach, Streams. „Problem melden“ bleibt (sendet nur auf Klick des Spielers).</summary>
+    public static bool CommunityOff { get; set; }
+
+    public static bool Community(string? supportUrl) => !CommunityOff && Configured(supportUrl);
+
     public sealed record Report(string Category, string Description, string Contact, bool Notify, string System, string Diagnostics, string Log);
 
     /// <summary>Persönliche Pfade und Schlüssel unkenntlich machen (Benutzerordner, 64-stellige Schlüssel).</summary>

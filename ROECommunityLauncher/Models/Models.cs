@@ -56,6 +56,10 @@ public sealed class UserSettings
     public bool AutostartOpen { get; set; } = true;
     /// <summary>Freunden zeigen, wenn man in der Lounge Solitär spielt (Status über die Support-Seite).</summary>
     public bool SolitaireStatus { get; set; } = true;
+    /// <summary>Community-Funktionen der Support-Seite (Avatare, Roadmap, Solitär online, Profile, Postfach, Streams).</summary>
+    public bool CommunityOnline { get; set; } = true;
+    /// <summary>Hinweis zum Datenschutz beim ersten Start schon gezeigt.</summary>
+    public bool PrivacyShown { get; set; }
     /// <summary>Geschlossene Flüster-Chats (Name klein → Zeitpunkt der letzten Nachricht beim Schließen). Neue Nachrichten öffnen sie wieder.</summary>
     public Dictionary<string, long> ClosedChats { get; set; } = new();
     public bool TrayHintShown { get; set; }

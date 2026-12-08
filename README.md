@@ -8,6 +8,8 @@ Community: [Discord](https://discord.gg/4rwvTUkXY)
 > *English:* A Windows launcher that connects Ring of Elysium (Steam version 2022-0.2.989.0) to the community servers. Download the latest release, unzip it into an empty folder and start `ROECommunityLauncher.exe`. The launcher is available in English, German, Chinese, Russian and Arabic.
 
 ## Herunterladen und starten
+
+[Code signing policy](#code-signing-policy) · [Transparenz](TRANSPARENCY.md)
 1. Unter [Releases](https://github.com/vo1dcreation/roe-community-launcher/releases/latest) die Datei `ROECommunityLauncher-<Version>-windows.zip` laden.
 2. In einen **eigenen, leeren Ordner** entpacken (nicht unter „Programme“).
 3. `ROECommunityLauncher.exe` starten. Der Assistent übernimmt eine vorhandene Steam-Installation von Ring of Elysium.
@@ -78,7 +80,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.27.1 | Seitenleiste mit Metall-Logo, Schriftzug und Stahl-Linie. Updates ohne Selbst-Umbenennen der laufenden Programmdatei (vermeidet Fehlalarme mancher Virenscanner): die neue, geprüfte Version kopiert sich nach dem Beenden der alten in den Programmordner |
 | 0.27.2 | Fenster 40 px höher (1440 × 900), damit die Seitenleiste mit Metall-Logo und Lounge-Eintrag genug Platz hat |
 | 0.27.3 | Liegengebliebene `*.old`-Dateien älterer Updates (z. B. in `runtime\`) werden bei jedem Start entfernt, nur Dateien des Launchers selbst |
-| 0.28 | Spielerprofile mit Titelbild (30 Motive), Herkunft (Flaggen), Sprachen, „Über mich“, Social-Links, Statistik aus der Rangliste und Solitär-Werten; eigenes Profil bearbeiten; Postfach für Nachrichten auch an Spieler, die offline sind (Blockieren, Melden, 90 Tage); kompaktes Menü bei niedrigen Fenstern |
+| 0.28 | Spielerprofile mit Titelbild (30 Motive), Herkunft (Flaggen), Sprachen, „Über mich“, Social-Links, Statistik aus der Rangliste und Solitär-Werten; eigenes Profil bearbeiten; Postfach für Nachrichten auch an Spieler, die offline sind (Blockieren, Melden, 90 Tage); kompaktes Menü bei niedrigen Fenstern; Community-Funktionen abschaltbar, Hinweis zum Datenschutz beim ersten Start; Bezeichnungen der Rangliste wie im Spiel |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
@@ -108,6 +110,27 @@ Konfiguration in `ROECommunityLauncher\Config\launcher.json`:
 | `sourceUrl` | Link zum öffentlichen Quellcode (Transparenz-Seite). |
 | `downloadEnabled`, `manifestUrl`, `manifestPublicKey` | Spiel-Download über signiertes Manifest. Standard: aus (erst nach Freigabe durch den Rechteinhaber). |
 | `steamAppId` | 755790 |
+
+## Deinstallieren
+Der Launcher wird nicht installiert, er läuft aus seinem Ordner. So entfernst du alles:
+1. In den Einstellungen „Mit Windows starten“ ausschalten und unter Firewall „Alle Regeln entfernen“ klicken.
+2. Den Launcher beenden (Infobereich → Beenden).
+3. Den Launcher-Ordner löschen und den Ordner `%APPDATA%\ROECommunityStarter` (Einstellungen, Protokolle, Solitär).
+Der Spielordner bleibt unverändert: Die Sprachchat-Datei tauscht der Launcher nur während des Spiels und stellt das Original danach wieder her.
+
+## Code signing policy
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+*(Applied for; until the certificate is issued, releases are unsigned. Each release is still verifiable: build provenance attestation and `SHA256SUMS.txt`, see [TRANSPARENCY.md](TRANSPARENCY.md).)*
+
+**Team roles**
+- Committers and reviewers: [vo1dhaX](https://github.com/vo1dcreation) (maintainer). Contributions from others (pull requests) are reviewed by the maintainer before they are merged.
+- Approvers: [vo1dhaX](https://github.com/vo1dcreation). Every release is approved by hand before it is signed.
+- Development is assisted by an AI coding assistant (Claude by Anthropic), working on behalf of the maintainer; all changes go through this repository and its public history.
+
+**What gets signed:** only `ROECommunityLauncher.exe` and `ROECommunityLauncher.dll`, built by GitHub Actions from this repository ([release workflow](.github/workflows/release.yml)). Bundled third-party files (the .NET runtime by Microsoft, already signed by Microsoft; `tools/voice/GCloudVoice.dll` from the open-source project [roe-os-client](https://github.com/mschnati/roe-os-client)) are not signed by us.
+
+**Privacy policy:** This program connects to the game server you choose, checks GitHub for updates (can be turned off), and, for the community features (avatars, roadmap, online Solitaire, player profiles, mailbox, streams), to our support site. The community features can be turned off in the settings; a notice is shown on first start. Everything the launcher sends and stores is listed in [TRANSPARENCY.md](TRANSPARENCY.md); privacy policy of the support site: https://www.void-creation.de/roe-support/privacy.php
 
 ## Lizenz
 GNU General Public License v3.0 (siehe [`LICENSE`](LICENSE)), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.

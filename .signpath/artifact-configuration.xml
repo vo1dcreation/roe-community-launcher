@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Artefakt-Konfiguration für SignPath (in SignPath unter Projekt → Artifact Configurations einfügen).
+     Das GitHub-Artefakt „unsigned-launcher“ ist eine ZIP mit genau diesen zwei Dateien. Signiert wird nur unser eigener Code;
+     Produktname und -version müssen stimmen (Metadaten aus ROECommunityLauncher.csproj, Version aus dem Release-Tag). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <!-- Wird von der Pipeline übergeben (Eingabe „parameters“, Version aus dem Release-Tag) -->
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="ROECommunityLauncher.exe" product-name="RoE Community Launcher" product-version="${version}" max-matches="1">
+      <authenticode-sign />
+    </pe-file>
+    <pe-file path="ROECommunityLauncher.dll" product-name="RoE Community Launcher" product-version="${version}" max-matches="1">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
