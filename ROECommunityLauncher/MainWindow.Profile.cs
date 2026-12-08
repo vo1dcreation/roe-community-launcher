@@ -350,8 +350,8 @@ public partial class MainWindow
         PfStats.Children.Clear();
         PfStats.Children.Add(StatTile("\uf091", Loc.T("prf_rank"), "#" + row.Rank.ToString("N0"), true));
         PfStats.Children.Add(StatTile("\uf201", Loc.T("lb_sort_rating"), row.Rating.ToString("N0"), false));
-        PfStats.Children.Add(StatTile("\uf05b", Loc.T("lb_sort_kills"), row.Kill.ToString("N0"), false));
         PfStats.Children.Add(StatTile("\uf2f2", Loc.T("lb_sort_survival"), row.Survival.ToString("N0"), false));
+        PfStats.Children.Add(StatTile("\uf05b", Loc.T("lb_sort_kills"), row.Kill.ToString("N0"), false));
     }
 
     // ---------- Knöpfe auf dem Profil ----------

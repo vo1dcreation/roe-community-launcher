@@ -870,19 +870,19 @@
        </Border>
        <TextBlock x:Name="LbEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,4,0,10"/>
        <Grid x:Name="LbHead" Margin="14,0,14,6">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/></Grid.ColumnDefinitions>
         <TextBlock Text="#" Style="{StaticResource StatLabel}"/>
         <TextBlock Grid.Column="1" Text="{loc:T lb_col_player}" Style="{StaticResource StatLabel}"/>
         <TextBlock Grid.Column="2" Text="{loc:T lb_sort_rating}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
-        <TextBlock Grid.Column="3" Text="{loc:T lb_sort_kills}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
-        <TextBlock Grid.Column="4" Text="{loc:T lb_sort_survival}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Column="4" Text="{loc:T lb_sort_kills}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Column="3" Text="{loc:T lb_sort_survival}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
        </Grid>
        <ItemsControl x:Name="LbList">
         <ItemsControl.ItemTemplate>
          <DataTemplate>
           <Border Background="{Binding RowBrush}" BorderBrush="{Binding RowBorder}" BorderThickness="1" CornerRadius="3" Padding="14,9" Margin="0,0,0,4">
            <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/></Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
              <TextBlock Text="&#xf091;" Style="{StaticResource Icon}" FontSize="12" Foreground="{Binding TrophyBrush}" Visibility="{Binding TrophyVisibility}" Margin="0,0,7,2" VerticalAlignment="Center"/>
              <TextBlock Text="{Binding RankText}" Foreground="{Binding RankBrush}" FontWeight="Black" FontSize="14"/>
@@ -894,8 +894,8 @@
              </StackPanel>
             </Button>
             <TextBlock Grid.Column="2" Text="{Binding RatingText}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right"/>
-            <TextBlock Grid.Column="3" Text="{Binding KillText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
-            <TextBlock Grid.Column="4" Text="{Binding SurvivalText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="4" Text="{Binding KillText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="3" Text="{Binding SurvivalText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
            </Grid>
           </Border>
          </DataTemplate>

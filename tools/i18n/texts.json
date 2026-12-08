@@ -4795,25 +4795,25 @@
   "ar": "اللاعب"
  },
  "lb_sort_rating": {
-  "de": "WERTUNG",
-  "en": "RATING",
-  "zh": "评分",
-  "ru": "РЕЙТИНГ",
-  "ar": "التقييم"
+  "de": "GESAMTWERTUNG",
+  "en": "OVERALL RATING",
+  "zh": "综合评分",
+  "ru": "ОБЩИЙ РЕЙТИНГ",
+  "ar": "التقييم العام"
  },
  "lb_sort_kills": {
-  "de": "KILLS",
-  "en": "KILLS",
-  "zh": "击杀",
-  "ru": "УБИЙСТВА",
-  "ar": "القتلى"
+  "de": "KILL-WERTUNG",
+  "en": "KILL RATING",
+  "zh": "击杀评分",
+  "ru": "РЕЙТИНГ УБИЙСТВ",
+  "ar": "تقييم القتل"
  },
  "lb_sort_survival": {
-  "de": "PLATZIERUNG",
-  "en": "PLACEMENT",
-  "zh": "名次",
-  "ru": "МЕСТА",
-  "ar": "المراكز"
+  "de": "RANGWERTUNG",
+  "en": "RANK RATING",
+  "zh": "排名评分",
+  "ru": "РЕЙТИНГ МЕСТ",
+  "ar": "تقييم الترتيب"
  },
  "lb_season_current": {
   "de": "Aktuelle Season",
