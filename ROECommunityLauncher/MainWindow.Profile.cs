@@ -72,6 +72,7 @@ public partial class MainWindow
 
     private async Task RefreshMailCountAsync(bool notify)
     {
+        SpProfileRow.Visibility = ProfileOn ? Visibility.Visible : Visibility.Collapsed;
         if (!ProfileOn) { MailPill.Visibility = Visibility.Collapsed; return; }
         var who = RmWho!;
         var key = who.Server + "|" + who.Name;
@@ -88,15 +89,20 @@ public partial class MainWindow
         MailPill.Visibility = Visibility.Visible;
         var before = _mailUnread;
         _mailUnread = n;
-        MailBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
-        MailBadgeText.Text = n > 99 ? "99+" : n.ToString();
+        SetMailBadge(n);
         if (notify && before >= 0 && n > before && NotifyAny && (!_gameRunning || _u.NotifyWhilePlaying))
             Toast.Show(Loc.T("mbx_title"), n - before == 1 ? Loc.T("mbx_toast_one") : Loc.T("mbx_toast_many", n - before), "✉",
                 () => { BringToFront(); _ = OpenMailAsync(null); });
         if (MailPage.Visibility == Visibility.Visible && n > before && before >= 0) await LoadMailAsync();
     }
 
-    private async void MailPill_Click(object sender, RoutedEventArgs e) => await OpenMailAsync(null);
+    private void SetMailBadge(int n)
+    {
+        MailBadge.Visibility = SpMailBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
+        MailBadgeText.Text = SpMailBadgeText.Text = n > 99 ? "99+" : n.ToString();
+    }
+
+    private async void MailPill_Click(object sender, RoutedEventArgs e) { SetPanel(false); await OpenMailAsync(null); }
 
     // ---------- Profil ansehen ----------
 
@@ -105,6 +111,30 @@ public partial class MainWindow
         if (!ProfileOn) { Dlg.Show(this, Loc.T("prf_need_account"), Loc.T("prf_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
         SetPanel(false);
         _ = OpenProfileAsync(MyName);
+    }
+
+    /// <summary>Menü zu einem Spielernamen: Profil, Flüstern, Herausfordern, Freund hinzufügen/entfernen.</summary>
+    private void ShowPlayerMenu(string name, UIElement target)
+    {
+        var menu = new ContextMenu { PlacementTarget = target, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        if (ProfileOn) menu.Items.Add(ProfileMenuEntry(name));
+        if (!IsMe(name))
+        {
+            var social = _social != null && _social.Token != "";
+            if (!social) menu.Items.Add(MenuEntry("\uf05a", Loc.T("lb_need_social"), null));
+            else
+            {
+                if (_feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("fr_whisper"), () => { SetPanel(true); OpenChannel(name); }));
+                if (_feat.Chat && IsFriend(name)) menu.Items.Add(MenuEntry("\uf522", Loc.T("lg_ch_menu"), async () => await ChallengeAsync(name)));
+                if (ProfileOn) menu.Items.Add(MenuEntry("\uf0e0", Loc.T("prf_msg_menu"), () => _ = OpenMailAsync(name)));
+                if (_feat.Friends)
+                    menu.Items.Add(IsFriend(name)
+                        ? MenuEntry("\uf235", Loc.T("lb_remove_friend"), async () => { await ConfirmRemoveAsync(name); if (LeaderboardPage.Visibility == Visibility.Visible) RenderLeaderboard(); })
+                        : MenuEntry("\uf234", Loc.T("lb_add_friend"), async () => { await FriendActionAsync("add", name); if (LeaderboardPage.Visibility == Visibility.Visible) RenderLeaderboard(); }));
+            }
+        }
+        if (menu.Items.Count == 0) return;
+        menu.IsOpen = true;
     }
 
     private MenuItem ProfileMenuEntry(string name) => MenuEntry("\uf2bb", Loc.T("prf_view"), () => _ = OpenProfileAsync(name));
@@ -241,53 +271,102 @@ public partial class MainWindow
 
     // ---------- Statistik aus der Rangliste ----------
 
-    private readonly Dictionary<string, LbRow?> _pfRows = new();
-    private string _pfRegion = "";
+    // Platzierungen je Region/Team/Ansicht (Schlüssel "region|team|view"); 5 Minuten zwischengespeichert, damit
+    // Barrufets Server beim Hin- und Herklicken nicht jedes Mal gefragt wird.
+    private readonly Dictionary<string, (DateTime At, Dictionary<string, LbRow?> Rows)> _pfStatCache = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, LbRow?> _pfRows = new();
+    private string _pfRegion = "", _pfTeam = "", _pfView = "", _pfSort = "rating", _pfSeason = "current";
 
     private async Task LoadProfileStatsAsync(string name, int load)
     {
-        PfStats.Children.Clear(); PfRegions.Children.Clear(); _pfRows.Clear();
-        PfStatsNone.Visibility = Visibility.Collapsed; PfStatsSub.Text = "";
+        PfStats.Children.Clear(); PfRegions.Children.Clear(); PfTeams.Children.Clear(); PfViews.Children.Clear();
+        PfStatsNone.Visibility = Visibility.Collapsed; PfStatsSub.Text = ""; PfStatsBest.Text = "";
         var b = LeaderboardService.Base(SelectedServer?.Address);
         if (b == null) { PfStatsNone.Text = Loc.T("prf_stats_none_server"); PfStatsNone.Visibility = Visibility.Visible; return; }
+        PfStatsNone.Text = Loc.T("prf_loading"); PfStatsNone.Visibility = Visibility.Visible;
         if (_pfLbInfo == null || _pfLbBase != b) { _pfLbInfo = await LeaderboardService.InfoAsync(b); _pfLbBase = b; }
         if (load != _pfLoad) return;
         var info = _pfLbInfo;
-        if (info == null || info.Regions.Count == 0) { PfStatsNone.Text = Loc.T("lb_offline"); PfStatsNone.Visibility = Visibility.Visible; _pfLbInfo = null; return; }
+        if (info == null || info.Regions.Count == 0) { PfStatsNone.Text = Loc.T("lb_offline"); _pfLbInfo = null; return; }
         string Pick(List<string> list, string want) => list.Contains(want) ? want : list.FirstOrDefault() ?? want;
-        string team = Pick(info.Teams, "solo"), view = Pick(info.Views, "tpp"), sort = Pick(info.Sorts, "rating"), season = Pick(info.Seasons, "current");
-        var tasks = info.Regions.Take(6).Select(async r => (r.Id, Row: await LeaderboardService.PlayerAsync(b, r.Id, team, view, sort, season, name))).ToList();
-        var rows = await Task.WhenAll(tasks);
-        if (load != _pfLoad) return;
-        foreach (var (id, row) in rows) _pfRows[id] = row;
-        var best = rows.Where(r => r.Row != null).OrderBy(r => r.Row!.Rank).FirstOrDefault();
-        _pfRegion = best.Row != null ? best.Id : info.Regions[0].Id;
-        foreach (var (id, regionName) in info.Regions.Take(6))
+        _pfSort = Pick(info.Sorts, "rating"); _pfSeason = Pick(info.Seasons, "current");
+
+        var key = b + "|" + name;
+        if (_pfStatCache.TryGetValue(key, out var c) && DateTime.UtcNow - c.At < TimeSpan.FromMinutes(5)) _pfRows = c.Rows;
+        else
         {
-            if (_pfRows.GetValueOrDefault(id) == null) continue;
-            var rb = new RadioButton { Content = regionName, GroupName = "pfRegion", IsChecked = id == _pfRegion, Style = (Style)FindResource("LangChip"), Margin = new Thickness(6, 0, 0, 0) };
-            var rid = id;
-            rb.Checked += (_, _) => { _pfRegion = rid; RenderProfileStats(info, team, view); };
-            PfRegions.Children.Add(rb);
+            // Alle Kombinationen (höchstens 24 Abfragen, 4 gleichzeitig): so findet das Profil jede Platzierung
+            var combos = (from r in info.Regions.Take(4) from t in info.Teams.Take(3) from v in info.Views.Take(2) select (r.Id, t, v)).ToList();
+            using var gate = new SemaphoreSlim(4);
+            var tasks = combos.Select(async x =>
+            {
+                await gate.WaitAsync();
+                try { return (Key: $"{x.Id}|{x.t}|{x.v}", Row: await LeaderboardService.PlayerAsync(b, x.Id, x.t, x.v, _pfSort, _pfSeason, name)); }
+                finally { gate.Release(); }
+            }).ToList();
+            var rows = await Task.WhenAll(tasks);
+            if (load != _pfLoad) return;
+            _pfRows = rows.ToDictionary(r => r.Key, r => r.Row, StringComparer.OrdinalIgnoreCase);
+            _pfStatCache[key] = (DateTime.UtcNow, _pfRows);
         }
-        if (PfRegions.Children.Count < 2) PfRegions.Children.Clear();
-        RenderProfileStats(info, team, view);
+
+        // Vorauswahl: beste Platzierung, sonst die Auswahl der Ranglisten-Seite
+        var best = _pfRows.Where(r => r.Value != null).OrderBy(r => r.Value!.Rank).FirstOrDefault();
+        if (best.Value != null)
+        {
+            var parts = best.Key.Split('|');
+            _pfRegion = parts[0]; _pfTeam = parts[1]; _pfView = parts[2];
+            var regionName = info.Regions.FirstOrDefault(r => r.Id == _pfRegion).Name ?? _pfRegion;
+            PfStatsBest.Text = Loc.T("prf_best", best.Value.Rank.ToString("N0"), $"{regionName} · {_pfTeam.ToUpperInvariant()} · {_pfView.ToUpperInvariant()}");
+        }
+        else
+        {
+            _pfRegion = info.Regions.Any(r => r.Id == _lbRegion) ? _lbRegion : info.Regions[0].Id;
+            _pfTeam = Pick(info.Teams, _lbTeam); _pfView = Pick(info.Views, _lbView);
+        }
+        BuildProfileStatChips(info);
+        RenderProfileStats(info);
     }
 
-    private void RenderProfileStats(LbInfo info, string team, string view)
+    private void BuildProfileStatChips(LbInfo info)
+    {
+        bool Has(string r, string t, string v) => _pfRows.GetValueOrDefault($"{r}|{t}|{v}") != null;
+        void Fill(WrapPanel panel, string group, IEnumerable<(string Id, string Icon, string Label)> items, string current, Func<string, bool> has, Action<string> pick)
+        {
+            panel.Children.Clear();
+            foreach (var (id, icon, label) in items)
+            {
+                var content = new StackPanel { Orientation = Orientation.Horizontal };
+                content.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
+                content.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
+                if (has(id)) content.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(7, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("prf_has_entry") });
+                var rb = new RadioButton { Content = content, GroupName = group, IsChecked = id == current, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
+                var v = id;
+                rb.Checked += (_, _) => { pick(v); BuildProfileStatChips(info); RenderProfileStats(info); };
+                panel.Children.Add(rb);
+            }
+        }
+        Fill(PfRegions, "pfRegion", info.Regions.Take(4).Select(r => (r.Id, "\uf0ac", r.Name)), _pfRegion,
+             r => info.Teams.Any(t => info.Views.Any(v => Has(r, t, v))), v => _pfRegion = v);
+        Fill(PfTeams, "pfTeam", info.Teams.Take(3).Select(t => (t, t == "solo" ? "\uf007" : "\uf0c0", t.ToUpperInvariant())), _pfTeam,
+             t => info.Views.Any(v => Has(_pfRegion, t, v)), v => _pfTeam = v);
+        Fill(PfViews, "pfView", info.Views.Take(2).Select(v => (v, "\uf06e", v.ToUpperInvariant())), _pfView,
+             v => Has(_pfRegion, _pfTeam, v), v => _pfView = v);
+    }
+
+    private void RenderProfileStats(LbInfo info)
     {
         PfStats.Children.Clear();
-        var row = _pfRows.GetValueOrDefault(_pfRegion);
+        var row = _pfRows.GetValueOrDefault($"{_pfRegion}|{_pfTeam}|{_pfView}");
         var region = info.Regions.FirstOrDefault(r => r.Id == _pfRegion).Name ?? _pfRegion;
+        PfStatsSub.Text = string.Join(" · ", new[] { region, _pfTeam.ToUpperInvariant(), _pfView.ToUpperInvariant() }.Where(s => s != ""));
         if (row == null)
         {
-            PfStatsSub.Text = "";
             PfStatsNone.Text = Loc.T("prf_stats_none", _pfName);
             PfStatsNone.Visibility = Visibility.Visible;
             return;
         }
         PfStatsNone.Visibility = Visibility.Collapsed;
-        PfStatsSub.Text = string.Join(" · ", new[] { region, team.ToUpperInvariant(), view.ToUpperInvariant() }.Where(s => s != ""));
         PfStats.Children.Add(StatTile("\uf091", Loc.T("prf_rank"), "#" + row.Rank.ToString("N0"), true));
         PfStats.Children.Add(StatTile("\uf201", Loc.T("lb_sort_rating"), row.Rating.ToString("N0"), false));
         PfStats.Children.Add(StatTile("\uf05b", Loc.T("lb_sort_kills"), row.Kill.ToString("N0"), false));
@@ -641,7 +720,7 @@ public partial class MainWindow
             var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "read", m.Id);
             var i = _mailItems.FindIndex(x => x.Id == m.Id);
             if (i >= 0) _mailItems[i] = _mailSel = m with { Read = true };
-            if (n >= 0) { _mailUnread = n; MailBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed; MailBadgeText.Text = n.ToString(); }
+            if (n >= 0) { _mailUnread = n; SetMailBadge(n); }
         }
         RenderMailList();
         RenderMailReader();

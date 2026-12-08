@@ -996,6 +996,16 @@ internal static class Strings
         ["mbx_err_no_launcher"] = "{0} nutzt den Community Launcher (noch) nicht und kann keine Nachrichten bekommen. Prüf auch die Schreibweise.",
         ["mbx_err_banned"] = "Du kannst gerade keine Nachrichten senden.",
         ["mbx_err_limit"] = "Zu viele Anfragen. Warte bitte ein paar Minuten.",
+        ["prf_loading"] = "Rangliste wird geladen …",
+        ["prf_best"] = "Beste Platzierung: #{0} · {1}",
+        ["prf_has_entry"] = "Hier gibt es eine Platzierung",
+        ["prf_msg_menu"] = "Nachricht ins Postfach",
+        ["prf_mine_edit"] = "MEIN PROFIL",
+        ["mbx_open"] = "POSTFACH",
+        ["chat_name_tip"] = "Klick: Profil, Flüstern, Freund hinzufügen",
+        ["trf_profile"] = "Mein Profil bearbeiten",
+        ["trf_mail"] = "Postfach",
+        ["trf_mail_new"] = "{0} neu",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1989,6 +1999,16 @@ internal static class Strings
         ["mbx_err_no_launcher"] = "{0} does not use the Community Launcher (yet) and cannot receive messages. Please also check the spelling.",
         ["mbx_err_banned"] = "You cannot send messages right now.",
         ["mbx_err_limit"] = "Too many requests. Please wait a few minutes.",
+        ["prf_loading"] = "Loading leaderboard …",
+        ["prf_best"] = "Best placement: #{0} · {1}",
+        ["prf_has_entry"] = "Has a placement here",
+        ["prf_msg_menu"] = "Send to mailbox",
+        ["prf_mine_edit"] = "MY PROFILE",
+        ["mbx_open"] = "MAILBOX",
+        ["chat_name_tip"] = "Click: profile, whisper, add friend",
+        ["trf_profile"] = "Edit my profile",
+        ["trf_mail"] = "Mailbox",
+        ["trf_mail_new"] = "{0} new",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -2982,6 +3002,16 @@ internal static class Strings
         ["mbx_err_no_launcher"] = "{0}（还）没有使用社区启动器，无法接收消息。请同时检查拼写。",
         ["mbx_err_banned"] = "你目前无法发送消息。",
         ["mbx_err_limit"] = "请求过多，请等待几分钟。",
+        ["prf_loading"] = "正在加载排行榜…",
+        ["prf_best"] = "最佳排名：#{0} · {1}",
+        ["prf_has_entry"] = "此处有排名",
+        ["prf_msg_menu"] = "发送到信箱",
+        ["prf_mine_edit"] = "我的资料",
+        ["mbx_open"] = "信箱",
+        ["chat_name_tip"] = "点击：资料、私聊、添加好友",
+        ["trf_profile"] = "编辑我的资料",
+        ["trf_mail"] = "信箱",
+        ["trf_mail_new"] = "{0} 条新消息",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -3975,6 +4005,16 @@ internal static class Strings
         ["mbx_err_no_launcher"] = "{0} (пока) не пользуется Community Launcher и не может получать сообщения. Проверь также написание имени.",
         ["mbx_err_banned"] = "Сейчас ты не можешь отправлять сообщения.",
         ["mbx_err_limit"] = "Слишком много запросов. Подожди несколько минут.",
+        ["prf_loading"] = "Загрузка рейтинга…",
+        ["prf_best"] = "Лучшее место: #{0} · {1}",
+        ["prf_has_entry"] = "Здесь есть место в рейтинге",
+        ["prf_msg_menu"] = "Написать в почту",
+        ["prf_mine_edit"] = "МОЙ ПРОФИЛЬ",
+        ["mbx_open"] = "ПОЧТА",
+        ["chat_name_tip"] = "Клик: профиль, шёпот, добавить в друзья",
+        ["trf_profile"] = "Изменить мой профиль",
+        ["trf_mail"] = "Почта",
+        ["trf_mail_new"] = "{0} новых",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -4968,6 +5008,16 @@ internal static class Strings
         ["mbx_err_no_launcher"] = "{0} لا يستخدم مشغّل المجتمع (بعد) ولا يمكنه استقبال الرسائل. تحقق أيضًا من كتابة الاسم.",
         ["mbx_err_banned"] = "لا يمكنك إرسال رسائل الآن.",
         ["mbx_err_limit"] = "طلبات كثيرة جدًا. انتظر بضع دقائق.",
+        ["prf_loading"] = "جارٍ تحميل قائمة الترتيب…",
+        ["prf_best"] = "أفضل ترتيب: #{0} · {1}",
+        ["prf_has_entry"] = "يوجد ترتيب هنا",
+        ["prf_msg_menu"] = "رسالة إلى صندوق البريد",
+        ["prf_mine_edit"] = "ملفي الشخصي",
+        ["mbx_open"] = "صندوق البريد",
+        ["chat_name_tip"] = "انقر: الملف الشخصي، همس، إضافة صديق",
+        ["trf_profile"] = "تعديل ملفي الشخصي",
+        ["trf_mail"] = "صندوق البريد",
+        ["trf_mail_new"] = "{0} جديدة",
     };
 
 }

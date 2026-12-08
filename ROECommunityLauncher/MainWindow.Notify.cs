@@ -79,6 +79,8 @@ public partial class MainWindow
                 _unread.Values.Sum() + _worldUnread is > 0 and var unread ? Loc.T("trf_unread", unread) : null),
             LiveNav.Visibility == Visibility.Visible ? new TrayAction("\uf05b", Loc.T("trf_matches_open"), () => { Front(); LiveNav_Click(this, new RoutedEventArgs()); }) : null,
             LeaderboardNav.Visibility == Visibility.Visible ? new TrayAction("\uf091", Loc.T("trf_leaderboard"), () => { Front(); LeaderboardNav_Click(this, new RoutedEventArgs()); }) : null,
+            ProfileOn ? new TrayAction("\uf2bb", Loc.T("trf_profile"), () => { Front(); _ = OpenProfileAsync(MyName); }) : null,
+            ProfileOn ? new TrayAction("\uf0e0", Loc.T("trf_mail"), () => { Front(); _ = OpenMailAsync(null); }, true, _mailUnread > 0 ? Loc.T("trf_mail_new", _mailUnread) : null) : null,
             new TrayAction("\uf522", Loc.T("trf_solitaire"), () => { Front(); _lgView = "solitaire"; ShowPage("lounge"); }, true, DailySolvedToday() ? null : Loc.T("trf_sol_daily")),
             null,
             new TrayAction("\uf188", Loc.T("trf_report"), () => { Front(); OpenReport(""); }),

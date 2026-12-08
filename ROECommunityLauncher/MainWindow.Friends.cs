@@ -344,6 +344,7 @@ public partial class MainWindow
         foreach (var f in list.Friends.OrderBy(f => f.State == "offline" && !f.Launcher ? 1 : 0).ThenBy(f => f.Name, StringComparer.OrdinalIgnoreCase))
         {
             var buttons = new List<UIElement>();
+            if (ProfileOn) buttons.Add(FrIconButton("\uf2bb", Loc.T("prf_view"), () => OpenProfileAsync(f.Name)));
             if (_feat.Chat) buttons.Add(FrIconButton("", Loc.T("fr_whisper"), () => { OpenChannel(f.Name); return Task.CompletedTask; }));
             if (_feat.Chat) buttons.Add(FrIconButton("", Loc.T("lg_ch_menu"), () => ChallengeAsync(f.Name)));
             buttons.Add(FrIconButton("", Loc.T("fr_remove"), () => ConfirmRemoveAsync(f.Name)));
@@ -410,7 +411,7 @@ public partial class MainWindow
         }
     }
 
-    private Button PanelFriendRow(SocialClient.Friend f)
+    private FrameworkElement PanelFriendRow(SocialClient.Friend f)
     {
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -431,7 +432,18 @@ public partial class MainWindow
         if (_feat.Chat) menu.Items.Add(MenuEntry("\uf522", Loc.T("lg_ch_menu"), async () => await ChallengeAsync(f.Name)));
         menu.Items.Add(MenuEntry("\uf235", Loc.T("fr_remove"), async () => await ConfirmRemoveAsync(f.Name)));
         b.ContextMenu = menu;
-        return b;
+        if (!ProfileOn) return b;
+        // Profil-Knopf rechts in der Zeile (eigener Knopf neben der Zeile, nicht darin)
+        var host = new Grid();
+        grid.Margin = new Thickness(0, 0, 38, 0);
+        host.Children.Add(b);
+        var name = f.Name;
+        var pb = new Button { Width = 30, Height = 30, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 2), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+                              ToolTip = Loc.T("prf_view"), Content = new TextBlock { Text = "\uf2bb", Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center } };
+        System.Windows.Automation.AutomationProperties.SetName(pb, Loc.T("prf_view") + ": " + name);
+        pb.Click += (_, _) => { SetPanel(false); _ = OpenProfileAsync(name); };
+        host.Children.Add(pb);
+        return host;
     }
 
     private Grid Avatar(string name, Brush dot, double size)
@@ -636,6 +648,13 @@ public partial class MainWindow
             var time = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime : DateTime.MinValue;
             if (time != DateTime.MinValue)
                 head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? time.ToString("t") : time.ToString("g"))) { Foreground = muted });
+            if (!own && l.From != "")
+            {
+                var from0 = l.From;
+                head.Cursor = Cursors.Hand;
+                head.ToolTip = Loc.T("chat_name_tip");
+                head.MouseLeftButtonUp += (_, e) => { e.Handled = true; ShowPlayerMenu(from0, head); };
+            }
             box.Children.Add(head);
         }
         bool mention = IsMention(l);

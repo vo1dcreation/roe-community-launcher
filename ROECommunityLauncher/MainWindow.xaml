@@ -222,14 +222,22 @@
          <TextBlock x:Name="SpInitial" FontSize="16" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          <Ellipse Width="11" Height="11" Fill="#7FD6A0" Stroke="#0B1118" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         </Grid>
-        <Button DockPanel.Dock="Right" Click="SpProfile_Click" Padding="8,5" Margin="0,0,6,0" VerticalAlignment="Top" ToolTip="{loc:T prf_mine}" AutomationProperties.Name="{loc:T prf_mine}">
-         <TextBlock Text="&#xf2bb;" Style="{StaticResource Icon}" FontSize="11" Margin="0"/>
-        </Button>
         <StackPanel VerticalAlignment="Center" Cursor="Hand" Background="Transparent" MouseLeftButtonUp="SpProfile_Click" ToolTip="{loc:T prf_mine}">
          <TextBlock x:Name="SpName" FontWeight="Black" FontSize="14" TextTrimming="CharacterEllipsis"/>
          <TextBlock x:Name="SpStatus" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
        </DockPanel>
+       <!-- Eigenes Profil und Postfach -->
+       <UniformGrid x:Name="SpProfileRow" DockPanel.Dock="Top" Columns="2" Margin="0,0,0,12" Visibility="Collapsed">
+        <Button Click="SpProfile_Click" Padding="10,7" Margin="0,0,6,0">
+         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2bb;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_mine_edit}" FontWeight="Bold" FontSize="12"/></StackPanel>
+        </Button>
+        <Button Click="MailPill_Click" Padding="10,7" Margin="6,0,0,0">
+         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T mbx_open}" FontWeight="Bold" FontSize="12"/>
+          <Border x:Name="SpMailBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="6,0,0,0"><TextBlock x:Name="SpMailBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+         </StackPanel>
+        </Button>
+       </UniformGrid>
        <!-- Reiter -->
        <Border DockPanel.Dock="Top" Background="#14FFFFFF" CornerRadius="3" Padding="4" Margin="0,0,0,12">
         <UniformGrid Columns="3">
@@ -1198,12 +1206,15 @@
          <Border Style="{StaticResource Card}">
           <StackPanel>
            <DockPanel Margin="0,0,0,10">
-            <WrapPanel x:Name="PfRegions" DockPanel.Dock="Right"/>
+            <TextBlock x:Name="PfStatsBest" DockPanel.Dock="Right" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
             <StackPanel>
              <TextBlock Text="{loc:T prf_stats}" Style="{StaticResource SectionLabel}" Margin="0"/>
              <TextBlock x:Name="PfStatsSub" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
             </StackPanel>
            </DockPanel>
+           <WrapPanel x:Name="PfRegions" Margin="0,0,0,4"/>
+           <WrapPanel x:Name="PfTeams" Margin="0,0,0,4"/>
+           <WrapPanel x:Name="PfViews" Margin="0,0,0,8"/>
            <UniformGrid x:Name="PfStats" Columns="2"/>
            <TextBlock x:Name="PfStatsNone" Visibility="Collapsed" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
           </StackPanel>

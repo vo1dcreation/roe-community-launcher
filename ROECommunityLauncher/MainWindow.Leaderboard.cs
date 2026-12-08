@@ -161,21 +161,7 @@ public partial class MainWindow
     private void LbName_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: string name } b || name == "") return;
-        var me = _social?.Name ?? MyAccountName;
-        var menu = new ContextMenu { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-        if (ProfileOn) menu.Items.Add(ProfileMenuEntry(name));
-        if (me != "" && name.Equals(me, StringComparison.OrdinalIgnoreCase)) { if (menu.Items.Count > 0) menu.IsOpen = true; return; }
-        if (_social == null || _social.Token == "")
-            menu.Items.Add(MenuEntry("\uf05a", Loc.T("lb_need_social"), null));
-        else
-        {
-            if (_feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("lb_whisper"), () => { SetPanel(true); OpenChannel(name); }));
-            if (_feat.Friends)
-                menu.Items.Add(IsFriend(name)
-                    ? MenuEntry("\uf235", Loc.T("lb_remove_friend"), async () => { await ConfirmRemoveAsync(name); RenderLeaderboard(); })
-                    : MenuEntry("\uf234", Loc.T("lb_add_friend"), async () => { await FriendActionAsync("add", name); RenderLeaderboard(); }));
-        }
-        menu.IsOpen = true;
+        ShowPlayerMenu(name, b);
     }
 
     private async void LbMore_Click(object sender, RoutedEventArgs e)

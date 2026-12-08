@@ -6921,5 +6921,75 @@
   "zh": "请求过多，请等待几分钟。",
   "ru": "Слишком много запросов. Подожди несколько минут.",
   "ar": "طلبات كثيرة جدًا. انتظر بضع دقائق."
+ },
+ "prf_loading": {
+  "de": "Rangliste wird geladen …",
+  "en": "Loading leaderboard …",
+  "zh": "正在加载排行榜…",
+  "ru": "Загрузка рейтинга…",
+  "ar": "جارٍ تحميل قائمة الترتيب…"
+ },
+ "prf_best": {
+  "de": "Beste Platzierung: #{0} · {1}",
+  "en": "Best placement: #{0} · {1}",
+  "zh": "最佳排名：#{0} · {1}",
+  "ru": "Лучшее место: #{0} · {1}",
+  "ar": "أفضل ترتيب: #{0} · {1}"
+ },
+ "prf_has_entry": {
+  "de": "Hier gibt es eine Platzierung",
+  "en": "Has a placement here",
+  "zh": "此处有排名",
+  "ru": "Здесь есть место в рейтинге",
+  "ar": "يوجد ترتيب هنا"
+ },
+ "prf_msg_menu": {
+  "de": "Nachricht ins Postfach",
+  "en": "Send to mailbox",
+  "zh": "发送到信箱",
+  "ru": "Написать в почту",
+  "ar": "رسالة إلى صندوق البريد"
+ },
+ "prf_mine_edit": {
+  "de": "MEIN PROFIL",
+  "en": "MY PROFILE",
+  "zh": "我的资料",
+  "ru": "МОЙ ПРОФИЛЬ",
+  "ar": "ملفي الشخصي"
+ },
+ "mbx_open": {
+  "de": "POSTFACH",
+  "en": "MAILBOX",
+  "zh": "信箱",
+  "ru": "ПОЧТА",
+  "ar": "صندوق البريد"
+ },
+ "chat_name_tip": {
+  "de": "Klick: Profil, Flüstern, Freund hinzufügen",
+  "en": "Click: profile, whisper, add friend",
+  "zh": "点击：资料、私聊、添加好友",
+  "ru": "Клик: профиль, шёпот, добавить в друзья",
+  "ar": "انقر: الملف الشخصي، همس، إضافة صديق"
+ },
+ "trf_profile": {
+  "de": "Mein Profil bearbeiten",
+  "en": "Edit my profile",
+  "zh": "编辑我的资料",
+  "ru": "Изменить мой профиль",
+  "ar": "تعديل ملفي الشخصي"
+ },
+ "trf_mail": {
+  "de": "Postfach",
+  "en": "Mailbox",
+  "zh": "信箱",
+  "ru": "Почта",
+  "ar": "صندوق البريد"
+ },
+ "trf_mail_new": {
+  "de": "{0} neu",
+  "en": "{0} new",
+  "zh": "{0} 条新消息",
+  "ru": "{0} новых",
+  "ar": "{0} جديدة"
  }
 }
