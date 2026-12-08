@@ -1,0 +1,282 @@
+using System.Globalization;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using ROECommunityLauncher.Roe;
+
+namespace ROECommunityLauncher.Services;
+
+/// <summary>Öffentliches Profil eines Spielers (Support-Seite, api/profile.php).</summary>
+public sealed class PlayerProfile
+{
+    public string Name = "";
+    public bool Launcher;
+    public string Country = "";
+    public List<string> Langs = new();
+    public string Bio = "";
+    public Dictionary<string, string> Links = new();
+    public string Mail = "all";       // all, friends, none
+    public DateTime? Since;
+    public long SolBestMs;
+    public int SolDays;
+}
+
+public sealed record MailItem(int Id, string From, string Body, DateTimeOffset At, bool Read, bool Reported);
+
+/// <summary>
+/// Profile und Postfach über die Support-Seite (api/profile.php). Lesen eines Profils geht ohne Konto; eigenes Profil,
+/// Postfach und Nachrichten nur mit Servername, Spielername und dem Fingerabdruck wie bei Avataren und Roadmap.
+/// Der Kontoschlüssel bleibt auf dem PC.
+/// </summary>
+public static class ProfileService
+{
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10) };
+
+    /// <summary>Erlaubte Social-Links: nur Benutzernamen, die Adresse baut der Launcher selbst (wie auf der Support-Seite geprüft).</summary>
+    public static readonly (string Key, string Icon, string Color, string Pattern)[] LinkKinds =
+    {
+        ("twitch", "\uf1e8", "#9146FF", "^[A-Za-z0-9_]{3,25}$"),
+        ("youtube", "\uf167", "#FF0000", "^@?[A-Za-z0-9._\\-]{3,30}$"),
+        ("tiktok", "\ue07b", "#FFFFFF", "^@?[A-Za-z0-9._]{2,24}$"),
+        ("x", "\ue61b", "#FFFFFF", "^@?[A-Za-z0-9_]{1,15}$"),
+        ("instagram", "\uf16d", "#E1306C", "^@?[A-Za-z0-9._]{1,30}$"),
+        ("steam", "\uf1b6", "#C7D5E0", "^[A-Za-z0-9_\\-]{2,32}$"),
+        ("discord", "\uf392", "#5865F2", "^[a-z0-9_.]{2,32}$"),
+    };
+
+    /// <summary>Wählbare Sprachen (wie auf der Support-Seite) mit der Flagge, die dafür gezeigt wird.</summary>
+    public static readonly (string Lang, string Flag)[] Languages =
+    {
+        ("de", "de"), ("en", "gb"), ("fr", "fr"), ("es", "es"), ("it", "it"), ("pt", "pt"), ("nl", "nl"), ("pl", "pl"),
+        ("cs", "cz"), ("sk", "sk"), ("hu", "hu"), ("ro", "ro"), ("bg", "bg"), ("el", "gr"), ("tr", "tr"), ("ru", "ru"),
+        ("uk", "ua"), ("sv", "se"), ("no", "no"), ("da", "dk"), ("fi", "fi"), ("et", "ee"), ("lv", "lv"), ("lt", "lt"),
+        ("hr", "hr"), ("sr", "rs"), ("sl", "si"), ("ar", "sa"), ("he", "il"), ("fa", "ir"), ("hi", "in"), ("zh", "cn"),
+        ("ja", "jp"), ("ko", "kr"), ("th", "th"), ("vi", "vn"), ("id", "id"), ("ms", "my"), ("tl", "ph"),
+    };
+
+    static ProfileService()
+    {
+        Http.DefaultRequestHeaders.UserAgent.ParseAdd("ROECommunityLauncher/" + UpdateService.Current.ToString(3));
+        Http.DefaultRequestHeaders.Add("X-RoE-Launcher", UpdateService.Current.ToString(3));
+    }
+
+    // ---------- Anzeige ----------
+
+    private static readonly Dictionary<string, ImageSource?> FlagCache = new();
+    private static string[]? _countries;
+
+    /// <summary>Alle Ländercodes, für die eine Flagge mitgeliefert wird (klein, zwei Buchstaben).</summary>
+    public static string[] Countries => _countries ??= LoadCountries();
+
+    private static string[] LoadCountries()
+    {
+        var list = new List<string>();
+        foreach (var c in "ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bv bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm hn hr ht hu id ie il im in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv sx sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug um us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw".Split(' '))
+            list.Add(c);
+        return list.ToArray();
+    }
+
+    public static ImageSource? Flag(string code)
+    {
+        code = code.ToLowerInvariant();
+        if (code.Length != 2 || !code.All(char.IsAsciiLetterLower)) return null;
+        if (FlagCache.TryGetValue(code, out var img)) return img;
+        try
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.UriSource = new Uri($"pack://application:,,,/Assets/Flags/{code}.png");
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            bmp.Freeze();
+            img = bmp;
+        }
+        catch { img = null; }
+        return FlagCache[code] = img;
+    }
+
+    private static CultureInfo UiCulture()
+    {
+        try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-SA", var l => l }); }
+        catch { return CultureInfo.InvariantCulture; }
+    }
+
+    /// <summary>Ländername in der Sprache des Launchers (Windows/ICU), sonst Englisch.</summary>
+    public static string CountryName(string code)
+    {
+        if (code == "") return "";
+        if (code.Equals("xk", StringComparison.OrdinalIgnoreCase)) return "Kosovo";
+        var old = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = UiCulture();
+            var r = new RegionInfo(code.ToUpperInvariant());
+            return r.DisplayName is { Length: > 0 } d ? d : r.EnglishName;
+        }
+        catch { return code.ToUpperInvariant(); }
+        finally { CultureInfo.CurrentUICulture = old; }
+    }
+
+    /// <summary>Sprachname in der Sprache selbst („Deutsch“, „English“, „Polski“).</summary>
+    public static string LanguageName(string lang)
+    {
+        try
+        {
+            var n = CultureInfo.GetCultureInfo(lang).NativeName;
+            return n.Length > 0 ? char.ToUpper(n[0], CultureInfo.GetCultureInfo(lang)) + n[1..] : lang;
+        }
+        catch { return lang; }
+    }
+
+    public static string LanguageFlag(string lang) => Languages.FirstOrDefault(l => l.Lang == lang).Flag ?? "";
+
+    /// <summary>Adresse zu einem gespeicherten Benutzernamen. Discord hat keine öffentliche Profiladresse (null).</summary>
+    public static string? LinkUrl(string kind, string handle)
+    {
+        var h = Uri.EscapeDataString(handle.TrimStart('@'));
+        return kind switch
+        {
+            "twitch" => "https://www.twitch.tv/" + h,
+            "youtube" => "https://www.youtube.com/@" + h,
+            "tiktok" => "https://www.tiktok.com/@" + h,
+            "x" => "https://x.com/" + h,
+            "instagram" => "https://www.instagram.com/" + h,
+            "steam" => handle.Length == 17 && handle.All(char.IsAsciiDigit) ? "https://steamcommunity.com/profiles/" + h : "https://steamcommunity.com/id/" + h,
+            _ => null
+        };
+    }
+
+    public static bool LinkValid(string kind, string handle) =>
+        LinkKinds.FirstOrDefault(k => k.Key == kind) is { Pattern: { } p } && System.Text.RegularExpressions.Regex.IsMatch(handle, p);
+
+    // ---------- Support-Seite ----------
+
+    private static async Task<JsonElement?> PostAsync(string supportUrl, string action, Dictionary<string, object?> body)
+    {
+        if (!ReportService.Configured(supportUrl)) return null;
+        var url = supportUrl.TrimEnd('/') + "/api/profile.php";
+        ActivityLog.Net($"HTTPS {new Uri(url).Host} · profile {action}");
+        body["action"] = action;
+        try
+        {
+            using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
+            using var resp = await Http.PostAsync(url, content);
+            var text = await resp.Content.ReadAsStringAsync();
+            if (text.Length > 512 * 1024) return null;
+            using var doc = JsonDocument.Parse(text);
+            return doc.RootElement.Clone();
+        }
+        catch (Exception ex) { Log.Write("profile: " + ex.Message); return null; }
+    }
+
+    private static Dictionary<string, object?> Who(RmIdentity who) => new() { ["server"] = who.Server, ["name"] = who.Name, ["owner"] = who.Owner };
+    private static bool Ok(JsonElement? j) => j is { } r && r.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True;
+    private static string Err(JsonElement? j) => j is { } r && r.TryGetProperty("error", out var e) && e.ValueKind == JsonValueKind.String ? e.GetString() ?? "" : "offline";
+    private static string Str(JsonElement e, string k, int max) =>
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? Clean(v.GetString() ?? "", max) : "";
+    private static long Num(JsonElement e, string k) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt64(out var n) ? n : 0;
+
+    /// <summary>Nur sichtbarer Text, Zeilenumbrüche erlaubt; keine Steuer- und Richtungszeichen.</summary>
+    private static string Clean(string s, int max) =>
+        new string(s.Where(c => c == '\n' || (!char.IsControl(c) && !(c >= '\u200b' && c <= '\u200f') && !(c >= '\u202a' && c <= '\u202e') && !(c >= '\u2066' && c <= '\u2069'))).Take(max).ToArray());
+
+    private static PlayerProfile Parse(JsonElement p, JsonElement? sol)
+    {
+        var pr = new PlayerProfile
+        {
+            Name = Str(p, "name", 40),
+            Launcher = p.TryGetProperty("launcher", out var l) && l.ValueKind == JsonValueKind.True,
+            Country = Str(p, "country", 2) is var c && c.Length == 2 && c.All(char.IsAsciiLetterLower) ? c : "",
+            Bio = Str(p, "bio", 400),
+            Mail = Str(p, "mail", 10) is "friends" or "none" ? Str(p, "mail", 10) : "all",
+            Since = DateTime.TryParseExact(Str(p, "since", 10), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null,
+        };
+        if (p.TryGetProperty("langs", out var ls) && ls.ValueKind == JsonValueKind.Array)
+            foreach (var x in ls.EnumerateArray().Take(5))
+                if (x.ValueKind == JsonValueKind.String && Languages.Any(k => k.Lang == x.GetString())) pr.Langs.Add(x.GetString()!);
+        if (p.TryGetProperty("links", out var lk) && lk.ValueKind == JsonValueKind.Object)
+            foreach (var k in LinkKinds)
+                if (Str(lk, k.Key, 40) is { Length: > 0 } h && LinkValid(k.Key, h)) pr.Links[k.Key] = h;
+        if (sol is { ValueKind: JsonValueKind.Object } s) { pr.SolBestMs = Num(s, "best_ms"); pr.SolDays = (int)Num(s, "days"); }
+        return pr;
+    }
+
+    /// <summary>Öffentliches Profil. null = keine Verbindung.</summary>
+    public static async Task<PlayerProfile?> GetAsync(string supportUrl, string server, string player)
+    {
+        var j = await PostAsync(supportUrl, "get", new() { ["server"] = server, ["player"] = player });
+        if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return null;
+        return Parse(p, j.Value.TryGetProperty("solitaire", out var s) ? s : null);
+    }
+
+    /// <summary>Eigenes Profil (legt es beim ersten Mal an) und ungelesene Nachrichten.</summary>
+    public static async Task<(PlayerProfile? Profile, int Unread, string Error)> MeAsync(string supportUrl, RmIdentity who)
+    {
+        var j = await PostAsync(supportUrl, "me", Who(who));
+        if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return (null, 0, Err(j));
+        return (Parse(p, null), (int)Num(j.Value, "unread"), "");
+    }
+
+    public static async Task<string> SaveAsync(string supportUrl, RmIdentity who, PlayerProfile pr)
+    {
+        var b = Who(who);
+        b["country"] = pr.Country; b["langs"] = pr.Langs; b["bio"] = pr.Bio; b["links"] = pr.Links; b["mail"] = pr.Mail;
+        var j = await PostAsync(supportUrl, "save", b);
+        return Ok(j) ? "" : Err(j);
+    }
+
+    public static async Task<bool> EraseAsync(string supportUrl, RmIdentity who) => Ok(await PostAsync(supportUrl, "erase", Who(who)));
+
+    /// <summary>Ungelesene Nachrichten. -1 = unbekannt.</summary>
+    public static async Task<int> UnreadAsync(string supportUrl, RmIdentity who)
+    {
+        var j = await PostAsync(supportUrl, "unread", Who(who));
+        return Ok(j) ? (int)Num(j!.Value, "unread") : -1;
+    }
+
+    public static async Task<List<MailItem>?> InboxAsync(string supportUrl, RmIdentity who)
+    {
+        var j = await PostAsync(supportUrl, "inbox", Who(who));
+        if (!Ok(j) || !j!.Value.TryGetProperty("mail", out var arr) || arr.ValueKind != JsonValueKind.Array) return null;
+        var list = new List<MailItem>();
+        foreach (var m in arr.EnumerateArray().Take(200))
+            list.Add(new MailItem((int)Num(m, "id"), Str(m, "from", 40), Str(m, "body", 600),
+                DateTimeOffset.TryParse(Str(m, "at", 30), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at) ? at : DateTimeOffset.UtcNow,
+                m.TryGetProperty("read", out var r) && r.ValueKind == JsonValueKind.True,
+                m.TryGetProperty("reported", out var rp) && rp.ValueKind == JsonValueKind.True));
+        return list;
+    }
+
+    /// <summary>read, delete oder report. Rückgabe: neue Zahl ungelesener Nachrichten, -1 bei Fehler.</summary>
+    public static async Task<int> MailActionAsync(string supportUrl, RmIdentity who, string action, int id)
+    {
+        var b = Who(who); b["id"] = id;
+        var j = await PostAsync(supportUrl, action, b);
+        return Ok(j) ? (int)Num(j!.Value, "unread") : -1;
+    }
+
+    /// <summary>Senden. Rückgabe: leer = gesendet, sonst Fehlercode (to, empty, no_launcher, closed, banned, limit, offline).</summary>
+    public static async Task<string> SendAsync(string supportUrl, RmIdentity who, string to, string body)
+    {
+        var b = Who(who); b["to"] = to; b["body"] = body;
+        var j = await PostAsync(supportUrl, "send", b);
+        return Ok(j) ? "" : Err(j);
+    }
+
+    public static async Task<bool> BlockAsync(string supportUrl, RmIdentity who, string player, bool on)
+    {
+        var b = Who(who); b["player"] = player; b["on"] = on;
+        return Ok(await PostAsync(supportUrl, "block", b));
+    }
+
+    public static async Task<List<string>> BlocksAsync(string supportUrl, RmIdentity who)
+    {
+        var j = await PostAsync(supportUrl, "blocks", Who(who));
+        var list = new List<string>();
+        if (Ok(j) && j!.Value.TryGetProperty("blocks", out var arr) && arr.ValueKind == JsonValueKind.Array)
+            foreach (var x in arr.EnumerateArray().Take(500)) if (x.ValueKind == JsonValueKind.String) list.Add(Clean(x.GetString() ?? "", 40));
+        return list;
+    }
+}

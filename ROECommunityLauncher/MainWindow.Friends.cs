@@ -426,6 +426,7 @@ public partial class MainWindow
         System.Windows.Automation.AutomationProperties.SetName(b, f.Name + ", " + FriendState(f));
         if (_feat.Chat) b.Click += (_, _) => OpenChannel(f.Name);
         var menu = new ContextMenu();
+        if (ProfileOn) menu.Items.Add(ProfileMenuEntry(f.Name));
         if (_feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("fr_whisper"), () => OpenChannel(f.Name)));
         if (_feat.Chat) menu.Items.Add(MenuEntry("\uf522", Loc.T("lg_ch_menu"), async () => await ChallengeAsync(f.Name)));
         menu.Items.Add(MenuEntry("\uf235", Loc.T("fr_remove"), async () => await ConfirmRemoveAsync(f.Name)));
@@ -662,6 +663,7 @@ public partial class MainWindow
         {
             var menu = new ContextMenu();
             void Item(string key, Action act) { var mi = new MenuItem { Header = Loc.T(key) }; mi.Click += (_, _) => act(); menu.Items.Add(mi); }
+            if (ProfileOn) Item("prf_view", () => _ = OpenProfileAsync(l.From));
             Item("fr_whisper", () => OpenChannel(l.From));
             if (_feat.Friends && !IsFriend(l.From)) Item("fr_add_this", async () => await FriendActionAsync("add", l.From));
             Item("chat_hide", () => SetHidden(l.From, true));

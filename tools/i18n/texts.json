@@ -6256,5 +6256,670 @@
   "zh": "差一点！下一局会更好！",
   "ru": "Почти получилось. Следующий раунд будет лучше!",
   "ar": "كان ذلك قريبًا. الجولة القادمة ستكون أفضل!"
+ },
+ "prf_title": {
+  "de": "PROFIL",
+  "en": "PROFILE",
+  "zh": "个人资料",
+  "ru": "ПРОФИЛЬ",
+  "ar": "الملف الشخصي"
+ },
+ "prf_msg": {
+  "de": "NACHRICHT",
+  "en": "MESSAGE",
+  "zh": "发消息",
+  "ru": "НАПИСАТЬ",
+  "ar": "رسالة"
+ },
+ "prf_add_friend": {
+  "de": "FREUND HINZUFÜGEN",
+  "en": "ADD FRIEND",
+  "zh": "添加好友",
+  "ru": "ДОБАВИТЬ В ДРУЗЬЯ",
+  "ar": "إضافة صديق"
+ },
+ "prf_request_sent": {
+  "de": "ANFRAGE GESENDET",
+  "en": "REQUEST SENT",
+  "zh": "已发送请求",
+  "ru": "ЗАПРОС ОТПРАВЛЕН",
+  "ar": "تم إرسال الطلب"
+ },
+ "prf_edit": {
+  "de": "PROFIL BEARBEITEN",
+  "en": "EDIT PROFILE",
+  "zh": "编辑资料",
+  "ru": "ИЗМЕНИТЬ ПРОФИЛЬ",
+  "ar": "تعديل الملف"
+ },
+ "prf_more": {
+  "de": "Weitere Aktionen",
+  "en": "More actions",
+  "zh": "更多操作",
+  "ru": "Другие действия",
+  "ar": "إجراءات أخرى"
+ },
+ "prf_about": {
+  "de": "ÜBER MICH",
+  "en": "ABOUT ME",
+  "zh": "关于我",
+  "ru": "О СЕБЕ",
+  "ar": "نبذة عني"
+ },
+ "prf_links": {
+  "de": "LINKS",
+  "en": "LINKS",
+  "zh": "链接",
+  "ru": "ССЫЛКИ",
+  "ar": "روابط"
+ },
+ "prf_since": {
+  "de": "DABEI SEIT",
+  "en": "MEMBER SINCE",
+  "zh": "加入时间",
+  "ru": "С НАМИ С",
+  "ar": "عضو منذ"
+ },
+ "prf_langs": {
+  "de": "SPRACHEN",
+  "en": "LANGUAGES",
+  "zh": "语言",
+  "ru": "ЯЗЫКИ",
+  "ar": "اللغات"
+ },
+ "prf_stats": {
+  "de": "STATISTIK",
+  "en": "STATISTICS",
+  "zh": "统计",
+  "ru": "СТАТИСТИКА",
+  "ar": "الإحصائيات"
+ },
+ "prf_lounge": {
+  "de": "LOUNGE · LETZTE 30 TAGE",
+  "en": "LOUNGE · LAST 30 DAYS",
+  "zh": "休息室 · 最近 30 天",
+  "ru": "ЛАУНЖ · ПОСЛЕДНИЕ 30 ДНЕЙ",
+  "ar": "الصالة · آخر 30 يومًا"
+ },
+ "prf_mine": {
+  "de": "Mein Profil",
+  "en": "My profile",
+  "zh": "我的资料",
+  "ru": "Мой профиль",
+  "ar": "ملفي الشخصي"
+ },
+ "prf_view": {
+  "de": "Profil ansehen",
+  "en": "View profile",
+  "zh": "查看资料",
+  "ru": "Открыть профиль",
+  "ar": "عرض الملف الشخصي"
+ },
+ "prf_you": {
+  "de": "Das bist du",
+  "en": "That's you",
+  "zh": "这是你",
+  "ru": "Это ты",
+  "ar": "هذا أنت"
+ },
+ "prf_bio_empty": {
+  "de": "Hier steht noch nichts.",
+  "en": "Nothing here yet.",
+  "zh": "这里还什么都没有。",
+  "ru": "Здесь пока ничего нет.",
+  "ar": "لا يوجد شيء هنا بعد."
+ },
+ "prf_bio_empty_me": {
+  "de": "Erzähl etwas über dich: Klick auf „Profil bearbeiten“.",
+  "en": "Tell others about yourself: click \"Edit profile\".",
+  "zh": "介绍一下自己：点击“编辑资料”。",
+  "ru": "Расскажи о себе: нажми «Изменить профиль».",
+  "ar": "عرّف الآخرين بنفسك: اضغط «تعديل الملف»."
+ },
+ "prf_discord_copied": {
+  "de": "Discord hat keine öffentliche Profiladresse. Der Name „{0}“ ist jetzt in der Zwischenablage, du kannst ihn in Discord unter „Freund hinzufügen“ einfügen.",
+  "en": "Discord has no public profile address. The name \"{0}\" is now in your clipboard; you can paste it in Discord under \"Add Friend\".",
+  "zh": "Discord 没有公开的资料地址。名称“{0}”已复制到剪贴板，你可以在 Discord 的“添加好友”中粘贴。",
+  "ru": "У Discord нет публичной ссылки на профиль. Имя «{0}» скопировано в буфер обмена, его можно вставить в Discord в разделе «Добавить в друзья».",
+  "ar": "لا يملك Discord عنوانًا عامًا للملف الشخصي. تم نسخ الاسم «{0}» إلى الحافظة، ويمكنك لصقه في Discord عبر «إضافة صديق»."
+ },
+ "prf_open_link": {
+  "de": "Diese Seite im Browser öffnen?\n\n{0}\n\nDer Link stammt von einem anderen Spieler.",
+  "en": "Open this page in your browser?\n\n{0}\n\nThe link comes from another player.",
+  "zh": "在浏览器中打开此页面？\n\n{0}\n\n该链接来自其他玩家。",
+  "ru": "Открыть эту страницу в браузере?\n\n{0}\n\nСсылку указал другой игрок.",
+  "ar": "فتح هذه الصفحة في المتصفح؟\n\n{0}\n\nهذا الرابط من لاعب آخر."
+ },
+ "prf_mail_closed": {
+  "de": "{0} nimmt keine Nachrichten an.",
+  "en": "{0} does not accept messages.",
+  "zh": "{0} 不接收消息。",
+  "ru": "{0} не принимает сообщения.",
+  "ar": "{0} لا يستقبل الرسائل."
+ },
+ "prf_mail_friends": {
+  "de": "{0} nimmt nur Nachrichten von Freunden an.",
+  "en": "{0} only accepts messages from friends.",
+  "zh": "{0} 只接收好友的消息。",
+  "ru": "{0} принимает сообщения только от друзей.",
+  "ar": "{0} يستقبل الرسائل من الأصدقاء فقط."
+ },
+ "prf_need_account": {
+  "de": "Für Profil und Postfach wähle auf der Spielen-Seite einen Server und ein Konto.",
+  "en": "For your profile and mailbox, choose a server and an account on the Play page.",
+  "zh": "要使用个人资料和信箱，请在“开始游戏”页面选择服务器和账号。",
+  "ru": "Для профиля и почты выбери сервер и аккаунт на странице «Играть».",
+  "ar": "لاستخدام الملف الشخصي وصندوق البريد، اختر خادمًا وحسابًا في صفحة اللعب."
+ },
+ "prf_offline": {
+  "de": "Die Support-Seite ist gerade nicht erreichbar. Versuch es gleich noch einmal.",
+  "en": "The support site cannot be reached right now. Please try again in a moment.",
+  "zh": "目前无法连接支持网站，请稍后再试。",
+  "ru": "Сайт поддержки сейчас недоступен. Попробуй ещё раз чуть позже.",
+  "ar": "تعذّر الوصول إلى موقع الدعم الآن. حاول مرة أخرى بعد قليل."
+ },
+ "prf_no_launcher": {
+  "de": "{0} nutzt den Community Launcher (noch) nicht. Ein Profil und Nachrichten gibt es erst, wenn {0} ihn einmal benutzt hat.",
+  "en": "{0} does not use the Community Launcher (yet). A profile and messages are only available once {0} has used it.",
+  "zh": "{0}（还）没有使用社区启动器。{0} 使用过一次后才会有个人资料并能接收消息。",
+  "ru": "{0} (пока) не пользуется Community Launcher. Профиль и сообщения появятся, когда {0} хотя бы раз его запустит.",
+  "ar": "{0} لا يستخدم مشغّل المجتمع (بعد). يتوفر الملف الشخصي والرسائل فقط بعد أن يستخدمه {0} مرة واحدة."
+ },
+ "prf_no_actions": {
+  "de": "Keine weiteren Aktionen",
+  "en": "No further actions",
+  "zh": "没有其他操作",
+  "ru": "Других действий нет",
+  "ar": "لا توجد إجراءات أخرى"
+ },
+ "prf_rank": {
+  "de": "Rang",
+  "en": "Rank",
+  "zh": "排名",
+  "ru": "Место",
+  "ar": "الترتيب"
+ },
+ "prf_stats_none": {
+  "de": "{0} steht in dieser Saison noch nicht in der Rangliste.",
+  "en": "{0} is not on the leaderboard this season yet.",
+  "zh": "{0} 本赛季尚未进入排行榜。",
+  "ru": "{0} пока нет в рейтинге этого сезона.",
+  "ar": "{0} ليس في قائمة الترتيب لهذا الموسم بعد."
+ },
+ "prf_stats_none_server": {
+  "de": "Dieser Server hat keine Rangliste.",
+  "en": "This server has no leaderboard.",
+  "zh": "此服务器没有排行榜。",
+  "ru": "На этом сервере нет рейтинга.",
+  "ar": "لا توجد قائمة ترتيب على هذا الخادم."
+ },
+ "prf_sol_best": {
+  "de": "Solitär Bestzeit",
+  "en": "Solitaire best time",
+  "zh": "纸牌最佳时间",
+  "ru": "Лучшее время в пасьянсе",
+  "ar": "أفضل وقت في السوليتير"
+ },
+ "prf_sol_days": {
+  "de": "Tages-Challenges gelöst",
+  "en": "Daily challenges solved",
+  "zh": "已完成的每日挑战",
+  "ru": "Решено ежедневных задач",
+  "ar": "تحديات يومية محلولة"
+ },
+ "prf_erase": {
+  "de": "Profil und Postfach löschen",
+  "en": "Delete profile and mailbox",
+  "zh": "删除个人资料和信箱",
+  "ru": "Удалить профиль и почту",
+  "ar": "حذف الملف الشخصي وصندوق البريد"
+ },
+ "prf_erase_q": {
+  "de": "Profil (Herkunft, Sprachen, „Über mich“, Links) und alle Nachrichten in deinem Postfach löschen? Das lässt sich nicht rückgängig machen.",
+  "en": "Delete your profile (country, languages, about me, links) and all messages in your mailbox? This cannot be undone.",
+  "zh": "删除你的个人资料（国家/地区、语言、自我介绍、链接）以及信箱中的所有消息？此操作无法撤销。",
+  "ru": "Удалить профиль (страна, языки, «О себе», ссылки) и все сообщения в почте? Это нельзя отменить.",
+  "ar": "حذف ملفك الشخصي (البلد، اللغات، نبذة عني، الروابط) وكل الرسائل في صندوق بريدك؟ لا يمكن التراجع عن ذلك."
+ },
+ "prf_erase_done": {
+  "de": "Profil und Postfach gelöscht.",
+  "en": "Profile and mailbox deleted.",
+  "zh": "个人资料和信箱已删除。",
+  "ru": "Профиль и почта удалены.",
+  "ar": "تم حذف الملف الشخصي وصندوق البريد."
+ },
+ "pfe_title": {
+  "de": "PROFIL BEARBEITEN",
+  "en": "EDIT PROFILE",
+  "zh": "编辑资料",
+  "ru": "ИЗМЕНИТЬ ПРОФИЛЬ",
+  "ar": "تعديل الملف الشخصي"
+ },
+ "pfe_country": {
+  "de": "HERKUNFT",
+  "en": "COUNTRY",
+  "zh": "国家/地区",
+  "ru": "СТРАНА",
+  "ar": "البلد"
+ },
+ "pfe_country_none": {
+  "de": "Nicht angegeben",
+  "en": "Not set",
+  "zh": "未设置",
+  "ru": "Не указана",
+  "ar": "غير محدد"
+ },
+ "pfe_country_clear": {
+  "de": "Entfernen",
+  "en": "Remove",
+  "zh": "移除",
+  "ru": "Убрать",
+  "ar": "إزالة"
+ },
+ "pfe_country_search": {
+  "de": "Land suchen …",
+  "en": "Search country …",
+  "zh": "搜索国家/地区…",
+  "ru": "Найти страну…",
+  "ar": "ابحث عن بلد…"
+ },
+ "pfe_country_nomatch": {
+  "de": "Kein Land passt zu „{0}“.",
+  "en": "No country matches \"{0}\".",
+  "zh": "没有与“{0}”匹配的国家/地区。",
+  "ru": "Нет страны, подходящей под «{0}».",
+  "ar": "لا يوجد بلد يطابق «{0}»."
+ },
+ "pfe_bio": {
+  "de": "ÜBER MICH",
+  "en": "ABOUT ME",
+  "zh": "关于我",
+  "ru": "О СЕБЕ",
+  "ar": "نبذة عني"
+ },
+ "pfe_langs": {
+  "de": "SPRACHEN (BIS ZU 5)",
+  "en": "LANGUAGES (UP TO 5)",
+  "zh": "语言（最多 5 种）",
+  "ru": "ЯЗЫКИ (ДО 5)",
+  "ar": "اللغات (حتى 5)"
+ },
+ "pfe_lang_add": {
+  "de": "Sprache",
+  "en": "Language",
+  "zh": "语言",
+  "ru": "Язык",
+  "ar": "لغة"
+ },
+ "pfe_lang_remove": {
+  "de": "Entfernen",
+  "en": "Remove",
+  "zh": "移除",
+  "ru": "Убрать",
+  "ar": "إزالة"
+ },
+ "pfe_links": {
+  "de": "LINKS",
+  "en": "LINKS",
+  "zh": "链接",
+  "ru": "ССЫЛКИ",
+  "ar": "روابط"
+ },
+ "pfe_links_hint": {
+  "de": "Nur deinen Benutzernamen eintragen, keine Adresse. Den Link baut der Launcher selbst, so landet niemand auf fremden Seiten.",
+  "en": "Enter only your username, not an address. The launcher builds the link itself, so nobody ends up on unknown sites.",
+  "zh": "只填写用户名，不要填写网址。链接由启动器自动生成，避免任何人被带到未知网站。",
+  "ru": "Укажи только имя пользователя, не адрес. Ссылку лаунчер составит сам, чтобы никто не попал на чужие сайты.",
+  "ar": "أدخل اسم المستخدم فقط وليس عنوانًا. يبني المشغّل الرابط بنفسه حتى لا ينتهي أحد في مواقع غير معروفة."
+ },
+ "pfe_link_tip_twitch": {
+  "de": "Twitch-Name",
+  "en": "Twitch name",
+  "zh": "Twitch 用户名",
+  "ru": "Имя в Twitch",
+  "ar": "اسم Twitch"
+ },
+ "pfe_link_tip_youtube": {
+  "de": "YouTube-Handle (@…)",
+  "en": "YouTube handle (@…)",
+  "zh": "YouTube 账号 (@…)",
+  "ru": "Имя на YouTube (@…)",
+  "ar": "معرّف YouTube (@…)"
+ },
+ "pfe_link_tip_tiktok": {
+  "de": "TikTok-Name (@…)",
+  "en": "TikTok name (@…)",
+  "zh": "TikTok 用户名 (@…)",
+  "ru": "Имя в TikTok (@…)",
+  "ar": "اسم TikTok (@…)"
+ },
+ "pfe_link_tip_x": {
+  "de": "X-Name (@…)",
+  "en": "X name (@…)",
+  "zh": "X 用户名 (@…)",
+  "ru": "Имя в X (@…)",
+  "ar": "اسم X (@…)"
+ },
+ "pfe_link_tip_instagram": {
+  "de": "Instagram-Name (@…)",
+  "en": "Instagram name (@…)",
+  "zh": "Instagram 用户名 (@…)",
+  "ru": "Имя в Instagram (@…)",
+  "ar": "اسم Instagram (@…)"
+ },
+ "pfe_link_tip_steam": {
+  "de": "Steam: eigene Profiladresse (id/…) oder 17-stellige ID",
+  "en": "Steam: custom profile URL name (id/…) or 17-digit ID",
+  "zh": "Steam：自定义资料地址名（id/…）或 17 位 ID",
+  "ru": "Steam: имя в адресе профиля (id/…) или 17-значный ID",
+  "ar": "Steam: اسم عنوان الملف المخصص (id/…) أو المعرّف المكوّن من 17 رقمًا"
+ },
+ "pfe_link_tip_discord": {
+  "de": "Discord-Benutzername",
+  "en": "Discord username",
+  "zh": "Discord 用户名",
+  "ru": "Имя пользователя Discord",
+  "ar": "اسم مستخدم Discord"
+ },
+ "pfe_mail": {
+  "de": "WER DARF DIR SCHREIBEN?",
+  "en": "WHO MAY MESSAGE YOU?",
+  "zh": "谁可以给你发消息？",
+  "ru": "КТО МОЖЕТ ТЕБЕ ПИСАТЬ?",
+  "ar": "من يمكنه مراسلتك؟"
+ },
+ "pfe_mail_all": {
+  "de": "Alle",
+  "en": "Everyone",
+  "zh": "所有人",
+  "ru": "Все",
+  "ar": "الجميع"
+ },
+ "pfe_mail_friends": {
+  "de": "Nur Freunde",
+  "en": "Friends only",
+  "zh": "仅好友",
+  "ru": "Только друзья",
+  "ar": "الأصدقاء فقط"
+ },
+ "pfe_mail_none": {
+  "de": "Niemand",
+  "en": "Nobody",
+  "zh": "任何人都不行",
+  "ru": "Никто",
+  "ar": "لا أحد"
+ },
+ "pfe_save": {
+  "de": "SPEICHERN",
+  "en": "SAVE",
+  "zh": "保存",
+  "ru": "СОХРАНИТЬ",
+  "ar": "حفظ"
+ },
+ "pfe_cancel": {
+  "de": "ABBRECHEN",
+  "en": "CANCEL",
+  "zh": "取消",
+  "ru": "ОТМЕНА",
+  "ar": "إلغاء"
+ },
+ "pfe_saved": {
+  "de": "Profil gespeichert.",
+  "en": "Profile saved.",
+  "zh": "资料已保存。",
+  "ru": "Профиль сохранён.",
+  "ar": "تم حفظ الملف الشخصي."
+ },
+ "pfe_err_link": {
+  "de": "{0}: Dieser Benutzername ist so nicht möglich.",
+  "en": "{0}: this username is not valid.",
+  "zh": "{0}：此用户名无效。",
+  "ru": "{0}: такое имя пользователя недопустимо.",
+  "ar": "{0}: اسم المستخدم هذا غير صالح."
+ },
+ "mbx_title": {
+  "de": "POSTFACH",
+  "en": "MAILBOX",
+  "zh": "信箱",
+  "ru": "ПОЧТА",
+  "ar": "صندوق البريد"
+ },
+ "mbx_intro": {
+  "de": "Nachrichten an andere Launcher-Spieler, auch wenn sie gerade offline sind. Nach 90 Tagen werden sie gelöscht.",
+  "en": "Messages to other launcher players, even when they are offline. They are deleted after 90 days.",
+  "zh": "给其他启动器玩家的消息，即使对方离线也能收到。消息在 90 天后删除。",
+  "ru": "Сообщения другим игрокам лаунчера, даже если они не в сети. Через 90 дней сообщения удаляются.",
+  "ar": "رسائل إلى لاعبي المشغّل الآخرين حتى عندما يكونون غير متصلين. تُحذف بعد 90 يومًا."
+ },
+ "mbx_hidden": {
+  "de": "{0} Nachrichten von Nicht-Freunden ausgeblendet.",
+  "en": "{0} messages from non-friends hidden.",
+  "zh": "已隐藏 {0} 条非好友消息。",
+  "ru": "Скрыто сообщений не от друзей: {0}.",
+  "ar": "تم إخفاء {0} رسائل من غير الأصدقاء."
+ },
+ "mbx_new": {
+  "de": "NEUE NACHRICHT",
+  "en": "NEW MESSAGE",
+  "zh": "新消息",
+  "ru": "НОВОЕ СООБЩЕНИЕ",
+  "ar": "رسالة جديدة"
+ },
+ "mbx_refresh": {
+  "de": "Aktualisieren",
+  "en": "Refresh",
+  "zh": "刷新",
+  "ru": "Обновить",
+  "ar": "تحديث"
+ },
+ "mbx_blocks": {
+  "de": "Blockierte Spieler",
+  "en": "Blocked players",
+  "zh": "已屏蔽的玩家",
+  "ru": "Заблокированные игроки",
+  "ar": "اللاعبون المحظورون"
+ },
+ "mbx_blocks_none": {
+  "de": "Du hast niemanden blockiert.",
+  "en": "You have not blocked anyone.",
+  "zh": "你没有屏蔽任何人。",
+  "ru": "Ты никого не блокировал.",
+  "ar": "لم تحظر أحدًا."
+ },
+ "mbx_unblock": {
+  "de": "{0} nicht mehr blockieren",
+  "en": "Unblock {0}",
+  "zh": "取消屏蔽 {0}",
+  "ru": "Разблокировать {0}",
+  "ar": "إلغاء حظر {0}"
+ },
+ "mbx_block_name": {
+  "de": "Nachrichten von {0} blockieren",
+  "en": "Block messages from {0}",
+  "zh": "屏蔽 {0} 的消息",
+  "ru": "Блокировать сообщения от {0}",
+  "ar": "حظر رسائل {0}"
+ },
+ "mbx_empty": {
+  "de": "Noch keine Nachrichten. Schreib jemandem über „Neue Nachricht“ oder über sein Profil.",
+  "en": "No messages yet. Write to someone with \"New message\" or from their profile.",
+  "zh": "还没有消息。点击“新消息”或在对方资料页发消息。",
+  "ru": "Сообщений пока нет. Напиши кому-нибудь через «Новое сообщение» или из профиля.",
+  "ar": "لا توجد رسائل بعد. راسل أحدًا عبر «رسالة جديدة» أو من ملفه الشخصي."
+ },
+ "mbx_pick": {
+  "de": "Wähle links eine Nachricht oder schreib unten eine neue.",
+  "en": "Pick a message on the left or write a new one below.",
+  "zh": "在左侧选择一条消息，或在下方写一条新消息。",
+  "ru": "Выбери сообщение слева или напиши новое ниже.",
+  "ar": "اختر رسالة من اليسار أو اكتب رسالة جديدة بالأسفل."
+ },
+ "mbx_to": {
+  "de": "AN",
+  "en": "TO",
+  "zh": "收件人",
+  "ru": "КОМУ",
+  "ar": "إلى"
+ },
+ "mbx_send": {
+  "de": "SENDEN",
+  "en": "SEND",
+  "zh": "发送",
+  "ru": "ОТПРАВИТЬ",
+  "ar": "إرسال"
+ },
+ "mbx_sent": {
+  "de": "Nachricht an {0} gesendet.",
+  "en": "Message sent to {0}.",
+  "zh": "已发送消息给 {0}。",
+  "ru": "Сообщение для {0} отправлено.",
+  "ar": "تم إرسال الرسالة إلى {0}."
+ },
+ "mbx_reply": {
+  "de": "Antworten",
+  "en": "Reply",
+  "zh": "回复",
+  "ru": "Ответить",
+  "ar": "رد"
+ },
+ "mbx_profile": {
+  "de": "Profil ansehen",
+  "en": "View profile",
+  "zh": "查看资料",
+  "ru": "Открыть профиль",
+  "ar": "عرض الملف الشخصي"
+ },
+ "mbx_block": {
+  "de": "Blockieren",
+  "en": "Block",
+  "zh": "屏蔽",
+  "ru": "Заблокировать",
+  "ar": "حظر"
+ },
+ "mbx_block_q": {
+  "de": "{0} blockieren? Du bekommst keine Nachrichten mehr von {0}, und die bisherigen werden gelöscht.",
+  "en": "Block {0}? You will no longer receive messages from {0}, and existing ones are deleted.",
+  "zh": "屏蔽 {0}？你将不再收到 {0} 的消息，已有消息也会被删除。",
+  "ru": "Заблокировать {0}? Ты больше не будешь получать сообщения от {0}, а прежние будут удалены.",
+  "ar": "حظر {0}؟ لن تتلقى رسائل من {0} بعد الآن، وسيتم حذف الرسائل الحالية."
+ },
+ "mbx_blocked": {
+  "de": "{0} blockiert.",
+  "en": "{0} blocked.",
+  "zh": "已屏蔽 {0}。",
+  "ru": "{0} заблокирован.",
+  "ar": "تم حظر {0}."
+ },
+ "mbx_unblocked": {
+  "de": "{0} nicht mehr blockiert.",
+  "en": "{0} unblocked.",
+  "zh": "已取消屏蔽 {0}。",
+  "ru": "{0} разблокирован.",
+  "ar": "تم إلغاء حظر {0}."
+ },
+ "mbx_report": {
+  "de": "Melden",
+  "en": "Report",
+  "zh": "举报",
+  "ru": "Пожаловаться",
+  "ar": "إبلاغ"
+ },
+ "mbx_report_q": {
+  "de": "Diese Nachricht von {0} melden? Wir sehen sie uns an. Gemeldete Nachrichten sind für uns sichtbar, alle anderen bleiben privat.",
+  "en": "Report this message from {0}? We will look at it. Reported messages are visible to us, all others stay private.",
+  "zh": "举报 {0} 的这条消息？我们会进行查看。被举报的消息对我们可见，其他消息保持私密。",
+  "ru": "Пожаловаться на это сообщение от {0}? Мы его проверим. Сообщения с жалобой видны нам, все остальные остаются личными.",
+  "ar": "الإبلاغ عن هذه الرسالة من {0}؟ سنراجعها. الرسائل المُبلغ عنها مرئية لنا، وتبقى البقية خاصة."
+ },
+ "mbx_report_done": {
+  "de": "Danke, die Nachricht wurde gemeldet.",
+  "en": "Thanks, the message has been reported.",
+  "zh": "谢谢，消息已举报。",
+  "ru": "Спасибо, жалоба отправлена.",
+  "ar": "شكرًا، تم الإبلاغ عن الرسالة."
+ },
+ "mbx_reported": {
+  "de": "gemeldet",
+  "en": "reported",
+  "zh": "已举报",
+  "ru": "жалоба отправлена",
+  "ar": "تم الإبلاغ"
+ },
+ "mbx_delete": {
+  "de": "Löschen",
+  "en": "Delete",
+  "zh": "删除",
+  "ru": "Удалить",
+  "ar": "حذف"
+ },
+ "mbx_now": {
+  "de": "gerade eben",
+  "en": "just now",
+  "zh": "刚刚",
+  "ru": "только что",
+  "ar": "الآن"
+ },
+ "mbx_min": {
+  "de": "vor {0} Min.",
+  "en": "{0} min ago",
+  "zh": "{0} 分钟前",
+  "ru": "{0} мин. назад",
+  "ar": "قبل {0} د"
+ },
+ "mbx_hours": {
+  "de": "vor {0} Std.",
+  "en": "{0} h ago",
+  "zh": "{0} 小时前",
+  "ru": "{0} ч. назад",
+  "ar": "قبل {0} س"
+ },
+ "mbx_toast_one": {
+  "de": "Du hast eine neue Nachricht.",
+  "en": "You have a new message.",
+  "zh": "你有一条新消息。",
+  "ru": "У тебя новое сообщение.",
+  "ar": "لديك رسالة جديدة."
+ },
+ "mbx_toast_many": {
+  "de": "Du hast {0} neue Nachrichten.",
+  "en": "You have {0} new messages.",
+  "zh": "你有 {0} 条新消息。",
+  "ru": "Новых сообщений: {0}.",
+  "ar": "لديك {0} رسائل جديدة."
+ },
+ "mbx_err_to": {
+  "de": "Trag ein, an wen die Nachricht gehen soll.",
+  "en": "Enter who the message is for.",
+  "zh": "请填写收件人。",
+  "ru": "Укажи, кому отправить сообщение.",
+  "ar": "أدخل اسم المستلم."
+ },
+ "mbx_err_empty": {
+  "de": "Die Nachricht ist leer.",
+  "en": "The message is empty.",
+  "zh": "消息为空。",
+  "ru": "Сообщение пустое.",
+  "ar": "الرسالة فارغة."
+ },
+ "mbx_err_no_launcher": {
+  "de": "{0} nutzt den Community Launcher (noch) nicht und kann keine Nachrichten bekommen. Prüf auch die Schreibweise.",
+  "en": "{0} does not use the Community Launcher (yet) and cannot receive messages. Please also check the spelling.",
+  "zh": "{0}（还）没有使用社区启动器，无法接收消息。请同时检查拼写。",
+  "ru": "{0} (пока) не пользуется Community Launcher и не может получать сообщения. Проверь также написание имени.",
+  "ar": "{0} لا يستخدم مشغّل المجتمع (بعد) ولا يمكنه استقبال الرسائل. تحقق أيضًا من كتابة الاسم."
+ },
+ "mbx_err_banned": {
+  "de": "Du kannst gerade keine Nachrichten senden.",
+  "en": "You cannot send messages right now.",
+  "zh": "你目前无法发送消息。",
+  "ru": "Сейчас ты не можешь отправлять сообщения.",
+  "ar": "لا يمكنك إرسال رسائل الآن."
+ },
+ "mbx_err_limit": {
+  "de": "Zu viele Anfragen. Warte bitte ein paar Minuten.",
+  "en": "Too many requests. Please wait a few minutes.",
+  "zh": "请求过多，请等待几分钟。",
+  "ru": "Слишком много запросов. Подожди несколько минут.",
+  "ar": "طلبات كثيرة جدًا. انتظر بضع دقائق."
  }
 }

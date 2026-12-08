@@ -1,0 +1,770 @@
+using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows.Threading;
+using ROECommunityLauncher.Services;
+
+namespace ROECommunityLauncher;
+
+/// <summary>
+/// Spielerprofile (ansehen, eigenes bearbeiten) und Postfach (Nachrichten, auch an Spieler, die gerade offline sind).
+/// Daten auf der Support-Seite (api/profile.php), Statistik aus Barrufets Rangliste. Kompaktes Menü bei niedrigen Fenstern.
+/// </summary>
+public partial class MainWindow
+{
+    private readonly DispatcherTimer _mailTimer = new() { Interval = TimeSpan.FromMinutes(2) };
+    private string _pfName = "";
+    private PlayerProfile? _pfProfile;
+    private PlayerProfile? _myProfile;
+    private string _myProfileKey = "";
+    private int _mailUnread = -1;
+    private List<MailItem> _mailItems = new();
+    private MailItem? _mailSel;
+    private List<string> _mailBlocks = new();
+    private LbInfo? _pfLbInfo;
+    private string _pfLbBase = "";
+    private int _pfLoad;
+
+    private bool ProfileOn => RmWho != null && RoadmapService.Enabled(_cfg.SupportUrl);
+    private string MyName => RmWho?.Name ?? "";
+    private bool IsMe(string name) => MyName != "" && name.Equals(MyName, StringComparison.OrdinalIgnoreCase);
+
+    private void InitProfile()
+    {
+        _mailTimer.Tick += async (_, _) => { if (!HoldPolling) await RefreshMailCountAsync(true); };
+        SizeChanged += (_, _) => UpdateCompactNav();
+        OnReady(async () =>
+        {
+            UpdateCompactNav();
+            _mailTimer.Start();
+            await RefreshMailCountAsync(false);
+        });
+    }
+
+    /// <summary>Server oder Konto gewechselt: Postfach neu zählen, offene Profil-/Postfach-Seite schließen.</summary>
+    private void OnProfileIdentityChanged()
+    {
+        if (!IsInitialized) return;
+        _myProfile = null; _myProfileKey = ""; _mailUnread = -1; _mailItems.Clear(); _mailSel = null; _mailBlocks.Clear();
+        if (MailPage.Visibility == Visibility.Visible || (ProfilePage.Visibility == Visibility.Visible && _pfName != "" && !IsMe(_pfName))) ShowPage("play");
+        _ = RefreshMailCountAsync(false);
+    }
+
+    // ---------- Kompaktes Menü ----------
+
+    private bool _compact;
+
+    /// <summary>Niedriges Fenster (z. B. Laptop mit 768 px): Menüpunkte enger, Logo kleiner, Schriftzug aus.</summary>
+    private void UpdateCompactNav()
+    {
+        var c = ActualHeight > 0 && ActualHeight < 880;
+        if (c == _compact && SideBar.Resources.Contains("NavPad")) return;
+        _compact = c;
+        SideBar.Resources["NavPad"] = c ? new Thickness(18, 8, 18, 8) : new Thickness(18, 14, 18, 14);
+        SideLogo.Height = c ? 70 : 104;
+        SideLabel.Visibility = c ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    // ---------- Postfach-Zähler ----------
+
+    private async Task RefreshMailCountAsync(bool notify)
+    {
+        if (!ProfileOn) { MailPill.Visibility = Visibility.Collapsed; return; }
+        var who = RmWho!;
+        var key = who.Server + "|" + who.Name;
+        int n;
+        if (_myProfileKey != key)
+        {
+            var me = await ProfileService.MeAsync(_cfg.SupportUrl!, who);
+            if (me.Profile == null) { MailPill.Visibility = Visibility.Collapsed; return; }
+            if (RmWho?.Name != who.Name) return;   // inzwischen gewechselt
+            _myProfile = me.Profile; _myProfileKey = key; n = me.Unread;
+        }
+        else n = await ProfileService.UnreadAsync(_cfg.SupportUrl!, who);
+        if (n < 0 || RmWho?.Name != who.Name) return;
+        MailPill.Visibility = Visibility.Visible;
+        var before = _mailUnread;
+        _mailUnread = n;
+        MailBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
+        MailBadgeText.Text = n > 99 ? "99+" : n.ToString();
+        if (notify && before >= 0 && n > before && NotifyAny && (!_gameRunning || _u.NotifyWhilePlaying))
+            Toast.Show(Loc.T("mbx_title"), n - before == 1 ? Loc.T("mbx_toast_one") : Loc.T("mbx_toast_many", n - before), "✉",
+                () => { BringToFront(); _ = OpenMailAsync(null); });
+        if (MailPage.Visibility == Visibility.Visible && n > before && before >= 0) await LoadMailAsync();
+    }
+
+    private async void MailPill_Click(object sender, RoutedEventArgs e) => await OpenMailAsync(null);
+
+    // ---------- Profil ansehen ----------
+
+    private void SpProfile_Click(object sender, RoutedEventArgs e)
+    {
+        if (!ProfileOn) { Dlg.Show(this, Loc.T("prf_need_account"), Loc.T("prf_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        SetPanel(false);
+        _ = OpenProfileAsync(MyName);
+    }
+
+    private MenuItem ProfileMenuEntry(string name) => MenuEntry("\uf2bb", Loc.T("prf_view"), () => _ = OpenProfileAsync(name));
+
+    private async Task OpenProfileAsync(string name)
+    {
+        name = name.Trim();
+        if (name == "") return;
+        if (!RoadmapService.Enabled(_cfg.SupportUrl)) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("prf_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        var load = ++_pfLoad;
+        _pfName = name; _pfProfile = null;
+        ShowPage("profile");
+        ProfilePage.ScrollToTop();
+        RenderProfileHead(name, null);
+        RenderProfileBody(null);
+        _ = LoadProfileStatsAsync(name, load);
+        var server = AvatarService.ServerKey(AvServer);
+        var p = await ProfileService.GetAsync(_cfg.SupportUrl!, server, name);
+        if (load != _pfLoad) return;
+        if (p == null) { PfNote.Text = Loc.T("prf_offline"); PfNote.Visibility = Visibility.Visible; return; }
+        if (p.Name != "") _pfName = p.Name;
+        _pfProfile = p;
+        if (IsMe(name)) _myProfile = p;
+        RenderProfileHead(_pfName, p);
+        RenderProfileBody(p);
+    }
+
+    private void RenderProfileHead(string name, PlayerProfile? p)
+    {
+        var me = IsMe(name);
+        PfName.Text = name;
+        PfAvatar.Fill = new ImageBrush(_avatars.For(AvServer, name)) { Stretch = Stretch.UniformToFill };
+        var friend = _friends?.Friends.FirstOrDefault(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        PfOnline.Visibility = me || friend != null ? Visibility.Visible : Visibility.Collapsed;
+        PfOnline.Fill = me ? new SolidColorBrush(Color.FromRgb(0x7F, 0xD6, 0xA0)) : friend != null ? StateBrush(friend) : Brushes.Transparent;
+        var country = p?.Country ?? "";
+        PfFlag.Source = country != "" ? ProfileService.Flag(country) : null;
+        PfFlag.Visibility = PfFlag.Source != null ? Visibility.Visible : Visibility.Collapsed;
+        PfCountry.Text = country != "" ? ProfileService.CountryName(country) : "";
+        var meta = new List<string> { AvatarService.ServerKey(AvServer).ToUpperInvariant() };
+        if (friend != null) meta.Add(FriendState(friend));
+        else if (me) meta.Add(Loc.T("prf_you"));
+        PfMeta.Text = (PfCountry.Text != "" ? "  ·  " : "") + string.Join("  ·  ", meta);
+
+        var social = _social != null && _social.Token != "";
+        PfEditButton.Visibility = me && p != null ? Visibility.Visible : Visibility.Collapsed;
+        PfFriendButton.Visibility = !me && social && _feat.Friends && friend == null ? Visibility.Visible : Visibility.Collapsed;
+        PfMsgButton.Visibility = !me && p is { Launcher: true } && ProfileOn ? Visibility.Visible : Visibility.Collapsed;
+        PfMsgButton.IsEnabled = p != null && MailAllowed(p);
+        PfMsgButton.ToolTip = p == null || MailAllowed(p) ? null : Loc.T(p.Mail == "none" ? "prf_mail_closed" : "prf_mail_friends", name);
+        PfMoreButton.Visibility = Visibility.Visible;
+        PfNote.Visibility = Visibility.Collapsed;
+        if (p != null && !p.Launcher && !me) { PfNote.Text = Loc.T("prf_no_launcher", name); PfNote.Visibility = Visibility.Visible; }
+    }
+
+    private bool MailAllowed(PlayerProfile p) => p.Launcher && p.Mail switch { "none" => false, "friends" => IsFriend(p.Name), _ => true };
+
+    private void RenderProfileBody(PlayerProfile? p)
+    {
+        var muted = (Brush)FindResource("MutedBrush");
+        PfBio.Text = p == null ? "…" : p.Bio != "" ? p.Bio : Loc.T(IsMe(_pfName) ? "prf_bio_empty_me" : "prf_bio_empty");
+        PfBio.Foreground = p != null && p.Bio != "" ? new SolidColorBrush(Color.FromRgb(0xD7, 0xDE, 0xE8)) : muted;
+
+        PfLinks.Children.Clear();
+        foreach (var k in ProfileService.LinkKinds)
+        {
+            if (p == null || !p.Links.TryGetValue(k.Key, out var handle)) continue;
+            var icon = new TextBlock { Text = k.Icon, Style = (Style)FindResource("BrandIcon"), FontSize = 15, Margin = new Thickness(0),
+                                       Foreground = (Brush)new BrushConverter().ConvertFromString(k.Color)! };
+            var b = new Button { Content = icon, Width = 44, Height = 34, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8),
+                                 ToolTip = LinkLabel(k.Key, handle) };
+            System.Windows.Automation.AutomationProperties.SetName(b, LinkLabel(k.Key, handle));
+            var kind = k.Key; var h = handle;
+            b.Click += (_, _) => OpenProfileLink(kind, h);
+            PfLinks.Children.Add(b);
+        }
+        PfLinksLabel.Visibility = PfLinks.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        PfSince.Text = p?.Since is { } d ? d.ToString("MMMM yyyy", UiCulture) : "–";
+        PfLangs.Children.Clear();
+        foreach (var l in p?.Langs ?? new List<string>())
+        {
+            var flag = ProfileService.Flag(ProfileService.LanguageFlag(l));
+            var sp = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 12, 6), ToolTip = ProfileService.LanguageName(l) };
+            if (flag != null) sp.Children.Add(new Image { Source = flag, Width = 22, Height = 16, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
+            sp.Children.Add(new TextBlock { Text = ProfileService.LanguageName(l), FontSize = 12, Foreground = new SolidColorBrush(Color.FromRgb(0xD2, 0xDA, 0xE4)), VerticalAlignment = VerticalAlignment.Center });
+            PfLangs.Children.Add(sp);
+        }
+        if (PfLangs.Children.Count == 0) PfLangs.Children.Add(new TextBlock { Text = "–", FontSize = 15, Foreground = muted });
+
+        PfLounge.Children.Clear();
+        PfLounge.Children.Add(StatTile("\uf017", Loc.T("prf_sol_best"), p is { SolBestMs: > 0 } ? TimeSpan.FromMilliseconds(p.SolBestMs).ToString(@"m\:ss") : "–", false, 26));
+        PfLounge.Children.Add(StatTile("\uf274", Loc.T("prf_sol_days"), p != null ? p.SolDays.ToString("N0") : "–", false, 26));
+    }
+
+    private static CultureInfo UiCulture
+    {
+        get { try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-SA", var l => l }); } catch { return CultureInfo.CurrentCulture; } }
+    }
+
+    private static string LinkLabel(string kind, string handle) => kind switch
+    {
+        "twitch" => "Twitch: " + handle, "youtube" => "YouTube: @" + handle, "tiktok" => "TikTok: @" + handle, "x" => "X: @" + handle,
+        "instagram" => "Instagram: @" + handle, "steam" => "Steam: " + handle, "discord" => "Discord: " + handle, _ => handle
+    };
+
+    /// <summary>Links öffnen erst nach Rückfrage (fremde Inhalte). Discord hat keine Profiladresse: Namen kopieren.</summary>
+    private void OpenProfileLink(string kind, string handle)
+    {
+        var url = ProfileService.LinkUrl(kind, handle);
+        if (url == null)
+        {
+            try { Clipboard.SetText(handle); } catch { }
+            Dlg.Show(this, Loc.T("prf_discord_copied", handle), "Discord", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (Dlg.Show(this, Loc.T("prf_open_link", url), LinkLabel(kind, handle), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            OpenUrl(url);
+    }
+
+    private Border StatTile(string icon, string label, string value, bool accent, double size = 30)
+    {
+        var sp = new StackPanel();
+        var head = new StackPanel { Orientation = Orientation.Horizontal };
+        head.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Foreground = (Brush)FindResource("OrangeBrush") });
+        head.Children.Add(new TextBlock { Text = label.ToUpper(UiCulture), Style = (Style)FindResource("StatLabel"), VerticalAlignment = VerticalAlignment.Center });
+        sp.Children.Add(head);
+        sp.Children.Add(new TextBlock { Text = value, FontSize = size, FontWeight = FontWeights.Black, Margin = new Thickness(0, 8, 0, 0),
+                                        Foreground = accent ? (Brush)FindResource("OrangeBrush") : Brushes.White });
+        return new Border { Child = sp, Background = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)),
+                            BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(16, 14, 16, 14), Margin = new Thickness(0, 0, 10, 10) };
+    }
+
+    // ---------- Statistik aus der Rangliste ----------
+
+    private readonly Dictionary<string, LbRow?> _pfRows = new();
+    private string _pfRegion = "";
+
+    private async Task LoadProfileStatsAsync(string name, int load)
+    {
+        PfStats.Children.Clear(); PfRegions.Children.Clear(); _pfRows.Clear();
+        PfStatsNone.Visibility = Visibility.Collapsed; PfStatsSub.Text = "";
+        var b = LeaderboardService.Base(SelectedServer?.Address);
+        if (b == null) { PfStatsNone.Text = Loc.T("prf_stats_none_server"); PfStatsNone.Visibility = Visibility.Visible; return; }
+        if (_pfLbInfo == null || _pfLbBase != b) { _pfLbInfo = await LeaderboardService.InfoAsync(b); _pfLbBase = b; }
+        if (load != _pfLoad) return;
+        var info = _pfLbInfo;
+        if (info == null || info.Regions.Count == 0) { PfStatsNone.Text = Loc.T("lb_offline"); PfStatsNone.Visibility = Visibility.Visible; _pfLbInfo = null; return; }
+        string Pick(List<string> list, string want) => list.Contains(want) ? want : list.FirstOrDefault() ?? want;
+        string team = Pick(info.Teams, "solo"), view = Pick(info.Views, "tpp"), sort = Pick(info.Sorts, "rating"), season = Pick(info.Seasons, "current");
+        var tasks = info.Regions.Take(6).Select(async r => (r.Id, Row: await LeaderboardService.PlayerAsync(b, r.Id, team, view, sort, season, name))).ToList();
+        var rows = await Task.WhenAll(tasks);
+        if (load != _pfLoad) return;
+        foreach (var (id, row) in rows) _pfRows[id] = row;
+        var best = rows.Where(r => r.Row != null).OrderBy(r => r.Row!.Rank).FirstOrDefault();
+        _pfRegion = best.Row != null ? best.Id : info.Regions[0].Id;
+        foreach (var (id, regionName) in info.Regions.Take(6))
+        {
+            if (_pfRows.GetValueOrDefault(id) == null) continue;
+            var rb = new RadioButton { Content = regionName, GroupName = "pfRegion", IsChecked = id == _pfRegion, Style = (Style)FindResource("LangChip"), Margin = new Thickness(6, 0, 0, 0) };
+            var rid = id;
+            rb.Checked += (_, _) => { _pfRegion = rid; RenderProfileStats(info, team, view); };
+            PfRegions.Children.Add(rb);
+        }
+        if (PfRegions.Children.Count < 2) PfRegions.Children.Clear();
+        RenderProfileStats(info, team, view);
+    }
+
+    private void RenderProfileStats(LbInfo info, string team, string view)
+    {
+        PfStats.Children.Clear();
+        var row = _pfRows.GetValueOrDefault(_pfRegion);
+        var region = info.Regions.FirstOrDefault(r => r.Id == _pfRegion).Name ?? _pfRegion;
+        if (row == null)
+        {
+            PfStatsSub.Text = "";
+            PfStatsNone.Text = Loc.T("prf_stats_none", _pfName);
+            PfStatsNone.Visibility = Visibility.Visible;
+            return;
+        }
+        PfStatsNone.Visibility = Visibility.Collapsed;
+        PfStatsSub.Text = string.Join(" · ", new[] { region, team.ToUpperInvariant(), view.ToUpperInvariant() }.Where(s => s != ""));
+        PfStats.Children.Add(StatTile("\uf091", Loc.T("prf_rank"), "#" + row.Rank.ToString("N0"), true));
+        PfStats.Children.Add(StatTile("\uf201", Loc.T("lb_sort_rating"), row.Rating.ToString("N0"), false));
+        PfStats.Children.Add(StatTile("\uf05b", Loc.T("lb_sort_kills"), row.Kill.ToString("N0"), false));
+        PfStats.Children.Add(StatTile("\uf2f2", Loc.T("lb_sort_survival"), row.Survival.ToString("N0"), false));
+    }
+
+    // ---------- Knöpfe auf dem Profil ----------
+
+    private void PfMsg_Click(object sender, RoutedEventArgs e) => _ = OpenMailAsync(_pfName);
+
+    private async void PfFriend_Click(object sender, RoutedEventArgs e)
+    {
+        PfFriendButton.IsEnabled = false;
+        try { await FriendActionAsync("add", _pfName); PfFriendText.Text = Loc.T("prf_request_sent"); }
+        finally { PfFriendButton.IsEnabled = true; }
+    }
+
+    private void PfMore_Click(object sender, RoutedEventArgs e)
+    {
+        var name = _pfName;
+        var menu = new ContextMenu { PlacementTarget = PfMoreButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        if (IsMe(name))
+        {
+            menu.Items.Add(MenuEntry("\uf2bd", Loc.T("av_change"), () => SpAvatar_Click(this, new RoutedEventArgs())));
+            if (_pfProfile != null) menu.Items.Add(MenuEntry("\uf2ed", Loc.T("prf_erase"), async () => await EraseProfileAsync()));
+        }
+        else
+        {
+            var social = _social != null && _social.Token != "";
+            if (social && _feat.Chat) menu.Items.Add(MenuEntry("\uf075", Loc.T("fr_whisper"), () => { SetPanel(true); OpenChannel(name); }));
+            if (social && _feat.Chat && IsFriend(name)) menu.Items.Add(MenuEntry("\uf522", Loc.T("lg_ch_menu"), async () => await ChallengeAsync(name)));
+            if (ProfileOn && _pfProfile is { Launcher: true })
+            {
+                var blocked = _mailBlocks.Contains(name, StringComparer.OrdinalIgnoreCase);
+                menu.Items.Add(MenuEntry("\uf05e", Loc.T(blocked ? "mbx_unblock" : "mbx_block_name", name), async () => await SetMailBlockAsync(name, !blocked)));
+            }
+            if (social && _feat.Friends && IsFriend(name)) menu.Items.Add(MenuEntry("\uf235", Loc.T("fr_remove"), async () => { await ConfirmRemoveAsync(name); RenderProfileHead(name, _pfProfile); }));
+        }
+        if (menu.Items.Count == 0) menu.Items.Add(MenuEntry("\uf05a", Loc.T("prf_no_actions"), null));
+        menu.IsOpen = true;
+    }
+
+    private async Task EraseProfileAsync()
+    {
+        if (RmWho is not { } who) return;
+        if (Dlg.Show(this, Loc.T("prf_erase_q"), Loc.T("prf_erase"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        if (!await ProfileService.EraseAsync(_cfg.SupportUrl!, who)) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("prf_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        _myProfileKey = ""; _myProfile = null;
+        AddLog(Loc.T("prf_erase_done"));
+        await OpenProfileAsync(who.Name);
+    }
+
+    // ---------- Profil bearbeiten (Overlay) ----------
+
+    private Grid? _pe;
+
+    private void PfEdit_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pfProfile == null || !IsMe(_pfName)) return;
+        ShowProfileEditor(_pfProfile);
+    }
+
+    private void ShowProfileEditor(PlayerProfile src)
+    {
+        CloseProfileEditor();
+        var draft = new PlayerProfile { Name = src.Name, Country = src.Country, Langs = src.Langs.ToList(), Bio = src.Bio, Links = new(src.Links), Mail = src.Mail };
+        var muted = (Brush)FindResource("MutedBrush");
+        TextBlock Label(string key) => new() { Text = Loc.T(key), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, 14, 0, 8) };
+
+        var body = new StackPanel();
+        // Herkunft: Suchfeld + Liste mit Flaggen
+        body.Children.Add(Label("pfe_country"));
+        var countryNow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
+        var countryImg = new Image { Width = 24, Height = 18, Margin = new Thickness(0, 0, 8, 0) };
+        var countryText = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        var countryClear = new Button { Content = "✕", Padding = new Thickness(8, 2, 8, 2), FontSize = 11, Margin = new Thickness(10, 0, 0, 0), ToolTip = Loc.T("pfe_country_clear") };
+        countryNow.Children.Add(countryImg); countryNow.Children.Add(countryText); countryNow.Children.Add(countryClear);
+        void ShowCountry()
+        {
+            countryImg.Source = draft.Country != "" ? ProfileService.Flag(draft.Country) : null;
+            countryImg.Visibility = countryImg.Source != null ? Visibility.Visible : Visibility.Collapsed;
+            countryText.Text = draft.Country != "" ? ProfileService.CountryName(draft.Country) : Loc.T("pfe_country_none");
+            countryText.Foreground = draft.Country != "" ? Brushes.White : muted;
+            countryClear.Visibility = draft.Country != "" ? Visibility.Visible : Visibility.Collapsed;
+        }
+        countryClear.Click += (_, _) => { draft.Country = ""; ShowCountry(); };
+        body.Children.Add(countryNow);
+        var search = new TextBox { MaxLength = 40 };
+        System.Windows.Automation.AutomationProperties.SetName(search, Loc.T("pfe_country_search"));
+        var searchHost = new Grid();
+        searchHost.Children.Add(search);
+        var searchHint = new TextBlock { Text = Loc.T("pfe_country_search"), Foreground = new SolidColorBrush(Color.FromRgb(0x5C, 0x6B, 0x7A)), FontSize = 12, Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        searchHost.Children.Add(searchHint);
+        body.Children.Add(searchHost);
+        var list = new StackPanel();
+        var listScroll = new ScrollViewer { Content = list, MaxHeight = 150, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
+        body.Children.Add(listScroll);
+        var names = ProfileService.Countries.Select(c => (Code: c, Name: ProfileService.CountryName(c))).OrderBy(c => c.Name, StringComparer.Create(UiCulture, true)).ToList();
+        search.TextChanged += (_, _) =>
+        {
+            var q = search.Text.Trim();
+            searchHint.Visibility = q == "" ? Visibility.Visible : Visibility.Collapsed;
+            list.Children.Clear();
+            listScroll.Visibility = q == "" ? Visibility.Collapsed : Visibility.Visible;
+            if (q == "") return;
+            foreach (var (code, nm) in names.Where(n => n.Name.Contains(q, StringComparison.CurrentCultureIgnoreCase) || n.Code.Equals(q, StringComparison.OrdinalIgnoreCase)).Take(30))
+            {
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                if (ProfileService.Flag(code) is { } fl) row.Children.Add(new Image { Source = fl, Width = 20, Height = 15, Margin = new Thickness(0, 0, 8, 0) });
+                row.Children.Add(new TextBlock { Text = nm, FontSize = 13 });
+                var b = new Button { Content = row, Style = (Style)FindResource("SpRow"), Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(0, 0, 0, 2) };
+                var c = code;
+                b.Click += (_, _) => { draft.Country = c; ShowCountry(); search.Text = ""; };
+                list.Children.Add(b);
+            }
+            if (list.Children.Count == 0) list.Children.Add(new TextBlock { Text = Loc.T("pfe_country_nomatch", q), Foreground = muted, FontSize = 12, Margin = new Thickness(8, 4, 0, 4) });
+        };
+        ShowCountry();
+
+        // Über mich
+        body.Children.Add(Label("pfe_bio"));
+        var bio = new TextBox { Text = draft.Bio, MaxLength = 200, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 86, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        var bioCount = new TextBlock { FontSize = 11, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
+        bio.TextChanged += (_, _) => bioCount.Text = $"{bio.Text.Length} / 200";
+        bioCount.Text = $"{bio.Text.Length} / 200";
+        body.Children.Add(bio); body.Children.Add(bioCount);
+
+        // Sprachen: bis zu 5, als Chips
+        body.Children.Add(Label("pfe_langs"));
+        var langs = new WrapPanel();
+        body.Children.Add(langs);
+        void ShowLangs()
+        {
+            langs.Children.Clear();
+            foreach (var l in draft.Langs)
+            {
+                var sp = new StackPanel { Orientation = Orientation.Horizontal };
+                if (ProfileService.Flag(ProfileService.LanguageFlag(l)) is { } fl) sp.Children.Add(new Image { Source = fl, Width = 20, Height = 15, Margin = new Thickness(0, 0, 6, 0) });
+                sp.Children.Add(new TextBlock { Text = ProfileService.LanguageName(l), FontSize = 12, VerticalAlignment = VerticalAlignment.Center });
+                sp.Children.Add(new TextBlock { Text = "  ✕", FontSize = 11, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
+                var b = new Button { Content = sp, Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(0, 0, 8, 8), ToolTip = Loc.T("pfe_lang_remove") };
+                var lang = l;
+                b.Click += (_, _) => { draft.Langs.Remove(lang); ShowLangs(); };
+                langs.Children.Add(b);
+            }
+            if (draft.Langs.Count < 5)
+            {
+                var add = new Button { Content = "+  " + Loc.T("pfe_lang_add"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 8, 8) };
+                add.Click += (_, _) =>
+                {
+                    var menu = new ContextMenu { PlacementTarget = add, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom, MaxHeight = 320 };
+                    foreach (var (lang, flag) in ProfileService.Languages.Where(x => !draft.Langs.Contains(x.Lang)).OrderBy(x => ProfileService.LanguageName(x.Lang), StringComparer.Create(UiCulture, true)))
+                    {
+                        var mi = new MenuItem { Header = ProfileService.LanguageName(lang), Icon = new Image { Source = ProfileService.Flag(flag), Width = 18, Height = 13 } };
+                        var l2 = lang;
+                        mi.Click += (_, _) => { if (draft.Langs.Count < 5) draft.Langs.Add(l2); ShowLangs(); };
+                        menu.Items.Add(mi);
+                    }
+                    menu.IsOpen = true;
+                };
+                langs.Children.Add(add);
+            }
+        }
+        ShowLangs();
+
+        // Links: nur Benutzernamen
+        body.Children.Add(Label("pfe_links"));
+        var linkBoxes = new Dictionary<string, TextBox>();
+        foreach (var k in ProfileService.LinkKinds)
+        {
+            var dp = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
+            var ic = new TextBlock { Text = k.Icon, Style = (Style)FindResource("BrandIcon"), FontSize = 15, Width = 30, TextAlignment = TextAlignment.Center,
+                                     Foreground = (Brush)new BrushConverter().ConvertFromString(k.Color)!, Margin = new Thickness(0, 0, 8, 0) };
+            DockPanel.SetDock(ic, Dock.Left);
+            dp.Children.Add(ic);
+            var tb = new TextBox { Text = draft.Links.GetValueOrDefault(k.Key, ""), MaxLength = 40, ToolTip = Loc.T("pfe_link_tip_" + k.Key) };
+            System.Windows.Automation.AutomationProperties.SetName(tb, LinkLabel(k.Key, ""));
+            var g = new Grid();
+            g.Children.Add(tb);
+            var hint = new TextBlock { Text = Loc.T("pfe_link_tip_" + k.Key), Foreground = new SolidColorBrush(Color.FromRgb(0x5C, 0x6B, 0x7A)), FontSize = 12, Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false,
+                                     Visibility = tb.Text == "" ? Visibility.Visible : Visibility.Collapsed };
+            tb.TextChanged += (_, _) => hint.Visibility = tb.Text == "" ? Visibility.Visible : Visibility.Collapsed;
+            g.Children.Add(hint);
+            dp.Children.Add(g);
+            linkBoxes[k.Key] = tb;
+            body.Children.Add(dp);
+        }
+        body.Children.Add(new TextBlock { Text = Loc.T("pfe_links_hint"), Foreground = muted, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+
+        // Nachrichten
+        body.Children.Add(Label("pfe_mail"));
+        var mailRow = new WrapPanel();
+        foreach (var m in new[] { "all", "friends", "none" })
+        {
+            var rb = new RadioButton { Content = Loc.T("pfe_mail_" + m), GroupName = "pfeMail", IsChecked = draft.Mail == m, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 8) };
+            var mm = m;
+            rb.Checked += (_, _) => draft.Mail = mm;
+            mailRow.Children.Add(rb);
+        }
+        body.Children.Add(mailRow);
+
+        // Kopf, Fuß, Rahmen
+        var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var save = new Button { Content = Loc.T("pfe_save"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(20, 9, 20, 9), Margin = new Thickness(10, 0, 0, 0) };
+        var cancel = new Button { Content = Loc.T("pfe_cancel"), Padding = new Thickness(18, 9, 18, 9) };
+        cancel.Click += (_, _) => CloseProfileEditor();
+        save.Click += async (_, _) =>
+        {
+            draft.Bio = bio.Text.Trim();
+            draft.Links.Clear();
+            foreach (var (key, tb) in linkBoxes)
+            {
+                var v = tb.Text.Trim();
+                if (v == "") continue;
+                if (key is "youtube" or "tiktok" or "x" or "instagram") v = v.TrimStart('@');
+                if (key == "discord") v = v.ToLowerInvariant();
+                if (!ProfileService.LinkValid(key, v)) { status.Text = Loc.T("pfe_err_link", LinkLabel(key, "").TrimEnd(' ', ':', '@')); tb.Focus(); return; }
+                draft.Links[key] = v;
+            }
+            if (RmWho is not { } who) return;
+            save.IsEnabled = false; status.Text = "";
+            var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, draft);
+            save.IsEnabled = true;
+            if (err != "") { status.Text = err.StartsWith("link_") ? Loc.T("pfe_err_link", err[5..]) : err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); return; }
+            CloseProfileEditor();
+            AddLog(Loc.T("pfe_saved"));
+            await OpenProfileAsync(who.Name);
+        };
+        var foot = new DockPanel { Margin = new Thickness(0, 16, 0, 0) };
+        var btns = new StackPanel { Orientation = Orientation.Horizontal };
+        btns.Children.Add(cancel); btns.Children.Add(save);
+        DockPanel.SetDock(btns, Dock.Right);
+        foot.Children.Add(btns); foot.Children.Add(status);
+
+        var head = new DockPanel { Margin = new Thickness(0, 0, 0, 4) };
+        var close = new Button { Content = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), Margin = new Thickness(0) }, Padding = new Thickness(10, 6, 10, 6), ToolTip = Loc.T("pfe_cancel") };
+        close.Click += (_, _) => CloseProfileEditor();
+        DockPanel.SetDock(close, Dock.Right);
+        head.Children.Add(close);
+        head.Children.Add(new TextBlock { Text = Loc.T("pfe_title"), FontSize = 20, FontWeight = FontWeights.Black, VerticalAlignment = VerticalAlignment.Center });
+
+        var card = new DockPanel();
+        DockPanel.SetDock(head, Dock.Top); DockPanel.SetDock(foot, Dock.Bottom);
+        card.Children.Add(head); card.Children.Add(foot);
+        card.Children.Add(new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(0, 0, 10, 0) });
+        var frame = new Border
+        {
+            Child = card, Width = 600, Margin = new Thickness(0, 30, 0, 30), Padding = new Thickness(26, 22, 26, 22), CornerRadius = new CornerRadius(10),
+            Background = new SolidColorBrush(Color.FromArgb(0xFA, 0x0C, 0x12, 0x1B)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Stretch,
+            Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Opacity = 0.6, Color = Colors.Black }
+        };
+        _pe = new Grid { Background = new SolidColorBrush(Color.FromArgb(0x99, 0, 0, 0)) };
+        _pe.Children.Add(frame);
+        _pe.MouseLeftButtonDown += (s, ev) => { if (ev.OriginalSource == _pe) CloseProfileEditor(); };
+        _pe.KeyDown += (_, ev) => { if (ev.Key == Key.Escape) CloseProfileEditor(); };
+        Grid.SetRowSpan(_pe, 2);
+        Panel.SetZIndex(_pe, 30);
+        ContentRoot.Children.Add(_pe);
+        search.Focus();
+    }
+
+    private void CloseProfileEditor()
+    {
+        if (_pe == null) return;
+        ContentRoot.Children.Remove(_pe);
+        _pe = null;
+    }
+
+    // ---------- Postfach ----------
+
+    private async Task OpenMailAsync(string? composeTo)
+    {
+        if (!ProfileOn) { Dlg.Show(this, Loc.T("prf_need_account"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        ShowPage("mail");
+        if (composeTo != null)
+        {
+            MailTo.Text = composeTo;
+            MailStatus.Text = "";
+            MailBody.Focus();
+        }
+        await LoadMailAsync();
+    }
+
+    private async Task LoadMailAsync()
+    {
+        if (RmWho is not { } who) return;
+        var items = await ProfileService.InboxAsync(_cfg.SupportUrl!, who);
+        if (items == null) { MailEmpty.Text = Loc.T("prf_offline"); MailEmpty.Visibility = Visibility.Visible; return; }
+        _mailBlocks = await ProfileService.BlocksAsync(_cfg.SupportUrl!, who);
+        // „Nur Freunde“: Nachrichten anderer ausblenden (der Server kennt die Freundesliste nicht)
+        var hidden = 0;
+        if (_myProfile?.Mail == "friends" && _friends != null)
+        {
+            hidden = items.Count(m => !IsFriend(m.From));
+            items = items.Where(m => IsFriend(m.From)).ToList();
+        }
+        _mailItems = items;
+        if (_mailSel != null) _mailSel = _mailItems.FirstOrDefault(m => m.Id == _mailSel.Id);
+        MailSub.Text = hidden > 0 ? Loc.T("mbx_intro") + "  " + Loc.T("mbx_hidden", hidden) : Loc.T("mbx_intro");
+        RenderMailList();
+        RenderMailReader();
+    }
+
+    private void RenderMailList()
+    {
+        MailList.Children.Clear();
+        MailEmpty.Text = Loc.T("mbx_empty");
+        MailEmpty.Visibility = _mailItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var muted = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB));
+        foreach (var m in _mailItems)
+        {
+            var g = new Grid();
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            var av = new Rectangle { Width = 36, Height = 36, RadiusX = 7, RadiusY = 7, Fill = new ImageBrush(_avatars.For(AvServer, m.From)) { Stretch = Stretch.UniformToFill }, VerticalAlignment = VerticalAlignment.Center };
+            g.Children.Add(av);
+            var text = new StackPanel { Margin = new Thickness(10, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+            text.Children.Add(new TextBlock { Text = m.From, FontWeight = m.Read ? FontWeights.SemiBold : FontWeights.Black, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(new TextBlock { Text = m.Body.Replace('\n', ' '), FontSize = 12, Foreground = m.Read ? muted : new SolidColorBrush(Color.FromRgb(0xD2, 0xDA, 0xE4)), TextTrimming = TextTrimming.CharacterEllipsis });
+            Grid.SetColumn(text, 1); g.Children.Add(text);
+            var right = new StackPanel { VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Right };
+            right.Children.Add(new TextBlock { Text = Ago(m.At), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right });
+            if (!m.Read) right.Children.Add(new Ellipse { Width = 8, Height = 8, Fill = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 6, 0, 0) });
+            if (m.Reported) right.Children.Add(new TextBlock { Text = "\uf024", Style = (Style)FindResource("Icon"), FontSize = 10, Foreground = muted, Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Right });
+            Grid.SetColumn(right, 2); g.Children.Add(right);
+            var b = new Button { Content = g, Style = (Style)FindResource("SpRow"), Margin = new Thickness(0, 0, 0, 4), Padding = new Thickness(10, 8, 10, 8) };
+            if (_mailSel?.Id == m.Id) b.Background = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0x99, 0x00));
+            System.Windows.Automation.AutomationProperties.SetName(b, m.From + ", " + Ago(m.At));
+            var item = m;
+            b.Click += async (_, _) => await SelectMailAsync(item);
+            MailList.Children.Add(b);
+        }
+    }
+
+    private static string Ago(DateTimeOffset at)
+    {
+        var d = DateTimeOffset.UtcNow - at;
+        if (d.TotalMinutes < 1) return Loc.T("mbx_now");
+        if (d.TotalHours < 1) return Loc.T("mbx_min", (int)d.TotalMinutes);
+        if (d.TotalDays < 1) return Loc.T("mbx_hours", (int)d.TotalHours);
+        return at.ToLocalTime().ToString("d", UiCulture);
+    }
+
+    private async Task SelectMailAsync(MailItem m)
+    {
+        _mailSel = m;
+        if (!m.Read && RmWho is { } who)
+        {
+            var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "read", m.Id);
+            var i = _mailItems.FindIndex(x => x.Id == m.Id);
+            if (i >= 0) _mailItems[i] = _mailSel = m with { Read = true };
+            if (n >= 0) { _mailUnread = n; MailBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed; MailBadgeText.Text = n.ToString(); }
+        }
+        RenderMailList();
+        RenderMailReader();
+    }
+
+    private void RenderMailReader()
+    {
+        var m = _mailSel;
+        MailReader.Visibility = m != null ? Visibility.Visible : Visibility.Collapsed;
+        MailHint.Visibility = m == null ? Visibility.Visible : Visibility.Collapsed;
+        if (m == null) return;
+        MailFrom.Text = m.From;
+        MailWhen.Text = m.At.ToLocalTime().ToString("g", UiCulture) + (m.Reported ? "  ·  " + Loc.T("mbx_reported") : "");
+        MailText.Text = m.Body;
+        MailFromAvatar.Children.Clear();
+        MailFromAvatar.Children.Add(new Rectangle { RadiusX = 8, RadiusY = 8, Fill = new ImageBrush(_avatars.For(AvServer, m.From)) { Stretch = Stretch.UniformToFill } });
+        MailReportButton.IsEnabled = !m.Reported;
+    }
+
+    private void MailReply_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mailSel == null) return;
+        MailTo.Text = _mailSel.From;
+        MailStatus.Text = "";
+        MailBody.Focus();
+    }
+
+    private void MailProfile_Click(object sender, RoutedEventArgs e) { if (_mailSel != null) _ = OpenProfileAsync(_mailSel.From); }
+
+    private async void MailBlock_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mailSel == null) return;
+        if (Dlg.Show(this, Loc.T("mbx_block_q", _mailSel.From), Loc.T("mbx_block"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        await SetMailBlockAsync(_mailSel.From, true);
+    }
+
+    private async Task SetMailBlockAsync(string name, bool on)
+    {
+        if (RmWho is not { } who) return;
+        if (!await ProfileService.BlockAsync(_cfg.SupportUrl!, who, name, on)) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        _mailBlocks.RemoveAll(b => b.Equals(name, StringComparison.OrdinalIgnoreCase));
+        if (on) _mailBlocks.Add(name);
+        AddLog(Loc.T(on ? "mbx_blocked" : "mbx_unblocked", name));
+        if (on && _mailSel?.From.Equals(name, StringComparison.OrdinalIgnoreCase) == true) _mailSel = null;
+        if (MailPage.Visibility == Visibility.Visible) await LoadMailAsync();
+        await RefreshMailCountAsync(false);
+    }
+
+    private async void MailReport_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mailSel is not { } m || RmWho is not { } who) return;
+        if (Dlg.Show(this, Loc.T("mbx_report_q", m.From), Loc.T("mbx_report"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "report", m.Id) < 0) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        MailStatus.Text = Loc.T("mbx_report_done");
+        await LoadMailAsync();
+    }
+
+    private async void MailDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_mailSel is not { } m || RmWho is not { } who) return;
+        var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "delete", m.Id);
+        if (n < 0) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        _mailSel = null;
+        await LoadMailAsync();
+        await RefreshMailCountAsync(false);
+    }
+
+    private void MailNew_Click(object sender, RoutedEventArgs e)
+    {
+        _mailSel = null;
+        RenderMailList(); RenderMailReader();
+        MailTo.Text = ""; MailBody.Text = ""; MailStatus.Text = "";
+        MailTo.Focus();
+    }
+
+    private async void MailRefresh_Click(object sender, RoutedEventArgs e) { await LoadMailAsync(); await RefreshMailCountAsync(false); }
+
+    private void MailBlocks_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu { PlacementTarget = MailBlocksButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom, MaxHeight = 360 };
+        if (_mailBlocks.Count == 0) menu.Items.Add(MenuEntry("\uf05a", Loc.T("mbx_blocks_none"), null));
+        foreach (var name in _mailBlocks)
+        {
+            var n = name;
+            menu.Items.Add(MenuEntry("\uf05e", Loc.T("mbx_unblock", n), async () => await SetMailBlockAsync(n, false)));
+        }
+        menu.IsOpen = true;
+    }
+
+    private void MailBody_TextChanged(object sender, TextChangedEventArgs e) => MailCount.Text = $"{MailBody.Text.Length} / 500";
+
+    private async void MailSend_Click(object sender, RoutedEventArgs e)
+    {
+        if (RmWho is not { } who) return;
+        var to = MailTo.Text.Trim();
+        var body = MailBody.Text.Trim();
+        if (to == "") { MailStatus.Text = Loc.T("mbx_err_to"); MailTo.Focus(); return; }
+        if (body == "") { MailStatus.Text = Loc.T("mbx_err_empty"); MailBody.Focus(); return; }
+        if (IsMe(to)) { MailStatus.Text = Loc.T("mbx_err_to"); return; }
+        MailSendButton.IsEnabled = false; MailStatus.Text = "";
+        try
+        {
+            // „Nur Freunde“ prüft der Launcher (die Support-Seite kennt keine Freundeslisten)
+            var p = await ProfileService.GetAsync(_cfg.SupportUrl!, who.Server, to);
+            if (p is { Launcher: true, Mail: "friends" } && !IsFriend(p.Name)) { MailStatus.Text = Loc.T("prf_mail_friends", p.Name); return; }
+            var err = await ProfileService.SendAsync(_cfg.SupportUrl!, who, p?.Name is { Length: > 0 } n ? n : to, body);
+            if (err != "")
+            {
+                MailStatus.Text = err switch
+                {
+                    "no_launcher" => Loc.T("mbx_err_no_launcher", to),
+                    "closed" => Loc.T("prf_mail_closed", to),
+                    "banned" => Loc.T("mbx_err_banned"),
+                    "limit" => Loc.T("mbx_err_limit"),
+                    "empty" => Loc.T("mbx_err_empty"),
+                    "to" => Loc.T("mbx_err_to"),
+                    _ => Loc.T("prf_offline")
+                };
+                return;
+            }
+            MailBody.Text = "";
+            MailStatus.Text = Loc.T("mbx_sent", p?.Name is { Length: > 0 } n2 ? n2 : to);
+            AddLog(MailStatus.Text);
+        }
+        finally { MailSendButton.IsEnabled = true; }
+    }
+}

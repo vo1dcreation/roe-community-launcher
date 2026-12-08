@@ -99,7 +99,7 @@ public partial class MainWindow : Window
         InitLeaderboard();
         InitRoadmap();
         InitSolitaireOnline();
-        InitFriends(); InitTickets(); InitNotify();
+        InitFriends(); InitTickets(); InitNotify(); InitProfile();
         FitToScreen();
         OnReady(async () =>
         {
@@ -147,12 +147,13 @@ public partial class MainWindow : Window
     // ---------- Navigation ----------
     private void ShowPage(string page)
     {
-        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("lounge", LoungePage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage) })
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("lounge", LoungePage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage), ("profile", ProfilePage), ("mail", MailPage) })
         {
             var show = name == page;
             if (show && el.Visibility != Visibility.Visible) FadeIn(el);
             el.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         }
+        if (page != "profile") CloseProfileEditor();
         PlayNav.IsChecked = page == "play";
         NewsNav.IsChecked = page == "news";
         StreamsNav.IsChecked = page == "streams";
@@ -336,6 +337,7 @@ public partial class MainWindow : Window
         _ = RefreshServerAsync();
         ResetSocial();
         _ = UpdatePresenceAsync();
+        OnProfileIdentityChanged();
     }
 
     private void LoadAccounts()
@@ -358,6 +360,7 @@ public partial class MainWindow : Window
         AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
         if (item?.Account is { Token: not "" }) _ = RefreshRoleAsync(item.Account);
         if (IsInitialized && _social?.Key != (SelectedServer?.Address + "|" + item?.Account?.Name)) ResetSocial();
+        OnProfileIdentityChanged();
     }
 
     // ---------- Serverstatus ----------

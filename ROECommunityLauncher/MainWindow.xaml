@@ -42,7 +42,7 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="232"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 
     <!-- ===== Seitenleiste ===== -->
-    <Border Grid.Column="0" Background="#D9060A10" BorderThickness="0,0,1,0">
+    <Border x:Name="SideBar" Grid.Column="0" Background="#D9060A10" BorderThickness="0,0,1,0">
      <!-- Feine Stahlkante rechts: oben heller, nach unten auslaufend -->
      <Border.BorderBrush>
       <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
@@ -64,8 +64,8 @@
          </Ellipse.Fill>
         </Ellipse>
         <StackPanel>
-         <Image FlowDirection="LeftToRight" Source="/Assets/logo-metal.png" Height="104" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
-         <TextBlock FlowDirection="LeftToRight" Text="C O M M U N I T Y  L A U N C H E R" FontSize="9" FontWeight="Bold" Foreground="#A0B0C2" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+         <Image x:Name="SideLogo" FlowDirection="LeftToRight" Source="/Assets/logo-metal.png" Height="104" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+         <TextBlock x:Name="SideLabel" FlowDirection="LeftToRight" Text="C O M M U N I T Y  L A U N C H E R" FontSize="9" FontWeight="Bold" Foreground="#A0B0C2" HorizontalAlignment="Center" Margin="0,8,0,0"/>
          <Rectangle Height="1" Margin="20,12,20,16">
           <Rectangle.Fill>
            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
@@ -153,11 +153,29 @@
     </Border>
 
     <!-- ===== Inhalt ===== -->
-    <Grid Grid.Column="1">
+    <Grid x:Name="ContentRoot" Grid.Column="1">
      <Grid.RowDefinitions><RowDefinition Height="52"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
      <!-- Titelleiste -->
      <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,10,0" Panel.ZIndex="11">
+      <!-- Postfach: ungelesene Nachrichten -->
+      <Button x:Name="MailPill" Visibility="Collapsed" Click="MailPill_Click" Margin="0,0,10,0" Padding="12,3" Height="36" Cursor="Hand"
+              shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:T mbx_title}" AutomationProperties.Name="{loc:T mbx_title}">
+       <Button.Template>
+        <ControlTemplate TargetType="Button">
+         <Border x:Name="Bd" Background="#CC0E151D" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}">
+          <ContentPresenter VerticalAlignment="Center"/>
+         </Border>
+         <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource OrangeBrush}"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Button.Template>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource OrangeBrush}" Margin="0" VerticalAlignment="Center"/>
+        <Border x:Name="MailBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="8" MinWidth="16" Height="16" Padding="4,0" Margin="8,0,0,0" VerticalAlignment="Center">
+         <TextBlock x:Name="MailBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+       </StackPanel>
+      </Button>
       <!-- Freundesleiste öffnen: Freunde online, eigenes Profil -->
       <Button x:Name="SocialPill" Visibility="Collapsed" Click="SocialPill_Click" Margin="0,0,14,0" Padding="12,3" Height="36" Cursor="Hand"
               shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:T sp_open_tip}" AutomationProperties.Name="{loc:T sp_open_tip}">
@@ -204,7 +222,10 @@
          <TextBlock x:Name="SpInitial" FontSize="16" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          <Ellipse Width="11" Height="11" Fill="#7FD6A0" Stroke="#0B1118" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         </Grid>
-        <StackPanel VerticalAlignment="Center">
+        <Button DockPanel.Dock="Right" Click="SpProfile_Click" Padding="8,5" Margin="0,0,6,0" VerticalAlignment="Top" ToolTip="{loc:T prf_mine}" AutomationProperties.Name="{loc:T prf_mine}">
+         <TextBlock Text="&#xf2bb;" Style="{StaticResource Icon}" FontSize="11" Margin="0"/>
+        </Button>
+        <StackPanel VerticalAlignment="Center" Cursor="Hand" Background="Transparent" MouseLeftButtonUp="SpProfile_Click" ToolTip="{loc:T prf_mine}">
          <TextBlock x:Name="SpName" FontWeight="Black" FontSize="14" TextTrimming="CharacterEllipsis"/>
          <TextBlock x:Name="SpStatus" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
@@ -1104,6 +1125,169 @@
 
       </Grid>
      </ScrollViewer>
+
+     <!-- ===== PROFIL ===== -->
+     <ScrollViewer x:Name="ProfilePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="36,0,36,24">
+       <!-- Banner mit Avatar und Namen -->
+       <Grid Height="250">
+        <Border CornerRadius="8" Height="180" VerticalAlignment="Top" ClipToBounds="True">
+         <Border.Background><ImageBrush ImageSource="/Assets/wallpaper.jpg" Stretch="UniformToFill" AlignmentY="Center" Opacity="0.85"/></Border.Background>
+         <Border CornerRadius="8">
+          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#330A0F16" Offset="0"/><GradientStop Color="#F20A0F16" Offset="1"/></LinearGradientBrush></Border.Background>
+          <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" Margin="20,18,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+         </Border>
+        </Border>
+        <Grid x:Name="PfAvatarHost" Width="132" Height="132" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="22,0,0,0">
+         <Border CornerRadius="20" Background="#0A0F16" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="3"/>
+         <Rectangle x:Name="PfAvatar" Margin="5" RadiusX="16" RadiusY="16" Fill="#2A3746"/>
+         <Ellipse x:Name="PfOnline" Visibility="Collapsed" Width="20" Height="20" Stroke="#0A0F16" StrokeThickness="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"/>
+        </Grid>
+        <DockPanel VerticalAlignment="Bottom" Margin="176,0,0,8">
+         <StackPanel x:Name="PfActions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+          <Button x:Name="PfMsgButton" Click="PfMsg_Click" Padding="16,9" Margin="0,0,10,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T prf_msg}" FontWeight="Bold"/></StackPanel>
+          </Button>
+          <Button x:Name="PfFriendButton" Click="PfFriend_Click" Style="{StaticResource PrimaryButton}" Padding="16,9" Margin="0,0,10,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}"/><TextBlock x:Name="PfFriendText" Text="{loc:T prf_add_friend}" FontWeight="Bold"/></StackPanel>
+          </Button>
+          <Button x:Name="PfEditButton" Click="PfEdit_Click" Style="{StaticResource PrimaryButton}" Padding="16,9" Margin="0,0,10,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf304;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T prf_edit}" FontWeight="Bold"/></StackPanel>
+          </Button>
+          <Button x:Name="PfMoreButton" Click="PfMore_Click" Padding="12,9" ToolTip="{loc:T prf_more}" AutomationProperties.Name="{loc:T prf_more}">
+           <TextBlock Text="&#xf142;" Style="{StaticResource Icon}" Margin="0"/>
+          </Button>
+         </StackPanel>
+         <StackPanel VerticalAlignment="Bottom">
+          <TextBlock x:Name="PfName" FontSize="32" FontWeight="Black" TextTrimming="CharacterEllipsis"/>
+          <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+           <Image x:Name="PfFlag" Width="24" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+           <TextBlock x:Name="PfCountry" FontSize="14" FontWeight="SemiBold" Foreground="#D2DAE4" VerticalAlignment="Center"/>
+           <TextBlock x:Name="PfMeta" FontSize="14" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+         </StackPanel>
+        </DockPanel>
+       </Grid>
+       <TextBlock x:Name="PfNote" Visibility="Collapsed" Foreground="#E5A04D" FontSize="12" TextWrapping="Wrap" Margin="0,14,0,0"/>
+       <Grid Margin="0,18,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="7*"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,14,0">
+         <Border Style="{StaticResource Card}">
+          <StackPanel>
+           <TextBlock Text="{loc:T prf_about}" Style="{StaticResource SectionLabel}"/>
+           <TextBlock x:Name="PfBio" FontSize="14" Foreground="#D7DEE8" TextWrapping="Wrap" LineHeight="22"/>
+           <TextBlock x:Name="PfLinksLabel" Text="{loc:T prf_links}" Style="{StaticResource SectionLabel}" Margin="0,16,0,8"/>
+           <WrapPanel x:Name="PfLinks"/>
+          </StackPanel>
+         </Border>
+         <Border Style="{StaticResource Card}">
+          <Grid>
+           <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+           <StackPanel>
+            <TextBlock Text="{loc:T prf_since}" Style="{StaticResource SectionLabel}"/>
+            <TextBlock x:Name="PfSince" FontSize="15" FontWeight="SemiBold"/>
+           </StackPanel>
+           <StackPanel Grid.Column="1">
+            <TextBlock Text="{loc:T prf_langs}" Style="{StaticResource SectionLabel}"/>
+            <WrapPanel x:Name="PfLangs"/>
+           </StackPanel>
+          </Grid>
+         </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="1">
+         <Border Style="{StaticResource Card}">
+          <StackPanel>
+           <DockPanel Margin="0,0,0,10">
+            <WrapPanel x:Name="PfRegions" DockPanel.Dock="Right"/>
+            <StackPanel>
+             <TextBlock Text="{loc:T prf_stats}" Style="{StaticResource SectionLabel}" Margin="0"/>
+             <TextBlock x:Name="PfStatsSub" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+           </DockPanel>
+           <UniformGrid x:Name="PfStats" Columns="2"/>
+           <TextBlock x:Name="PfStatsNone" Visibility="Collapsed" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+          </StackPanel>
+         </Border>
+         <Border Style="{StaticResource Card}">
+          <StackPanel>
+           <TextBlock Text="{loc:T prf_lounge}" Style="{StaticResource SectionLabel}"/>
+           <UniformGrid x:Name="PfLounge" Columns="2"/>
+          </StackPanel>
+         </Border>
+        </StackPanel>
+       </Grid>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- ===== POSTFACH ===== -->
+     <Grid x:Name="MailPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,16">
+       <Button DockPanel.Dock="Right" Click="MailNew_Click" Style="{StaticResource PrimaryButton}" Padding="16,9" VerticalAlignment="Bottom">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf304;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T mbx_new}" FontWeight="Bold"/></StackPanel>
+       </Button>
+       <Button DockPanel.Dock="Right" Click="MailRefresh_Click" Padding="12,9" Margin="0,0,10,0" VerticalAlignment="Bottom" ToolTip="{loc:T mbx_refresh}" AutomationProperties.Name="{loc:T mbx_refresh}">
+        <TextBlock Text="&#xf021;" Style="{StaticResource Icon}" Margin="0"/>
+       </Button>
+       <Button x:Name="MailBlocksButton" DockPanel.Dock="Right" Click="MailBlocks_Click" Padding="12,9" Margin="0,0,10,0" VerticalAlignment="Bottom" ToolTip="{loc:T mbx_blocks}" AutomationProperties.Name="{loc:T mbx_blocks}">
+        <TextBlock Text="&#xf05e;" Style="{StaticResource Icon}" Margin="0"/>
+       </Button>
+       <StackPanel>
+        <TextBlock Text="{loc:T mbx_title}" FontSize="34" FontWeight="Black"/>
+        <TextBlock x:Name="MailSub" Text="{loc:T mbx_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+       </StackPanel>
+      </DockPanel>
+      <Grid Grid.Row="1">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="5*" MinWidth="300"/><ColumnDefinition Width="7*"/></Grid.ColumnDefinitions>
+       <Border Style="{StaticResource Card}" Margin="0,0,14,0" Padding="10">
+        <Grid>
+         <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="MailList" Margin="0,0,8,0"/></ScrollViewer>
+         <TextBlock x:Name="MailEmpty" Visibility="Collapsed" Text="{loc:T mbx_empty}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="10"/>
+        </Grid>
+       </Border>
+       <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0">
+        <DockPanel>
+         <!-- Schreiben -->
+         <StackPanel x:Name="MailCompose" DockPanel.Dock="Bottom">
+          <DockPanel Margin="0,0,0,8">
+           <TextBlock Text="{loc:T mbx_to}" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+           <TextBox x:Name="MailTo" MaxLength="32"/>
+          </DockPanel>
+          <TextBox x:Name="MailBody" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" Height="110" VerticalScrollBarVisibility="Auto" TextChanged="MailBody_TextChanged"/>
+          <DockPanel Margin="0,8,0,0">
+           <Button DockPanel.Dock="Right" Click="MailSend_Click" x:Name="MailSendButton" Style="{StaticResource PrimaryButton}" Padding="18,9">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T mbx_send}" FontWeight="Bold"/></StackPanel>
+           </Button>
+           <TextBlock x:Name="MailCount" DockPanel.Dock="Right" Text="0 / 500" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+           <TextBlock x:Name="MailStatus" FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          </DockPanel>
+         </StackPanel>
+         <!-- Lesen -->
+         <StackPanel x:Name="MailReader" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,0,0,16">
+          <DockPanel Margin="0,0,0,10">
+           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+            <Button Click="MailReply_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_reply}" AutomationProperties.Name="{loc:T mbx_reply}"><TextBlock Text="&#xf3e5;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailProfile_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_profile}" AutomationProperties.Name="{loc:T mbx_profile}"><TextBlock Text="&#xf007;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailBlock_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_block}" AutomationProperties.Name="{loc:T mbx_block}"><TextBlock Text="&#xf05e;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailReport_Click" x:Name="MailReportButton" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_report}" AutomationProperties.Name="{loc:T mbx_report}"><TextBlock Text="&#xf024;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailDelete_Click" Padding="10,6" FontSize="11" ToolTip="{loc:T mbx_delete}" AutomationProperties.Name="{loc:T mbx_delete}"><TextBlock Text="&#xf2ed;" Style="{StaticResource Icon}" Margin="0"/></Button>
+           </StackPanel>
+           <Grid x:Name="MailFromAvatar" Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Top"/>
+           <StackPanel>
+            <TextBlock x:Name="MailFrom" FontSize="16" FontWeight="Black"/>
+            <TextBlock x:Name="MailWhen" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+           </StackPanel>
+          </DockPanel>
+          <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
+           <TextBox x:Name="MailText" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0" Padding="0" FontSize="14" Foreground="#E1E7EF"/>
+          </ScrollViewer>
+         </StackPanel>
+         <TextBlock x:Name="MailHint" DockPanel.Dock="Top" Text="{loc:T mbx_pick}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
+         <Border/>
+        </DockPanel>
+       </Border>
+      </Grid>
+     </Grid>
 
      <Grid x:Name="RoadmapPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>

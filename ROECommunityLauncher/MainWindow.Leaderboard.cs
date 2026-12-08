@@ -162,8 +162,9 @@ public partial class MainWindow
     {
         if (sender is not Button { Tag: string name } b || name == "") return;
         var me = _social?.Name ?? MyAccountName;
-        if (me != "" && name.Equals(me, StringComparison.OrdinalIgnoreCase)) return;
         var menu = new ContextMenu { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        if (ProfileOn) menu.Items.Add(ProfileMenuEntry(name));
+        if (me != "" && name.Equals(me, StringComparison.OrdinalIgnoreCase)) { if (menu.Items.Count > 0) menu.IsOpen = true; return; }
         if (_social == null || _social.Token == "")
             menu.Items.Add(MenuEntry("\uf05a", Loc.T("lb_need_social"), null));
         else

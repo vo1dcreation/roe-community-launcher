@@ -158,7 +158,8 @@
       </Setter>
     </Style>
 
-    <!-- Navigation -->
+    <!-- Navigation (Abstand wird bei niedrigen Fenstern kleiner, siehe MainWindow.UpdateCompactNav) -->
+    <Thickness x:Key="NavPad">18,14</Thickness>
     <Style TargetType="RadioButton">
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Foreground" Value="#C7D2DF"/>
@@ -168,7 +169,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="18,14">
+            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="{DynamicResource NavPad}">
               <ContentPresenter VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
