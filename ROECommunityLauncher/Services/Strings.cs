@@ -1009,6 +1009,8 @@ internal static class Strings
         ["prf_placements"] = "PLATZIERUNGEN",
         ["pfe_banner"] = "TITELBILD",
         ["pfe_banner_default"] = "Standard",
+        ["prf_banner_change"] = "Titelbild ändern",
+        ["pfe_close"] = "Schließen",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2015,6 +2017,8 @@ internal static class Strings
         ["prf_placements"] = "PLACEMENTS",
         ["pfe_banner"] = "BANNER",
         ["pfe_banner_default"] = "Default",
+        ["prf_banner_change"] = "Change banner",
+        ["pfe_close"] = "Close",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3021,6 +3025,8 @@ internal static class Strings
         ["prf_placements"] = "排名",
         ["pfe_banner"] = "封面图",
         ["pfe_banner_default"] = "默认",
+        ["prf_banner_change"] = "更换封面图",
+        ["pfe_close"] = "关闭",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4027,6 +4033,8 @@ internal static class Strings
         ["prf_placements"] = "МЕСТА В РЕЙТИНГЕ",
         ["pfe_banner"] = "ОБЛОЖКА",
         ["pfe_banner_default"] = "По умолчанию",
+        ["prf_banner_change"] = "Сменить обложку",
+        ["pfe_close"] = "Закрыть",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5033,6 +5041,8 @@ internal static class Strings
         ["prf_placements"] = "المراكز",
         ["pfe_banner"] = "صورة الغلاف",
         ["pfe_banner_default"] = "الافتراضي",
+        ["prf_banner_change"] = "تغيير صورة الغلاف",
+        ["pfe_close"] = "إغلاق",
     };
 
 }

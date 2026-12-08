@@ -7012,5 +7012,19 @@
   "zh": "默认",
   "ru": "По умолчанию",
   "ar": "الافتراضي"
+ },
+ "prf_banner_change": {
+  "de": "Titelbild ändern",
+  "en": "Change banner",
+  "zh": "更换封面图",
+  "ru": "Сменить обложку",
+  "ar": "تغيير صورة الغلاف"
+ },
+ "pfe_close": {
+  "de": "Schließen",
+  "en": "Close",
+  "zh": "关闭",
+  "ru": "Закрыть",
+  "ar": "إغلاق"
  }
 }

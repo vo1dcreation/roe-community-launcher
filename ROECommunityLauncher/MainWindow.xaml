@@ -1143,10 +1143,15 @@
          <Border.Background><ImageBrush ImageSource="/Assets/wallpaper.jpg" Stretch="UniformToFill" AlignmentY="Center" Opacity="0.85"/></Border.Background>
          <Border CornerRadius="8">
           <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0A0F16" Offset="0"/><GradientStop Color="#1A0A0F16" Offset="0.45"/><GradientStop Color="#E60A0F16" Offset="1"/></LinearGradientBrush></Border.Background>
-          <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" Margin="20,18,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+          <Grid>
+           <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" Margin="20,18,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+           <Button x:Name="PfBannerButton" Visibility="Collapsed" Click="PfBanner_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Padding="12,7" Background="#B30A0F16">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf03e;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_banner_change}" FontWeight="Bold" FontSize="11"/></StackPanel>
+           </Button>
+          </Grid>
          </Border>
         </Border>
-        <Grid x:Name="PfAvatarHost" Width="132" Height="132" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="22,0,0,0">
+        <Grid x:Name="PfAvatarHost" Width="132" Height="132" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="22,0,0,0" Background="Transparent" MouseLeftButtonUp="PfAvatar_Click">
          <Border CornerRadius="20" Background="#0A0F16" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="3"/>
          <Rectangle x:Name="PfAvatar" Margin="5" RadiusX="16" RadiusY="16" Fill="#2A3746"/>
          <Ellipse x:Name="PfOnline" Visibility="Collapsed" Width="20" Height="20" Stroke="#0A0F16" StrokeThickness="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"/>

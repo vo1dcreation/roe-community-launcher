@@ -182,6 +182,9 @@ public partial class MainWindow
 
         var social = _social != null && _social.Token != "";
         PfEditButton.Visibility = me && p != null ? Visibility.Visible : Visibility.Collapsed;
+        PfBannerButton.Visibility = PfEditButton.Visibility;
+        PfAvatarHost.Cursor = me ? Cursors.Hand : null;
+        PfAvatarHost.ToolTip = me ? Loc.T("av_change") : null;
         PfFriendText.Text = Loc.T("prf_add_friend");
         PfFriendButton.Visibility = !me && social && _feat.Friends && friend == null ? Visibility.Visible : Visibility.Collapsed;
         PfMsgButton.Visibility = !me && p is { Launcher: true } && ProfileOn ? Visibility.Visible : Visibility.Collapsed;
@@ -418,23 +421,7 @@ public partial class MainWindow
         // Titelbild: Vorschaubilder, Standard = Wallpaper
         var bannerLabel = Label("pfe_banner"); bannerLabel.Margin = new Thickness(0, 4, 0, 8);
         body.Children.Add(bannerLabel);
-        var banners = new WrapPanel();
-        var bannerButtons = new List<(Border Frame, string Id)>();
-        void MarkBanner() { foreach (var (f, id) in bannerButtons) f.BorderBrush = id == draft.Banner ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)); }
-        foreach (var id in new[] { "" }.Concat(ProfileService.Banners))
-        {
-            var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), Padding = new Thickness(0), ClipToBounds = true,
-                                     Child = new Border { Width = 160, Height = 40, CornerRadius = new CornerRadius(3),
-                                                          Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill } } };
-            var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Background = Brushes.Transparent, BorderThickness = new Thickness(0), Cursor = Cursors.Hand,
-                                 ToolTip = id == "" ? Loc.T("pfe_banner_default") : null, Style = (Style)FindResource("SpRow") };
-            var bid = id;
-            b.Click += (_, _) => { draft.Banner = bid; MarkBanner(); };
-            bannerButtons.Add((thumbFrame, id));
-            banners.Children.Add(b);
-        }
-        MarkBanner();
-        body.Children.Add(new ScrollViewer { Content = banners, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        body.Children.Add(BannerPicker(() => draft.Banner, id => draft.Banner = id));
         // Herkunft: Suchfeld + Liste mit Flaggen
         body.Children.Add(Label("pfe_country"));
         var countryNow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
@@ -610,11 +597,70 @@ public partial class MainWindow
         DockPanel.SetDock(head, Dock.Top); DockPanel.SetDock(foot, Dock.Bottom);
         card.Children.Add(head); card.Children.Add(foot);
         card.Children.Add(new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(0, 0, 10, 0) });
+        ShowOverlay(card, 600, true);
+        search.Focus();
+    }
+
+    /// <summary>Vorschaubilder aller Titelbilder; die erste Kachel ist der Standard (Wallpaper).</summary>
+    private ScrollViewer BannerPicker(Func<string> current, Action<string> pick)
+    {
+        var banners = new WrapPanel();
+        var frames = new List<(Border Frame, string Id)>();
+        void Mark() { foreach (var (f, id) in frames) f.BorderBrush = id == current() ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)); }
+        foreach (var id in new[] { "" }.Concat(ProfileService.Banners))
+        {
+            var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), ClipToBounds = true,
+                                          Child = new Border { Width = 160, Height = 40, CornerRadius = new CornerRadius(3),
+                                                               Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill } } };
+            var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Cursor = Cursors.Hand,
+                                 ToolTip = id == "" ? Loc.T("pfe_banner_default") : null, Style = (Style)FindResource("SpRow") };
+            var bid = id;
+            b.Click += (_, _) => { pick(bid); Mark(); };
+            frames.Add((thumbFrame, id));
+            banners.Children.Add(b);
+        }
+        Mark();
+        return new ScrollViewer { Content = banners, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+    }
+
+    private void PfAvatar_Click(object sender, MouseButtonEventArgs e) { if (IsMe(_pfName)) SpAvatar_Click(this, new RoutedEventArgs()); }
+
+    /// <summary>Knopf im Titelbild: Auswahl öffnen, ein Klick speichert sofort.</summary>
+    private void PfBanner_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pfProfile is not { } src || !IsMe(_pfName)) return;
+        CloseProfileEditor();
+        var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
+        var picker = BannerPicker(() => src.Banner, async id =>
+        {
+            if (RmWho is not { } who || id == src.Banner) return;
+            var old = src.Banner;
+            src.Banner = id;
+            RenderProfileHead(_pfName, src);
+            var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, src);
+            if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); }
+            else status.Text = "";
+        });
+        picker.MaxHeight = 330;
+        var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
+        var close = new Button { Content = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), Margin = new Thickness(0) }, Padding = new Thickness(10, 6, 10, 6), ToolTip = Loc.T("pfe_close") };
+        close.Click += (_, _) => CloseProfileEditor();
+        DockPanel.SetDock(close, Dock.Right);
+        head.Children.Add(close);
+        head.Children.Add(new TextBlock { Text = Loc.T("prf_banner_change").ToUpper(UiCulture), FontSize = 18, FontWeight = FontWeights.Black, VerticalAlignment = VerticalAlignment.Center });
+        var card = new StackPanel();
+        card.Children.Add(head); card.Children.Add(picker); card.Children.Add(status);
+        ShowOverlay(card, 600, false);
+    }
+
+    /// <summary>Dunkle Ebene über dem Inhalt mit einer Karte in der Mitte (Bearbeiten, Titelbild).</summary>
+    private void ShowOverlay(UIElement content, double width, bool stretch)
+    {
         var frame = new Border
         {
-            Child = card, Width = 600, Margin = new Thickness(0, 30, 0, 30), Padding = new Thickness(26, 22, 26, 22), CornerRadius = new CornerRadius(10),
+            Child = content, Width = width, Margin = new Thickness(0, 30, 0, 30), Padding = new Thickness(26, 22, 26, 22), CornerRadius = new CornerRadius(10),
             Background = new SolidColorBrush(Color.FromArgb(0xFA, 0x0C, 0x12, 0x1B)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Stretch,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = stretch ? VerticalAlignment.Stretch : VerticalAlignment.Center,
             Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Opacity = 0.6, Color = Colors.Black }
         };
         _pe = new Grid { Background = new SolidColorBrush(Color.FromArgb(0x99, 0, 0, 0)) };
@@ -624,7 +670,6 @@ public partial class MainWindow
         Grid.SetRowSpan(_pe, 2);
         Panel.SetZIndex(_pe, 30);
         ContentRoot.Children.Add(_pe);
-        search.Focus();
     }
 
     private void CloseProfileEditor()
