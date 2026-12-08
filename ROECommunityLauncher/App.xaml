@@ -471,7 +471,10 @@
           <ControlTemplate TargetType="ContextMenu">
             <Border Background="#F20E1621" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="5" Padding="4" MinWidth="170">
               <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.5" Color="Black"/></Border.Effect>
-              <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+              <!-- Lange Menüs (z. B. Sprachen im Profil) scrollen, sobald MaxHeight erreicht ist -->
+              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" Margin="0,0,2,0"/>
+              </ScrollViewer>
             </Border>
           </ControlTemplate>
         </Setter.Value>
