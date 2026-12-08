@@ -131,20 +131,14 @@ public static class ProfileService
         catch { return CultureInfo.InvariantCulture; }
     }
 
-    /// <summary>Ländername in der Sprache des Launchers (Windows/ICU), sonst Englisch.</summary>
+    /// <summary>Ländername in der Sprache des Launchers (CLDR-Tabelle, unabhängig von der Windows-Sprache).</summary>
     public static string CountryName(string code)
     {
         if (code == "") return "";
-        if (code.Equals("xk", StringComparison.OrdinalIgnoreCase)) return "Kosovo";
-        var old = CultureInfo.CurrentUICulture;
-        try
-        {
-            CultureInfo.CurrentUICulture = UiCulture();
-            var r = new RegionInfo(code.ToUpperInvariant());
-            return r.DisplayName is { Length: > 0 } d ? d : r.EnglishName;
-        }
-        catch { return code.ToUpperInvariant(); }
-        finally { CultureInfo.CurrentUICulture = old; }
+        code = code.ToLowerInvariant();
+        if (CountryNames.ByLang.TryGetValue(Loc.Lang, out var t) && t.TryGetValue(code, out var n)) return n;
+        if (CountryNames.ByLang["en"].TryGetValue(code, out var en)) return en;
+        return code.ToUpperInvariant();
     }
 
     /// <summary>Sprachname in der Sprache selbst („Deutsch“, „English“, „Polski“).</summary>
