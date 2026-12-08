@@ -151,6 +151,7 @@ public partial class MainWindow
 
         var social = _social != null && _social.Token != "";
         PfEditButton.Visibility = me && p != null ? Visibility.Visible : Visibility.Collapsed;
+        PfFriendText.Text = Loc.T("prf_add_friend");
         PfFriendButton.Visibility = !me && social && _feat.Friends && friend == null ? Visibility.Visible : Visibility.Collapsed;
         PfMsgButton.Visibility = !me && p is { Launcher: true } && ProfileOn ? Visibility.Visible : Visibility.Collapsed;
         PfMsgButton.IsEnabled = p != null && MailAllowed(p);

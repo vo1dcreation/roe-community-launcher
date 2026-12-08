@@ -22,5 +22,8 @@ Eurostile wird verwendet, wenn sie auf dem Computer installiert ist (lizenzpflic
 ## Font Awesome Free 6.7.2
 Symbole in Navigation und Knöpfen (`ROECommunityLauncher/Assets/Fonts/fa-solid-900.otf`, `fa-brands-400.otf`), eingebettet als Schrift.
 Von Fonticons, Inc. – https://fontawesome.com · Lizenz: Symbole CC BY 4.0, Schriftdateien SIL Open Font License 1.1 (siehe `Assets/Fonts/FontAwesome-LICENSE.txt`).
-Markensymbole (Discord, Steam) gehören ihren jeweiligen Inhabern und werden nur als Verweis auf den jeweiligen Dienst genutzt.
+Markensymbole (Discord, Steam, Twitch, YouTube, TikTok, X, Instagram) gehören ihren jeweiligen Inhabern und werden nur als Verweis auf den jeweiligen Dienst genutzt.
 
+## flag-icons
+Flaggen für Herkunft und Sprachen im Spielerprofil (`ROECommunityLauncher/Assets/Flags/*.png`, aus den SVG-Dateien in 48 × 36 Pixel umgerechnet).
+Von Panayiotis Lipiridis und Mitwirkenden – https://github.com/lipis/flag-icons · Lizenz: MIT (siehe `Assets/Flags/LICENSE-flag-icons.txt`).
