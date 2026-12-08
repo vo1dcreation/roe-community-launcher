@@ -250,8 +250,9 @@ public static class UpdateInstaller
             var pending = new List<string>();
             if (File.Exists(OldListFile))
                 pending.AddRange(File.ReadAllLines(OldListFile).Select(l => l.Trim()).Where(l => l != ""));
-            else if (afterUpdate)
-                pending.AddRange(LegacyOldFiles());   // Update durch eine ältere Version (ohne Liste)
+            // Liegengebliebene Reste älterer Updates (bis 0.27.0 wurde umbenannt) immer mit aufräumen,
+            // aber nur Dateien des Launchers selbst (siehe LegacyOldFiles)
+            pending.AddRange(LegacyOldFiles());
             var left = new List<string>();
             foreach (var rel in pending.Distinct(StringComparer.OrdinalIgnoreCase))
             {
@@ -276,14 +277,21 @@ public static class UpdateInstaller
     }
 
     /// <summary>
-    /// Updates durch Launcher bis 0.16 führen keine Liste. Dann nur *.old-Dateien neben einer gleichnamigen Datei,
-    /// und nur in den Bereichen, die das Paket selbst enthält (oberste Ebene, Config\, runtime\, tools\).
+    /// Reste von Updates bis 0.27.0 (Umbenennen zu *.old). Nur *.old-Dateien neben einer gleichnamigen Datei, und nur
+    /// in den Bereichen, die das Paket selbst enthält: Config\, runtime\, tools\ und in der obersten Ebene nur Dateien
+    /// des Launchers (ROECommunityLauncher.*, LICENSE.txt). Fremde *.old-Dateien (z. B. im Ordner „Downloads“) bleiben.
     /// </summary>
     private static IEnumerable<string> LegacyOldFiles()
     {
         IEnumerable<string> Scan(string dir, SearchOption opt) =>
             Directory.Exists(dir) ? Directory.EnumerateFiles(dir, "*.old", opt) : Enumerable.Empty<string>();
-        var candidates = Scan(AppDir, SearchOption.TopDirectoryOnly)
+        static bool Own(string f)
+        {
+            var n = Path.GetFileName(f);
+            return n.StartsWith("ROECommunityLauncher.", StringComparison.OrdinalIgnoreCase)
+                || n.Equals("LICENSE.txt.old", StringComparison.OrdinalIgnoreCase);
+        }
+        var candidates = Scan(AppDir, SearchOption.TopDirectoryOnly).Where(Own)
             .Concat(new[] { "Config", "runtime", "tools" }.SelectMany(d => Scan(Path.Combine(AppDir, d), SearchOption.AllDirectories)));
         foreach (var f in candidates)
             if (File.Exists(f[..^4])) yield return Path.GetRelativePath(AppDir, f);
