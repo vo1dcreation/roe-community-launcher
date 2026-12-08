@@ -423,14 +423,14 @@ public partial class MainWindow
         void MarkBanner() { foreach (var (f, id) in bannerButtons) f.BorderBrush = id == draft.Banner ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)); }
         foreach (var id in new[] { "" }.Concat(ProfileService.Banners))
         {
-            var frame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), Padding = new Thickness(0), ClipToBounds = true,
+            var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), Padding = new Thickness(0), ClipToBounds = true,
                                      Child = new Border { Width = 160, Height = 40, CornerRadius = new CornerRadius(3),
                                                           Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill } } };
-            var b = new Button { Content = frame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Background = Brushes.Transparent, BorderThickness = new Thickness(0), Cursor = Cursors.Hand,
+            var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Background = Brushes.Transparent, BorderThickness = new Thickness(0), Cursor = Cursors.Hand,
                                  ToolTip = id == "" ? Loc.T("pfe_banner_default") : null, Style = (Style)FindResource("SpRow") };
             var bid = id;
             b.Click += (_, _) => { draft.Banner = bid; MarkBanner(); };
-            bannerButtons.Add((frame, id));
+            bannerButtons.Add((thumbFrame, id));
             banners.Children.Add(b);
         }
         MarkBanner();
