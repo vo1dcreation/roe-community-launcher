@@ -1,0 +1,16 @@
+name: Idea or feature request
+description: Suggest something new for the launcher
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should the launcher do, and why would it help you or the community?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, sketches, examples.

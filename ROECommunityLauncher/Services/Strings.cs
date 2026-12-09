@@ -1017,6 +1017,11 @@ internal static class Strings
         ["set_community_off"] = "Community-Funktionen ausgeschaltet. Starte den Launcher neu, damit alles aus ist.",
         ["privacy_first_title"] = "Datenschutz",
         ["privacy_first"] = "Kurz zum Datenschutz:\n\n• Der Launcher verbindet sich mit dem Spielserver, den du auswählst, und prüft auf GitHub, ob es Updates gibt (abschaltbar).\n• Für Community-Funktionen (Avatare, Roadmap, Solitär online, Profile, Postfach, Streams) sendet er Server, Spielernamen und einen Fingerabdruck an die Support-Seite {0}. Dein Kontoschlüssel verlässt den PC nie.\n• Alles lässt sich in den Einstellungen abschalten. Was genau wohin geht, steht unter TRANSPARENZ.\n\nOK? („Nein“ öffnet die Seite TRANSPARENZ.)",
+        ["star_btn"] = "⭐ Stern auf GitHub",
+        ["star_hint_title"] = "Gefällt dir der Launcher?",
+        ["star_hint_text"] = "Schön, dass du dabei bist! Der Community Launcher ist ein freies Hobbyprojekt.\n\nMit einem Stern auf GitHub hilfst du uns sehr: Je bekannter das Projekt ist, desto eher bekommen wir ein kostenloses Code-Signing-Zertifikat, und Windows warnt dann nicht mehr vor einem „unbekannten Herausgeber“.\n\nDafür brauchst du ein (kostenloses) GitHub-Konto. Wir fragen nur dieses eine Mal.",
+        ["star_yes"] = "GitHub öffnen",
+        ["star_no"] = "Nein danke",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2031,6 +2036,11 @@ internal static class Strings
         ["set_community_off"] = "Community features turned off. Restart the launcher to turn everything off.",
         ["privacy_first_title"] = "Privacy",
         ["privacy_first"] = "A quick note on privacy:\n\n• The launcher connects to the game server you choose and checks GitHub for updates (can be turned off).\n• For community features (avatars, roadmap, online Solitaire, profiles, mailbox, streams) it sends the server, player names and a fingerprint to the support site {0}. Your account key never leaves your PC.\n• Everything can be turned off in the settings. Exactly what goes where is listed under TRANSPARENCY.\n\nOK? (\"No\" opens the TRANSPARENCY page.)",
+        ["star_btn"] = "⭐ Star on GitHub",
+        ["star_hint_title"] = "Enjoying the launcher?",
+        ["star_hint_text"] = "Great to have you here! The Community Launcher is a free hobby project.\n\nA star on GitHub helps us a lot: the better known the project is, the sooner we get a free code signing certificate, and Windows stops warning about an \"unknown publisher\".\n\nYou need a (free) GitHub account for it. We only ask this once.",
+        ["star_yes"] = "Open GitHub",
+        ["star_no"] = "No thanks",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3045,6 +3055,11 @@ internal static class Strings
         ["set_community_off"] = "社区功能已关闭。请重启启动器以完全关闭。",
         ["privacy_first_title"] = "隐私",
         ["privacy_first"] = "关于隐私的简要说明：\n\n• 启动器会连接你选择的游戏服务器，并在 GitHub 上检查更新（可关闭）。\n• 对于社区功能（头像、路线图、在线纸牌、个人资料、信箱、直播），它会向支持网站 {0} 发送服务器、玩家名称和一个指纹。你的账号密钥绝不会离开你的电脑。\n• 所有功能都可以在设置中关闭。具体发送到哪里，请查看“透明说明”。\n\n确定吗？（“否”会打开“透明说明”页面。）",
+        ["star_btn"] = "⭐ 在 GitHub 上加星",
+        ["star_hint_title"] = "喜欢这个启动器吗？",
+        ["star_hint_text"] = "很高兴你在这里！社区启动器是一个免费的业余项目。\n\n在 GitHub 上给我们加星会帮上大忙：项目越知名，我们就越快能获得免费的代码签名证书，Windows 也就不会再提示“未知发布者”。\n\n这需要一个（免费的）GitHub 账号。我们只问这一次。",
+        ["star_yes"] = "打开 GitHub",
+        ["star_no"] = "不用了",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4059,6 +4074,11 @@ internal static class Strings
         ["set_community_off"] = "Функции сообщества выключены. Перезапусти лаунчер, чтобы всё отключилось.",
         ["privacy_first_title"] = "Конфиденциальность",
         ["privacy_first"] = "Коротко о конфиденциальности:\n\n• Лаунчер подключается к выбранному игровому серверу и проверяет обновления на GitHub (можно отключить).\n• Для функций сообщества (аватары, дорожная карта, пасьянс онлайн, профили, почта, стримы) он отправляет сервер, имена игроков и отпечаток на сайт поддержки {0}. Ключ аккаунта никогда не покидает твой ПК.\n• Всё можно отключить в настройках. Что и куда отправляется, описано в разделе ПРОЗРАЧНОСТЬ.\n\nOK? («Нет» откроет страницу ПРОЗРАЧНОСТЬ.)",
+        ["star_btn"] = "⭐ Звезда на GitHub",
+        ["star_hint_title"] = "Нравится лаунчер?",
+        ["star_hint_text"] = "Здорово, что ты с нами! Community Launcher — бесплатный проект энтузиастов.\n\nЗвезда на GitHub очень нам поможет: чем известнее проект, тем скорее мы получим бесплатный сертификат подписи кода, и Windows перестанет предупреждать о «неизвестном издателе».\n\nДля этого нужен (бесплатный) аккаунт GitHub. Мы спрашиваем только один раз.",
+        ["star_yes"] = "Открыть GitHub",
+        ["star_no"] = "Нет, спасибо",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5073,6 +5093,11 @@ internal static class Strings
         ["set_community_off"] = "تم إيقاف ميزات المجتمع. أعد تشغيل المشغّل لإيقاف كل شيء.",
         ["privacy_first_title"] = "الخصوصية",
         ["privacy_first"] = "ملاحظة سريعة عن الخصوصية:\n\n• يتصل المشغّل بخادم اللعبة الذي تختاره ويتحقق من التحديثات على GitHub (يمكن إيقافه).\n• لميزات المجتمع (الصور الرمزية، خارطة الطريق، السوليتير عبر الإنترنت، الملفات الشخصية، صندوق البريد، البث) يرسل الخادم وأسماء اللاعبين وبصمة إلى موقع الدعم {0}. مفتاح حسابك لا يغادر جهازك أبدًا.\n• يمكن إيقاف كل شيء من الإعدادات. ما يُرسل وإلى أين مذكور في صفحة الشفافية.\n\nموافق؟ («لا» يفتح صفحة الشفافية.)",
+        ["star_btn"] = "⭐ نجمة على GitHub",
+        ["star_hint_title"] = "هل يعجبك المشغّل؟",
+        ["star_hint_text"] = "يسعدنا وجودك! مشغّل المجتمع مشروع هواة مجاني.\n\nنجمة على GitHub تساعدنا كثيرًا: كلما زادت شهرة المشروع، حصلنا أسرع على شهادة توقيع شيفرة مجانية، ولن يحذّر Windows بعدها من \"ناشر غير معروف\".\n\nتحتاج إلى حساب GitHub (مجاني). نسأل مرة واحدة فقط.",
+        ["star_yes"] = "فتح GitHub",
+        ["star_no"] = "لا، شكرًا",
     };
 
 }

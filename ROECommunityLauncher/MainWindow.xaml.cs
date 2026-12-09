@@ -669,6 +669,7 @@ public partial class MainWindow : Window
             RefreshAll();
             StatusText.Text = status;
             LoadAccounts();
+            if (ok) { _u.PlayCount++; SettingsService.Save(_u); _ = Dispatcher.BeginInvoke(ShowStarHintOnce, System.Windows.Threading.DispatcherPriority.ApplicationIdle); }
         }
         return ok;
     }

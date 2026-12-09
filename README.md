@@ -1,146 +1,116 @@
-# RoE Community Launcher
+<p align="center">
+  <img src="docs/images/banner.png" alt="RoE Community Launcher: play Ring of Elysium again on the community servers" width="100%">
+</p>
 
-Windows-Launcher für **Ring of Elysium** auf den Community-Servern (Spielversion 2022-0.2.989.0).
-Entwickelt von **vo1dhaX** – https://www.void-creation.de
-Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://github.com/mschnati), [roe-os-client](https://github.com/mschnati/roe-os-client))
-Community: [Discord](https://discord.gg/4rwvTUkXY)
+<p align="center">
+  <a href="https://github.com/vo1dcreation/roe-community-launcher/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/vo1dcreation/roe-community-launcher?label=version&color=ff9800&style=for-the-badge"></a>
+  <a href="https://github.com/vo1dcreation/roe-community-launcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/vo1dcreation/roe-community-launcher/total?color=ff9800&style=for-the-badge"></a>
+  <a href="https://github.com/vo1dcreation/roe-community-launcher/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/vo1dcreation/roe-community-launcher?color=ff9800&style=for-the-badge"></a>
+  <a href="https://discord.gg/4rwvTUkXY"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white&style=for-the-badge"></a>
+  <br>
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
+  <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/github/license/vo1dcreation/roe-community-launcher?color=555"></a>
+  <img alt="5 languages" src="https://img.shields.io/badge/languages-EN%20%7C%20DE%20%7C%20ZH%20%7C%20RU%20%7C%20AR-555">
+  <a href="TRANSPARENCY.md"><img alt="Transparent builds" src="https://img.shields.io/badge/builds-transparent-2ea44f"></a>
+</p>
 
-> *English:* A Windows launcher that connects Ring of Elysium (Steam version 2022-0.2.989.0) to the community servers. Download the latest release, unzip it into an empty folder and start `ROECommunityLauncher.exe`. The launcher is available in English, German, Chinese, Russian and Arabic.
+<p align="center">
+  <b>Ring of Elysium is back.</b> The free Community Launcher takes you to the Ring of Elysium community servers.<br>
+  Friends, chat, live matches, leaderboard, player profiles and a lounge for the wait, all in one window.
+</p>
 
-## Herunterladen und starten
+<p align="center">
+  <a href="https://github.com/vo1dcreation/roe-community-launcher/releases/latest"><b>⬇ Download the latest version</b></a>
+  &nbsp;·&nbsp; <a href="https://www.void-creation.de/roe-support/">Website</a>
+  &nbsp;·&nbsp; <a href="https://discord.gg/4rwvTUkXY">Discord</a>
+  &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
+</p>
 
-[Code signing policy](#code-signing-policy) · [Transparenz](TRANSPARENCY.md)
-1. Unter [Releases](https://github.com/vo1dcreation/roe-community-launcher/releases/latest) die Datei `ROECommunityLauncher-<Version>-windows.zip` laden.
-2. In einen **eigenen, leeren Ordner** entpacken (nicht unter „Programme“).
-3. `ROECommunityLauncher.exe` starten. Der Assistent übernimmt eine vorhandene Steam-Installation von Ring of Elysium.
+> ⭐ **Like the launcher? Give it a star.** Stars help the project get a free code signing certificate for open source, so Windows stops warning about an "unknown publisher" for everyone.
 
-Es muss nichts installiert werden; die .NET-Laufzeit liegt im Unterordner `runtime\`. Neue Versionen installiert der Launcher danach per Klick.
-Wer von 0.8 oder älter kommt, entpackt einmalig in einen neuen Ordner; Konten und Einstellungen bleiben erhalten (sie liegen in `%APPDATA%`).
+---
 
-Inhalt des Ordners:
-```
-Config\        Server, Einstellungen, mitgelieferte News
-runtime\       .NET-Laufzeit von Microsoft
-tools\         Sprachchat-DLL (von Barrufet)
-ROECommunityLauncher.exe   ← starten
-ROECommunityLauncher.dll / .deps.json / .runtimeconfig.json
-LICENSE.txt
-```
+## Screenshots
 
-## Funktionen
-- **Spielen:** Server- und Kontoauswahl, Sprachchat, DirectX 12, Start mit einem Klick.
-- **Start über Steam:** Knopf „Über Steam“ neben SPIELEN oder Steams eigener Spielen-Knopf – mit Spielzeit und Steam-Overlay. Dafür einmalig die Startoption aus *Einstellungen → Start über Steam* in Steam eintragen.
-- **Serverstatus:** Spieler online, im Matchmaking und in Matches – gesamt und je Region, Suchende je Modus, Warteschlangen mit Wartezeit; alle 15 Sekunden aktualisiert.
-- **Neuigkeiten:** Blog mit Titelbildern für Events, Updates, Wartungen und Infos; Hinweis auf der Spielen-Seite.
-- **Event-Countdown:** Playtests und Events erscheinen als Countdown auf der Spielen-Seite, in der Ortszeit jedes Spielers.
-- **Update per Klick:** Download aus den GitHub-Releases, Signatur des Herausgebers und Prüfsumme werden geprüft, Austausch und Neustart. Bei einem Fehler bleibt die bisherige Version unverändert.
-- **Fünf Sprachen:** Englisch (Standard beim ersten Start), Deutsch, Chinesisch, Russisch, Arabisch (von rechts nach links).
-- **Sicherheit:** optionale Firewall-Regeln (das Spiel erreicht nur vertrauenswürdige Server), Prüfung veränderter Spieldateien, festes Server-Zertifikat, Konten-Backup.
-- **Freunde und Chat:** Freundesliste mit Status (offline, Lobby, sucht, Custom-Raum, Match mit Karte und Modus), Freunde hinzufügen, entfernen, Anfragen annehmen; World-Chat und Flüstern, dasselbe wie im Spiel. Spieler im Chat ausblenden (nur lokal) und Nachrichten melden. Auf Servern, die das anbieten (Barrufets roe_server ab 01.12.2026).
-- **Chat im Spiel:** Während das Spiel läuft, liegt die Datei `FileDriven\_GM_CONTROL_` im Spielordner, damit Enter den Chat öffnet (wie in Barrufets Skript).
-- **Raum-Editor:** Konten mit Editor-Rolle öffnen Barrufets Custom-Room-Editor per Knopf; Admin-Seite und Editor öffnen sich in der Sprache des Launchers.
-- **Twitch-Livestreams:** Die vier meistgesehenen Ring-of-Elysium-Streams auf der Spielen-Seite, alle auf der Seite *Streams* – ein Klick öffnet den Stream im Browser.
-- **Problem melden:** *Einstellungen → Hilfe → Problem melden* schickt nach Vorschau und Zustimmung einen Bericht (optional mit Protokoll und Verbindungsdiagnose) an das Support-Team; Spieler erhalten Ticketnummer und Code für die Antwort.
-- **Transparenz:** Live-Protokoll, Verbindungsdiagnose, Prüfsummen und alle Netzwerk-, Datei- und Systemzugriffe im Launcher und in [`TRANSPARENCY.md`](TRANSPARENCY.md).
+<p align="center">
+  <img src="docs/images/screen-play.jpg" alt="Play page with server status, live players and Twitch streams" width="49%">
+  <img src="docs/images/screen-profile.jpg" alt="Player profile with banner, country, languages and leaderboard placements" width="49%">
+</p>
+<p align="center">
+  <img src="docs/images/screen-solitaire.jpg" alt="Solitaire with daily challenge in the lounge" width="49%">
+  <img src="docs/images/screen-minesweeper.jpg" alt="Minesweeper in RoE style in the lounge" width="49%">
+</p>
 
-## Neuigkeiten pflegen
-Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und erscheinen ohne neues Release bei allen Spielern. Anleitung mit Vorlagen (auch für Playtests mit Countdown): [`NEWS.md`](NEWS.md).
+## Features
 
-## Versionen
-| Version | Neu |
+| | |
 |---|---|
-| 0.18 | Freunde und Chat (World und Flüstern), Chat im Spiel mit Enter, Knopf für Barrufets Raum-Editor, Admin-Seite in der Launcher-Sprache |
-| 0.19 | Freundesleiste (von jeder Seite erreichbar, nach Status gruppiert, Suche), Seite heißt jetzt Freunde, größeres Fenster mit voller Breite für News/Streams/Einstellungen, Feedback-Kategorie in Problem melden, Update-Fortschritt auch in den Einstellungen |
-| 0.20 | Chat als Sprechblasen (eigene rechts mit „Du“), Hinweis bei neuen World-Nachrichten, Taskleiste blinkt bei Flüsternachrichten (ohne Ton), Flüsterverlauf lokal gespeichert (30 Tage, abschaltbar) |
-| 0.20.1 | Verständliche Meldung bei nicht gefundener Serveradresse (in allen Sprachen), Hinweis auf eigene Launcher anderer Communitys, Prüfung beim Hinzufügen eines Servers, keine Dauer-Abfrage unbekannter Namen |
-| 0.21 | Antworten auf eigene Meldungen erscheinen im Launcher (Hinweis in der Seitenleiste, Abfrage mit Ticketnummer und Code) |
-| 0.21.1 | Antworten kommen schneller an: Abfrage alle 5 Minuten und beim Zurückkehren ins Fenster statt stündlich |
-| 0.22 | Hinweise unten rechts (Freund online, Spielstart, Match, Anfrage, Erwähnung), Erwähnungen im World-Chat hervorgehoben, Discord-Status, Infobereich neben der Uhr, Autostart, häufige Fragen unter „Problem melden“, Hinweis bei Server-Neustart, großer Knopf „Raum-Editor“ neben „Spielen“, neues Programmsymbol, Administratorabfrage für die Firewall nur noch, wenn der Server sonst gesperrt wäre |
-| 0.23 | Avatare (24 Motive © vo1dhaX, Auswahl über die Support-Seite gespeichert, automatischer Avatar ohne Auswahl), optional Discord-Profilbild, neue Hinweis-Kärtchen, Freundesleiste und Titelleiste aufgeräumt, Firewall-Regeln: nach fehlgeschlagenem Anlegen einmalige Rückfrage (ausschalten oder 7 Tage Ruhe) statt Meldung bei jedem Start |
-| 0.23.1 | World-Chat bleibt nach einem Neustart des Launchers sichtbar (Verlauf auf Wunsch lokal: World 7 Tage, Flüstern 30 Tage), Chat im Spiel mit Enter auch beim Start über Steam (das Steam-Overlay fing Enter ab) |
-| 0.23.2 | Spielmodus: Launcher minimiert sich beim Spielstart (abschaltbar), während des Spiels keine Serverzahlen und Freunde/Chat nur jede Minute (gegen kurze Ruckler auf schwächeren PCs); Autostart korrigiert seinen Eintrag selbst, wenn der Launcher verschoben wurde |
-| 0.24 | Matches je Region (laufend, Räume, Custom-Räume, Suchen), Rangliste (Solo/Squad, TPP/FPP, Wertung/Kills/Platzierung, Seasons, Suche, eigene Platzierung) über die öffentliche Schnittstelle des Servers, Roadmap mit Bugs & Ideen, Abstimmung und Kommentaren |
-| 0.25 | Neues Design RoE OS: Logo in der Seitenleiste, neues Programmsymbol, neuer Hintergrund und ein Ladebildschirm mit leichtem Schneesturm beim Start |
-| 0.25.4 | Kein schwarzes Fenster mehr nach dem Start mit Windows, nach dem Ruhezustand oder nach einem Bildschirmwechsel; Einstellungen in Reitern (Allgemein, Spiel, Benachrichtigungen & Chat, Updates, Konten & Hilfe); „Über Steam spielen“ im Menü im Infobereich; „Nach Updates suchen“ öffnet den Reiter Updates und zeigt das Ergebnis an |
-| 0.25.5 | Start mit Windows: Das Fenster wird erst beim Öffnen gezeichnet (vorher konnte es nach dem Hochfahren schwarz bleiben), mit Wächter, der die Grafik bei Bedarf neu anlegt oder den Launcher einmal neu startet |
-| 0.25.6 | Start mit Windows öffnet wieder das Fenster mit Ladebildschirm, sobald Windows bereit ist (abschaltbar: dann nur im Infobereich) |
-| 0.25.7 | Während des Spiels aktualisiert sich der Launcher, sobald man ihn nach vorn holt (Alt+Tab); Aktualisieren-Knöpfe gehen immer. Im Hintergrund bleibt er im Spiel weiter ruhig |
-| 0.25.8 | Matches: die drei Kacheln oben (Online, Queue, Matches) sind gleich hoch und gleich breit |
-| 0.25.9 | Symbole in Knöpfen mittig (Freundesliste, Senden, Aktualisieren, Pfeil, Reiter), Raum-Editor-Knopf optisch mittig, Knöpfe in der Seitenleiste abgerundet |
-| 0.25.10 | Minimieren und Schließen oben rechts mit abgerundetem Hover |
-| 0.25.11 | News-Kacheln neu (Titelbild mit Typ, gleich hoch, Knopf „Weiterlesen“, Datum), Artikel mittig und breiter mit ganzem Titelbild, schmalere Scrollleisten |
-| 0.25.12 | Symbole und Schrift in Knöpfen und Reitern auf einer Linie, Inhalt der Knöpfe optisch mittig |
-| 0.25.13 | Knopfinhalte wieder exakt mittig, Abstand zwischen Scrollleiste und Freundesliste bzw. Chat, Symbole in den Reitern 1 px tiefer |
-| 0.25.14 | Startseite: Regionen zum Aufklappen mit laufenden Matches, Custom-Lobbys (Modus, Füllstand) und Suchenden; Marke bei laufenden Custom-Lobbys |
-| 0.25.15 | Flüster-Chats lassen sich mit × schließen (Verlauf bleibt, neue Nachrichten öffnen sie wieder) |
-| 0.25.16 | Hinweis beim Start direkt aus dem ZIP/RAR-Archiv (statt späterem Absturz) |
-| 0.26 | Lounge mit Solitär: Tages-Challenge mit garantiert lösbaren Karten, freies Spiel, Ziehen und Ablegen, Statistik (lokal) |
-| 0.26.1 | Startseite lädt die Matches und Custom-Lobbys der Regionen sofort beim Öffnen statt erst nach einigen Sekunden |
-| 0.27 | Lounge als Spieleübersicht mit Minesweeper im RoE-Stil (drei Schwierigkeiten, Bestzeiten lokal). Solitär mit anderen: Tages-Bestenliste je Server (Züge werden auf der Support-Seite nachgespielt), „Spielt Solitär“ in der Freundesliste (abschaltbar), Herausforderungen per Flüstern, Eintrag im Menü neben der Uhr |
-| 0.27.1 | Seitenleiste mit Metall-Logo, Schriftzug und Stahl-Linie. Updates ohne Selbst-Umbenennen der laufenden Programmdatei (vermeidet Fehlalarme mancher Virenscanner): die neue, geprüfte Version kopiert sich nach dem Beenden der alten in den Programmordner |
-| 0.27.2 | Fenster 40 px höher (1440 × 900), damit die Seitenleiste mit Metall-Logo und Lounge-Eintrag genug Platz hat |
-| 0.27.3 | Liegengebliebene `*.old`-Dateien älterer Updates (z. B. in `runtime\`) werden bei jedem Start entfernt, nur Dateien des Launchers selbst |
-| 0.28 | Spielerprofile mit Titelbild (30 Motive), Herkunft (Flaggen), Sprachen, „Über mich“, Social-Links, Statistik aus der Rangliste und Solitär-Werten; eigenes Profil bearbeiten; Postfach für Nachrichten auch an Spieler, die offline sind (Blockieren, Melden, 90 Tage); kompaktes Menü bei niedrigen Fenstern; Community-Funktionen abschaltbar, Hinweis zum Datenschutz beim ersten Start; Bezeichnungen der Rangliste wie im Spiel |
-| 0.28.1 | Lange Menüs (z. B. Sprachauswahl im Profil) lassen sich scrollen |
-| 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
-| 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
-| 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
-| 0.14 | Ping zum Server, Symbole in Navigation und Knöpfen, abgerundete Ecken (5 px) |
-| 0.12 | „Problem melden“ direkt aus dem Launcher, Knopf in der Seitenleiste |
-| 0.11 | Kompakte Spielen-Seite ohne Scrollen, Arabisch, Knopf „Über Steam“, begrenzte Protokolle, keine Abfragen bei minimiertem Fenster |
-| 0.10 | Event-Countdown, Start über Steams Spielen-Knopf, TLS-Servername `roe-os.de` (wie Barrufets Skript), Firewall-Abfrage im Vordergrund, Name „RoE Community Launcher“, Lizenz GPL-3.0 |
-| 0.9 | Aufgeräumter Programmordner (.NET in `runtime\`), Starttest in der Pipeline, Englisch beim ersten Start, Sprachwahl im Assistenten |
-| 0.8 | Update per Klick, Modi und Warteschlangen im Serverstatus, News als Kacheln mit Artikelansicht |
-| 0.7 | Neuigkeiten mit Titelbildern |
-| 0.6 | Neuigkeiten, Discord, eigene Dialoge, Sicherheitsverbesserungen |
-| 0.5 | Mehrsprachigkeit, neuer Serverstatus, Update-Hinweis, Sicherheits- und Optikkorrekturen |
+| 🎮 **Play with one click** | Choose server and account, click Play. The launcher prepares everything and puts the original game files back afterwards. Start through Steam with playtime and overlay if you like. |
+| 👥 **Friends and chat** | See who is online and in which match, whisper, join the world chat, get notified when friends start playing. |
+| 📡 **Live server status** | Players online, in queue and in matches per region, running matches with mode, map and zone, open custom lobbies. |
+| 🏆 **Leaderboard and profiles** | Every placement at a glance. Your profile with banner, country flag, languages, links and stats. |
+| ✉️ **Mailbox** | Write to other players, even when they are offline. You decide who may write to you. |
+| 🃏 **Lounge** | Solitaire with a daily challenge and leaderboard, Minesweeper in RoE style. Pauses as soon as the game starts. |
+| 📰 **News, events and streams** | Event countdowns in your local time, community news, the most watched Ring of Elysium streams on Twitch. |
+| 🛡️ **Transparent and safe** | Open source, verified updates with rollback, optional firewall rules, and a page that lists exactly what the launcher sends where. |
+| 🌍 **Five languages** | English, German, Chinese, Russian and Arabic (right to left), switchable at any time. |
 
-## Für Entwickler
-- **Bauen:** Visual Studio 2022/2026 mit „.NET-Desktopentwicklung“ (.NET SDK 11), `ROECommunityLauncher.sln`, F5.
-- **Paket lokal:** `build.cmd` (wie die Pipeline, Ergebnis in `publish\ROECommunityLauncher`).
-- **Release:** über die Pipeline, siehe [`RELEASE.md`](RELEASE.md) – zuerst als Pre-release, nach grünem Durchlauf und Test freigeben.
-- **Texte:** `ROECommunityLauncher\Services\Strings.cs` (je Sprache ein Wörterbuch mit gleichen Schlüsseln).
+## Get started
 
-Konfiguration in `ROECommunityLauncher\Config\launcher.json`:
+1. **Get the game:** install Ring of Elysium from your Steam library (Windows only).
+2. **Download** `ROECommunityLauncher-<version>-windows.zip` from the [latest release](https://github.com/vo1dcreation/roe-community-launcher/releases/latest).
+3. **Unpack** it into its own empty folder (not under "Program Files") and start `ROECommunityLauncher.exe`. Nothing needs to be installed, the .NET runtime is included.
+4. **Create an account, pick your game folder, click Play.** New versions install themselves with one click.
 
-| Feld | Bedeutung |
-|---|---|
-| `newsUrl` | HTTPS-Adresse von `news/news.json`, z. B. über raw.githubusercontent.com. Leer = nur `Config\news.json`. |
-| `discordUrl` | Discord-Einladung (nur `https://discord.gg/…`). |
-| `updateRepo` | GitHub-Repository für Updates, z. B. `vo1dcreation/roe-community-launcher`. Leer = keine Prüfung. |
-| `sourceUrl` | Link zum öffentlichen Quellcode (Transparenz-Seite). |
-| `downloadEnabled`, `manifestUrl`, `manifestPublicKey` | Spiel-Download über signiertes Manifest. Standard: aus (erst nach Freigabe durch den Rechteinhaber). |
-| `steamAppId` | 755790 |
+> **Windows warning?** Releases are not code-signed yet. SmartScreen: *More info → Run anyway*. You can check every file yourself: each release has `SHA256SUMS.txt` and a build provenance attestation, see [TRANSPARENCY.md](TRANSPARENCY.md).
 
-## Deinstallieren
-Der Launcher wird nicht installiert, er läuft aus seinem Ordner. So entfernst du alles:
-1. In den Einstellungen „Mit Windows starten“ ausschalten und unter Firewall „Alle Regeln entfernen“ klicken.
-2. Den Launcher beenden (Infobereich → Beenden).
-3. Den Launcher-Ordner löschen und den Ordner `%APPDATA%\ROECommunityStarter` (Einstellungen, Protokolle, Solitär).
-Der Spielordner bleibt unverändert: Die Sprachchat-Datei tauscht der Launcher nur während des Spiels und stellt das Original danach wieder her.
+## Help and community
+
+- **Discord:** [discord.gg/4rwvTUkXY](https://discord.gg/4rwvTUkXY) for questions, events and game nights.
+- **Something broken?** In the launcher: *Settings → Help → Report a problem*, or on the [website](https://www.void-creation.de/roe-support/report.php).
+- **Ideas:** vote and comment on the roadmap inside the launcher, or open a [discussion](https://github.com/vo1dcreation/roe-community-launcher/discussions).
+
+## Contributing
+
+Help is very welcome, no matter if you write code or not:
+
+- **Translations:** improve Chinese, Russian or Arabic texts, or add a new language. All texts live in one file: [`tools/i18n/texts.json`](tools/i18n/texts.json).
+- **Bugs and ideas:** open an [issue](https://github.com/vo1dcreation/roe-community-launcher/issues/new/choose).
+- **Code:** look for issues labelled [`good first issue`](https://github.com/vo1dcreation/roe-community-launcher/labels/good%20first%20issue).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build and test.
+
+## Credits
+
+- Developed by **vo1dhaX**: [void-creation.de](https://www.void-creation.de)
+- Technology, protocol and servers: **Barrufet** ([mschnati](https://github.com/mschnati), [roe-os-client](https://github.com/mschnati/roe-os-client))
+
+## Uninstall
+
+The launcher is not installed, it runs from its folder:
+1. In the settings turn off "Start with Windows" and click "Remove all rules" under Firewall.
+2. Quit the launcher (tray icon → Quit).
+3. Delete the launcher folder and `%APPDATA%\ROECommunityStarter` (settings, logs, Solitaire).
+
+The game folder stays unchanged.
 
 ## Code signing policy
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-*(Applied for; until the certificate is issued, releases are unsigned. Each release is still verifiable: build provenance attestation and `SHA256SUMS.txt`, see [TRANSPARENCY.md](TRANSPARENCY.md).)*
+Releases are not code-signed yet; a code signing certificate for open source developers is being arranged. Until then every release is verifiable: build provenance attestation and `SHA256SUMS.txt`, see [TRANSPARENCY.md](TRANSPARENCY.md).
 
 **Team roles**
 - Committers and reviewers: [vo1dhaX](https://github.com/vo1dcreation) (maintainer). Contributions from others (pull requests) are reviewed by the maintainer before they are merged.
-- Approvers: [vo1dhaX](https://github.com/vo1dcreation). Every release is approved by hand before it is signed.
+- Approvers: [vo1dhaX](https://github.com/vo1dcreation). Every release is approved by hand.
 - Development is assisted by an AI coding assistant (Claude by Anthropic), working on behalf of the maintainer; all changes go through this repository and its public history.
 
 **What gets signed:** only `ROECommunityLauncher.exe` and `ROECommunityLauncher.dll`, built by GitHub Actions from this repository ([release workflow](.github/workflows/release.yml)). Bundled third-party files (the .NET runtime by Microsoft, already signed by Microsoft; `tools/voice/GCloudVoice.dll` from the open-source project [roe-os-client](https://github.com/mschnati/roe-os-client)) are not signed by us.
 
 **Privacy policy:** This program connects to the game server you choose, checks GitHub for updates (can be turned off), and, for the community features (avatars, roadmap, online Solitaire, player profiles, mailbox, streams), to our support site. The community features can be turned off in the settings; a notice is shown on first start. Everything the launcher sends and stores is listed in [TRANSPARENCY.md](TRANSPARENCY.md); privacy policy of the support site: https://www.void-creation.de/roe-support/privacy.php
 
-## Lizenz
-GNU General Public License v3.0 (siehe [`LICENSE`](LICENSE)), wie das Projekt von Barrufet ([mschnati/roe-os-client](https://github.com/mschnati/roe-os-client)), dessen Join-Logik der Launcher nach C# portiert und dessen Sprachchat-DLL er mitliefert.
-Ring of Elysium und zugehörige Marken gehören ihren jeweiligen Rechteinhabern; dies ist ein nicht-kommerzielles Community-Projekt ohne Verbindung zu ihnen.
+## License
 
-## Avatare
+Source code: GNU General Public License v3.0, see [LICENSE](LICENSE), like Barrufet's [roe-os-client](https://github.com/mschnati/roe-os-client), whose join logic the launcher ports to C# and whose voice chat DLL it ships.
 
-Die Avatar-Bilder in `ROECommunityLauncher/Assets/Avatars/` sind © vo1dhaX und nur zur Verwendung im RoE Community Launcher bestimmt. Sie sind von der GPL-3.0 des Quellcodes ausgenommen; Weitergabe oder Verwendung außerhalb des Launchers nur mit Erlaubnis.
+The avatars, profile banners, logo, icon, wallpaper and lounge graphics are © vo1dhaX and excluded from the GPL-3.0; use outside the launcher only with permission. Fonts and trademarks: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-## Logo, Symbol und Hintergrund
-
-Das RoE-OS-Design (`Assets/logo.png`, `Assets/splash-logo.png`, `Assets/app.ico`, `Assets/wallpaper.jpg`, die Spielgrafiken in `Assets/lounge/`) ist © vo1dhaX und ebenfalls von der GPL-3.0 ausgenommen. Details zu Schriften und Marken stehen in [THIRD_PARTY.md](THIRD_PARTY.md).
+Ring of Elysium and related trademarks belong to their respective owners. This is a non-commercial community project and is not affiliated with or endorsed by them.

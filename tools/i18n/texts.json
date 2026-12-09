@@ -7068,5 +7068,40 @@
   "zh": "关于隐私的简要说明：\n\n• 启动器会连接你选择的游戏服务器，并在 GitHub 上检查更新（可关闭）。\n• 对于社区功能（头像、路线图、在线纸牌、个人资料、信箱、直播），它会向支持网站 {0} 发送服务器、玩家名称和一个指纹。你的账号密钥绝不会离开你的电脑。\n• 所有功能都可以在设置中关闭。具体发送到哪里，请查看“透明说明”。\n\n确定吗？（“否”会打开“透明说明”页面。）",
   "ru": "Коротко о конфиденциальности:\n\n• Лаунчер подключается к выбранному игровому серверу и проверяет обновления на GitHub (можно отключить).\n• Для функций сообщества (аватары, дорожная карта, пасьянс онлайн, профили, почта, стримы) он отправляет сервер, имена игроков и отпечаток на сайт поддержки {0}. Ключ аккаунта никогда не покидает твой ПК.\n• Всё можно отключить в настройках. Что и куда отправляется, описано в разделе ПРОЗРАЧНОСТЬ.\n\nOK? («Нет» откроет страницу ПРОЗРАЧНОСТЬ.)",
   "ar": "ملاحظة سريعة عن الخصوصية:\n\n• يتصل المشغّل بخادم اللعبة الذي تختاره ويتحقق من التحديثات على GitHub (يمكن إيقافه).\n• لميزات المجتمع (الصور الرمزية، خارطة الطريق، السوليتير عبر الإنترنت، الملفات الشخصية، صندوق البريد، البث) يرسل الخادم وأسماء اللاعبين وبصمة إلى موقع الدعم {0}. مفتاح حسابك لا يغادر جهازك أبدًا.\n• يمكن إيقاف كل شيء من الإعدادات. ما يُرسل وإلى أين مذكور في صفحة الشفافية.\n\nموافق؟ («لا» يفتح صفحة الشفافية.)"
+ },
+ "star_btn": {
+  "de": "⭐ Stern auf GitHub",
+  "en": "⭐ Star on GitHub",
+  "zh": "⭐ 在 GitHub 上加星",
+  "ru": "⭐ Звезда на GitHub",
+  "ar": "⭐ نجمة على GitHub"
+ },
+ "star_hint_title": {
+  "de": "Gefällt dir der Launcher?",
+  "en": "Enjoying the launcher?",
+  "zh": "喜欢这个启动器吗？",
+  "ru": "Нравится лаунчер?",
+  "ar": "هل يعجبك المشغّل؟"
+ },
+ "star_hint_text": {
+  "de": "Schön, dass du dabei bist! Der Community Launcher ist ein freies Hobbyprojekt.\n\nMit einem Stern auf GitHub hilfst du uns sehr: Je bekannter das Projekt ist, desto eher bekommen wir ein kostenloses Code-Signing-Zertifikat, und Windows warnt dann nicht mehr vor einem „unbekannten Herausgeber“.\n\nDafür brauchst du ein (kostenloses) GitHub-Konto. Wir fragen nur dieses eine Mal.",
+  "en": "Great to have you here! The Community Launcher is a free hobby project.\n\nA star on GitHub helps us a lot: the better known the project is, the sooner we get a free code signing certificate, and Windows stops warning about an \"unknown publisher\".\n\nYou need a (free) GitHub account for it. We only ask this once.",
+  "zh": "很高兴你在这里！社区启动器是一个免费的业余项目。\n\n在 GitHub 上给我们加星会帮上大忙：项目越知名，我们就越快能获得免费的代码签名证书，Windows 也就不会再提示“未知发布者”。\n\n这需要一个（免费的）GitHub 账号。我们只问这一次。",
+  "ru": "Здорово, что ты с нами! Community Launcher — бесплатный проект энтузиастов.\n\nЗвезда на GitHub очень нам поможет: чем известнее проект, тем скорее мы получим бесплатный сертификат подписи кода, и Windows перестанет предупреждать о «неизвестном издателе».\n\nДля этого нужен (бесплатный) аккаунт GitHub. Мы спрашиваем только один раз.",
+  "ar": "يسعدنا وجودك! مشغّل المجتمع مشروع هواة مجاني.\n\nنجمة على GitHub تساعدنا كثيرًا: كلما زادت شهرة المشروع، حصلنا أسرع على شهادة توقيع شيفرة مجانية، ولن يحذّر Windows بعدها من \"ناشر غير معروف\".\n\nتحتاج إلى حساب GitHub (مجاني). نسأل مرة واحدة فقط."
+ },
+ "star_yes": {
+  "de": "GitHub öffnen",
+  "en": "Open GitHub",
+  "zh": "打开 GitHub",
+  "ru": "Открыть GitHub",
+  "ar": "فتح GitHub"
+ },
+ "star_no": {
+  "de": "Nein danke",
+  "en": "No thanks",
+  "zh": "不用了",
+  "ru": "Нет, спасибо",
+  "ar": "لا، شكرًا"
  }
 }

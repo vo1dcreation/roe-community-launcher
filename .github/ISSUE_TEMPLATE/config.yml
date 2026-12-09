@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discord
+    url: https://discord.gg/4rwvTUkXY
+    about: Questions, events and game nights
+  - name: Problems with the game or your account
+    url: https://www.void-creation.de/roe-support/report.php
+    about: Report a problem to the support team (private)

@@ -60,6 +60,10 @@ public sealed class UserSettings
     public bool CommunityOnline { get; set; } = true;
     /// <summary>Hinweis zum Datenschutz beim ersten Start schon gezeigt.</summary>
     public bool PrivacyShown { get; set; }
+    /// <summary>Erfolgreiche Spielstarts (für den einmaligen Hinweis auf einen Stern bei GitHub).</summary>
+    public int PlayCount { get; set; }
+    /// <summary>Hinweis „Stern auf GitHub“ schon gezeigt.</summary>
+    public bool StarHintShown { get; set; }
     /// <summary>Geschlossene Flüster-Chats (Name klein → Zeitpunkt der letzten Nachricht beim Schließen). Neue Nachrichten öffnen sie wieder.</summary>
     public Dictionary<string, long> ClosedChats { get; set; } = new();
     public bool TrayHintShown { get; set; }

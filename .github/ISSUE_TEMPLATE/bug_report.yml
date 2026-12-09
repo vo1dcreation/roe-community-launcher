@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in the launcher does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting! Faster for game problems: *Settings → Help → Report a problem* in the launcher (attaches the log automatically). Never post passwords or tokens here."
+  - type: input
+    id: version
+    attributes:
+      label: Launcher version
+      description: Bottom left in the launcher, e.g. 0.28.1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: Click "Show log" at the bottom of the launcher window. Please remove personal information (like your Windows user name in paths) before posting.
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2

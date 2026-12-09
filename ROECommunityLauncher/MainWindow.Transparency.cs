@@ -143,7 +143,7 @@ public partial class MainWindow
             _dllHash,
             sourceOk ? new TextBlock { Height = 0 } : Para(Loc.T("tr_src_none"), true, 12),
             sourceOk
-                ? Row(Btn(Loc.T("tr_src_open"), (_, _) => OpenUrl(_cfg.SourceUrl)), Btn(Loc.T("tr_btn_creator"), (_, _) => OpenUrl(CreatorUrl)), Btn(Loc.T("tr_btn_tech"), (_, _) => OpenUrl(TechUrl)))
+                ? Row(Btn(Loc.T("tr_src_open"), (_, _) => OpenUrl(_cfg.SourceUrl)), Btn(Loc.T("star_btn"), (_, _) => OpenUrl(_cfg.SourceUrl)), Btn(Loc.T("tr_btn_creator"), (_, _) => OpenUrl(CreatorUrl)), Btn(Loc.T("tr_btn_tech"), (_, _) => OpenUrl(TechUrl)))
                 : Row(Btn(Loc.T("tr_btn_creator"), (_, _) => OpenUrl(CreatorUrl)), Btn(Loc.T("tr_btn_tech"), (_, _) => OpenUrl(TechUrl)))));
         _ = FillHashesAsync();
 

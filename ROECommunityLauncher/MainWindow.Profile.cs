@@ -60,6 +60,21 @@ public partial class MainWindow
         if (r == MessageBoxResult.No) ShowPage("trans");
     }
 
+    /// <summary>
+    /// Einmal nach dem 5. erfolgreichen Spielstart: Bitte um einen Stern auf GitHub (hilft beim kostenlosen Code-Signing-Zertifikat).
+    /// Nur bei sichtbarem Fenster, sonst beim nächsten Mal.
+    /// </summary>
+    private void ShowStarHintOnce()
+    {
+        if (_u.StarHintShown || _u.PlayCount < 5 || !IsVisible || WindowState == WindowState.Minimized) return;
+        if (!Uri.TryCreate(_cfg.SourceUrl, UriKind.Absolute, out var su) || su.Scheme != Uri.UriSchemeHttps) return;
+        _u.StarHintShown = true;
+        SettingsService.Save(_u);
+        var r = Dlg.Show(this, Loc.T("star_hint_text"), Loc.T("star_hint_title"), MessageBoxButton.YesNo, MessageBoxImage.Information,
+            MessageBoxResult.None, Loc.T("star_yes"), Loc.T("star_no"));
+        if (r == MessageBoxResult.Yes) OpenUrl(_cfg.SourceUrl);
+    }
+
     /// <summary>Server oder Konto gewechselt: Postfach neu zählen, offene Profil-/Postfach-Seite schließen.</summary>
     private void OnProfileIdentityChanged()
     {
