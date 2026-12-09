@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://github.com/vo1dcreation/roe-community-launcher/releases/latest"><b>⬇ Download the latest version</b></a>
-  &nbsp;·&nbsp; <a href="https://www.void-creation.de/roe-support/">Website</a>
+  &nbsp;·&nbsp; <a href="https://roelauncher.com/">Website</a>
   &nbsp;·&nbsp; <a href="https://discord.gg/4rwvTUkXY">Discord</a>
   &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
 </p>
@@ -67,7 +67,7 @@
 ## Help and community
 
 - **Discord:** [discord.gg/4rwvTUkXY](https://discord.gg/4rwvTUkXY) for questions, events and game nights.
-- **Something broken?** In the launcher: *Settings → Help → Report a problem*, or on the [website](https://www.void-creation.de/roe-support/report.php).
+- **Something broken?** In the launcher: *Settings → Help → Report a problem*, or on the [website](https://roelauncher.com/report.php).
 - **Ideas:** vote and comment on the roadmap inside the launcher, or open a [discussion](https://github.com/vo1dcreation/roe-community-launcher/discussions).
 
 ## Contributing
@@ -105,7 +105,7 @@ Releases are not code-signed yet; a code signing certificate for open source dev
 
 **What gets signed:** only `ROECommunityLauncher.exe` and `ROECommunityLauncher.dll`, built by GitHub Actions from this repository ([release workflow](.github/workflows/release.yml)). Bundled third-party files (the .NET runtime by Microsoft, already signed by Microsoft; `tools/voice/GCloudVoice.dll` from the open-source project [roe-os-client](https://github.com/mschnati/roe-os-client)) are not signed by us.
 
-**Privacy policy:** This program connects to the game server you choose, checks GitHub for updates (can be turned off), and, for the community features (avatars, roadmap, online Solitaire, player profiles, mailbox, streams), to our support site. The community features can be turned off in the settings; a notice is shown on first start. Everything the launcher sends and stores is listed in [TRANSPARENCY.md](TRANSPARENCY.md); privacy policy of the support site: https://www.void-creation.de/roe-support/privacy.php
+**Privacy policy:** This program connects to the game server you choose, checks GitHub for updates (can be turned off), and, for the community features (avatars, roadmap, online Solitaire, player profiles, mailbox, streams), to our support site. The community features can be turned off in the settings; a notice is shown on first start. Everything the launcher sends and stores is listed in [TRANSPARENCY.md](TRANSPARENCY.md); privacy policy of the support site: https://roelauncher.com/privacy.php
 
 ## License
 
