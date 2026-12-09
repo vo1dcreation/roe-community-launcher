@@ -30,7 +30,12 @@ jobs:
         shell: pwsh
         run: |
           $v = "${{ github.event.release.tag_name || github.ref_name }}".TrimStart('v')
-          if ($v -notmatch '^\d+\.\d+\.\d+$') { $v = '0.0.0' }
+          # Testbuilds (ohne Tag): Version aus der Projektdatei statt 0.0.0. Dateien mit Version 0.0.0.0 stuft
+          # die KI-Erkennung mancher Virenscanner eher als verdächtig ein; gleicher Commit = gleiche Dateien wie das Release.
+          if ($v -notmatch '^\d+\.\d+\.\d+$') {
+            $m = Select-String -Path ROECommunityLauncher/ROECommunityLauncher.csproj -Pattern '<Version>(\d+\.\d+\.\d+)</Version>'
+            $v = if ($m) { $m.Matches[0].Groups[1].Value } else { '0.0.0' }
+          }
           "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Update-Schlüssel eingebaut?
