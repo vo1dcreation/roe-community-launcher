@@ -85,6 +85,7 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.27.3 | Liegengebliebene `*.old`-Dateien älterer Updates (z. B. in `runtime\`) werden bei jedem Start entfernt, nur Dateien des Launchers selbst |
 | 0.28 | Spielerprofile mit Titelbild (30 Motive), Herkunft (Flaggen), Sprachen, „Über mich“, Social-Links, Statistik aus der Rangliste und Solitär-Werten; eigenes Profil bearbeiten; Postfach für Nachrichten auch an Spieler, die offline sind (Blockieren, Melden, 90 Tage); kompaktes Menü bei niedrigen Fenstern; Community-Funktionen abschaltbar, Hinweis zum Datenschutz beim ersten Start; Bezeichnungen der Rangliste wie im Spiel |
 | 0.28.1 | Lange Menüs (z. B. Sprachauswahl im Profil) lassen sich scrollen |
+| 0.28.2 | Verständlicherer Hinweis bei Spielern ohne Profil; einmalige Bitte um einen Stern auf GitHub (nach 5 Spielstarts) und Knopf auf der Transparenzseite |
 | 0.17 | Signierte Updates (Schlüssel nur beim Herausgeber), verständliche Meldung bei Zeitüberschreitung, keine Firewall-Abfrage bei ausgeschalteter Funktion, Aufräumen alter .NET-Versionen und nur eigener `*.old`-Dateien, `host` und `host:8001` gelten als derselbe Server |
 | 0.16 | Twitch-Livestreams: Top 4 auf der Spielen-Seite, eigene Seite „Streams“ |
 | 0.15 | Font-Awesome-Symbole, Steam-Knopf in der Form von SPIELEN, ruhigerer Hover, Seitenleiste ohne Rundungen, Kacheln sauber gerundet |
