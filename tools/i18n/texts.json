@@ -6748,11 +6748,11 @@
   "ar": "لا توجد رسائل بعد. راسل أحدًا عبر «رسالة جديدة» أو من ملفه الشخصي."
  },
  "mbx_pick": {
-  "de": "Wähle links eine Nachricht oder schreib unten eine neue.",
-  "en": "Pick a message on the left or write a new one below.",
-  "zh": "在左侧选择一条消息，或在下方写一条新消息。",
-  "ru": "Выбери сообщение слева или напиши новое ниже.",
-  "ar": "اختر رسالة من اليسار أو اكتب رسالة جديدة بالأسفل."
+  "de": "Wähle links ein Gespräch oder schreib unten eine neue Nachricht.",
+  "en": "Pick a conversation on the left or write a new message below.",
+  "zh": "在左侧选择一个对话，或在下方写一条新消息。",
+  "ru": "Выбери переписку слева или напиши новое сообщение ниже.",
+  "ar": "اختر محادثة من اليسار أو اكتب رسالة جديدة بالأسفل."
  },
  "mbx_to": {
   "de": "AN",
@@ -7103,5 +7103,54 @@
   "zh": "不用了",
   "ru": "Нет, спасибо",
   "ar": "لا، شكرًا"
+ },
+ "mbx_you": {
+  "de": "Du",
+  "en": "You",
+  "zh": "你",
+  "ru": "Вы",
+  "ar": "أنت"
+ },
+ "mbx_seen": {
+  "de": "Gelesen",
+  "en": "Read",
+  "zh": "已读",
+  "ru": "Прочитано",
+  "ar": "تمت القراءة"
+ },
+ "mbx_thread_count": {
+  "de": "{0} Nachrichten im Verlauf",
+  "en": "{0} messages in this conversation",
+  "zh": "本对话共 {0} 条消息",
+  "ru": "Сообщений в переписке: {0}",
+  "ar": "{0} رسائل في هذه المحادثة"
+ },
+ "mbx_thread_new": {
+  "de": "Neues Gespräch",
+  "en": "New conversation",
+  "zh": "新对话",
+  "ru": "Новая переписка",
+  "ar": "محادثة جديدة"
+ },
+ "mbx_thread_empty": {
+  "de": "Noch keine Nachrichten mit {0}. Schreib unten die erste.",
+  "en": "No messages with {0} yet. Write the first one below.",
+  "zh": "你和 {0} 还没有消息。在下方写第一条吧。",
+  "ru": "С {0} пока нет сообщений. Напиши первое ниже.",
+  "ar": "لا توجد رسائل مع {0} بعد. اكتب أول رسالة بالأسفل."
+ },
+ "mbx_delete_thread": {
+  "de": "Gespräch löschen",
+  "en": "Delete conversation",
+  "zh": "删除对话",
+  "ru": "Удалить переписку",
+  "ar": "حذف المحادثة"
+ },
+ "mbx_delete_thread_q": {
+  "de": "Das ganze Gespräch mit {0} löschen? Es verschwindet nur bei dir, {0} sieht es weiterhin.",
+  "en": "Delete the whole conversation with {0}? It is only removed for you, {0} can still see it.",
+  "zh": "删除与 {0} 的全部对话？只会从你这里删除，{0} 仍然可以看到。",
+  "ru": "Удалить всю переписку с {0}? Она исчезнет только у тебя, {0} по-прежнему её видит.",
+  "ar": "حذف المحادثة كاملة مع {0}؟ تُحذف عندك فقط، وسيظل {0} يراها."
  }
 }

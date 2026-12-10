@@ -24,7 +24,12 @@ public sealed class PlayerProfile
     public int SolDays;
 }
 
-public sealed record MailItem(int Id, string From, string Body, DateTimeOffset At, bool Read, bool Reported);
+/// <summary>Eine Nachricht. Out = von mir gesendet (dann ist To der Empfänger), sonst empfangen (From = Absender).</summary>
+public sealed record MailItem(int Id, string From, string Body, DateTimeOffset At, bool Read, bool Reported, bool Out = false, string To = "")
+{
+    /// <summary>Gesprächspartner.</summary>
+    public string Peer => Out ? To : From;
+}
 
 /// <summary>
 /// Profile und Postfach über die Support-Seite (api/profile.php). Lesen eines Profils geht ohne Konto; eigenes Profil,
@@ -263,13 +268,26 @@ public static class ProfileService
     {
         var j = await PostAsync(supportUrl, "inbox", Who(who));
         if (!Ok(j) || !j!.Value.TryGetProperty("mail", out var arr) || arr.ValueKind != JsonValueKind.Array) return null;
+        static DateTimeOffset At(JsonElement m) => DateTimeOffset.TryParse(Str(m, "at", 30), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at) ? at : DateTimeOffset.UtcNow;
         var list = new List<MailItem>();
         foreach (var m in arr.EnumerateArray().Take(200))
-            list.Add(new MailItem((int)Num(m, "id"), Str(m, "from", 40), Str(m, "body", 600),
-                DateTimeOffset.TryParse(Str(m, "at", 30), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at) ? at : DateTimeOffset.UtcNow,
+            list.Add(new MailItem((int)Num(m, "id"), Str(m, "from", 40), Str(m, "body", 600), At(m),
                 m.TryGetProperty("read", out var r) && r.ValueKind == JsonValueKind.True,
                 m.TryGetProperty("reported", out var rp) && rp.ValueKind == JsonValueKind.True));
+        // Gesendete (ab Server-Stand mit Gesprächsverlauf; ältere Server liefern das Feld nicht)
+        if (j.Value.TryGetProperty("sent", out var sent) && sent.ValueKind == JsonValueKind.Array)
+            foreach (var m in sent.EnumerateArray().Take(200))
+                list.Add(new MailItem((int)Num(m, "id"), "", Str(m, "body", 600), At(m),
+                    m.TryGetProperty("read", out var r) && r.ValueKind == JsonValueKind.True, false, true, Str(m, "to", 40)));
         return list;
+    }
+
+    /// <summary>Ganzes Gespräch mit einem Spieler für mich löschen. Rückgabe: ungelesene Nachrichten, -1 bei Fehler.</summary>
+    public static async Task<int> DeleteThreadAsync(string supportUrl, RmIdentity who, string player)
+    {
+        var b = Who(who); b["player"] = player;
+        var j = await PostAsync(supportUrl, "delete_thread", b);
+        return Ok(j) ? (int)Num(j!.Value, "unread") : -1;
     }
 
     /// <summary>read, delete oder report. Rückgabe: neue Zahl ungelesener Nachrichten, -1 bei Fehler.</summary>

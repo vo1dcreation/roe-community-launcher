@@ -22,7 +22,8 @@ public partial class MainWindow
     private string _myProfileKey = "";
     private int _mailUnread = -1;
     private List<MailItem> _mailItems = new();
-    private MailItem? _mailSel;
+    /// <summary>Ausgewähltes Gespräch (Name des Partners).</summary>
+    private string? _mailPeer;
     private List<string> _mailBlocks = new();
     private LbInfo? _pfLbInfo;
     private string _pfLbBase = "";
@@ -79,7 +80,7 @@ public partial class MainWindow
     private void OnProfileIdentityChanged()
     {
         if (!IsInitialized) return;
-        _myProfile = null; _myProfileKey = ""; _mailUnread = -1; _mailItems.Clear(); _mailSel = null; _mailBlocks.Clear();
+        _myProfile = null; _myProfileKey = ""; _mailUnread = -1; _mailItems.Clear(); _mailPeer = null; _mailBlocks.Clear();
         if (MailPage.Visibility == Visibility.Visible || (ProfilePage.Visibility == Visibility.Visible && _pfName != "" && !IsMe(_pfName))) ShowPage("play");
         _ = RefreshMailCountAsync(false);
     }
@@ -718,6 +719,7 @@ public partial class MainWindow
         ShowPage("mail");
         if (composeTo != null)
         {
+            _mailPeer = composeTo;
             MailTo.Text = composeTo;
             MailStatus.Text = "";
             MailBody.Focus();
@@ -725,54 +727,75 @@ public partial class MainWindow
         await LoadMailAsync();
     }
 
+    private static bool SamePeer(string a, string? b) => b != null && a.Equals(b, StringComparison.OrdinalIgnoreCase);
+
     private async Task LoadMailAsync()
     {
         if (RmWho is not { } who) return;
         var items = await ProfileService.InboxAsync(_cfg.SupportUrl!, who);
         if (items == null) { MailEmpty.Text = Loc.T("prf_offline"); MailEmpty.Visibility = Visibility.Visible; return; }
         _mailBlocks = await ProfileService.BlocksAsync(_cfg.SupportUrl!, who);
-        // „Nur Freunde“: Nachrichten anderer ausblenden (der Server kennt die Freundesliste nicht)
+        // „Nur Freunde“: empfangene Nachrichten anderer ausblenden (der Server kennt die Freundesliste nicht)
         var hidden = 0;
         if (_myProfile?.Mail == "friends" && _friends != null)
         {
-            hidden = items.Count(m => !IsFriend(m.From));
-            items = items.Where(m => IsFriend(m.From)).ToList();
+            hidden = items.Count(m => !m.Out && !IsFriend(m.From));
+            items = items.Where(m => m.Out || IsFriend(m.From)).ToList();
         }
         _mailItems = items;
-        if (_mailSel != null) _mailSel = _mailItems.FirstOrDefault(m => m.Id == _mailSel.Id);
         MailSub.Text = hidden > 0 ? Loc.T("mbx_intro") + "  " + Loc.T("mbx_hidden", hidden) : Loc.T("mbx_intro");
+        await MarkThreadReadAsync();
         RenderMailList();
         RenderMailReader();
     }
 
+    /// <summary>Gespräche: je Partner die neueste Nachricht, neueste zuerst.</summary>
+    private List<(string Peer, MailItem Last, int Unread)> MailThreads() =>
+        _mailItems.Where(m => m.Peer != "")
+            .GroupBy(m => m.Peer, StringComparer.OrdinalIgnoreCase)
+            .Select(g =>
+            {
+                var last = g.OrderByDescending(m => m.At).ThenByDescending(m => m.Id).First();
+                // Anzeigename bevorzugt aus einer empfangenen Nachricht (richtige Schreibweise)
+                var name = g.FirstOrDefault(m => !m.Out)?.From ?? last.Peer;
+                return (name, last, g.Count(m => !m.Out && !m.Read));
+            })
+            .OrderByDescending(t => t.last.At).ToList();
+
     private void RenderMailList()
     {
         MailList.Children.Clear();
+        var threads = MailThreads();
         MailEmpty.Text = Loc.T("mbx_empty");
-        MailEmpty.Visibility = _mailItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        MailEmpty.Visibility = threads.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var muted = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB));
-        foreach (var m in _mailItems)
+        foreach (var (peer, m, unread) in threads)
         {
             var g = new Grid();
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var av = new Rectangle { Width = 36, Height = 36, RadiusX = 7, RadiusY = 7, Fill = new ImageBrush(_avatars.For(AvServer, m.From)) { Stretch = Stretch.UniformToFill }, VerticalAlignment = VerticalAlignment.Center };
+            var av = new Rectangle { Width = 36, Height = 36, RadiusX = 7, RadiusY = 7, Fill = new ImageBrush(_avatars.For(AvServer, peer)) { Stretch = Stretch.UniformToFill }, VerticalAlignment = VerticalAlignment.Center };
             g.Children.Add(av);
             var text = new StackPanel { Margin = new Thickness(10, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
-            text.Children.Add(new TextBlock { Text = m.From, FontWeight = m.Read ? FontWeights.SemiBold : FontWeights.Black, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
-            text.Children.Add(new TextBlock { Text = m.Body.Replace('\n', ' '), FontSize = 12, Foreground = m.Read ? muted : new SolidColorBrush(Color.FromRgb(0xD2, 0xDA, 0xE4)), TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(new TextBlock { Text = peer, FontWeight = unread == 0 ? FontWeights.SemiBold : FontWeights.Black, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
+            var preview = (m.Out ? Loc.T("mbx_you") + ": " : "") + m.Body.Replace('\n', ' ');
+            text.Children.Add(new TextBlock { Text = preview, FontSize = 12, Foreground = unread == 0 ? muted : new SolidColorBrush(Color.FromRgb(0xD2, 0xDA, 0xE4)), TextTrimming = TextTrimming.CharacterEllipsis });
             Grid.SetColumn(text, 1); g.Children.Add(text);
             var right = new StackPanel { VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Right };
             right.Children.Add(new TextBlock { Text = Ago(m.At), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right });
-            if (!m.Read) right.Children.Add(new Ellipse { Width = 8, Height = 8, Fill = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 6, 0, 0) });
-            if (m.Reported) right.Children.Add(new TextBlock { Text = "\uf024", Style = (Style)FindResource("Icon"), FontSize = 10, Foreground = muted, Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Right });
+            if (unread > 0)
+            {
+                var badge = new Border { Background = (Brush)FindResource("OrangeBrush"), CornerRadius = new CornerRadius(8), MinWidth = 16, Height = 16, Padding = new Thickness(4, 0, 4, 0), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 5, 0, 0) };
+                badge.Child = new TextBlock { Text = unread > 9 ? "9+" : unread.ToString(UiCulture), FontSize = 10, FontWeight = FontWeights.Bold, Foreground = Brushes.Black, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                right.Children.Add(badge);
+            }
             Grid.SetColumn(right, 2); g.Children.Add(right);
             var b = new Button { Content = g, Style = (Style)FindResource("SpRow"), Margin = new Thickness(0, 0, 0, 4), Padding = new Thickness(10, 8, 10, 8) };
-            if (_mailSel?.Id == m.Id) b.Background = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0x99, 0x00));
-            System.Windows.Automation.AutomationProperties.SetName(b, m.From + ", " + Ago(m.At));
-            var item = m;
-            b.Click += async (_, _) => await SelectMailAsync(item);
+            if (SamePeer(peer, _mailPeer)) b.Background = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0x99, 0x00));
+            System.Windows.Automation.AutomationProperties.SetName(b, peer + ", " + Ago(m.At) + (unread > 0 ? ", " + Loc.T("trf_mail_new", unread) : ""));
+            var name = peer;
+            b.Click += async (_, _) => await SelectThreadAsync(name);
             MailList.Children.Add(b);
         }
     }
@@ -786,49 +809,103 @@ public partial class MainWindow
         return at.ToLocalTime().ToString("d", UiCulture);
     }
 
-    private async Task SelectMailAsync(MailItem m)
+    private async Task SelectThreadAsync(string peer)
     {
-        _mailSel = m;
-        if (!m.Read && RmWho is { } who)
-        {
-            var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "read", m.Id);
-            var i = _mailItems.FindIndex(x => x.Id == m.Id);
-            if (i >= 0) _mailItems[i] = _mailSel = m with { Read = true };
-            if (n >= 0) { _mailUnread = n; SetMailBadge(n); }
-        }
+        _mailPeer = peer;
+        MailTo.Text = peer;
+        MailStatus.Text = "";
+        await MarkThreadReadAsync();
         RenderMailList();
         RenderMailReader();
+        MailBody.Focus();
+    }
+
+    /// <summary>Ungelesene empfangene Nachrichten des offenen Gesprächs als gelesen markieren.</summary>
+    private async Task MarkThreadReadAsync()
+    {
+        if (_mailPeer == null || RmWho is not { } who || MailPage.Visibility != Visibility.Visible) return;
+        foreach (var m in _mailItems.Where(m => !m.Out && !m.Read && SamePeer(m.From, _mailPeer)).ToList())
+        {
+            var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "read", m.Id);
+            if (n < 0) break;
+            var i = _mailItems.FindIndex(x => x.Id == m.Id && !x.Out);
+            if (i >= 0) _mailItems[i] = m with { Read = true };
+            _mailUnread = n; SetMailBadge(n);
+        }
     }
 
     private void RenderMailReader()
     {
-        var m = _mailSel;
-        MailReader.Visibility = m != null ? Visibility.Visible : Visibility.Collapsed;
-        MailHint.Visibility = m == null ? Visibility.Visible : Visibility.Collapsed;
-        if (m == null) return;
-        MailFrom.Text = m.From;
-        MailWhen.Text = m.At.ToLocalTime().ToString("g", UiCulture) + (m.Reported ? "  ·  " + Loc.T("mbx_reported") : "");
-        MailText.Text = m.Body;
+        var peer = _mailPeer;
+        var msgs = peer == null ? new List<MailItem>() : _mailItems.Where(m => SamePeer(m.Peer, peer)).OrderBy(m => m.At).ThenBy(m => m.Id).ToList();
+        var show = peer != null;
+        MailReader.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        MailHint.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        MailThread.Children.Clear();
+        if (!show) return;
+        var display = msgs.FirstOrDefault(m => !m.Out)?.From ?? peer!;
+        MailFrom.Text = display;
+        MailWhen.Text = msgs.Count == 0 ? Loc.T("mbx_thread_new") : Loc.T("mbx_thread_count", msgs.Count);
         MailFromAvatar.Children.Clear();
-        MailFromAvatar.Children.Add(new Rectangle { RadiusX = 8, RadiusY = 8, Fill = new ImageBrush(_avatars.For(AvServer, m.From)) { Stretch = Stretch.UniformToFill } });
-        MailReportButton.IsEnabled = !m.Reported;
+        MailFromAvatar.Children.Add(new Rectangle { RadiusX = 8, RadiusY = 8, Fill = new ImageBrush(_avatars.For(AvServer, display)) { Stretch = Stretch.UniformToFill } });
+        var muted = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB));
+        DateTime? day = null;
+        foreach (var m in msgs)
+        {
+            var local = m.At.ToLocalTime();
+            if (day != local.Date)
+            {
+                day = local.Date;
+                MailThread.Children.Add(new TextBlock { Text = local.ToString("D", UiCulture), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) });
+            }
+            var bubble = new Border
+            {
+                CornerRadius = m.Out ? new CornerRadius(12, 12, 3, 12) : new CornerRadius(12, 12, 12, 3),
+                Background = m.Out ? new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = m.Out ? new SolidColorBrush(Color.FromArgb(0x55, 0xFF, 0x99, 0x00)) : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
+                BorderThickness = new Thickness(1),
+                Padding = new Thickness(12, 8, 12, 6),
+                Margin = m.Out ? new Thickness(60, 0, 0, 6) : new Thickness(0, 0, 60, 6),
+                HorizontalAlignment = m.Out ? HorizontalAlignment.Right : HorizontalAlignment.Left,
+                MaxWidth = 520
+            };
+            var stack = new StackPanel();
+            stack.Children.Add(new TextBox { Text = m.Body, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xE1, 0xE7, 0xEF)) });
+            var meta = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
+            meta.Children.Add(new TextBlock { Text = local.ToString("t", UiCulture), FontSize = 10, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
+            if (m.Out && m.Read)
+            {
+                meta.Children.Add(new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 10, Foreground = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("mbx_seen") });
+            }
+            if (!m.Out)
+            {
+                if (m.Reported)
+                    meta.Children.Add(new TextBlock { Text = " " + Loc.T("mbx_reported"), FontSize = 10, Foreground = muted, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+                else
+                {
+                    var rep = new Button { Content = new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 9, Margin = new Thickness(0) }, Padding = new Thickness(5, 2, 5, 2), Margin = new Thickness(8, 0, 0, 0), Opacity = 0.6, ToolTip = Loc.T("mbx_report") };
+                    System.Windows.Automation.AutomationProperties.SetName(rep, Loc.T("mbx_report"));
+                    var item = m;
+                    rep.Click += async (_, _) => await ReportMailAsync(item);
+                    meta.Children.Add(rep);
+                }
+            }
+            stack.Children.Add(meta);
+            bubble.Child = stack;
+            MailThread.Children.Add(bubble);
+        }
+        if (msgs.Count == 0)
+            MailThread.Children.Add(new TextBlock { Text = Loc.T("mbx_thread_empty", display), Foreground = muted, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+        Dispatcher.BeginInvoke(() => MailThreadScroll.ScrollToEnd(), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
-    private void MailReply_Click(object sender, RoutedEventArgs e)
-    {
-        if (_mailSel == null) return;
-        MailTo.Text = _mailSel.From;
-        MailStatus.Text = "";
-        MailBody.Focus();
-    }
-
-    private void MailProfile_Click(object sender, RoutedEventArgs e) { if (_mailSel != null) _ = OpenProfileAsync(_mailSel.From); }
+    private void MailProfile_Click(object sender, RoutedEventArgs e) { if (_mailPeer != null) _ = OpenProfileAsync(_mailPeer); }
 
     private async void MailBlock_Click(object sender, RoutedEventArgs e)
     {
-        if (_mailSel == null) return;
-        if (Dlg.Show(this, Loc.T("mbx_block_q", _mailSel.From), Loc.T("mbx_block"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-        await SetMailBlockAsync(_mailSel.From, true);
+        if (_mailPeer == null) return;
+        if (Dlg.Show(this, Loc.T("mbx_block_q", _mailPeer), Loc.T("mbx_block"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        await SetMailBlockAsync(_mailPeer, true);
     }
 
     private async Task SetMailBlockAsync(string name, bool on)
@@ -838,14 +915,14 @@ public partial class MainWindow
         _mailBlocks.RemoveAll(b => b.Equals(name, StringComparison.OrdinalIgnoreCase));
         if (on) _mailBlocks.Add(name);
         AddLog(Loc.T(on ? "mbx_blocked" : "mbx_unblocked", name));
-        if (on && _mailSel?.From.Equals(name, StringComparison.OrdinalIgnoreCase) == true) _mailSel = null;
+        if (on && SamePeer(name, _mailPeer)) _mailPeer = null;
         if (MailPage.Visibility == Visibility.Visible) await LoadMailAsync();
         await RefreshMailCountAsync(false);
     }
 
-    private async void MailReport_Click(object sender, RoutedEventArgs e)
+    private async Task ReportMailAsync(MailItem m)
     {
-        if (_mailSel is not { } m || RmWho is not { } who) return;
+        if (RmWho is not { } who || m.Out) return;
         if (Dlg.Show(this, Loc.T("mbx_report_q", m.From), Loc.T("mbx_report"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         if (await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "report", m.Id) < 0) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
         MailStatus.Text = Loc.T("mbx_report_done");
@@ -854,17 +931,26 @@ public partial class MainWindow
 
     private async void MailDelete_Click(object sender, RoutedEventArgs e)
     {
-        if (_mailSel is not { } m || RmWho is not { } who) return;
-        var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "delete", m.Id);
-        if (n < 0) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
-        _mailSel = null;
+        if (_mailPeer is not { } peer || RmWho is not { } who) return;
+        if (Dlg.Show(this, Loc.T("mbx_delete_thread_q", peer), Loc.T("mbx_delete_thread"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        var n = await ProfileService.DeleteThreadAsync(_cfg.SupportUrl!, who, peer);
+        if (n < 0)
+        {
+            // Älterer Server ohne Gesprächsverlauf: empfangene Nachrichten einzeln löschen
+            n = 0;
+            foreach (var m in _mailItems.Where(m => !m.Out && SamePeer(m.From, peer)).ToList())
+                if ((n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "delete", m.Id)) < 0) break;
+            if (n < 0) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("mbx_title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        }
+        _mailPeer = null;
+        MailTo.Text = "";
         await LoadMailAsync();
         await RefreshMailCountAsync(false);
     }
 
     private void MailNew_Click(object sender, RoutedEventArgs e)
     {
-        _mailSel = null;
+        _mailPeer = null;
         RenderMailList(); RenderMailReader();
         MailTo.Text = ""; MailBody.Text = ""; MailStatus.Text = "";
         MailTo.Focus();
@@ -916,8 +1002,12 @@ public partial class MainWindow
                 return;
             }
             MailBody.Text = "";
-            MailStatus.Text = Loc.T("mbx_sent", p?.Name is { Length: > 0 } n2 ? n2 : to);
+            var sentTo = p?.Name is { Length: > 0 } n2 ? n2 : to;
+            MailStatus.Text = Loc.T("mbx_sent", sentTo);
             AddLog(MailStatus.Text);
+            // Gespräch mit dem Empfänger öffnen, damit die gesendete Nachricht im Verlauf steht
+            _mailPeer = sentTo;
+            await LoadMailAsync();
         }
         finally { MailSendButton.IsEnabled = true; }
     }

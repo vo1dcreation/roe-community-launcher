@@ -971,7 +971,7 @@ internal static class Strings
         ["mbx_unblock"] = "{0} nicht mehr blockieren",
         ["mbx_block_name"] = "Nachrichten von {0} blockieren",
         ["mbx_empty"] = "Noch keine Nachrichten. Schreib jemandem über „Neue Nachricht“ oder über sein Profil.",
-        ["mbx_pick"] = "Wähle links eine Nachricht oder schreib unten eine neue.",
+        ["mbx_pick"] = "Wähle links ein Gespräch oder schreib unten eine neue Nachricht.",
         ["mbx_to"] = "AN",
         ["mbx_send"] = "SENDEN",
         ["mbx_sent"] = "Nachricht an {0} gesendet.",
@@ -1022,6 +1022,13 @@ internal static class Strings
         ["star_hint_text"] = "Schön, dass du dabei bist! Der Community Launcher ist ein freies Hobbyprojekt.\n\nMit einem Stern auf GitHub hilfst du uns sehr: Je bekannter das Projekt ist, desto eher bekommen wir ein kostenloses Code-Signing-Zertifikat, und Windows warnt dann nicht mehr vor einem „unbekannten Herausgeber“.\n\nDafür brauchst du ein (kostenloses) GitHub-Konto. Wir fragen nur dieses eine Mal.",
         ["star_yes"] = "GitHub öffnen",
         ["star_no"] = "Nein danke",
+        ["mbx_you"] = "Du",
+        ["mbx_seen"] = "Gelesen",
+        ["mbx_thread_count"] = "{0} Nachrichten im Verlauf",
+        ["mbx_thread_new"] = "Neues Gespräch",
+        ["mbx_thread_empty"] = "Noch keine Nachrichten mit {0}. Schreib unten die erste.",
+        ["mbx_delete_thread"] = "Gespräch löschen",
+        ["mbx_delete_thread_q"] = "Das ganze Gespräch mit {0} löschen? Es verschwindet nur bei dir, {0} sieht es weiterhin.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -1990,7 +1997,7 @@ internal static class Strings
         ["mbx_unblock"] = "Unblock {0}",
         ["mbx_block_name"] = "Block messages from {0}",
         ["mbx_empty"] = "No messages yet. Write to someone with \"New message\" or from their profile.",
-        ["mbx_pick"] = "Pick a message on the left or write a new one below.",
+        ["mbx_pick"] = "Pick a conversation on the left or write a new message below.",
         ["mbx_to"] = "TO",
         ["mbx_send"] = "SEND",
         ["mbx_sent"] = "Message sent to {0}.",
@@ -2041,6 +2048,13 @@ internal static class Strings
         ["star_hint_text"] = "Great to have you here! The Community Launcher is a free hobby project.\n\nA star on GitHub helps us a lot: the better known the project is, the sooner we get a free code signing certificate, and Windows stops warning about an \"unknown publisher\".\n\nYou need a (free) GitHub account for it. We only ask this once.",
         ["star_yes"] = "Open GitHub",
         ["star_no"] = "No thanks",
+        ["mbx_you"] = "You",
+        ["mbx_seen"] = "Read",
+        ["mbx_thread_count"] = "{0} messages in this conversation",
+        ["mbx_thread_new"] = "New conversation",
+        ["mbx_thread_empty"] = "No messages with {0} yet. Write the first one below.",
+        ["mbx_delete_thread"] = "Delete conversation",
+        ["mbx_delete_thread_q"] = "Delete the whole conversation with {0}? It is only removed for you, {0} can still see it.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3009,7 +3023,7 @@ internal static class Strings
         ["mbx_unblock"] = "取消屏蔽 {0}",
         ["mbx_block_name"] = "屏蔽 {0} 的消息",
         ["mbx_empty"] = "还没有消息。点击“新消息”或在对方资料页发消息。",
-        ["mbx_pick"] = "在左侧选择一条消息，或在下方写一条新消息。",
+        ["mbx_pick"] = "在左侧选择一个对话，或在下方写一条新消息。",
         ["mbx_to"] = "收件人",
         ["mbx_send"] = "发送",
         ["mbx_sent"] = "已发送消息给 {0}。",
@@ -3060,6 +3074,13 @@ internal static class Strings
         ["star_hint_text"] = "很高兴你在这里！社区启动器是一个免费的业余项目。\n\n在 GitHub 上给我们加星会帮上大忙：项目越知名，我们就越快能获得免费的代码签名证书，Windows 也就不会再提示“未知发布者”。\n\n这需要一个（免费的）GitHub 账号。我们只问这一次。",
         ["star_yes"] = "打开 GitHub",
         ["star_no"] = "不用了",
+        ["mbx_you"] = "你",
+        ["mbx_seen"] = "已读",
+        ["mbx_thread_count"] = "本对话共 {0} 条消息",
+        ["mbx_thread_new"] = "新对话",
+        ["mbx_thread_empty"] = "你和 {0} 还没有消息。在下方写第一条吧。",
+        ["mbx_delete_thread"] = "删除对话",
+        ["mbx_delete_thread_q"] = "删除与 {0} 的全部对话？只会从你这里删除，{0} 仍然可以看到。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4028,7 +4049,7 @@ internal static class Strings
         ["mbx_unblock"] = "Разблокировать {0}",
         ["mbx_block_name"] = "Блокировать сообщения от {0}",
         ["mbx_empty"] = "Сообщений пока нет. Напиши кому-нибудь через «Новое сообщение» или из профиля.",
-        ["mbx_pick"] = "Выбери сообщение слева или напиши новое ниже.",
+        ["mbx_pick"] = "Выбери переписку слева или напиши новое сообщение ниже.",
         ["mbx_to"] = "КОМУ",
         ["mbx_send"] = "ОТПРАВИТЬ",
         ["mbx_sent"] = "Сообщение для {0} отправлено.",
@@ -4079,6 +4100,13 @@ internal static class Strings
         ["star_hint_text"] = "Здорово, что ты с нами! Community Launcher — бесплатный проект энтузиастов.\n\nЗвезда на GitHub очень нам поможет: чем известнее проект, тем скорее мы получим бесплатный сертификат подписи кода, и Windows перестанет предупреждать о «неизвестном издателе».\n\nДля этого нужен (бесплатный) аккаунт GitHub. Мы спрашиваем только один раз.",
         ["star_yes"] = "Открыть GitHub",
         ["star_no"] = "Нет, спасибо",
+        ["mbx_you"] = "Вы",
+        ["mbx_seen"] = "Прочитано",
+        ["mbx_thread_count"] = "Сообщений в переписке: {0}",
+        ["mbx_thread_new"] = "Новая переписка",
+        ["mbx_thread_empty"] = "С {0} пока нет сообщений. Напиши первое ниже.",
+        ["mbx_delete_thread"] = "Удалить переписку",
+        ["mbx_delete_thread_q"] = "Удалить всю переписку с {0}? Она исчезнет только у тебя, {0} по-прежнему её видит.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5047,7 +5075,7 @@ internal static class Strings
         ["mbx_unblock"] = "إلغاء حظر {0}",
         ["mbx_block_name"] = "حظر رسائل {0}",
         ["mbx_empty"] = "لا توجد رسائل بعد. راسل أحدًا عبر «رسالة جديدة» أو من ملفه الشخصي.",
-        ["mbx_pick"] = "اختر رسالة من اليسار أو اكتب رسالة جديدة بالأسفل.",
+        ["mbx_pick"] = "اختر محادثة من اليسار أو اكتب رسالة جديدة بالأسفل.",
         ["mbx_to"] = "إلى",
         ["mbx_send"] = "إرسال",
         ["mbx_sent"] = "تم إرسال الرسالة إلى {0}.",
@@ -5098,6 +5126,13 @@ internal static class Strings
         ["star_hint_text"] = "يسعدنا وجودك! مشغّل المجتمع مشروع هواة مجاني.\n\nنجمة على GitHub تساعدنا كثيرًا: كلما زادت شهرة المشروع، حصلنا أسرع على شهادة توقيع شيفرة مجانية، ولن يحذّر Windows بعدها من \"ناشر غير معروف\".\n\nتحتاج إلى حساب GitHub (مجاني). نسأل مرة واحدة فقط.",
         ["star_yes"] = "فتح GitHub",
         ["star_no"] = "لا، شكرًا",
+        ["mbx_you"] = "أنت",
+        ["mbx_seen"] = "تمت القراءة",
+        ["mbx_thread_count"] = "{0} رسائل في هذه المحادثة",
+        ["mbx_thread_new"] = "محادثة جديدة",
+        ["mbx_thread_empty"] = "لا توجد رسائل مع {0} بعد. اكتب أول رسالة بالأسفل.",
+        ["mbx_delete_thread"] = "حذف المحادثة",
+        ["mbx_delete_thread_q"] = "حذف المحادثة كاملة مع {0}؟ تُحذف عندك فقط، وسيظل {0} يراها.",
     };
 
 }

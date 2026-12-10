@@ -1262,7 +1262,7 @@
            <TextBlock Text="{loc:T mbx_to}" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
            <TextBox x:Name="MailTo" MaxLength="32"/>
           </DockPanel>
-          <TextBox x:Name="MailBody" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" Height="110" VerticalScrollBarVisibility="Auto" TextChanged="MailBody_TextChanged"/>
+          <TextBox x:Name="MailBody" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" Height="84" VerticalScrollBarVisibility="Auto" TextChanged="MailBody_TextChanged"/>
           <DockPanel Margin="0,8,0,0">
            <Button DockPanel.Dock="Right" Click="MailSend_Click" x:Name="MailSendButton" Style="{StaticResource PrimaryButton}" Padding="18,9">
             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T mbx_send}" FontWeight="Bold"/></StackPanel>
@@ -1271,28 +1271,26 @@
            <TextBlock x:Name="MailStatus" FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
           </DockPanel>
          </StackPanel>
-         <!-- Lesen -->
-         <StackPanel x:Name="MailReader" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,0,0,16">
-          <DockPanel Margin="0,0,0,10">
-           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
-            <Button Click="MailReply_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_reply}" AutomationProperties.Name="{loc:T mbx_reply}"><TextBlock Text="&#xf3e5;" Style="{StaticResource Icon}" Margin="0"/></Button>
+         <TextBlock x:Name="MailHint" DockPanel.Dock="Top" Text="{loc:T mbx_pick}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
+         <!-- Gespräch -->
+         <DockPanel x:Name="MailReader" Visibility="Collapsed" Margin="0,0,0,12">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
             <Button Click="MailProfile_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_profile}" AutomationProperties.Name="{loc:T mbx_profile}"><TextBlock Text="&#xf007;" Style="{StaticResource Icon}" Margin="0"/></Button>
             <Button Click="MailBlock_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_block}" AutomationProperties.Name="{loc:T mbx_block}"><TextBlock Text="&#xf05e;" Style="{StaticResource Icon}" Margin="0"/></Button>
-            <Button Click="MailReport_Click" x:Name="MailReportButton" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_report}" AutomationProperties.Name="{loc:T mbx_report}"><TextBlock Text="&#xf024;" Style="{StaticResource Icon}" Margin="0"/></Button>
-            <Button Click="MailDelete_Click" Padding="10,6" FontSize="11" ToolTip="{loc:T mbx_delete}" AutomationProperties.Name="{loc:T mbx_delete}"><TextBlock Text="&#xf2ed;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailDelete_Click" Padding="10,6" FontSize="11" ToolTip="{loc:T mbx_delete_thread}" AutomationProperties.Name="{loc:T mbx_delete_thread}"><TextBlock Text="&#xf2ed;" Style="{StaticResource Icon}" Margin="0"/></Button>
            </StackPanel>
-           <Grid x:Name="MailFromAvatar" Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Top"/>
-           <StackPanel>
+           <Grid x:Name="MailFromAvatar" Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Center"/>
+           <StackPanel VerticalAlignment="Center">
             <TextBlock x:Name="MailFrom" FontSize="16" FontWeight="Black"/>
             <TextBlock x:Name="MailWhen" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
            </StackPanel>
           </DockPanel>
-          <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
-           <TextBox x:Name="MailText" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0" Padding="0" FontSize="14" Foreground="#E1E7EF"/>
+          <Border DockPanel.Dock="Top" Height="1" Background="#22FFFFFF" Margin="0,0,0,8"/>
+          <ScrollViewer x:Name="MailThreadScroll" VerticalScrollBarVisibility="Auto">
+           <StackPanel x:Name="MailThread" Margin="0,4,8,4"/>
           </ScrollViewer>
-         </StackPanel>
-         <TextBlock x:Name="MailHint" DockPanel.Dock="Top" Text="{loc:T mbx_pick}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
-         <Border/>
+         </DockPanel>
         </DockPanel>
        </Border>
       </Grid>
