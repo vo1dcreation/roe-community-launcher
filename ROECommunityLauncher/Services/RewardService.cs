@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using ROECommunityLauncher.Roe;
 
 namespace ROECommunityLauncher.Services;
 
