@@ -501,7 +501,7 @@ public partial class MainWindow
         // Titelbild: Vorschaubilder, Standard = Wallpaper
         var bannerLabel = Label("pfe_banner"); bannerLabel.Margin = new Thickness(0, 4, 0, 8);
         body.Children.Add(bannerLabel);
-        body.Children.Add(BannerPicker(() => draft.Banner, id => draft.Banner = id));
+        body.Children.Add(BannerPicker(() => draft.Banner, id => draft.Banner = id, 2));
         // Herkunft: Suchfeld + Liste mit Flaggen
         body.Children.Add(Label("pfe_country"));
         var countryNow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
@@ -681,57 +681,69 @@ public partial class MainWindow
         search.Focus();
     }
 
-    /// <summary>Vorschaubilder aller Titelbilder; die erste Kachel ist der Standard (Wallpaper).</summary>
-    private ScrollViewer BannerPicker(Func<string> current, Action<string> pick)
+    /// <summary>
+    /// Titelbild-Auswahl in Gruppen (Standard, Ring of Elysium, Figuren, Exklusiv) als Raster mit gleich großen Kacheln.
+    /// Das gewählte Bild hat einen orangen Rahmen und einen Haken; gesperrte exklusive Bilder sind ausgegraut mit Schloss.
+    /// </summary>
+    private ScrollViewer BannerPicker(Func<string> current, Action<string> pick, int columns = 2)
     {
-        var banners = new WrapPanel();
-        var frames = new List<(Border Frame, string Id)>();
-        void Mark() { foreach (var (f, id) in frames) f.BorderBrush = id == current() ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)); }
-        foreach (var id in new[] { "" }.Concat(ProfileService.Banners))
+        var frames = new List<(Border Frame, Border Check, string Id)>();
+        var dim = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+        void Mark()
         {
-            var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), ClipToBounds = true,
-                                          Child = new Border { Width = 252, Height = 63, CornerRadius = new CornerRadius(3),
-                                                               Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill } } };
-            var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Cursor = Cursors.Hand,
-                                 ToolTip = id == "" ? Loc.T("pfe_banner_default") : null, Style = (Style)FindResource("SpRow") };
-            var bid = id;
-            b.Click += (_, _) => { pick(bid); Mark(); };
-            frames.Add((thumbFrame, id));
-            banners.Children.Add(b);
-        }
-        // Exklusive Titelbilder: freigeschaltete wählbar, die anderen ausgegraut mit Hinweis, wie man sie bekommt
-        var exclusive = RewardService.Banners.ToList();
-        var all = new StackPanel();
-        all.Children.Add(banners);
-        if (exclusive.Count > 0)
-        {
-            all.Children.Add(new TextBlock { Text = Loc.T("rw_exclusive"), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, 8, 0, 8) });
-            var ex = new WrapPanel();
-            foreach (var r in exclusive)
+            foreach (var (f, c, id) in frames)
             {
-                var owned = _myOwned.Contains(r.Id) || current() == r.Id;
-                var inner = new Grid { Width = 252, Height = 63 };
-                inner.Children.Add(new Border { CornerRadius = new CornerRadius(3), Background = new ImageBrush(ProfileService.BannerImage(r.Id, true)) { Stretch = Stretch.UniformToFill },
-                                                Opacity = owned ? 1 : 0.3 });
-                if (!owned)
-                    inner.Children.Add(new TextBlock { Text = "\uf023", Style = (Style)FindResource("Icon"), FontSize = 20, Margin = new Thickness(0),
-                                                       HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
-                var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), ClipToBounds = true, Child = inner };
-                var tip = new StackPanel { MaxWidth = 280 };
-                tip.Children.Add(new TextBlock { Text = r.Title, FontWeight = FontWeights.Bold });
-                tip.Children.Add(new TextBlock { Text = owned ? Loc.T("rw_unlocked") : Loc.T("rw_locked", r.Hint), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
-                var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Cursor = owned ? Cursors.Hand : Cursors.Arrow,
-                                     ToolTip = tip, Style = (Style)FindResource("SpRow") };
-                ToolTipService.SetShowOnDisabled(b, true);
-                var bid = r.Id;
-                if (owned) b.Click += (_, _) => { pick(bid); Mark(); };
-                frames.Add((thumbFrame, r.Id));
-                ex.Children.Add(b);
+                var on = id == current();
+                f.BorderBrush = on ? (Brush)FindResource("OrangeBrush") : dim;
+                c.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
             }
-            all.Children.Add(ex);
         }
+        Button Tile(string id, bool locked, object? tip)
+        {
+            var img = new Border { CornerRadius = new CornerRadius(4), Background = new ImageBrush(ProfileService.BannerImage(id, true)) { Stretch = Stretch.UniformToFill },
+                                   Opacity = locked ? 0.3 : 1 };
+            var check = new Border { Width = 22, Height = 22, CornerRadius = new CornerRadius(11), Background = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(6),
+                                     HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Visibility = Visibility.Collapsed,
+                                     Child = new TextBlock { Text = "\uf00c", Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0), Foreground = Brushes.Black,
+                                                             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+            var inner = new Grid();
+            inner.Children.Add(img);
+            if (locked)
+                inner.Children.Add(new TextBlock { Text = "\uf023", Style = (Style)FindResource("Icon"), FontSize = 18, Margin = new Thickness(0),
+                                                   HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+            inner.Children.Add(check);
+            // Seitenverhältnis 4:1 wie im Profil
+            var box = new Viewbox { Stretch = Stretch.Uniform, Child = new Grid { Width = 400, Height = 100, Children = { inner } } };
+            var frame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(6), Padding = new Thickness(1), Child = box, BorderBrush = dim };
+            var b = new Button { Content = frame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 10, 10), Cursor = locked ? Cursors.Arrow : Cursors.Hand,
+                                 ToolTip = tip, Style = (Style)FindResource("SpRow"), HorizontalContentAlignment = HorizontalAlignment.Stretch };
+            if (!locked) b.Click += (_, _) => { pick(id); Mark(); };
+            frames.Add((frame, check, id));
+            return b;
+        }
+        var all = new StackPanel();
+        void Group(string title, IEnumerable<Button> tiles)
+        {
+            var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = columns, Margin = new Thickness(0, 0, -10, 6) };
+            foreach (var t in tiles) grid.Children.Add(t);
+            if (grid.Children.Count == 0) return;
+            all.Children.Add(new TextBlock { Text = title, Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, all.Children.Count == 0 ? 0 : 10, 0, 8) });
+            all.Children.Add(grid);
+        }
+        Group(Loc.T("pfe_banner_group_std"), new[] { Tile("", false, Loc.T("pfe_banner_default")) });
+        Group(Loc.T("pfe_banner_group_roe"), ProfileService.Banners.Where(x => x.StartsWith("roe_", StringComparison.Ordinal)).Select(x => Tile(x, false, null)));
+        Group(Loc.T("pfe_banner_group_chars"), ProfileService.Banners.Where(x => !x.StartsWith("roe_", StringComparison.Ordinal)).Select(x => Tile(x, false, Loc.T("avn_" + x))));
+        // Exklusiv: freigeschaltete wählbar, die anderen ausgegraut mit Hinweis, wie man sie bekommt
+        Group(Loc.T("rw_exclusive"), RewardService.Banners.Select(r =>
+        {
+            var owned = _myOwned.Contains(r.Id) || current() == r.Id;
+            var tip = new StackPanel { MaxWidth = 280 };
+            tip.Children.Add(new TextBlock { Text = r.Title, FontWeight = FontWeights.Bold });
+            tip.Children.Add(new TextBlock { Text = owned ? Loc.T("rw_unlocked") : Loc.T("rw_locked", r.Hint), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+            return Tile(r.Id, !owned, tip);
+        }));
         Mark();
-        return new ScrollViewer { Content = all, MaxHeight = 230, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        return new ScrollViewer { Content = all, MaxHeight = 230, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(0, 0, 8, 0) };
     }
 
     private void PfAvatar_Click(object sender, MouseButtonEventArgs e) { if (IsMe(_pfName)) SpAvatar_Click(this, new RoutedEventArgs()); }
@@ -753,8 +765,8 @@ public partial class MainWindow
             var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, src);
             if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); }
             else status.Text = "";
-        });
-        picker.MaxHeight = 480;
+        }, 3);
+        picker.MaxHeight = 540;
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
         var close = new Button { Content = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), Margin = new Thickness(0) }, Padding = new Thickness(10, 6, 10, 6), ToolTip = Loc.T("pfe_close") };
         close.Click += (_, _) => CloseProfileEditor();
@@ -763,7 +775,7 @@ public partial class MainWindow
         head.Children.Add(new TextBlock { Text = Loc.T("prf_banner_change").ToUpper(UiCulture), FontSize = 18, FontWeight = FontWeights.Black, VerticalAlignment = VerticalAlignment.Center });
         var card = new StackPanel();
         card.Children.Add(head); card.Children.Add(picker); card.Children.Add(status);
-        ShowOverlay(card, 600, false);
+        ShowOverlay(card, Math.Min(960, Math.Max(600, ContentRoot.ActualWidth - 80)), false);
     }
 
     /// <summary>Dunkle Ebene über dem Inhalt mit einer Karte in der Mitte (Bearbeiten, Titelbild).</summary>

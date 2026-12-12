@@ -49,11 +49,13 @@ public partial class MainWindow
     private string AvServer => SelectedServer?.Address ?? "";
 
     /// <summary>Eigenen Avatar ändern (Kopf der Freundesleiste, Einstellungen).</summary>
-    private void SpAvatar_Click(object sender, RoutedEventArgs e)
+    private async void SpAvatar_Click(object sender, RoutedEventArgs e)
     {
         if (_social == null || _social.Token == "" || !ReportService.Configured(_cfg.SupportUrl)) { Dlg.Show(this, Loc.T("av_need_account"), Loc.T("av_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        await RewardService.PrepareAvatarsAsync(_cfg.SupportUrl);
+        if (_social == null || _social.Token == "") return;
         var name = _myName != "" ? _myName : _social.Name;
-        new AvatarWindow(this, _avatars, AvServer, name, _social.Token).ShowDialog();
+        new AvatarWindow(this, _avatars, AvServer, name, _social.Token, _myOwned).ShowDialog();
         UpdateFriendsBadge();
     }
 

@@ -7313,5 +7313,26 @@
   "zh": "未解锁。{0}",
   "ru": "Закрыто. {0}",
   "ar": "مقفل. {0}"
+ },
+ "pfe_banner_group_std": {
+  "de": "Standard",
+  "en": "Default",
+  "zh": "默认",
+  "ru": "Стандарт",
+  "ar": "الافتراضي"
+ },
+ "pfe_banner_group_roe": {
+  "de": "Ring of Elysium",
+  "en": "Ring of Elysium",
+  "zh": "无限法则",
+  "ru": "Ring of Elysium",
+  "ar": "Ring of Elysium"
+ },
+ "pfe_banner_group_chars": {
+  "de": "Figuren",
+  "en": "Characters",
+  "zh": "角色",
+  "ru": "Персонажи",
+  "ar": "الشخصيات"
  }
 }

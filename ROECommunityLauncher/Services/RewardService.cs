@@ -44,6 +44,7 @@ public static class RewardService
     public static Reward? Get(string id) => _catalog.TryGetValue(id, out var r) ? r : null;
 
     public static IEnumerable<Reward> Banners => _catalog.Values.Where(r => r.Kind == "banner").OrderBy(r => r.Order);
+    public static IEnumerable<Reward> Avatars => _catalog.Values.Where(r => r.Kind == "avatar").OrderBy(r => r.Order);
 
     /// <summary>Katalog laden (höchstens alle 30 Minuten neu).</summary>
     public static Task LoadAsync(string? supportUrl)
@@ -70,7 +71,7 @@ public static class RewardService
                 var id = Str(r, "id");
                 var kind = Str(r, "kind");
                 var image = Str(r, "image");
-                if (!IdRx.IsMatch(id) || kind is not ("badge" or "banner") || !PathRx.IsMatch(image)) continue;
+                if (!IdRx.IsMatch(id) || kind is not ("badge" or "banner" or "avatar") || !PathRx.IsMatch(image)) continue;
                 list[id] = new Reward(id, kind, r.TryGetProperty("order", out var o) && o.TryGetInt32(out var n) ? n : 100,
                     Local(r, "title", 60), Local(r, "hint", 200), image, Regex.Replace(Str(r, "v"), "[^0-9]", ""));
             }
@@ -105,7 +106,7 @@ public static class RewardService
             var bmp = new BitmapImage();
             bmp.BeginInit();
             bmp.UriSource = new Uri(file);
-            bmp.DecodePixelWidth = r.Kind == "banner" ? (thumb ? 520 : 1600) : 128;
+            bmp.DecodePixelWidth = r.Kind == "banner" ? (thumb ? 520 : 1600) : r.Kind == "avatar" ? 256 : 128;
             bmp.CacheOption = BitmapCacheOption.OnLoad;
             bmp.EndInit();
             bmp.Freeze();
@@ -124,6 +125,13 @@ public static class RewardService
         var tasks = ids.Where(IsReward).Distinct().Select(id => Get(id)).Where(r => r != null && !File.Exists(FileFor(r)))
                        .Select(r => Download(r!)).ToList();
         if (tasks.Count > 0) await Task.WhenAny(Task.WhenAll(tasks), Task.Delay(TimeSpan.FromSeconds(6)));
+    }
+
+    /// <summary>Katalog und alle exklusiven Avatare (für die Auswahl).</summary>
+    public static async Task PrepareAvatarsAsync(string? supportUrl)
+    {
+        await LoadAsync(supportUrl);
+        await PrepareAsync(supportUrl, Avatars.Select(a => a.Id).ToList());
     }
 
     /// <summary>Katalog und alle exklusiven Titelbilder (für die Auswahl).</summary>

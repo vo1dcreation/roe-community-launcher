@@ -1052,6 +1052,9 @@ internal static class Strings
         ["rw_exclusive"] = "Exklusiv",
         ["rw_unlocked"] = "Freigeschaltet. Klicken zum Auswählen.",
         ["rw_locked"] = "Gesperrt. {0}",
+        ["pfe_banner_group_std"] = "Standard",
+        ["pfe_banner_group_roe"] = "Ring of Elysium",
+        ["pfe_banner_group_chars"] = "Figuren",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2101,6 +2104,9 @@ internal static class Strings
         ["rw_exclusive"] = "Exclusive",
         ["rw_unlocked"] = "Unlocked. Click to select.",
         ["rw_locked"] = "Locked. {0}",
+        ["pfe_banner_group_std"] = "Default",
+        ["pfe_banner_group_roe"] = "Ring of Elysium",
+        ["pfe_banner_group_chars"] = "Characters",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3150,6 +3156,9 @@ internal static class Strings
         ["rw_exclusive"] = "专属",
         ["rw_unlocked"] = "已解锁。点击选择。",
         ["rw_locked"] = "未解锁。{0}",
+        ["pfe_banner_group_std"] = "默认",
+        ["pfe_banner_group_roe"] = "无限法则",
+        ["pfe_banner_group_chars"] = "角色",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4199,6 +4208,9 @@ internal static class Strings
         ["rw_exclusive"] = "Эксклюзив",
         ["rw_unlocked"] = "Открыто. Нажми, чтобы выбрать.",
         ["rw_locked"] = "Закрыто. {0}",
+        ["pfe_banner_group_std"] = "Стандарт",
+        ["pfe_banner_group_roe"] = "Ring of Elysium",
+        ["pfe_banner_group_chars"] = "Персонажи",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5248,6 +5260,9 @@ internal static class Strings
         ["rw_exclusive"] = "حصري",
         ["rw_unlocked"] = "مفتوح. انقر للاختيار.",
         ["rw_locked"] = "مقفل. {0}",
+        ["pfe_banner_group_std"] = "الافتراضي",
+        ["pfe_banner_group_roe"] = "Ring of Elysium",
+        ["pfe_banner_group_chars"] = "الشخصيات",
     };
 
 }

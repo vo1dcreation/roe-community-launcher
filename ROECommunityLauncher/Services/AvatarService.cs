@@ -33,6 +33,7 @@ public sealed class AvatarService
     private readonly HashSet<string> _pending = new(StringComparer.OrdinalIgnoreCase);
     private readonly string _supportUrl;
     private bool _fetching;
+    private readonly HashSet<string> _rewardWanted = new();
     private DateTime _blockedUntil = DateTime.MinValue;
 
     /// <summary>Neue Daten oder Bilder: Ansichten neu zeichnen.</summary>
@@ -65,6 +66,8 @@ public sealed class AvatarService
 
     public static ImageSource Image(string id)
     {
+        // Exklusive Avatare (Belohnungen) kommen von der Support-Seite
+        if (RewardService.IsReward(id) && RewardService.Image(id) is { } rw) return rw;
         if (!Ids.Contains(id)) id = Ids[0];
         if (Builtin.TryGetValue(id, out var img)) return img;
         var bmp = new BitmapImage();
@@ -93,6 +96,12 @@ public sealed class AvatarService
             {
                 if (_discordImages.TryGetValue(e.Discord, out var di)) { if (di != null) return di; }
                 else _ = LoadDiscordAsync(e.Discord);
+            }
+            if (e.Id != "" && RewardService.IsReward(e.Id) && RewardService.Image(e.Id) == null)
+            {
+                // Bild noch nicht geladen: einmal holen, bis dahin der automatische Avatar
+                if (_rewardWanted.Add(e.Id)) _ = RewardService.PrepareAsync(_supportUrl, new[] { e.Id }).ContinueWith(_ => Changed?.Invoke(), TaskScheduler.Default);
+                return Image(AutoId(name));
             }
             if (e.Id != "") return Image(e.Id);
         }
@@ -129,7 +138,7 @@ public sealed class AvatarService
                     foreach (var p in av.EnumerateObject())
                     {
                         var e = new Entry { At = now };
-                        if (p.Value.TryGetProperty("id", out var id) && id.GetString() is { } s && Ids.Contains(s)) e.Id = s;
+                        if (p.Value.TryGetProperty("id", out var id) && id.GetString() is { } s && (Ids.Contains(s) || RewardService.IsReward(s))) e.Id = s;
                         if (p.Value.TryGetProperty("discord", out var d) && d.GetString() is { } u && u.StartsWith("https://cdn.discordapp.com/avatars/", StringComparison.Ordinal)) e.Discord = u;
                         if (p.Value.TryGetProperty("discord_linked", out var dl) && dl.ValueKind == JsonValueKind.True) e.DiscordLinked = true;
                         _known[Key(server, p.Name)] = e;

@@ -14,12 +14,14 @@ public partial class AvatarWindow : Window
     private readonly string _server, _name, _token;
     private string _current;
     private bool _busy;
+    private readonly HashSet<string> _owned;
 
-    public AvatarWindow(Window owner, AvatarService av, string server, string name, string token)
+    public AvatarWindow(Window owner, AvatarService av, string server, string name, string token, IEnumerable<string>? owned = null)
     {
         InitializeComponent();
         Owner = owner;
         _av = av; _server = server; _name = name; _token = token;
+        _owned = new HashSet<string>(owned ?? Array.Empty<string>());
         _current = av.Choice(server, name).Id;
         IntroText.Text = Loc.T("av_intro", name);
         Render();
@@ -47,6 +49,29 @@ public partial class AvatarWindow : Window
             b.Click += async (_, _) => await SetAsync(id);
             GridHost.Children.Add(b);
         }
+        // Exklusive Avatare: freigeschaltete wählbar, die anderen ausgegraut mit Hinweis, wie man sie bekommt
+        ExclusiveHost.Children.Clear();
+        foreach (var r in RewardService.Avatars)
+        {
+            var owned = _owned.Contains(r.Id) || _current == r.Id;
+            var on = r.Id == _current;
+            var img = new Rectangle { Width = 72, Height = 72, RadiusX = 10, RadiusY = 10, Opacity = owned ? 1 : 0.3,
+                                      Fill = RewardService.Image(r.Id) is { } src ? new ImageBrush(src) { Stretch = Stretch.UniformToFill } : new SolidColorBrush(Color.FromRgb(0x1A, 0x22, 0x2C)) };
+            var ring = new Rectangle { Width = 82, Height = 82, RadiusX = 13, RadiusY = 13, StrokeThickness = 3, Stroke = on ? (Brush)FindResource("OrangeBrush") : Brushes.Transparent };
+            var g = new Grid { Width = 84, Height = 84 };
+            g.Children.Add(ring); g.Children.Add(img);
+            if (!owned) g.Children.Add(new TextBlock { Text = "\uf023", Style = (Style)FindResource("Icon"), FontSize = 18, Margin = new Thickness(0),
+                                                        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+            var tip = r.Title + "\n" + (owned ? Loc.T("rw_unlocked") : Loc.T("rw_locked", r.Hint));
+            var b = new Button { Content = g, Style = (Style)FindResource("SpRow"), Margin = new Thickness(5), Padding = new Thickness(0), ToolTip = tip,
+                                 Cursor = owned ? System.Windows.Input.Cursors.Hand : System.Windows.Input.Cursors.Arrow };
+            System.Windows.Automation.AutomationProperties.SetName(b, r.Title);
+            var id = r.Id;
+            if (owned) b.Click += async (_, _) => await SetAsync(id);
+            ExclusiveHost.Children.Add(b);
+        }
+        ExclusiveLabel.Visibility = ExclusiveHost.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
         var (_, linked) = _av.Choice(_server, _name);
         DiscordBox.Visibility = _av.DiscordAvailable || linked ? Visibility.Visible : Visibility.Collapsed;
         DiscordButton.Content = Loc.T(linked ? (_current == "discord" ? "av_discord_active" : "av_discord_use") : "av_discord_link");
