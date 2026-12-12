@@ -22,6 +22,8 @@ public sealed class PlayerProfile
     public DateTime? Since;
     public long SolBestMs;
     public int SolDays;
+    /// <summary>Abzeichen (Belohnungen vom Team), sortiert wie im Katalog.</summary>
+    public List<PlayerBadge> Badges = new();
 }
 
 /// <summary>Eine Nachricht. Out = von mir gesendet (dann ist To der Empfänger), sonst empfangen (From = Absender).</summary>
@@ -76,6 +78,8 @@ public static class ProfileService
     /// <summary>Titelbild; leer oder unbekannt = Wallpaper. thumb = kleine Vorschau für die Auswahl.</summary>
     public static ImageSource BannerImage(string id, bool thumb = false)
     {
+        // Exklusive Titelbilder (Belohnungen) kommen von der Support-Seite; bis sie geladen sind: Wallpaper
+        if (RewardService.IsReward(id) && RewardService.Image(id, thumb) is { } rw) return rw;
         var path = Banners.Contains(id) ? $"Assets/Banners/{id}.jpg" : "Assets/wallpaper.jpg";
         var key = path + (thumb ? "|t" : "");
         if (BannerCache.TryGetValue(key, out var img)) return img;
@@ -217,7 +221,7 @@ public static class ProfileService
             Launcher = p.TryGetProperty("launcher", out var l) && l.ValueKind == JsonValueKind.True,
             Country = Str(p, "country", 2) is var c && c.Length == 2 && c.All(char.IsAsciiLetterLower) ? c : "",
             Bio = Str(p, "bio", 400),
-            Banner = Str(p, "banner", 40) is var bn && Banners.Contains(bn) ? bn : "",
+            Banner = Str(p, "banner", 60) is var bn && (Banners.Contains(bn) || RewardService.IsReward(bn)) ? bn : "",
             Mail = Str(p, "mail", 10) is "friends" or "none" ? Str(p, "mail", 10) : "all",
             Since = DateTime.TryParseExact(Str(p, "since", 10), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null,
         };
@@ -227,6 +231,11 @@ public static class ProfileService
         if (p.TryGetProperty("links", out var lk) && lk.ValueKind == JsonValueKind.Object)
             foreach (var k in LinkKinds)
                 if (Str(lk, k.Key, 40) is { Length: > 0 } h && LinkValid(k.Key, h)) pr.Links[k.Key] = h;
+        if (p.TryGetProperty("badges", out var bs) && bs.ValueKind == JsonValueKind.Array)
+            foreach (var b in bs.EnumerateArray().Take(30))
+                if (b.ValueKind == JsonValueKind.Object && Str(b, "id", 60) is var bid && RewardService.IsReward(bid))
+                    pr.Badges.Add(new PlayerBadge(bid, Str(b, "note", 120),
+                        DateTime.TryParseExact(Str(b, "at", 10), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var bat) ? bat : null));
         if (sol is { ValueKind: JsonValueKind.Object } s) { pr.SolBestMs = Num(s, "best_ms"); pr.SolDays = (int)Num(s, "days"); }
         return pr;
     }
@@ -240,11 +249,15 @@ public static class ProfileService
     }
 
     /// <summary>Eigenes Profil (legt es beim ersten Mal an) und ungelesene Nachrichten.</summary>
-    public static async Task<(PlayerProfile? Profile, int Unread, string Error)> MeAsync(string supportUrl, RmIdentity who)
+    public static async Task<(PlayerProfile? Profile, int Unread, string Error, List<string> Owned)> MeAsync(string supportUrl, RmIdentity who)
     {
         var j = await PostAsync(supportUrl, "me", Who(who));
-        if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return (null, 0, Err(j));
-        return (Parse(p, null), (int)Num(j.Value, "unread"), "");
+        if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return (null, 0, Err(j), new());
+        var owned = new List<string>();
+        if (j.Value.TryGetProperty("owned", out var ow) && ow.ValueKind == JsonValueKind.Array)
+            foreach (var o in ow.EnumerateArray().Take(200))
+                if (o.ValueKind == JsonValueKind.String && RewardService.IsReward(o.GetString() ?? "")) owned.Add(o.GetString()!);
+        return (Parse(p, null), (int)Num(j.Value, "unread"), "", owned);
     }
 
     public static async Task<string> SaveAsync(string supportUrl, RmIdentity who, PlayerProfile pr)

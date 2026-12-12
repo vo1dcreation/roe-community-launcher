@@ -64,6 +64,8 @@ public sealed class UserSettings
     public int PlayCount { get; set; }
     /// <summary>Hinweis „Stern auf GitHub“ schon gezeigt.</summary>
     public bool StarHintShown { get; set; }
+    /// <summary>Belohnungen, auf die der Launcher schon hingewiesen hat.</summary>
+    public List<string> SeenRewards { get; set; } = new();
     /// <summary>Geschlossene Flüster-Chats (Name klein → Zeitpunkt der letzten Nachricht beim Schließen). Neue Nachrichten öffnen sie wieder.</summary>
     public Dictionary<string, long> ClosedChats { get; set; } = new();
     public bool TrayHintShown { get; set; }

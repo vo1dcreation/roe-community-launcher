@@ -1046,6 +1046,12 @@ internal static class Strings
         ["news_prev"] = "Vorherige Seite",
         ["news_next"] = "Nächste Seite",
         ["news_page"] = "Seite {0} von {1}",
+        ["rw_toast_title"] = "Neue Belohnung!",
+        ["rw_toast_text"] = "Freigeschaltet: {0}. Schau in dein Profil.",
+        ["rw_since"] = "Erhalten am {0}",
+        ["rw_exclusive"] = "Exklusiv",
+        ["rw_unlocked"] = "Freigeschaltet. Klicken zum Auswählen.",
+        ["rw_locked"] = "Gesperrt. {0}",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2089,6 +2095,12 @@ internal static class Strings
         ["news_prev"] = "Previous page",
         ["news_next"] = "Next page",
         ["news_page"] = "Page {0} of {1}",
+        ["rw_toast_title"] = "New reward!",
+        ["rw_toast_text"] = "Unlocked: {0}. Check out your profile.",
+        ["rw_since"] = "Earned on {0}",
+        ["rw_exclusive"] = "Exclusive",
+        ["rw_unlocked"] = "Unlocked. Click to select.",
+        ["rw_locked"] = "Locked. {0}",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3132,6 +3144,12 @@ internal static class Strings
         ["news_prev"] = "上一页",
         ["news_next"] = "下一页",
         ["news_page"] = "第 {0} 页，共 {1} 页",
+        ["rw_toast_title"] = "获得新奖励！",
+        ["rw_toast_text"] = "已解锁：{0}。快去看看你的个人资料。",
+        ["rw_since"] = "获得于 {0}",
+        ["rw_exclusive"] = "专属",
+        ["rw_unlocked"] = "已解锁。点击选择。",
+        ["rw_locked"] = "未解锁。{0}",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4175,6 +4193,12 @@ internal static class Strings
         ["news_prev"] = "Предыдущая страница",
         ["news_next"] = "Следующая страница",
         ["news_page"] = "Страница {0} из {1}",
+        ["rw_toast_title"] = "Новая награда!",
+        ["rw_toast_text"] = "Открыто: {0}. Загляни в свой профиль.",
+        ["rw_since"] = "Получено {0}",
+        ["rw_exclusive"] = "Эксклюзив",
+        ["rw_unlocked"] = "Открыто. Нажми, чтобы выбрать.",
+        ["rw_locked"] = "Закрыто. {0}",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5218,6 +5242,12 @@ internal static class Strings
         ["news_prev"] = "الصفحة السابقة",
         ["news_next"] = "الصفحة التالية",
         ["news_page"] = "الصفحة {0} من {1}",
+        ["rw_toast_title"] = "مكافأة جديدة!",
+        ["rw_toast_text"] = "تم فتح: {0}. ألقِ نظرة على ملفك الشخصي.",
+        ["rw_since"] = "حصلت عليها في {0}",
+        ["rw_exclusive"] = "حصري",
+        ["rw_unlocked"] = "مفتوح. انقر للاختيار.",
+        ["rw_locked"] = "مقفل. {0}",
     };
 
 }

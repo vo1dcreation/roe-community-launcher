@@ -28,6 +28,7 @@ public partial class MainWindow
     private LbInfo? _pfLbInfo;
     private string _pfLbBase = "";
     private int _pfLoad;
+    private List<string> _myOwned = new();
 
     private bool ProfileOn => RmWho != null && RoadmapService.Enabled(_cfg.SupportUrl);
     private string MyName => RmWho?.Name ?? "";
@@ -115,6 +116,8 @@ public partial class MainWindow
             if (me.Profile == null) { MailPill.Visibility = Visibility.Collapsed; return; }
             if (RmWho?.Name != who.Name) return;   // inzwischen gewechselt
             _myProfile = me.Profile; _myProfileKey = key; n = me.Unread;
+            _myOwned = me.Owned;
+            _ = NotifyNewRewardsAsync(me.Owned);
         }
         else n = await ProfileService.UnreadAsync(_cfg.SupportUrl!, who);
         if (n < 0 || RmWho?.Name != who.Name) return;
@@ -126,6 +129,21 @@ public partial class MainWindow
             Toast.Show(Loc.T("mbx_title"), n - before == 1 ? Loc.T("mbx_toast_one") : Loc.T("mbx_toast_many", n - before), "✉",
                 () => { BringToFront(); _ = OpenMailAsync(null); });
         if (MailPage.Visibility == Visibility.Visible && n > before && before >= 0) await LoadMailAsync();
+    }
+
+    /// <summary>Neue Belohnungen seit dem letzten Start: einmal Bescheid geben, Klick öffnet das eigene Profil.</summary>
+    private async Task NotifyNewRewardsAsync(List<string> owned)
+    {
+        var fresh = owned.Where(id => !_u.SeenRewards.Contains(id)).ToList();
+        if (fresh.Count == 0) return;
+        await RewardService.LoadAsync(_cfg.SupportUrl);
+        _u.SeenRewards = _u.SeenRewards.Union(fresh).ToList();
+        SettingsService.Save(_u);
+        var names = fresh.Select(id => RewardService.Get(id)?.Title).Where(t => !string.IsNullOrEmpty(t)).Distinct().ToList();
+        if (names.Count == 0) return;
+        var mine = MyName;
+        Toast.Show(Loc.T("rw_toast_title"), Loc.T("rw_toast_text", string.Join(", ", names)), "★",
+            () => { BringToFront(); if (mine != "") _ = OpenProfileAsync(mine); }, null, Toast.Green);
     }
 
     private void SetMailBadge(int n)
@@ -190,6 +208,9 @@ public partial class MainWindow
         if (load != _pfLoad) return;
         if (p == null) { PfNote.Text = Loc.T("prf_offline"); PfNote.Visibility = Visibility.Visible; return; }
         if (p.Name != "") _pfName = p.Name;
+        // Abzeichen und exklusives Titelbild von der Support-Seite holen (beim ersten Mal)
+        await RewardService.PrepareAsync(_cfg.SupportUrl, p.Badges.Select(b => b.Id).Append(p.Banner));
+        if (load != _pfLoad) return;
         _pfProfile = p;
         if (IsMe(name)) _myProfile = p;
         RenderProfileHead(_pfName, p);
@@ -213,6 +234,7 @@ public partial class MainWindow
         if (friend != null) meta.Add(FriendState(friend));
         else if (me) meta.Add(Loc.T("prf_you"));
         PfMeta.Text = (PfCountry.Text != "" ? "  ·  " : "") + string.Join("  ·  ", meta);
+        RenderBadges(p);
 
         var social = _social != null && _social.Token != "";
         PfEditButton.Visibility = me && p != null ? Visibility.Visible : Visibility.Collapsed;
@@ -227,6 +249,28 @@ public partial class MainWindow
         PfMoreButton.Visibility = Visibility.Visible;
         PfNote.Visibility = Visibility.Collapsed;
         if (p != null && !p.Launcher && !me) { PfNote.Text = Loc.T("prf_no_launcher", name); PfNote.Visibility = Visibility.Visible; }
+    }
+
+    /// <summary>Abzeichen unter dem Namen: Bild und Name, beim Überfahren Anlass und Datum.</summary>
+    private void RenderBadges(PlayerProfile? p)
+    {
+        PfBadges.Children.Clear();
+        foreach (var b in p?.Badges ?? new())
+        {
+            if (RewardService.Get(b.Id) is not { } r) continue;
+            var tip = new StackPanel { MaxWidth = 280 };
+            tip.Children.Add(new TextBlock { Text = r.Title, FontWeight = FontWeights.Bold });
+            if (b.Note != "") tip.Children.Add(new TextBlock { Text = b.Note, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+            if (b.At is { } at) tip.Children.Add(new TextBlock { Text = Loc.T("rw_since", at.ToString("d", UiCulture)), Opacity = 0.7, Margin = new Thickness(0, 2, 0, 0) });
+            var row = new StackPanel { Orientation = Orientation.Horizontal };
+            if (RewardService.Image(b.Id) is { } img)
+                row.Children.Add(new Image { Source = img, Width = 22, Height = 22, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
+            row.Children.Add(new TextBlock { Text = r.Title, FontSize = 12, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center });
+            PfBadges.Children.Add(new Border { Child = row, Padding = new Thickness(6, 3, 10, 3), Margin = new Thickness(0, 0, 6, 6), CornerRadius = new CornerRadius(12),
+                                               Background = new SolidColorBrush(Color.FromArgb(0xB3, 0x0A, 0x0F, 0x16)),
+                                               BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), ToolTip = tip });
+        }
+        PfBadges.Visibility = PfBadges.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private bool MailAllowed(PlayerProfile p) => p.Launcher && p.Mail switch { "none" => false, "friends" => IsFriend(p.Name), _ => true };
@@ -438,8 +482,10 @@ public partial class MainWindow
 
     private Grid? _pe;
 
-    private void PfEdit_Click(object sender, RoutedEventArgs e)
+    private async void PfEdit_Click(object sender, RoutedEventArgs e)
     {
+        if (_pfProfile == null || !IsMe(_pfName)) return;
+        await RewardService.PrepareBannersAsync(_cfg.SupportUrl);
         if (_pfProfile == null || !IsMe(_pfName)) return;
         ShowProfileEditor(_pfProfile);
     }
@@ -653,15 +699,48 @@ public partial class MainWindow
             frames.Add((thumbFrame, id));
             banners.Children.Add(b);
         }
+        // Exklusive Titelbilder: freigeschaltete wählbar, die anderen ausgegraut mit Hinweis, wie man sie bekommt
+        var exclusive = RewardService.Banners.ToList();
+        var all = new StackPanel();
+        all.Children.Add(banners);
+        if (exclusive.Count > 0)
+        {
+            all.Children.Add(new TextBlock { Text = Loc.T("rw_exclusive"), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, 8, 0, 8) });
+            var ex = new WrapPanel();
+            foreach (var r in exclusive)
+            {
+                var owned = _myOwned.Contains(r.Id) || current() == r.Id;
+                var inner = new Grid { Width = 252, Height = 63 };
+                inner.Children.Add(new Border { CornerRadius = new CornerRadius(3), Background = new ImageBrush(ProfileService.BannerImage(r.Id, true)) { Stretch = Stretch.UniformToFill },
+                                                Opacity = owned ? 1 : 0.3 });
+                if (!owned)
+                    inner.Children.Add(new TextBlock { Text = "\uf023", Style = (Style)FindResource("Icon"), FontSize = 20, Margin = new Thickness(0),
+                                                       HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+                var thumbFrame = new Border { BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5), ClipToBounds = true, Child = inner };
+                var tip = new StackPanel { MaxWidth = 280 };
+                tip.Children.Add(new TextBlock { Text = r.Title, FontWeight = FontWeights.Bold });
+                tip.Children.Add(new TextBlock { Text = owned ? Loc.T("rw_unlocked") : Loc.T("rw_locked", r.Hint), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+                var b = new Button { Content = thumbFrame, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 8), Cursor = owned ? Cursors.Hand : Cursors.Arrow,
+                                     ToolTip = tip, Style = (Style)FindResource("SpRow") };
+                ToolTipService.SetShowOnDisabled(b, true);
+                var bid = r.Id;
+                if (owned) b.Click += (_, _) => { pick(bid); Mark(); };
+                frames.Add((thumbFrame, r.Id));
+                ex.Children.Add(b);
+            }
+            all.Children.Add(ex);
+        }
         Mark();
-        return new ScrollViewer { Content = banners, MaxHeight = 230, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        return new ScrollViewer { Content = all, MaxHeight = 230, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
     }
 
     private void PfAvatar_Click(object sender, MouseButtonEventArgs e) { if (IsMe(_pfName)) SpAvatar_Click(this, new RoutedEventArgs()); }
 
     /// <summary>Knopf im Titelbild: Auswahl öffnen, ein Klick speichert sofort.</summary>
-    private void PfBanner_Click(object sender, RoutedEventArgs e)
+    private async void PfBanner_Click(object sender, RoutedEventArgs e)
     {
+        if (_pfProfile == null || !IsMe(_pfName)) return;
+        await RewardService.PrepareBannersAsync(_cfg.SupportUrl);
         if (_pfProfile is not { } src || !IsMe(_pfName)) return;
         CloseProfileEditor();
         var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };

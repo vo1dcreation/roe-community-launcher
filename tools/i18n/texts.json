@@ -7271,5 +7271,47 @@
   "zh": "第 {0} 页，共 {1} 页",
   "ru": "Страница {0} из {1}",
   "ar": "الصفحة {0} من {1}"
+ },
+ "rw_toast_title": {
+  "de": "Neue Belohnung!",
+  "en": "New reward!",
+  "zh": "获得新奖励！",
+  "ru": "Новая награда!",
+  "ar": "مكافأة جديدة!"
+ },
+ "rw_toast_text": {
+  "de": "Freigeschaltet: {0}. Schau in dein Profil.",
+  "en": "Unlocked: {0}. Check out your profile.",
+  "zh": "已解锁：{0}。快去看看你的个人资料。",
+  "ru": "Открыто: {0}. Загляни в свой профиль.",
+  "ar": "تم فتح: {0}. ألقِ نظرة على ملفك الشخصي."
+ },
+ "rw_since": {
+  "de": "Erhalten am {0}",
+  "en": "Earned on {0}",
+  "zh": "获得于 {0}",
+  "ru": "Получено {0}",
+  "ar": "حصلت عليها في {0}"
+ },
+ "rw_exclusive": {
+  "de": "Exklusiv",
+  "en": "Exclusive",
+  "zh": "专属",
+  "ru": "Эксклюзив",
+  "ar": "حصري"
+ },
+ "rw_unlocked": {
+  "de": "Freigeschaltet. Klicken zum Auswählen.",
+  "en": "Unlocked. Click to select.",
+  "zh": "已解锁。点击选择。",
+  "ru": "Открыто. Нажми, чтобы выбрать.",
+  "ar": "مفتوح. انقر للاختيار."
+ },
+ "rw_locked": {
+  "de": "Gesperrt. {0}",
+  "en": "Locked. {0}",
+  "zh": "未解锁。{0}",
+  "ru": "Закрыто. {0}",
+  "ar": "مقفل. {0}"
  }
 }
