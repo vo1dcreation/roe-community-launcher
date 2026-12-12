@@ -1,487 +1,508 @@
 {
-  "version": 1,
-  "items": [
-    {
-      "id": "game-night-2",
-      "type": "event",
-      "date": "2026-12-08",
-      "start": "2026-12-12 20:00",
-      "end": "2026-12-12 23:59",
-      "image": "images/game-night.jpg",
-      "title": {
-        "de": "Game Night #2",
-        "en": "Game Night #2",
-        "zh": "游戏之夜 #2",
-        "ru": "Игровой вечер #2",
-        "ar": "ليلة الألعاب #2"
-      },
-      "text": {
-        "de": "Am Samstag, 12. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
-        "en": "On Saturday, 12 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
-        "zh": "12 月 12 日（周六）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
-        "ru": "В субботу, 12 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
-        "ar": "يوم السبت 12 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
-      },
-      "link": "https://discord.com/events/1569865030730522695/1579692423444172941"
-    },
-    {
-      "id": "game-night-1",
-      "type": "event",
-      "date": "2026-12-08",
-      "start": "2026-12-11 20:00",
-      "end": "2026-12-11 23:59",
-      "image": "images/game-night.jpg",
-      "title": {
-        "de": "Game Night #1",
-        "en": "Game Night #1",
-        "zh": "游戏之夜 #1",
-        "ru": "Игровой вечер #1",
-        "ar": "ليلة الألعاب #1"
-      },
-      "text": {
-        "de": "Am Freitag, 11. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
-        "en": "On Friday, 11 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
-        "zh": "12 月 11 日（周五）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
-        "ru": "В пятницу, 11 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
-        "ar": "يوم الجمعة 11 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
-      },
-      "link": "https://discord.com/events/1569865030730522695/1579691854281183444"
-    },
-    {
-      "id": "launcher-0.28",
-      "type": "patch",
-      "date": "2026-12-08",
-      "image": "images/launcher-0.28.jpg",
-      "title": {
-        "de": "Launcher 0.28: Spielerprofile und Postfach",
-        "en": "Launcher 0.28: Player profiles and mailbox",
-        "zh": "启动器 0.28：玩家资料与信箱",
-        "ru": "Лаунчер 0.28: профили игроков и почта",
-        "ar": "المشغّل 0.28: الملفات الشخصية وصندوق البريد"
-      },
-      "text": {
-        "de": "Jeder Launcher-Spieler hat jetzt ein eigenes Profil, und Nachrichten kommen auch an, wenn jemand offline ist.\n\nProfile\n• Klick auf einen Namen in der Freundesliste, der Rangliste oder im Chat und wähle „Profil ansehen“\n• 30 Titelbilder zur Auswahl, Herkunft mit Flagge, Sprachen, „Über mich“ und Links zu Twitch, YouTube, TikTok, X, Instagram, Steam und Discord\n• Alle Platzierungen aus der Rangliste auf einen Blick, die beste zuerst\n• Solitär der letzten 30 Tage: Bestzeit und gelöste Tages-Challenges\n• Dein eigenes Profil findest du in der Freundesleiste unter „Mein Profil“ oder im Menü im Infobereich\n\nPostfach\n• Schreib anderen Launcher-Spielern, auch wenn sie gerade offline sind\n• Neue Nachrichten zeigt der Briefumschlag oben rechts, auf Wunsch auch mit Benachrichtigung\n• Du entscheidest, wer dir schreiben darf: alle, nur Freunde oder niemand\n• Blockieren und Melden sind eingebaut, Nachrichten werden nach 90 Tagen gelöscht\n\nAußerdem\n• Bei niedrigen Fenstern, zum Beispiel auf Laptops, rückt das Menü zusammen\n• Updates tauschen die Programmdatei nicht mehr per Umbenennen aus, das vermeidet Fehlalarme mancher Virenscanner\n• Neues Metall-Logo in der Seitenleiste",
-        "en": "Every launcher player now has a profile, and messages arrive even when someone is offline.\n\nProfiles\n• Click a name in the friend list, the leaderboard or the chat and choose \"View profile\"\n• 30 banners to choose from, country flag, languages, about me and links to Twitch, YouTube, TikTok, X, Instagram, Steam and Discord\n• All leaderboard placements at a glance, best first\n• Solitaire of the last 30 days: best time and solved daily challenges\n• Find your own profile in the friends panel under \"My profile\" or in the tray menu\n\nMailbox\n• Write to other launcher players, even when they are offline\n• The envelope at the top right shows new messages, with a notification if you like\n• You decide who may write to you: everyone, friends only or nobody\n• Block and report are built in, messages are deleted after 90 days\n\nAlso\n• On low windows, for example on laptops, the menu moves closer together\n• Updates no longer replace the program file by renaming it, which avoids false alarms from some antivirus programs\n• New metal logo in the sidebar",
-        "zh": "现在每位启动器玩家都有自己的资料页，即使对方离线也能收到消息。\n\n资料\n• 在好友列表、排行榜或聊天中点击名字，选择“查看资料”\n• 30 张封面图可选，国家/地区旗帜、语言、自我介绍，以及 Twitch、YouTube、TikTok、X、Instagram、Steam 和 Discord 链接\n• 一目了然地查看所有排行榜排名，最佳排名在前\n• 最近 30 天的纸牌：最佳时间和完成的每日挑战\n• 你的资料在好友栏的“我的资料”或托盘菜单中\n\n信箱\n• 给其他启动器玩家写信，即使对方离线\n• 右上角的信封显示新消息，也可以开启通知\n• 由你决定谁可以给你发消息：所有人、仅好友或任何人都不行\n• 支持屏蔽和举报，消息在 90 天后删除\n\n此外\n• 窗口较矮时（例如笔记本电脑），菜单会更紧凑\n• 更新不再通过重命名替换程序文件，避免部分杀毒软件误报\n• 侧栏换上新的金属徽标",
-        "ru": "Теперь у каждого игрока лаунчера есть свой профиль, а сообщения доходят, даже если человек не в сети.\n\nПрофили\n• Нажми на имя в списке друзей, рейтинге или чате и выбери «Открыть профиль»\n• 30 обложек на выбор, флаг страны, языки, «О себе» и ссылки на Twitch, YouTube, TikTok, X, Instagram, Steam и Discord\n• Все места в рейтинге сразу, лучшее первым\n• Пасьянс за последние 30 дней: лучшее время и решённые ежедневные задачи\n• Свой профиль ты найдёшь в панели друзей под «Мой профиль» или в меню в трее\n\nПочта\n• Пиши другим игрокам лаунчера, даже если они не в сети\n• Конверт справа вверху показывает новые сообщения, по желанию с уведомлением\n• Ты решаешь, кто может тебе писать: все, только друзья или никто\n• Есть блокировка и жалобы, сообщения удаляются через 90 дней\n\nКроме того\n• В невысоких окнах, например на ноутбуках, меню становится компактнее\n• Обновления больше не заменяют файл программы переименованием, это убирает ложные срабатывания некоторых антивирусов\n• Новый металлический логотип на боковой панели",
-        "ar": "أصبح لكل لاعب في المشغّل ملف شخصي خاص به، وتصل الرسائل حتى عندما يكون الشخص غير متصل.\n\nالملفات الشخصية\n• انقر على اسم في قائمة الأصدقاء أو قائمة الترتيب أو الدردشة واختر «عرض الملف الشخصي»\n• 30 صورة غلاف للاختيار، علم البلد، اللغات، «نبذة عني» وروابط إلى Twitch وYouTube وTikTok وX وInstagram وSteam وDiscord\n• كل المراكز في قائمة الترتيب بنظرة واحدة، الأفضل أولًا\n• السوليتير في آخر 30 يومًا: أفضل وقت والتحديات اليومية المحلولة\n• تجد ملفك الشخصي في لوحة الأصدقاء تحت «ملفي الشخصي» أو في قائمة شريط المهام\n\nصندوق البريد\n• راسل لاعبي المشغّل الآخرين حتى عندما يكونون غير متصلين\n• يعرض الظرف في الأعلى يمينًا الرسائل الجديدة، ومع إشعار إن أردت\n• أنت تقرر من يمكنه مراسلتك: الجميع أو الأصدقاء فقط أو لا أحد\n• الحظر والإبلاغ مدمجان، وتُحذف الرسائل بعد 90 يومًا\n\nأيضًا\n• في النوافذ المنخفضة، مثل الحواسيب المحمولة، تصبح القائمة أكثر إحكامًا\n• لم تعد التحديثات تستبدل ملف البرنامج بإعادة التسمية، مما يتجنب الإنذارات الكاذبة لبعض برامج مكافحة الفيروسات\n• شعار معدني جديد في الشريط الجانبي"
-      },
-      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
-    },
-    {
-      "id": "launcher-0.27",
-      "type": "patch",
-      "date": "2026-12-07",
-      "image": "images/launcher-0.27.jpg",
-      "title": {
-        "de": "Launcher 0.27: Lounge mit Solitär und Minesweeper",
-        "en": "Launcher 0.27: Lounge with Solitaire and Minesweeper",
-        "zh": "启动器 0.27：休息室上线纸牌接龙和扫雷",
-        "ru": "Лаунчер 0.27: лаунж с пасьянсом и сапёром",
-        "ar": "المشغّل 0.27: الاستراحة مع سوليتير وكاسحة الألغام"
-      },
-      "text": {
-        "de": "Für die Wartezeit gibt es jetzt die Lounge, und die Startseite zeigt mehr vom Server.\n\nLounge\n• Neuer Menüpunkt mit kleinen Spielen. Startet RoE, wird alles pausiert\n\nSolitär\n• Tages-Challenge: alle spielen dieselben Karten, garantiert lösbar\n• Tages-Bestenliste für deinen Server, nur echte Lösungen zählen\n• Freunde herausfordern: Rechtsklick auf einen Freund, ihr spielt dieselben Karten\n• Deine Freunde sehen, wenn du Solitär spielst (in den Einstellungen abschaltbar)\n• Karten ziehen und ablegen, ein Klick legt sie an den besten Platz\n\nMinesweeper\n• Im RoE-Stil mit Lawinen-Kacheln und orangen Flaggen\n• Drei Schwierigkeiten, das erste Feld ist immer sicher\n\nStartseite\n• Klick auf eine Region: laufende Matches, Custom-Lobbys mit Modus und Füllstand und wer gerade sucht\n• Läuft eine Custom-Lobby, siehst du es direkt an der Region\n\nAußerdem\n• Einstellungen in Reitern, Flüster-Chats schließbar, schmalere Scrollleisten, neue News-Kacheln\n• Start mit Windows wieder mit Ladebildschirm, kein schwarzes Fenster mehr\n• Im Spiel aktualisiert sich der Launcher, sobald du ihn nach vorn holst",
-        "en": "There's now a Lounge for the wait, and the start page shows more of the server.\n\nLounge\n• New menu entry with small games. When RoE starts, everything pauses\n\nSolitaire\n• Daily challenge: everyone plays the same cards, always solvable\n• Daily leaderboard for your server, only real solutions count\n• Challenge friends: right click a friend and you both play the same cards\n• Your friends see when you're playing Solitaire (can be turned off in the settings)\n• Drag and drop the cards, one click puts a card on the best spot\n\nMinesweeper\n• RoE style with avalanche tiles and orange flags\n• Three difficulties, the first tile is always safe\n\nStart page\n• Click a region: running matches, custom lobbies with mode and how full they are, and who is searching\n• When a custom lobby is running, you see it right at the region\n\nAlso\n• Settings in tabs, whisper chats can be closed, slimmer scrollbars, new news tiles\n• Starting with Windows shows the loading screen again, no more black window\n• While playing, the launcher updates as soon as you bring it to the front",
-        "zh": "现在有了可以打发等待时间的休息室，首页也能看到更多服务器信息。\n\n休息室\n• 新菜单项，内含小游戏。RoE 启动时全部自动暂停\n\n纸牌接龙\n• 每日挑战：所有人使用相同的牌，保证可解\n• 本服务器的每日排行榜，只有真正的解法才算数\n• 挑战好友：右键点击好友，你们会玩同一副牌\n• 好友能看到你正在玩纸牌（可在设置中关闭）\n• 拖放卡牌，单击即可放到最佳位置\n\n扫雷\n• RoE 风格，雪崩图块和橙色旗帜\n• 三种难度，第一格永远安全\n\n首页\n• 点击地区：查看进行中的比赛、带模式和人数的自定义房间以及正在匹配的玩家\n• 有自定义房间时，地区旁边会直接显示\n\n其他\n• 设置分为选项卡，私聊可以关闭，滚动条更细，新闻卡片焕新\n• 随 Windows 启动时重新显示加载画面，不再出现黑窗\n• 游戏中把启动器切到前台时会立即刷新",
-        "ru": "Теперь есть лаунж, чтобы скоротать ожидание, а стартовая страница показывает больше о сервере.\n\nЛаунж\n• Новый пункт меню с мини-играми. При запуске RoE всё ставится на паузу\n\nПасьянс\n• Испытание дня: у всех одни и те же карты, расклад всегда решаем\n• Таблица дня для твоего сервера, засчитываются только настоящие решения\n• Вызов друзьям: правый клик по другу, и вы играете одними картами\n• Друзья видят, что ты играешь в пасьянс (можно отключить в настройках)\n• Карты можно перетаскивать, один клик кладёт карту на лучшее место\n\nСапёр\n• В стиле RoE с плитками лавин и оранжевыми флагами\n• Три уровня сложности, первая клетка всегда безопасна\n\nСтартовая страница\n• Клик по региону: идущие матчи, пользовательские лобби с режимом и заполненностью и кто сейчас ищет игру\n• Если идёт пользовательское лобби, это видно сразу у региона\n\nА также\n• Настройки во вкладках, личные чаты можно закрыть, тонкие полосы прокрутки, новые плитки новостей\n• При запуске вместе с Windows снова есть экран загрузки, чёрного окна больше нет\n• Во время игры лаунчер обновляется, как только ты выводишь его на передний план",
-        "ar": "أصبح هناك الآن استراحة لوقت الانتظار، والصفحة الرئيسية تعرض المزيد عن الخادم.\n\nالاستراحة\n• بند جديد في القائمة فيه ألعاب صغيرة. عند تشغيل RoE يتوقف كل شيء مؤقتًا\n\nسوليتير\n• تحدي اليوم: الجميع يلعب الأوراق نفسها، ويمكن حلها دائمًا\n• قائمة متصدرين يومية لخادمك، ولا تُحتسب إلا الحلول الحقيقية\n• تحدَّ أصدقاءك: انقر بزر الفأرة الأيمن على صديق لتلعبا الأوراق نفسها\n• يرى أصدقاؤك أنك تلعب سوليتير (يمكن إيقاف ذلك من الإعدادات)\n• اسحب البطاقات وأفلتها، ونقرة واحدة تضع البطاقة في أفضل مكان\n\nكاسحة الألغام\n• بأسلوب RoE مع مربعات الانهيار الثلجي وأعلام برتقالية\n• ثلاث مستويات صعوبة، والمربع الأول آمن دائمًا\n\nالصفحة الرئيسية\n• انقر على منطقة لترى المباريات الجارية والردهات المخصصة مع النمط ومدى امتلائها ومن يبحث عن مباراة\n• عندما تكون هناك ردهة مخصصة تراها مباشرة عند المنطقة\n\nوأيضًا\n• الإعدادات في تبويبات، ويمكن إغلاق المحادثات الخاصة، وأشرطة تمرير أنحف، وبطاقات أخبار جديدة\n• عند التشغيل مع Windows تظهر شاشة التحميل مجددًا، ولا مزيد من النافذة السوداء\n• أثناء اللعب يتحدّث المشغّل فور إحضاره إلى الواجهة"
-      }
-    },
-    {
-      "id": "launcher-0.25",
-      "type": "patch",
-      "date": "2026-12-06",
-      "image": "images/launcher-0.25.jpg",
-      "title": {
-        "de": "Launcher 0.25: neues Design, Matches, Rangliste und Roadmap",
-        "en": "Launcher 0.25: new look, matches, leaderboard and roadmap",
-        "zh": "启动器 0.25：全新外观、比赛、排行榜和路线图",
-        "ru": "Лаунчер 0.25: новый облик, матчи, рейтинг и планы",
-        "ar": "المشغّل 0.25: مظهر جديد، المباريات، الترتيب وخارطة الطريق"
-      },
-      "text": {
-        "de": "Der Launcher hat ein neues Gesicht und drei neue Seiten.\n\nNeues Design\n• Neues Logo in der Seitenleiste, neues Programmsymbol und ein neuer Hintergrund\n• Beim Start ein Ladebildschirm mit leichtem Schneesturm\n• Rechtsklick auf das Symbol neben der Uhr: dein Profil, Spieler online, Matches, Freunde und die wichtigsten Aktionen auf einen Blick\n\nMatches\n• Was gerade auf dem Server los ist: laufende Matches mit Karte, Laufzeit, Zone und wie viele noch leben\n• Räume, die sich füllen, Custom-Räume und wer gerade sucht\n\nRangliste\n• Dieselbe Rangliste wie im Spiel, für jede Region, Solo oder Squad, TPP oder FPP\n• Dein Platz ist hervorgehoben, Freunde haben ein Symbol, Platz 1 bis 3 ihre Pokale\n• Klick auf einen Namen: flüstern oder als Freund hinzufügen\n\nRoadmap\n• Bugs im Launcher melden, Ideen vorschlagen und abstimmen\n• Sehen, woran wir arbeiten und was schon alles erledigt ist\n• Themen zum Spiel oder Server bitte im Discord an Barrufet",
-        "en": "The launcher has a new face and three new pages.\n\nNew look\n• New logo in the sidebar, new app icon and a new background\n• A loading screen with a light snowstorm when the launcher starts\n• Right-click the icon next to the clock: your profile, players online, matches, friends and the most important actions at a glance\n\nMatches\n• See what's happening on the server: running matches with map, time, zone and how many are still alive\n• Rooms filling up, custom rooms and who's searching\n\nLeaderboard\n• The same leaderboard as in game, for every region, solo or squad, TPP or FPP\n• Your place is highlighted, friends get an icon, places 1 to 3 their trophies\n• Click a name to whisper or add them as a friend\n\nRoadmap\n• Report launcher bugs, suggest ideas and vote\n• See what we're working on and everything that's already done\n• For topics about the game or the server, please reach out to Barrufet on Discord",
-        "zh": "启动器换上了新面貌，并新增了三个页面。\n\n全新外观\n• 侧边栏新标志、新程序图标和新背景\n• 启动时的加载画面，伴有轻微的暴风雪\n• 右键点击时钟旁的图标：你的资料、在线玩家、比赛、好友和常用操作一目了然\n\n比赛\n• 查看服务器上正在发生的一切：进行中的比赛，包括地图、时长、毒圈和存活人数\n• 正在集结的房间、自定义房间以及正在匹配的玩家\n\n排行榜\n• 与游戏内相同的排行榜，可按地区、单人或四排、TPP 或 FPP 查看\n• 你的名次会高亮显示，好友带有图标，前三名获得奖杯\n• 点击名字即可私聊或添加好友\n\n路线图\n• 报告启动器错误、提出建议并投票\n• 查看我们正在做的事情以及已完成的全部内容\n• 游戏或服务器相关问题请在 Discord 联系 Barrufet",
-        "ru": "У лаунчера новый облик и три новые страницы.\n\nНовый облик\n• Новый логотип в боковой панели, новый значок программы и новый фон\n• Экран загрузки с лёгкой метелью при запуске\n• Правый клик по значку рядом с часами: ваш профиль, игроки онлайн, матчи, друзья и главные действия\n\nМатчи\n• Что сейчас происходит на сервере: идущие матчи с картой, временем, зоной и числом живых\n• Комнаты, которые набираются, свои комнаты и кто ищет игру\n\nРейтинг\n• Тот же рейтинг, что и в игре, для каждого региона, соло или отряд, TPP или FPP\n• Ваше место выделено, у друзей есть значок, у мест 1–3 кубки\n• Нажмите на имя, чтобы шепнуть или добавить в друзья\n\nПланы\n• Сообщайте об ошибках лаунчера, предлагайте идеи и голосуйте\n• Смотрите, над чем мы работаем и что уже сделано\n• По игре и серверу пишите Barrufet в Discord",
-        "ar": "للمشغّل وجه جديد وثلاث صفحات جديدة.\n\nمظهر جديد\n• شعار جديد في الشريط الجانبي، أيقونة جديدة للبرنامج وخلفية جديدة\n• شاشة تحميل مع عاصفة ثلجية خفيفة عند بدء المشغّل\n• انقر بزر الفأرة الأيمن على الأيقونة بجانب الساعة: ملفك واللاعبون المتصلون والمباريات والأصدقاء وأهم الإجراءات في لمحة\n\nالمباريات\n• شاهد ما يحدث على الخادم: المباريات الجارية مع الخريطة والوقت والمنطقة وعدد الأحياء\n• الغرف التي تمتلئ والغرف المخصصة ومن يبحث عن مباراة\n\nالترتيب\n• الترتيب نفسه الموجود في اللعبة، لكل منطقة، فردي أو فريق، TPP أو FPP\n• مركزك مميّز، ولأصدقائك أيقونة، وللمراكز من 1 إلى 3 كؤوسها\n• انقر على اسم للهمس أو لإضافته كصديق\n\nخارطة الطريق\n• أبلغ عن أخطاء المشغّل واقترح الأفكار وصوّت\n• شاهد ما نعمل عليه وكل ما تم إنجازه\n• لمواضيع اللعبة أو الخادم يرجى التواصل مع Barrufet على Discord"
-      }
-    },
-    {
-      "id": "launcher-0.23",
-      "type": "patch",
-      "date": "2026-12-06",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.23: Avatare",
-        "en": "Launcher 0.23: Avatars",
-        "zh": "启动器 0.23：头像",
-        "ru": "Лаунчер 0.23: аватары",
-        "ar": "المشغّل 0.23: الصور الرمزية"
-      },
-      "text": {
-        "de": "Schluss mit Buchstaben: Jeder Spieler hat jetzt einen Avatar.\n\n• 24 eigene Avatare, vom Neon-Visier bis zum Axolotl-Piloten\n• Klick auf deinen Avatar in der Freundesleiste oder Einstellungen → Avatar ändern\n• Deine Freunde sehen deinen Avatar in der Freundesliste, im Chat und in den Hinweisen\n• Wer noch keinen gewählt hat, bekommt automatisch einen\n• Optional: dein Discord-Profilbild als Avatar\n• Hinweise unten rechts und die Freundesleiste haben einen neuen, aufgeräumteren Look",
-        "en": "No more letters: every player now has an avatar.\n\n• 24 avatars of our own, from Neon Visor to Axolotl Pilot\n• Click your avatar in the friends bar or go to Settings → Change avatar\n• Your friends see your avatar in the friend list, in chat and in notifications\n• If you haven't picked one yet, you get one automatically\n• Optional: use your Discord profile picture as avatar\n• Notifications and the friends bar have a new, cleaner look",
-        "zh": "告别字母：现在每位玩家都有头像了。\n\n• 24 个原创头像，从霓虹面罩到美西螈飞行员\n• 点击好友栏中的头像，或进入“设置 → 更换头像”\n• 你的好友会在好友列表、聊天和提示中看到你的头像\n• 尚未选择的玩家会自动获得一个头像\n• 可选：使用你的 Discord 头像\n• 右下角提示和好友栏换上了更简洁的新外观",
-        "ru": "Больше никаких букв: теперь у каждого игрока есть аватар.\n\n• 24 собственных аватара, от неонового визора до аксолотля-пилота\n• Нажмите на свой аватар в панели друзей или «Настройки → Сменить аватар»\n• Друзья видят ваш аватар в списке друзей, в чате и в уведомлениях\n• Кто ещё не выбрал, получает аватар автоматически\n• По желанию: картинка профиля Discord в качестве аватара\n• Уведомления и панель друзей получили новый, более аккуратный вид",
-        "ar": "وداعًا للحروف: أصبح لكل لاعب الآن صورة رمزية.\n\n• 24 صورة رمزية خاصة بنا، من القناع النيوني إلى طيار الأكسولوتل\n• انقر على صورتك في شريط الأصدقاء أو من الإعدادات ← تغيير الصورة الرمزية\n• يرى أصدقاؤك صورتك في قائمة الأصدقاء والدردشة والتنبيهات\n• من لم يختر بعد يحصل على صورة تلقائيًا\n• اختياري: صورة ملفك في Discord كصورة رمزية\n• التنبيهات وشريط الأصدقاء بمظهر جديد أكثر ترتيبًا"
-      }
-    },
-    {
-      "id": "launcher-0.22",
-      "type": "patch",
-      "date": "2026-12-05",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.22: Hinweise, Discord-Status und häufige Fragen",
-        "en": "Launcher 0.22: Notifications, Discord status and FAQ",
-        "zh": "启动器 0.22：提示、Discord 状态和常见问题",
-        "ru": "Лаунчер 0.22: уведомления, статус Discord и частые вопросы",
-        "ar": "المشغّل 0.22: التنبيهات وحالة Discord والأسئلة الشائعة"
-      },
-      "text": {
-        "de": "Mehr Gemeinschaft im Launcher.\n\n• Hinweise unten rechts, wenn ein Freund online kommt, das Spiel startet oder dir eine Anfrage schickt, ohne Ton. Ein Klick öffnet das Gespräch\n• Nennt jemand deinen Namen im World-Chat, wird die Nachricht hervorgehoben und du bekommst einen Hinweis\n• Discord-Status: Deine Freunde auf Discord sehen, dass du Ring of Elysium spielst und auf welchem Server\n• Der Launcher kann neben der Uhr weiterlaufen, damit nichts verloren geht, und auf Wunsch mit Windows starten\n• Häufige Fragen direkt unter „Problem melden“, passend zur gewählten Kategorie\n• Startet der Server neu, steht das jetzt da statt einer Fehlermeldung\n\nAlles lässt sich unter Einstellungen → Hinweise und → Programm einstellen.",
-        "en": "More community in the launcher.\n\n• Notifications in the bottom right when a friend comes online, starts the game or sends you a request, no sound. One click opens the conversation\n• If someone mentions your name in world chat, the message is highlighted and you get a notification\n• Discord status: your friends on Discord see that you're playing Ring of Elysium and on which server\n• The launcher can keep running next to the clock so nothing gets lost, and start with Windows if you like\n• Frequently asked questions right under “Report a problem”, matching the chosen category\n• When the server restarts, the launcher now says so instead of showing an error\n\nEverything can be adjusted under Settings → Notifications and → Application.",
-        "zh": "启动器里的社区感更强了。\n\n• 好友上线、启动游戏或向你发送请求时，右下角会显示提示，无声音。点击即可打开对话\n• 有人在世界聊天中提到你的名字时，该消息会被突出显示，你也会收到提示\n• Discord 状态：你在 Discord 上的好友可以看到你正在玩 Ring of Elysium 以及在哪个服务器\n• 启动器可以在时钟旁继续运行，不会错过任何消息，也可以选择随 Windows 启动\n• “报告问题”中会直接显示与所选类别相关的常见问题\n• 服务器重启时，启动器会如实显示，而不是报错\n\n所有选项都可以在“设置 → 提示”和“设置 → 程序”中调整。",
-        "ru": "Больше общения прямо в лаунчере.\n\n• Уведомления справа внизу, когда друг заходит в сеть, запускает игру или отправляет вам заявку, без звука. Клик открывает разговор\n• Если кто-то упоминает ваше имя в мировом чате, сообщение выделяется и приходит уведомление\n• Статус в Discord: ваши друзья в Discord видят, что вы играете в Ring of Elysium и на каком сервере\n• Лаунчер может продолжать работать рядом с часами, чтобы ничего не пропустить, и по желанию запускаться вместе с Windows\n• Частые вопросы прямо в «Сообщить о проблеме», по выбранной категории\n• При перезапуске сервера лаунчер теперь пишет об этом, а не показывает ошибку\n\nВсё настраивается в «Настройки → Уведомления» и «→ Программа».",
-        "ar": "المزيد من روح المجتمع داخل المشغّل.\n\n• تنبيهات في أسفل اليمين عندما يتصل صديق أو يبدأ اللعبة أو يرسل لك طلبًا، بدون صوت. نقرة واحدة تفتح المحادثة\n• إذا ذكر أحدهم اسمك في الدردشة العامة، تُميَّز الرسالة ويصلك تنبيه\n• حالة Discord: يرى أصدقاؤك على Discord أنك تلعب Ring of Elysium وعلى أي خادم\n• يمكن أن يستمر المشغّل بجوار الساعة حتى لا يفوتك شيء، وأن يبدأ مع Windows إذا أردت\n• الأسئلة الشائعة مباشرة في «الإبلاغ عن مشكلة» حسب الفئة المختارة\n• عند إعادة تشغيل الخادم يوضح المشغّل ذلك بدلًا من عرض خطأ\n\nيمكن ضبط كل شيء من الإعدادات ← التنبيهات و← البرنامج."
-      }
-    },
-    {
-      "id": "launcher-0.21",
-      "type": "patch",
-      "date": "2026-12-04",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.21: Support-Antworten im Launcher",
-        "en": "Launcher 0.21: Support replies in the launcher",
-        "zh": "启动器 0.21：在启动器中查看支持回复",
-        "ru": "Лаунчер 0.21: ответы поддержки в лаунчере",
-        "ar": "المشغّل 0.21: ردود الدعم داخل المشغّل"
-      },
-      "text": {
-        "de": "Wer über „Problem melden“ etwas schickt, sieht die Antwort jetzt direkt im Launcher.\n\n• Kommt eine Antwort auf dein Ticket, erscheint links ein Hinweis „Antwort auf dein Ticket …“, ein Klick zeigt sie an\n• Keine E-Mail-Adresse nötig, und du musst nicht mehr selbst auf der Statusseite nachsehen\n• Verständliche Meldung, wenn eine Serveradresse nicht gefunden wird, mit Hinweis, dass Server anderer Communitys eventuell deren eigenen Launcher brauchen\n• Beim Hinzufügen eines Servers wird die Adresse sofort geprüft",
-        "en": "If you send something via “Report a problem”, you now see the reply right in the launcher.\n\n• When your ticket gets a reply, a “Reply to your ticket …” notice appears on the left; one click shows it\n• No email address needed, and no more checking the status page yourself\n• A clear message when a server address can't be found, noting that servers of other communities may need their own launcher\n• The address is checked right away when you add a server",
-        "zh": "通过“报告问题”发送内容后，现在可以直接在启动器中看到回复。\n\n• 工单有回复时，左侧会出现“你的工单 … 有回复”的提示，点击即可查看\n• 无需提供电子邮件地址，也不必再自己查看状态页面\n• 找不到服务器地址时会显示清晰的提示，并说明其他社区的服务器可能需要其自己的启动器\n• 添加服务器时会立即检查地址",
-        "ru": "Если вы отправили что-то через «Сообщить о проблеме», ответ теперь виден прямо в лаунчере.\n\n• Когда на тикет приходит ответ, слева появляется отметка «Ответ на ваш тикет …», один клик открывает его\n• Адрес электронной почты не нужен, и больше не нужно самому проверять страницу статуса\n• Понятное сообщение, если адрес сервера не найден, с пояснением, что серверам других сообществ может требоваться их собственный лаунчер\n• При добавлении сервера адрес сразу проверяется",
-        "ar": "إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»، سترى الرد الآن داخل المشغّل مباشرة.\n\n• عند وصول رد على تذكرتك يظهر تنبيه «رد على تذكرتك …» على اليسار، ونقرة واحدة تعرضه\n• لا حاجة إلى بريد إلكتروني، ولا داعي لفحص صفحة الحالة بنفسك\n• رسالة واضحة عندما لا يُعثر على عنوان خادم، مع توضيح أن خوادم المجتمعات الأخرى قد تحتاج إلى مشغّلها الخاص\n• يتم التحقق من العنوان فورًا عند إضافة خادم"
-      }
-    },
-    {
-      "id": "launcher-0.20",
-      "type": "patch",
-      "date": "2026-12-03",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.20: Übersichtlicherer Chat",
-        "en": "Launcher 0.20: A clearer chat",
-        "zh": "启动器 0.20：更清晰的聊天",
-        "ru": "Лаунчер 0.20: более понятный чат",
-        "ar": "المشغّل 0.20: دردشة أوضح"
-      },
-      "text": {
-        "de": "Der Chat im Launcher ist jetzt deutlich übersichtlicher.\n\n• Nachrichten als Sprechblasen: deine eigenen rechts mit „Du“, die der anderen links mit Namen\n• Hinweis auf neue Nachrichten im World-Chat\n• Kommt eine Flüsternachricht, blinkt der Launcher in der Taskleiste (ohne Ton), auch wenn er minimiert ist\n• Flüsternachrichten bleiben nach einem Neustart erhalten: Sie werden nur auf deinem PC gespeichert, höchstens 30 Tage\n\nAlles lässt sich unter Einstellungen → Chat ein- und ausschalten, der Verlauf kann dort auch gelöscht werden.",
-        "en": "The chat in the launcher is now much clearer.\n\n• Messages as chat bubbles: yours on the right marked “You”, everyone else's on the left with their name\n• A hint for new messages in world chat\n• When a whisper arrives, the launcher flashes in the taskbar (no sound), even when minimized\n• Whispers are kept after a restart: they are stored only on your PC, for at most 30 days\n\nEverything can be turned on and off under Settings → Chat, where you can also delete the history.",
-        "zh": "启动器中的聊天现在清晰多了。\n\n• 消息以气泡显示：你自己的在右侧并标为“你”，其他人的在左侧并显示名字\n• 世界聊天有新消息时会显示提示\n• 收到私聊时，启动器会在任务栏闪烁（无声音），即使已最小化\n• 重启后私聊仍会保留：只保存在你的电脑上，最多 30 天\n\n所有功能都可以在“设置 → 聊天”中开启或关闭，也可以在那里删除记录。",
-        "ru": "Чат в лаунчере стал гораздо понятнее.\n\n• Сообщения в виде облачков: ваши справа с пометкой «Вы», чужие слева с именем\n• Отметка о новых сообщениях в мировом чате\n• При новом шёпоте лаунчер мигает на панели задач (без звука), даже свёрнутый\n• Шёпот сохраняется после перезапуска: только на вашем ПК и не дольше 30 дней\n\nВсё это включается и выключается в «Настройки → Чат», там же можно удалить историю.",
-        "ar": "أصبحت الدردشة في المشغّل أوضح بكثير.\n\n• الرسائل على شكل فقاعات: رسائلك على اليمين بعلامة «أنت»، ورسائل الآخرين على اليسار مع أسمائهم\n• تنبيه للرسائل الجديدة في الدردشة العامة\n• عند وصول همسة يومض المشغّل في شريط المهام (بدون صوت)، حتى وهو مصغّر\n• تبقى الهمسات بعد إعادة التشغيل: تُحفظ على حاسوبك فقط ولمدة 30 يومًا كحد أقصى\n\nيمكن تشغيل كل ذلك وإيقافه من الإعدادات ← الدردشة، ويمكن حذف السجل من هناك أيضًا."
-      }
-    },
-    {
-      "id": "launcher-0.19",
-      "type": "patch",
-      "date": "2026-12-02",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.19: Freundesleiste und größeres Fenster",
-        "en": "Launcher 0.19: Friends bar and a bigger window",
-        "zh": "启动器 0.19：好友栏与更大的窗口",
-        "ru": "Лаунчер 0.19: панель друзей и окно побольше",
-        "ar": "المشغّل 0.19: شريط الأصدقاء ونافذة أكبر"
-      },
-      "text": {
-        "de": "Die Freundesliste ist jetzt von überall erreichbar.\n\n• Neue Freundesleiste oben rechts: ein Klick zeigt deine Freunde, den Chat und Anfragen, ohne die aktuelle Seite zu verlassen\n• Freunde sind nach Status sortiert (Match, Raum, Suche, Lobby, Launcher, offline) und lassen sich durchsuchen\n• Klick auf einen Freund öffnet direkt das Flüstern\n• Die Seite heißt jetzt einfach „Freunde“\n• Das Fenster ist größer, News, Streams und Einstellungen nutzen die volle Breite\n• „Problem melden“ hat eine neue Kategorie „Feedback / Vorschlag“ für Ideen und Wünsche\n• Ein Update aus den Einstellungen zeigt jetzt auch dort den Fortschrittsbalken",
-        "en": "Your friend list is now reachable from anywhere.\n\n• New friends bar in the top right: one click shows your friends, chat and requests without leaving the current page\n• Friends are grouped by status (match, room, searching, lobby, launcher, offline) and can be searched\n• Click a friend to start a whisper right away\n• The page is now simply called “Friends”\n• The window is bigger, and news, streams and settings use the full width\n• “Report a problem” has a new “Feedback / suggestion” category for ideas and wishes\n• Updating from the settings now shows the progress bar there as well",
-        "zh": "现在可以随时随地打开好友列表。\n\n• 右上角新增好友栏：一键查看好友、聊天和请求，无需离开当前页面\n• 好友按状态分组（比赛、房间、匹配中、大厅、启动器、离线），并可搜索\n• 点击好友即可直接私聊\n• 页面现简称为“好友”\n• 窗口更大，新闻、直播和设置会使用整个宽度\n• “报告问题”新增“反馈 / 建议”类别，用于提交想法和愿望\n• 在设置中更新时，现在也会在那里显示进度条",
-        "ru": "Список друзей теперь доступен отовсюду.\n\n• Новая панель друзей справа вверху: один клик показывает друзей, чат и заявки, не покидая текущую страницу\n• Друзья сгруппированы по статусу (матч, комната, поиск, лобби, лаунчер, не в сети), есть поиск\n• Клик по другу сразу открывает шёпот\n• Страница теперь называется просто «Друзья»\n• Окно стало больше, новости, стримы и настройки используют всю ширину\n• В «Сообщить о проблеме» появилась категория «Отзыв / предложение» для идей и пожеланий\n• При обновлении из настроек полоса прогресса теперь видна и там",
-        "ar": "أصبحت قائمة الأصدقاء متاحة من أي مكان.\n\n• شريط أصدقاء جديد في أعلى اليمين: نقرة واحدة تعرض أصدقاءك والدردشة والطلبات دون مغادرة الصفحة الحالية\n• الأصدقاء مرتبون حسب الحالة (مباراة، غرفة، بحث، ردهة، المشغّل، غير متصل) ويمكن البحث بينهم\n• النقر على صديق يفتح الهمس مباشرة\n• أصبح اسم الصفحة ببساطة «الأصدقاء»\n• النافذة أكبر، والأخبار والبث والإعدادات تستخدم العرض الكامل\n• أضيفت إلى «الإبلاغ عن مشكلة» فئة «ملاحظات / اقتراح» للأفكار والرغبات\n• التحديث من الإعدادات يعرض الآن شريط التقدم هناك أيضًا"
-      }
-    },
-    {
-      "id": "launcher-0.18",
-      "type": "patch",
-      "date": "2026-11-30",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.18: Freunde und Chat",
-        "en": "Launcher 0.18: Friends and chat",
-        "zh": "启动器 0.18：好友与聊天",
-        "ru": "Лаунчер 0.18: друзья и чат",
-        "ar": "المشغّل 0.18: الأصدقاء والدردشة"
-      },
-      "text": {
-        "de": "Dank Barrufets neuer Server-Schnittstelle gibt es jetzt Freunde und Chat direkt im Launcher.\n\n• Neue Seite „Freunde“: sehen, wer online ist, in der Lobby, in einem Custom-Raum oder im Match (mit Karte und Modus)\n• Freunde hinzufügen, entfernen und Anfragen annehmen, genau wie im Spiel\n• World-Chat und Flüstern: Nachrichten aus dem Launcher erscheinen im Spiel und umgekehrt\n• Spieler im Chat ausblenden und Nachrichten melden\n• Chat im Spiel: Enter öffnet jetzt das Chatfenster\n• Konten mit Editor-Rolle öffnen Barrufets Custom-Room-Editor per Knopf\n\nFreunde und Chat erscheinen, sobald der gewählte Server sie anbietet und ein Konto ausgewählt ist.",
-        "en": "Thanks to Barrufet's new server interface, friends and chat are now available right in the launcher.\n\n• New “Friends” page: see who is online, in the lobby, in a custom room or in a match (with map and mode)\n• Add and remove friends and accept requests, just like in the game\n• World chat and whispers: messages from the launcher show up in the game and the other way round\n• Hide players in chat and report messages\n• In-game chat: Enter now opens the chat window\n• Accounts with the editor role open Barrufet's custom room editor with one click\n\nFriends and chat appear as soon as the selected server offers them and an account is selected.",
-        "zh": "借助 Barrufet 的新服务器接口，现在可以直接在启动器中使用好友和聊天功能。\n\n• 新的“好友”页面：查看谁在线、在大厅、在自定义房间或在比赛中（含地图和模式）\n• 添加、删除好友并接受请求，与游戏中完全相同\n• 世界聊天和私聊：启动器中的消息会出现在游戏中，反之亦然\n• 在聊天中隐藏玩家并举报消息\n• 游戏内聊天：现在按 Enter 即可打开聊天窗口\n• 拥有编辑者角色的账号可一键打开 Barrufet 的自定义房间编辑器\n\n当所选服务器支持且已选择账号时，好友和聊天功能就会出现。",
-        "ru": "Благодаря новому серверному интерфейсу от Barrufet друзья и чат теперь доступны прямо в лаунчере.\n\n• Новая страница «Друзья»: видно, кто в сети, в лобби, в пользовательской комнате или в матче (с картой и режимом)\n• Добавляйте и удаляйте друзей, принимайте заявки, как в игре\n• Мировой чат и шёпот: сообщения из лаунчера появляются в игре и наоборот\n• Скрывайте игроков в чате и жалуйтесь на сообщения\n• Чат в игре: Enter теперь открывает окно чата\n• Аккаунты с ролью редактора открывают редактор комнат Barrufet одной кнопкой\n\nДрузья и чат появляются, как только выбранный сервер их поддерживает и выбран аккаунт.",
-        "ar": "بفضل واجهة الخادم الجديدة من Barrufet، أصبح الأصدقاء والدردشة متاحين مباشرة في المشغّل.\n\n• صفحة «الأصدقاء» الجديدة: اعرف من متصل أو في الردهة أو في غرفة مخصصة أو في مباراة (مع الخريطة والوضع)\n• أضف الأصدقاء وأزلهم واقبل الطلبات تمامًا كما في اللعبة\n• دردشة العالم والهمس: تظهر رسائل المشغّل في اللعبة والعكس\n• أخفِ اللاعبين في الدردشة وأبلغ عن الرسائل\n• الدردشة داخل اللعبة: يفتح Enter الآن نافذة الدردشة\n• تفتح الحسابات ذات دور المحرر محرر الغرف المخصصة الخاص بـ Barrufet بنقرة واحدة\n\nتظهر الأصدقاء والدردشة عندما يوفرها الخادم المختار ويكون هناك حساب محدد."
-      }
-    },
-    {
-      "id": "news-1",
-      "type": "event",
-      "date": "2026-11-30",
-      "start": "2026-12-05 20:00",
-      "until": "2026-12-06",
-      "image": "images/events.jpg",
-      "title": {
-        "de": "ROE Jubiläums-Boost-Car-Rennen🏁",
-        "en": "ROE Anniversary Boost Car Race🏁",
-        "zh": "ROE 周年纪念加速车竞速赛🏁",
-        "ru": "Юбилейная гонка на ускоренных машинах ROE🏁",
-        "ar": "سباق سيارات التعزيز بمناسبة ذكرى ROE🏁"
-      },
-      "text": {
-        "de": "Hallo zusammen, wie einige von euch vielleicht wissen, sind die Server von Ring of Elysium am 1.12.2023 offline gegangen, also fast genau vor drei Jahren. Seitdem konnten wir das Spiel nicht mehr spielen. Doch jetzt haben wir das Spiel dank Beiträgen von Leuten aus der ganzen Community endlich zurückbekommen. 🎉\n\nUm dieses Jubiläum zu feiern, veranstalten wir am 5.12.2026 um 20 Uhr deutscher Zeit auf dem ROE-OS Client das größte Boost-Car-Rennen in der Geschichte des Spiels.\n\nDas Rennen startet an einem Strand bei Bay City unten links auf Europa und endet in Angel Town oben rechts auf der Karte. Wer als Erstes auf dem Kopf der Engelsstatue steht, gewinnt das Rennen.\n\nIhr tretet in Zweierteams an und bekommt zu Beginn des Rennens ein Boost Car. Einer von euch fährt, der andere schießt auf andere Teilnehmer, die versuchen, vor euch das Ziel zu erreichen. Teilnehmen kann eine volle Lobby, also 60 Spieler in Zweierteams = 30 Teams mit jeweils einem Auto. Dieser Beitrag soll euch nur über Datum und Uhrzeit informieren, damit ihr alles Nötige planen könnt. Genaue Informationen zum Ablauf des Events folgen im Laufe der Woche.\n\nNach dem Rennen geht es wie letzten Samstag mit dem Spieleabend und normalen Runden weiter, also bleibt gerne dabei. Bis dann. 🪐",
-        "en": "Hello everyone, as some of you might know, the Ring of Elysium servers went offline on 1.12.2023, almost exactly three years ago. Since then, we haven't been able to play the game. But now, with contributions from people across the community, we have finally gotten the game back. 🎉\n\nTo celebrate this anniversary, we will be hosting the biggest boost car race in the history of the game on 5.12.2026 at 8 PM CET on the ROE-OS Client.\n\nThe race will start on a beach near Bay City on the bottom left side of Europa and end in Angel Town on the top right side of the map. The first player to stand on the head of the Angel statue will be the winner of this race.\n\nYou will participate in teams of two and be provided with a boost car at the start of the race. One of you will do the driving and one will shoot at other participants who try to reach the destination before you do. One full lobby, so 60 players in teams of two = 30 teams, each with one car, can participate. This post is just to inform you of the date and time so you can make the necessary arrangements. Exact information about the event format will follow during the week. \n\nAfter the race, we will continue with game night like last Saturday with normal games, so stick around. See you there. 🪐",
-        "zh": "大家好，也许有些人已经知道，Ring of Elysium 的服务器于 2023 年 12 月 1 日关闭，距今差不多正好三年。从那以后，我们就再也无法玩这款游戏了。而现在，在社区各方的共同贡献下，我们终于让游戏回来了。🎉\n\n为庆祝这个周年纪念，我们将于 2026 年 12 月 5 日 20:00（CET/CEST）在 ROE-OS Client 上举办游戏史上规模最大的加速车竞速赛。\n\n比赛将从欧罗巴地图左下方 Bay City 附近的一处海滩出发，终点位于地图右上方的 Angel Town。第一个站上天使雕像头顶的玩家将赢得本次比赛。\n\n大家将以两人一队参赛，比赛开始时每队会获得一辆加速车。一人负责驾驶，另一人负责射击那些试图抢先到达终点的其他参赛者。一个满员房间可以参赛，即 60 名玩家两人一队，共 30 支队伍，每队一辆车。本帖仅用于通知日期和时间，方便大家提前做好安排。有关活动形式的详细信息将在本周内公布。\n\n比赛结束后，我们会像上周六一样继续进行普通对局的游戏之夜，欢迎留下来一起玩。到时见。🪐",
-        "ru": "Всем привет! Как некоторые из вас, возможно, знают, серверы Ring of Elysium были отключены 1.12.2023, почти ровно три года назад. С тех пор мы не могли играть в игру. Но теперь, благодаря вкладу людей со всего сообщества, мы наконец вернули игру. 🎉\n\nЧтобы отметить эту годовщину, 5.12.2026 в 20:00 по CET/CEST мы проведём на ROE-OS Client самую большую гонку на ускоренных машинах в истории игры.\n\nГонка начнётся на пляже возле Bay City в левой нижней части карты Европа и закончится в Angel Town в её правой верхней части. Победителем гонки станет игрок, который первым встанет на голову статуи ангела.\n\nВы будете участвовать в командах по двое и получите ускоренную машину на старте гонки. Один из вас ведёт машину, а другой стреляет по другим участникам, которые пытаются добраться до финиша раньше вас. Участвовать может одно полное лобби, то есть 60 игроков в командах по двое = 30 команд, у каждой по одной машине. Этот пост нужен лишь для того, чтобы сообщить дату и время и вы могли всё заранее спланировать. Точная информация о формате мероприятия появится в течение недели.\n\nПосле гонки мы, как и в прошлую субботу, продолжим игровой вечер с обычными матчами, так что оставайтесь. До встречи. 🪐",
-        "ar": "مرحبًا بالجميع، كما يعلم بعضكم، توقفت خوادم Ring of Elysium عن العمل في 1.12.2023، أي قبل ثلاث سنوات تقريبًا. ومنذ ذلك الحين لم نتمكن من لعب اللعبة. أما الآن، وبفضل مساهمات أشخاص من مختلف أنحاء المجتمع، فقد استعدنا اللعبة أخيرًا. 🎉\n\nللاحتفال بهذه الذكرى، سنقيم أكبر سباق لسيارات التعزيز في تاريخ اللعبة يوم 5.12.2026 الساعة 20:00 بتوقيت CET/CEST على ROE-OS Client.\n\nسينطلق السباق من شاطئ قرب Bay City في الجهة السفلية اليسرى من خريطة أوروبا، وينتهي في Angel Town في الجهة العلوية اليمنى من الخريطة. أول لاعب يقف على رأس تمثال الملاك سيكون الفائز بهذا السباق.\n\nستشاركون في فرق من لاعبَين، وستحصلون على سيارة تعزيز عند بدء السباق. يتولى أحدكما القيادة، بينما يطلق الآخر النار على المشاركين الآخرين الذين يحاولون الوصول إلى الوجهة قبلكما. يمكن أن تشارك ردهة كاملة واحدة، أي 60 لاعبًا في فرق من لاعبَين = 30 فريقًا، لكل فريق سيارة واحدة. هذا المنشور للإعلام بالموعد والتوقيت فقط حتى تتمكنوا من الاستعداد. ستتبع المعلومات الدقيقة حول شكل الفعالية خلال الأسبوع.\n\nبعد السباق، سنواصل ليلة الألعاب كما في السبت الماضي بمباريات عادية، فابقوا معنا. نراكم هناك. 🪐"
-      },
-      "link": "https://discord.gg/ringofelysium?event=1576733052846080111"
-    },
-    {
-      "id": "launcher-0.17",
-      "type": "patch",
-      "date": "2026-11-29",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.17: Sicherere Updates und bessere Fehlermeldungen",
-        "en": "Launcher 0.17: Safer updates and clearer error messages",
-        "zh": "启动器 0.17：更安全的更新和更清晰的错误提示",
-        "ru": "Лаунчер 0.17: более безопасные обновления и понятные сообщения об ошибках",
-        "ar": "المشغّل 0.17: تحديثات أكثر أمانًا ورسائل أخطاء أوضح"
-      },
-      "text": {
-        "de": "Dieses Update setzt Hinweise aus einem Code-Review von Barrufet um. Danke dafür!\n\n• Updates per Klick werden nur noch installiert, wenn sie vom Herausgeber signiert sind.\n• Antwortet der Server nicht rechtzeitig, erscheint jetzt eine verständliche Meldung statt „Abgebrochen“.\n• Ist die Firewall-Funktion ausgeschaltet, entfällt die Abfrage beim Beitritt.\n• Alte .NET-Versionen werden nach einem Update aufgeräumt, eigene Dateien im Ordner bleiben unberührt.\n• Kleinere Korrekturen bei Spielpfaden mit Sonderzeichen und bei Serveradressen mit Port.",
-        "en": "This update addresses findings from a code review by Barrufet. Thank you!\n\n• One-click updates are only installed if they are signed by the publisher.\n• If the server does not respond in time, you now see a clear message instead of “Cancelled”.\n• With the firewall feature turned off, the firewall query on joining is skipped.\n• Old .NET versions are cleaned up after an update; your own files in the folder are left untouched.\n• Minor fixes for game paths with special characters and server addresses with a port.",
-        "zh": "本次更新采纳了 Barrufet 代码审查中的建议，感谢！\n\n• 一键更新仅在发布者签名后才会安装。\n• 服务器未及时响应时，现在会显示清晰的提示，而不是“已取消”。\n• 关闭防火墙功能后，加入时不再查询防火墙。\n• 更新后会清理旧的 .NET 版本，文件夹中的其他文件不受影响。\n• 修复了含特殊字符的游戏路径和带端口的服务器地址的小问题。",
-        "ru": "Это обновление учитывает замечания из ревью кода от Barrufet. Спасибо!\n\n• Обновления в один клик устанавливаются, только если они подписаны издателем.\n• Если сервер не отвечает вовремя, теперь показывается понятное сообщение вместо «Отменено».\n• При выключенной функции брандмауэра проверка при подключении больше не выполняется.\n• Старые версии .NET удаляются после обновления, ваши собственные файлы в папке не затрагиваются.\n• Небольшие исправления для путей к игре со специальными символами и адресов серверов с портом.",
-        "ar": "يتضمن هذا التحديث ملاحظات من مراجعة الشيفرة التي أجراها Barrufet. شكرًا له!\n\n• لا تُثبَّت التحديثات بنقرة واحدة إلا إذا كانت موقّعة من الناشر.\n• إذا لم يستجب الخادم في الوقت المناسب، تظهر الآن رسالة واضحة بدلاً من «تم الإلغاء».\n• عند إيقاف ميزة جدار الحماية، لا يتم فحصه عند الانضمام.\n• تُحذف إصدارات .NET القديمة بعد التحديث، وتبقى ملفاتك الأخرى في المجلد كما هي.\n• إصلاحات بسيطة لمسارات اللعبة التي تحتوي على رموز خاصة ولعناوين الخوادم مع المنفذ."
-      }
-    },
-    {
-      "id": "launcher-0.16",
-      "type": "patch",
-      "date": "2026-11-29",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.16: Twitch-Livestreams im Launcher",
-        "en": "Launcher 0.16: Twitch live streams in the launcher",
-        "zh": "启动器 0.16：启动器内的 Twitch 直播",
-        "ru": "Лаунчер 0.16: трансляции Twitch прямо в лаунчере",
-        "ar": "المشغّل 0.16: البث المباشر من Twitch داخل المشغّل"
-      },
-      "text": {
-        "de": "Wer streamt gerade Ring of Elysium? Der Launcher zeigt es jetzt direkt an – mit Vorschaubild und Zuschauerzahl.\n\n• Spielen-Seite: die vier Streams mit den meisten Zuschauern unter „Live auf Twitch“.\n• Neue Seite „Streams“ mit allen Livestreams der Kategorie Ring of Elysium, inklusive Titel, Sprache und Startzeit.\n• Ein roter Zähler in der Seitenleiste zeigt, wie viele gerade live sind.\n• Ein Klick öffnet den Stream im Browser. Der Launcher selbst verbindet sich dabei nicht mit Twitch.\n\nDu streamst Ring of Elysium? Wähle auf Twitch die Kategorie „Ring of Elysium“ – dein Stream erscheint automatisch im Launcher.",
-        "en": "Who is streaming Ring of Elysium right now? The launcher now shows it directly – with thumbnail and viewer count.\n\n• Play page: the four streams with the most viewers under “Live on Twitch”.\n• New “Streams” page with all live streams in the Ring of Elysium category, including title, language and start time.\n• A red counter in the sidebar shows how many are live.\n• One click opens the stream in your browser. The launcher itself does not connect to Twitch.\n\nYou stream Ring of Elysium? Choose the Twitch category “Ring of Elysium” – your stream will appear in the launcher automatically.",
-        "zh": "现在谁在直播 Ring of Elysium？启动器会直接显示——附带预览图和观众人数。\n\n• “开始游戏”页面：在“Twitch 直播中”下显示观众最多的四个直播。\n• 新增“直播”页面，列出 Ring of Elysium 分类下的所有直播，包括标题、语言和开播时间。\n• 侧边栏的红色计数显示当前直播数量。\n• 点击即可在浏览器中打开直播。启动器本身不会连接 Twitch。\n\n你在直播 Ring of Elysium？在 Twitch 上选择“Ring of Elysium”分类——你的直播会自动出现在启动器中。",
-        "ru": "Кто сейчас стримит Ring of Elysium? Теперь лаунчер показывает это сразу – с превью и числом зрителей.\n\n• Страница «Играть»: четыре трансляции с наибольшим числом зрителей в блоке «Сейчас на Twitch».\n• Новая страница «Стримы» со всеми трансляциями категории Ring of Elysium, включая название, язык и время начала.\n• Красный счётчик на боковой панели показывает, сколько трансляций идёт.\n• Нажатие открывает трансляцию в браузере. Сам лаунчер к Twitch не подключается.\n\nСтримите Ring of Elysium? Выберите на Twitch категорию «Ring of Elysium» – ваша трансляция автоматически появится в лаунчере.",
-        "ar": "من يبث Ring of Elysium الآن؟ يعرض المشغّل ذلك مباشرة – مع صورة مصغّرة وعدد المشاهدين.\n\n• صفحة اللعب: البثوث الأربعة الأكثر مشاهدة تحت „مباشر على Twitch“.\n• صفحة جديدة „البث المباشر“ بكل البثوث في فئة Ring of Elysium، مع العنوان واللغة ووقت البدء.\n• عدّاد أحمر في الشريط الجانبي يُظهر عدد البثوث المباشرة.\n• نقرة واحدة تفتح البث في المتصفح. لا يتصل المشغّل نفسه بـ Twitch.\n\nهل تبث Ring of Elysium؟ اختر فئة „Ring of Elysium“ على Twitch – وسيظهر بثك في المشغّل تلقائيًا."
-      },
-      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
-    },
-    {
-      "id": "launcher-0.14",
-      "type": "patch",
-      "date": "2026-11-29",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.14 und 0.15: Ping, neue Symbole und Feinschliff",
-        "en": "Launcher 0.14 and 0.15: Ping, new icons and polish",
-        "zh": "启动器 0.14 和 0.15：延迟显示、新图标与细节打磨",
-        "ru": "Лаунчер 0.14 и 0.15: пинг, новые значки и доработки",
-        "ar": "المشغّل 0.14 و0.15: زمن الاستجابة ورموز جديدة وتحسينات"
-      },
-      "text": {
-        "de": "Der Launcher zeigt jetzt die Antwortzeit zum Server und hat ein überarbeitetes, ruhigeres Design bekommen.\n\n• Ping zum Spielserver unter der Serverauswahl und im Serverstatus – farbig von grün bis rot.\n• Neue Symbole in Navigation und Knöpfen, mit den Logos von Discord und Steam.\n• Sanft abgerundete Ecken bei Karten, Kacheln, Knöpfen und Eingabefeldern; Titelbilder sauber zugeschnitten.\n• „Über Steam“ als schlanker Knopf in derselben Form wie SPIELEN, ruhigerer Hover-Effekt.\n• „Problem melden“ ist dauerhaft in der Seitenleiste erreichbar.",
-        "en": "The launcher now shows the response time to the server and has a refined, calmer design.\n\n• Ping to the game server below the server selection and in the server status – coloured from green to red.\n• New icons in navigation and buttons, including the Discord and Steam logos.\n• Softly rounded corners on cards, tiles, buttons and input fields; cover images cleanly cropped.\n• “Via Steam” as a slim button in the same shape as PLAY, calmer hover effect.\n• “Report a problem” is always available in the sidebar.",
-        "zh": "启动器现在会显示到服务器的响应时间，并采用了更精致、更沉稳的设计。\n\n• 在服务器选择下方和服务器状态中显示到游戏服务器的延迟——颜色从绿到红。\n• 导航和按钮使用新图标，包括 Discord 和 Steam 标志。\n• 卡片、方块、按钮和输入框采用柔和圆角；封面图片裁剪更整齐。\n• “通过 Steam”改为与“开始游戏”同形的细长按钮，悬停效果更柔和。\n• “报告问题”始终在侧边栏中可用。",
-        "ru": "Лаунчер теперь показывает время отклика сервера и получил доработанный, более спокойный дизайн.\n\n• Пинг до игрового сервера под выбором сервера и в статусе сервера – с цветом от зелёного до красного.\n• Новые значки в навигации и на кнопках, включая логотипы Discord и Steam.\n• Мягко скруглённые углы у карточек, плиток, кнопок и полей ввода; обложки аккуратно обрезаны.\n• «Через Steam» – узкая кнопка той же формы, что и «ИГРАТЬ», более спокойный эффект наведения.\n• «Сообщить о проблеме» всегда доступно на боковой панели.",
-        "ar": "يعرض المشغّل الآن زمن الاستجابة للخادم وحصل على تصميم محسّن وأكثر هدوءًا.\n\n• زمن الاستجابة لخادم اللعبة أسفل اختيار الخادم وفي حالة الخادم – بألوان من الأخضر إلى الأحمر.\n• رموز جديدة في التنقل والأزرار، بما فيها شعارا Discord وSteam.\n• زوايا مستديرة بلطف للبطاقات والمربعات والأزرار وحقول الإدخال؛ وصور الغلاف مقصوصة بدقة.\n• „عبر Steam“ كزر نحيف بنفس شكل „العب“، وتأثير تمرير أهدأ.\n• „الإبلاغ عن مشكلة“ متاح دائمًا في الشريط الجانبي."
-      },
-      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
-    },
-    {
-      "id": "launcher-0.12",
-      "type": "patch",
-      "date": "2026-11-29",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.12: Probleme direkt aus dem Launcher melden",
-        "en": "Launcher 0.12: Report problems right from the launcher",
-        "zh": "启动器 0.12：直接在启动器中报告问题",
-        "ru": "Лаунчер 0.12: сообщайте о проблемах прямо из лаунчера",
-        "ar": "المشغّل 0.12: أبلغ عن المشكلات مباشرة من المشغّل"
-      },
-      "text": {
-        "de": "Etwas funktioniert nicht? Mit „Problem melden“ erreicht dein Hinweis direkt das Support-Team – inklusive allem, was wir zur Hilfe brauchen.\n\n• Neuer Knopf „Problem melden“ in der Seitenleiste, auf jeder Seite erreichbar.\n• Kategorie wählen, kurz beschreiben, absenden – optional mit Launcher-Protokoll und Verbindungsdiagnose.\n• Vor dem Senden zeigt eine Vorschau alle Daten; Benutzernamen und Zugangsschlüssel werden entfernt.\n• Du erhältst eine Ticketnummer und einen Code, mit denen du die Antwort auf der Support-Seite abrufst – auf Wunsch auch per E-Mail.\n• Ohne Launcher geht es über das Formular auf der Support-Seite.\n\nDas Update ist per Klick verfügbar.",
-        "en": "Something not working? With “Report a problem” your report goes straight to the support team – including everything we need to help.\n\n• New “Report a problem” button in the sidebar, available on every page.\n• Choose a category, describe the issue, send – optionally with the launcher log and a connection check.\n• A preview shows all data before sending; user names and access keys are removed.\n• You receive a ticket number and a code to check the answer on the support page – by e-mail too, if you like.\n• Without the launcher, use the form on the support page.\n\nThe update is available with one click.",
-        "zh": "遇到问题了吗？通过“报告问题”，你的反馈会直接送达支持团队——并附上我们提供帮助所需的一切信息。\n\n• 侧边栏新增“报告问题”按钮，在每个页面都可使用。\n• 选择类型、简要描述并发送——可选附上启动器日志和连接诊断。\n• 发送前会预览所有数据；用户名和访问密钥会被移除。\n• 你会获得工单号和访问码，可在支持页面查看回复——也可选择通过电子邮件接收。\n• 没有启动器时，可使用支持页面上的表单。\n\n可一键更新。",
-        "ru": "Что-то не работает? Кнопка «Сообщить о проблеме» отправит ваше сообщение прямо команде поддержки – со всем, что нужно для помощи.\n\n• Новая кнопка «Сообщить о проблеме» на боковой панели, доступна на каждой странице.\n• Выберите тему, кратко опишите проблему и отправьте – при желании с журналом лаунчера и диагностикой подключения.\n• Перед отправкой предпросмотр показывает все данные; имена пользователей и ключи доступа удаляются.\n• Вы получите номер обращения и код, чтобы узнать ответ на странице поддержки – по желанию и по e-mail.\n• Без лаунчера можно воспользоваться формой на странице поддержки.\n\nОбновление доступно в один клик.",
-        "ar": "هل هناك ما لا يعمل؟ مع „الإبلاغ عن مشكلة“ يصل بلاغك مباشرة إلى فريق الدعم – مع كل ما نحتاجه للمساعدة.\n\n• زر جديد „الإبلاغ عن مشكلة“ في الشريط الجانبي، متاح في كل صفحة.\n• اختر الموضوع، وصِف المشكلة باختصار، وأرسل – مع سجل المشغّل وتشخيص الاتصال اختياريًا.\n• تعرض المعاينة جميع البيانات قبل الإرسال؛ وتُزال أسماء المستخدمين ومفاتيح الوصول.\n• تحصل على رقم تذكرة ورمز للاطلاع على الرد في صفحة الدعم – وبالبريد الإلكتروني إن رغبت.\n• بدون المشغّل، استخدم النموذج في صفحة الدعم.\n\nالتحديث متاح بنقرة واحدة."
-      },
-      "link": "https://www.void-creation.de/roe-support/"
-    },
-    {
-      "id": "playtest-2026-11-28",
-      "type": "event",
-      "date": "2026-11-28",
-      "start": "2026-11-28 20:00",
-      "end": "2026-11-29 02:59",
-      "image": "images/events.jpg",
-      "title": {
-        "de": "Community-Playtest am 28. November",
-        "en": "Community playtest on 28 November",
-        "zh": "11 月 28 日社区测试",
-        "ru": "Тест сообщества 28 ноября",
-        "ar": "اختبار المجتمع في 28 نوفمبر"
-      },
-      "text": {
-        "de": "Am Samstag, 28. November, haben wir von 20:00 bis 2:59 Uhr gemeinsam auf ROE-OS gespielt – mit über 75 Spielern gleichzeitig online.\n\n• Server: ROE-OS (roe-os.de), Regionen EU und NA\n• Danke an alle, die dabei waren und Feedback gegeben haben!\n• Playtests finden regelmäßig am Wochenende statt. Termine und Absprachen gibt es im Discord und als Countdown im Launcher.",
-        "en": "On Saturday, 28 November, we played together on ROE-OS from 8:00 pm to 2:59 am (CET) – with more than 75 players online at the same time.\n\n• Server: ROE-OS (roe-os.de), regions EU and NA\n• Thanks to everyone who joined and gave feedback!\n• Playtests take place regularly on weekends. Dates and coordination on Discord and as a countdown in the launcher.",
-        "zh": "11 月 28 日（周六）中欧时间 20:00 至次日凌晨 2:59，我们在 ROE-OS 上一起游玩——同时在线玩家超过 75 人。\n\n• 服务器：ROE-OS（roe-os.de），欧洲和北美地区\n• 感谢所有参与并提供反馈的玩家！\n• 测试会定期在周末举行。日期与安排请见 Discord，启动器中也会显示倒计时。",
-        "ru": "В субботу, 28 ноября, мы играли вместе на ROE-OS с 20:00 до 2:59 ночи (CET) – одновременно в сети было более 75 игроков.\n\n• Сервер: ROE-OS (roe-os.de), регионы EU и NA\n• Спасибо всем, кто участвовал и оставил отзывы!\n• Тесты проходят регулярно по выходным. Даты и договорённости – в Discord и в виде обратного отсчёта в лаунчере.",
-        "ar": "يوم السبت 28 نوفمبر لعبنا معًا على ROE-OS من الساعة 20:00 حتى 2:59 فجرًا بتوقيت وسط أوروبا – بأكثر من 75 لاعبًا متصلين في الوقت نفسه.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)، منطقتا أوروبا وأمريكا الشمالية\n• شكرًا لكل من شارك وقدّم ملاحظاته!\n• تُقام الاختبارات بانتظام في عطلات نهاية الأسبوع. المواعيد والتنسيق على Discord وكعدّ تنازلي في المشغّل."
-      },
-      "link": "https://discord.gg/4rwvTUkXY"
-    },
-    {
-      "id": "launcher-0.11",
-      "type": "patch",
-      "date": "2026-11-28",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.11: Übersichtlicher, auf Arabisch und über Steam",
-        "en": "Launcher 0.11: Clearer layout, Arabic and start via Steam",
-        "zh": "启动器 0.11：更清晰的布局、阿拉伯语与通过 Steam 启动",
-        "ru": "Лаунчер 0.11: понятнее, на арабском и запуск через Steam",
-        "ar": "المشغّل 0.11: واجهة أوضح، واللغة العربية، والتشغيل عبر Steam"
-      },
-      "text": {
-        "de": "Die Spielen-Seite ist aufgeräumt, der Launcher spricht Arabisch und startet das Spiel auf Wunsch über Steam.\n\nÜbersicht\n• Serverstatus kompakt: Summen und Warteschlangen in einer Karte, jede Region in einer Zeile – ohne Scrollen.\n\nSprachen\n• Arabisch als fünfte Sprache, mit Darstellung von rechts nach links.\n\nÜber Steam starten\n• Neuer Knopf „Über Steam“ neben SPIELEN: Steam zählt die Spielzeit, das Steam-Overlay steht zur Verfügung.\n• Einmalig die Startoption unter Einstellungen → Start über Steam kopieren und in Steam eintragen; der Launcher führt durch die Schritte.\n\nLeistung\n• Protokolle sind begrenzt, bei minimiertem Fenster fragt der Launcher keine Serverdaten ab.\n\nDas Update ist per Klick verfügbar.",
-        "en": "The Play page has been tidied up, the launcher speaks Arabic and can start the game via Steam.\n\nOverview\n• Compact server status: totals and queues in one card, each region in a single row – no more scrolling.\n\nLanguages\n• Arabic as the fifth language, displayed right to left.\n\nStart via Steam\n• New “Via Steam” button next to PLAY: Steam tracks your playtime and the Steam overlay is available.\n• Copy the launch option once under Settings → Start from Steam and add it in Steam; the launcher guides you through the steps.\n\nPerformance\n• Logs are limited in size, and the launcher does not query server data while minimized.\n\nThe update is available with one click.",
-        "zh": "“开始游戏”页面更加简洁，启动器支持阿拉伯语，并可通过 Steam 启动游戏。\n\n概览\n• 精简的服务器状态：总数和匹配队列集中在一张卡片中，每个地区一行——无需滚动。\n\n语言\n• 新增第五种语言阿拉伯语，从右向左显示。\n\n通过 Steam 启动\n• “开始游戏”旁新增“通过 STEAM”按钮：Steam 会记录游戏时长，并可使用 Steam 内置界面。\n• 在“设置 → 通过 Steam 启动”中复制一次启动选项并添加到 Steam；启动器会引导你完成步骤。\n\n性能\n• 日志大小受限，窗口最小化时启动器不会查询服务器数据。\n\n可一键更新。",
-        "ru": "Страница «Играть» стала аккуратнее, лаунчер говорит по-арабски и может запускать игру через Steam.\n\nОбзор\n• Компактный статус сервера: итоги и очереди в одной карточке, каждый регион – одной строкой, без прокрутки.\n\nЯзыки\n• Арабский – пятый язык, с отображением справа налево.\n\nЗапуск через Steam\n• Новая кнопка «Через Steam» рядом с «ИГРАТЬ»: Steam учитывает время в игре, доступен оверлей Steam.\n• Один раз скопируйте параметр запуска в «Настройки → Запуск через Steam» и добавьте его в Steam; лаунчер подскажет шаги.\n\nПроизводительность\n• Размер журналов ограничен, при свёрнутом окне лаунчер не запрашивает данные сервера.\n\nОбновление доступно в один клик.",
-        "ar": "أصبحت صفحة اللعب أكثر ترتيبًا، والمشغّل يتحدث العربية ويمكنه بدء اللعبة عبر Steam.\n\nنظرة عامة\n• حالة خادم مختصرة: الإجماليات وقوائم الانتظار في بطاقة واحدة، وكل منطقة في سطر واحد – دون تمرير.\n\nاللغات\n• العربية لغةً خامسة، مع العرض من اليمين إلى اليسار.\n\nالتشغيل عبر Steam\n• زر جديد „عبر STEAM“ بجانب „العب“: يسجّل Steam وقت اللعب وتتوفر واجهة Steam.\n• انسخ خيار التشغيل مرة واحدة من الإعدادات ← التشغيل عبر Steam وأضفه في Steam؛ يرشدك المشغّل خلال الخطوات.\n\nالأداء\n• حجم السجلات محدود، ولا يستعلم المشغّل عن بيانات الخادم عندما تكون النافذة مصغّرة.\n\nالتحديث متاح بنقرة واحدة."
-      },
-      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
-    },
-    {
-      "id": "launcher-0.10",
-      "type": "patch",
-      "date": "2026-11-28",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.9 und 0.10: Event-Countdown und aufgeräumter Ordner",
-        "en": "Launcher 0.9 and 0.10: Event countdown and a tidy folder",
-        "zh": "启动器 0.9 和 0.10：活动倒计时与整洁的文件夹",
-        "ru": "Лаунчер 0.9 и 0.10: обратный отсчёт событий и аккуратная папка",
-        "ar": "المشغّل 0.9 و0.10: عدّ تنازلي للفعاليات ومجلد مرتب"
-      },
-      "text": {
-        "de": "Playtests und Events erscheinen mit Countdown auf der Spielen-Seite, und der Programmordner ist deutlich übersichtlicher.\n\n• Event-Countdown in der Ortszeit jedes Spielers, während des Events „Läuft jetzt“.\n• Steams Spielen-Knopf kann den Launcher starten (Startoption unter Einstellungen).\n• Programmordner mit nur noch wenigen Einträgen; die .NET-Laufzeit liegt im Unterordner „runtime“.\n• Beim ersten Start auf Englisch, Sprachwahl direkt im Einrichtungsassistenten.\n• Verbindung zum Kontodienst wie im Skript von Barrufet – zuverlässiger in Netzen mit Filtern.\n• Die Administratorabfrage für die Firewall erscheint im Vordergrund.\n• Neuer Name: RoE Community Launcher. Lizenz: GPL-3.0.",
-        "en": "Playtests and events appear with a countdown on the Play page, and the program folder is much tidier.\n\n• Event countdown in each player’s local time, “Live now” during the event.\n• Steam’s Play button can start the launcher (launch option under Settings).\n• Program folder with only a few entries; the .NET runtime lives in the “runtime” subfolder.\n• English on first start, language choice right in the setup assistant.\n• Connection to the account service as in Barrufet’s script – more reliable on filtered networks.\n• The administrator prompt for the firewall appears in the foreground.\n• New name: RoE Community Launcher. License: GPL-3.0.",
-        "zh": "测试和活动会在“开始游戏”页面以倒计时显示，程序文件夹也更加整洁。\n\n• 活动倒计时按每位玩家的本地时间显示，活动期间显示“正在进行”。\n• Steam 的“开始游戏”按钮可以启动本启动器（启动选项见“设置”）。\n• 程序文件夹只剩少量条目；.NET 运行时位于“runtime”子文件夹。\n• 首次启动为英语，可在设置向导中直接选择语言。\n• 与账号服务的连接方式与 Barrufet 的脚本一致——在有网络过滤的环境中更可靠。\n• 防火墙的管理员确认窗口会显示在最前面。\n• 新名称：RoE Community Launcher。许可证：GPL-3.0。",
-        "ru": "Тесты и события отображаются с обратным отсчётом на странице «Играть», а папка программы стала заметно аккуратнее.\n\n• Обратный отсчёт по местному времени каждого игрока, во время события – «Идёт сейчас».\n• Кнопка «Играть» в Steam может запускать лаунчер (параметр запуска – в настройках).\n• В папке программы осталось всего несколько элементов; среда .NET находится в подпапке «runtime».\n• При первом запуске – английский, выбор языка прямо в мастере настройки.\n• Подключение к службе аккаунтов как в скрипте Barrufet – надёжнее в сетях с фильтрацией.\n• Запрос прав администратора для брандмауэра появляется на переднем плане.\n• Новое название: RoE Community Launcher. Лицензия: GPL-3.0.",
-        "ar": "تظهر الاختبارات والفعاليات مع عدّ تنازلي في صفحة اللعب، وأصبح مجلد البرنامج أكثر ترتيبًا بكثير.\n\n• عدّ تنازلي للفعاليات بالتوقيت المحلي لكل لاعب، و„مباشر الآن“ أثناء الفعالية.\n• يمكن لزر „العب“ في Steam تشغيل المشغّل (خيار التشغيل في الإعدادات).\n• مجلد البرنامج يضم عناصر قليلة فقط؛ وبيئة ‎.NET موجودة في المجلد الفرعي „runtime“.\n• الإنجليزية عند التشغيل الأول، واختيار اللغة مباشرة في مساعد الإعداد.\n• الاتصال بخدمة الحسابات كما في نص Barrufet – أكثر موثوقية في الشبكات المفلترة.\n• يظهر طلب إذن المسؤول لجدار الحماية في المقدمة.\n• اسم جديد: RoE Community Launcher. الترخيص: GPL-3.0."
-      },
-      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
-    },
-    {
-      "id": "launcher-0.8",
-      "type": "patch",
-      "date": "2026-11-28",
-      "pinned": false,
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.8: Updates per Klick und Live-Warteschlangen",
-        "en": "Launcher 0.8: One-click updates and live queues",
-        "zh": "启动器 0.8：一键更新与实时匹配队列",
-        "ru": "Лаунчер 0.8: обновление в один клик и очереди в реальном времени",
-        "ar": "المشغّل 0.8: تحديث بنقرة واحدة وقوائم انتظار مباشرة"
-      },
-      "text": {
-        "de": "Neue Versionen lassen sich ab sofort mit einem Klick installieren. Dazu zeigt der Serverstatus wieder, wer in welchem Modus sucht.\n\nUpdates\n• „Jetzt aktualisieren“ lädt die neue Version aus den offiziellen GitHub-Releases, prüft die Prüfsumme, ersetzt die Programmdateien und startet den Launcher neu.\n• Konten und Einstellungen bleiben erhalten. Schlägt ein Update fehl, bleibt die bisherige Version unverändert.\n• Neue Versionen werden beim Start, über eine Hinweisleiste und in der Seitenleiste angezeigt – auch während der Launcher geöffnet ist.\n\nServerstatus\n• Suchende je Modus (Solo, Duo, Squad, Training, TPP/FPP) in jeder Region.\n• Warteschlangen des Servers mit maximaler Wartezeit.\n• Aktualisierung alle 15 Sekunden, zusätzlich per ↻-Knopf.\n\nNeuigkeiten\n• Übersicht als Kacheln, Beiträge öffnen sich in einer eigenen Artikelansicht.\n\nHinweis: Wer noch Version 0.6 oder 0.7 nutzt, installiert 0.8 einmalig manuell. Alle weiteren Updates erfolgen per Klick.",
-        "en": "New versions can now be installed with a single click. The server status also shows again who is searching in which mode.\n\nUpdates\n• “Update now” downloads the new version from the official GitHub releases, verifies the checksum, replaces the program files and restarts the launcher.\n• Accounts and settings are kept. If an update fails, the current version remains unchanged.\n• New versions are announced on startup, in a banner and in the sidebar – even while the launcher is open.\n\nServer status\n• Players searching per mode (Solo, Duo, Squad, Training, TPP/FPP) in every region.\n• Server queues with maximum waiting time.\n• Refresh every 15 seconds, plus a ↻ button.\n\nNews\n• Overview as tiles; posts open in a dedicated article view.\n\nNote: if you are still on version 0.6 or 0.7, install 0.8 manually once. All further updates are one click.",
-        "zh": "新版本现在可以一键安装。服务器状态也再次显示各模式的匹配情况。\n\n更新\n• “立即更新”会从官方 GitHub Releases 下载新版本、校验文件、替换程序文件并重新启动启动器。\n• 账号和设置将被保留。更新失败时，当前版本保持不变。\n• 新版本会在启动时、提示栏以及侧边栏中显示——启动器开启期间同样适用。\n\n服务器状态\n• 每个地区按模式（单人、双人、小队、训练，TPP/FPP）显示匹配人数。\n• 服务器匹配队列及最长等待时间。\n• 每 15 秒刷新一次，也可点击 ↻ 按钮手动刷新。\n\n新闻\n• 以卡片形式展示，点击后在独立的文章页面中打开。\n\n提示：仍在使用 0.6 或 0.7 版本的玩家需手动安装一次 0.8。之后的所有更新均可一键完成。",
-        "ru": "Новые версии теперь устанавливаются одним щелчком. Статус сервера снова показывает, кто ищет матч в каком режиме.\n\nОбновления\n• «Обновить сейчас» загружает новую версию из официальных релизов GitHub, проверяет контрольную сумму, заменяет файлы программы и перезапускает лаунчер.\n• Аккаунты и настройки сохраняются. Если обновление не удалось, текущая версия остаётся без изменений.\n• О новых версиях сообщается при запуске, в панели уведомлений и на боковой панели – в том числе пока лаунчер открыт.\n\nСтатус сервера\n• Ищущие игроки по режимам (Соло, Дуэт, Отряд, Тренировка, TPP/FPP) в каждом регионе.\n• Очереди сервера с максимальным временем ожидания.\n• Обновление каждые 15 секунд, а также кнопкой ↻.\n\nНовости\n• Обзор в виде плиток; публикации открываются в отдельном окне статьи.\n\nПримечание: если у вас версия 0.6 или 0.7, установите 0.8 один раз вручную. Все дальнейшие обновления – в один клик.",
-        "ar": "يمكن الآن تثبيت الإصدارات الجديدة بنقرة واحدة. وتُظهر حالة الخادم مجددًا من يبحث في أي وضع.\n\nالتحديثات\n• „حدّث الآن“ ينزّل الإصدار الجديد من إصدارات GitHub الرسمية، ويتحقق من المجموع الاختباري، ويستبدل ملفات البرنامج، ثم يعيد تشغيل المشغّل.\n• تبقى الحسابات والإعدادات محفوظة. وإذا فشل التحديث يبقى الإصدار الحالي دون تغيير.\n\nحالة الخادم\n• الباحثون حسب الوضع في كل منطقة، وقوائم انتظار الخادم مع أقصى وقت انتظار، وتحديث كل 15 ثانية."
-      },
-      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
-    },
-    {
-      "id": "launcher-0.7",
-      "type": "patch",
-      "date": "2026-11-28",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.7: Neuigkeiten mit Titelbildern",
-        "en": "Launcher 0.7: News with cover images",
-        "zh": "启动器 0.7：带封面图片的新闻",
-        "ru": "Лаунчер 0.7: новости с обложками",
-        "ar": "المشغّل 0.7: أخبار مع صور غلاف"
-      },
-      "text": {
-        "de": "Neuigkeiten erscheinen jetzt im Blog-Stil mit Titelbildern.\n\n• Jeder Beitrag kann ein eigenes Titelbild enthalten.\n• Die Hinweisleiste auf der Spielen-Seite zeigt ein Vorschaubild.\n• Bilder werden zwischengespeichert und stehen auch offline zur Verfügung.\n• Aus Sicherheitsgründen werden nur Bilder aus dem offiziellen News-Ordner geladen.",
-        "en": "News now appears in a blog style with cover images.\n\n• Every post can include its own cover image.\n• The banner on the Play page shows a thumbnail.\n• Images are cached and remain available offline.\n• For security reasons, images are only loaded from the official news folder.",
-        "zh": "新闻现在以博客形式展示，并配有封面图片。\n\n• 每篇文章都可以有自己的封面图片。\n• “开始游戏”页面的提示栏会显示缩略图。\n• 图片会被缓存，离线时也可查看。\n• 出于安全考虑，只会加载官方新闻文件夹中的图片。",
-        "ru": "Новости теперь оформлены в стиле блога с обложками.\n\n• Каждая публикация может иметь собственную обложку.\n• Панель уведомлений на странице «Играть» показывает миниатюру.\n• Изображения кэшируются и доступны без подключения.\n• В целях безопасности загружаются только изображения из официальной папки новостей.",
-        "ar": "تظهر الأخبار الآن بأسلوب المدونة مع صور غلاف.\n\n• يمكن لكل منشور أن يحتوي على صورة غلاف خاصة به.\n• تُحفظ الصور مؤقتًا وتبقى متاحة دون اتصال.\n• لأسباب أمنية تُحمَّل الصور من مجلد الأخبار الرسمي فقط."
-      }
-    },
-    {
-      "id": "launcher-0.6",
-      "type": "patch",
-      "date": "2026-11-28",
-      "image": "images/launcher-updates-v2.jpg",
-      "title": {
-        "de": "Launcher 0.6: Neuigkeiten, Discord und neue Dialoge",
-        "en": "Launcher 0.6: News, Discord and new dialogs",
-        "zh": "启动器 0.6：新闻、Discord 与全新对话框",
-        "ru": "Лаунчер 0.6: новости, Discord и новые диалоги",
-        "ar": "المشغّل 0.6: الأخبار وDiscord ونوافذ حوار جديدة"
-      },
-      "text": {
-        "de": "Mit Version 0.6 erhält der Launcher einen eigenen Bereich für Neuigkeiten.\n\n• Ankündigungen, Events, Updates und Wartungen direkt im Launcher, in vier Sprachen.\n• Ungelesene Beiträge werden in der Seitenleiste angezeigt.\n• Direkter Zugang zur Community über Discord.\n• Überarbeitete Dialoge und Fenster im einheitlichen Design.\n• Zusätzliche Schutzmaßnahmen bei Serververbindungen und Kontodaten.",
-        "en": "With version 0.6 the launcher gets its own news section.\n\n• Announcements, events, updates and maintenance directly in the launcher, in four languages.\n• Unread posts are highlighted in the sidebar.\n• Direct access to the community via Discord.\n• Redesigned dialogs and windows in a consistent style.\n• Additional safeguards for server connections and account data.",
-        "zh": "从 0.6 版本起，启动器拥有独立的新闻栏目。\n\n• 公告、活动、更新与维护信息直接在启动器中显示，支持四种语言。\n• 侧边栏会提示未读文章。\n• 通过 Discord 直接加入社区。\n• 统一风格的全新对话框与窗口。\n• 针对服务器连接和账号数据的额外安全措施。",
-        "ru": "С версией 0.6 в лаунчере появился собственный раздел новостей.\n\n• Объявления, события, обновления и техобслуживание прямо в лаунчере, на четырёх языках.\n• Непрочитанные публикации отмечаются на боковой панели.\n• Прямой доступ к сообществу через Discord.\n• Обновлённые диалоги и окна в едином стиле.\n• Дополнительная защита серверных соединений и данных аккаунтов.",
-        "ar": "مع الإصدار 0.6 أصبح للمشغّل قسم أخبار خاص به.\n\n• الإعلانات والفعاليات والتحديثات والصيانة مباشرة في المشغّل.\n• وصول مباشر إلى المجتمع عبر Discord.\n• نوافذ حوار ونوافذ بتصميم موحّد.\n• حماية إضافية لاتصالات الخادم وبيانات الحسابات."
-      },
-      "link": "https://discord.gg/4rwvTUkXY"
-    },
-    {
-      "id": "welcome",
-      "type": "info",
-      "date": "2026-11-28",
-      "image": "images/info.jpg",
-      "title": {
-        "de": "Willkommen im RoE Community Launcher",
-        "en": "Welcome to the RoE Community Launcher",
-        "zh": "欢迎使用 RoE Community Launcher",
-        "ru": "Добро пожаловать в RoE Community Launcher",
-        "ar": "مرحبًا بك في RoE Community Launcher"
-      },
-      "text": {
-        "de": "Der RoE Community Launcher bringt Ring of Elysium zurück auf die Community-Server – mit einem Klick auf „Spielen“.\n\n• Erkennt eine vorhandene Steam-Installation automatisch.\n• Zeigt Spieler, Matchmaking und Matches je Region live an.\n• Verwaltet Konten, Sprachchat und optionale Firewall-Regeln.\n• Die Seite „Transparenz“ dokumentiert jede Verbindung und Systemänderung.\n\nDer Launcher ist ein unabhängiges Community-Projekt von vo1dhaX; Protokoll und Server stammen von Barrufet. Fragen, Feedback und Termine für gemeinsame Runden gibt es auf Discord.",
-        "en": "The RoE Community Launcher brings Ring of Elysium back to the community servers – with a single click on “Play”.\n\n• Detects an existing Steam installation automatically.\n• Shows players, matchmaking and matches per region live.\n• Manages accounts, voice chat and optional firewall rules.\n• The “Transparency” page documents every connection and system change.\n\nThe launcher is an independent community project by vo1dhaX; protocol and servers are provided by Barrufet. Questions, feedback and game nights are on Discord.",
-        "zh": "RoE Community Launcher 让 Ring of Elysium 重返社区服务器——只需点击“开始游戏”。\n\n• 自动检测已有的 Steam 安装。\n• 实时显示各地区的在线玩家、匹配人数和对局。\n• 管理账号、语音聊天及可选的防火墙规则。\n• “透明说明”页面记录每一次连接和系统更改。\n\n本启动器是由 vo1dhaX 开发的独立社区项目；协议与服务器由 Barrufet 提供。问题、反馈及组队活动请前往 Discord。",
-        "ru": "RoE Community Launcher возвращает Ring of Elysium на серверы сообщества – одним нажатием «Играть».\n\n• Автоматически находит существующую установку Steam.\n• Показывает игроков, поиск матчей и матчи по регионам в реальном времени.\n• Управляет аккаунтами, голосовым чатом и необязательными правилами брандмауэра.\n• Страница «Прозрачность» документирует каждое соединение и изменение в системе.\n\nЛаунчер – независимый проект сообщества от vo1dhaX; протокол и серверы предоставлены Barrufet. Вопросы, отзывы и совместные игры – в Discord.",
-        "ar": "يعيد RoE Community Launcher لعبة Ring of Elysium إلى خوادم المجتمع – بنقرة واحدة على „العب“.\n\n• يكتشف تثبيت Steam الموجود تلقائيًا.\n• يعرض اللاعبين والبحث عن المباريات والمباريات لكل منطقة مباشرة.\n• يدير الحسابات والدردشة الصوتية وقواعد جدار الحماية الاختيارية.\n• توثّق صفحة „الشفافية“ كل اتصال وكل تغيير في النظام.\n\nالمشغّل مشروع مجتمعي مستقل من vo1dhaX؛ ويوفّر Barrufet البروتوكول والخوادم. الأسئلة والملاحظات ومواعيد اللعب الجماعي على Discord."
-      },
-      "link": "https://discord.gg/4rwvTUkXY"
-    }
-  ]
+ "version": 1,
+ "items": [
+  {
+   "id": "game-night-2",
+   "type": "event",
+   "date": "2026-12-08",
+   "start": "2026-12-12 20:00",
+   "end": "2026-12-12 23:59",
+   "image": "images/game-night.jpg",
+   "title": {
+    "de": "Game Night #2",
+    "en": "Game Night #2",
+    "zh": "游戏之夜 #2",
+    "ru": "Игровой вечер #2",
+    "ar": "ليلة الألعاب #2"
+   },
+   "text": {
+    "de": "Am Samstag, 12. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
+    "en": "On Saturday, 12 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
+    "zh": "12 月 12 日（周六）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
+    "ru": "В субботу, 12 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
+    "ar": "يوم السبت 12 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
+   },
+   "link": "https://discord.com/events/1569865030730522695/1579692423444172941"
+  },
+  {
+   "id": "game-night-1",
+   "type": "event",
+   "date": "2026-12-08",
+   "start": "2026-12-11 20:00",
+   "end": "2026-12-11 23:59",
+   "image": "images/game-night.jpg",
+   "title": {
+    "de": "Game Night #1",
+    "en": "Game Night #1",
+    "zh": "游戏之夜 #1",
+    "ru": "Игровой вечер #1",
+    "ar": "ليلة الألعاب #1"
+   },
+   "text": {
+    "de": "Am Freitag, 11. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
+    "en": "On Friday, 11 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
+    "zh": "12 月 11 日（周五）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
+    "ru": "В пятницу, 11 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
+    "ar": "يوم الجمعة 11 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
+   },
+   "link": "https://discord.com/events/1569865030730522695/1579691854281183444"
+  },
+  {
+   "id": "launcher-0.29",
+   "type": "patch",
+   "date": "2026-12-12",
+   "image": "images/launcher-0.29.jpg",
+   "title": {
+    "de": "Launcher 0.29: Postfach-Verlauf, Replays und ein schlankeres Menü",
+    "en": "Launcher 0.29: Mailbox conversations, replays and a slimmer menu",
+    "zh": "启动器 0.29：信箱对话、回放与更简洁的菜单",
+    "ru": "Лаунчер 0.29: переписка в почте, повторы и компактное меню",
+    "ar": "المشغّل 0.29: محادثات البريد والإعادات وقائمة أخف"
+   },
+   "text": {
+    "de": "Ein Update mit vielen Wünschen aus der Community.\n\nPostfach\n• Jedes Gespräch steht jetzt als Verlauf da, mit deinen eigenen und den empfangenen Nachrichten\n• Ein Haken zeigt, ob deine Nachricht gelesen wurde\n• Melden direkt an der Nachricht, ein ganzes Gespräch lässt sich löschen\n\nReplays\n• Neuer Knopf „Replays“ neben Spielen: öffnet deine Matches auf dem ROE-OS-Server, schon angemeldet\n• Dort kannst du jedes Match nochmal im Spiel ansehen, als 2D-Replay im Browser oder als Datei herunterladen\n\nMenü und Navigation\n• Freunde und Chat sind ein Menüpunkt mit Zähler für Anfragen, Flüstern und neue World-Nachrichten\n• Roadmap, Einstellungen und Transparenz sitzen jetzt als kleine Symbole oben rechts\n• Profile haben einen Zurück-Knopf, der dich dahin bringt, wo du herkamst\n• Die News lassen sich blättern, sechs pro Seite\n• Die Transparenzseite ist aufgeräumt, alle Einzelheiten lassen sich aufklappen\n\nBehoben\n• DirectX 12 ließ sich nicht dauerhaft abschalten\n• Nach einem Spiel über Steam schloss sich der Launcher, jetzt kommt er von selbst wieder",
+    "en": "An update full of wishes from the community.\n\nMailbox\n• Every conversation now shows as a thread with your own and the received messages\n• A tick shows whether your message has been read\n• Report right at the message, and delete a whole conversation\n\nReplays\n• New \"Replays\" button next to Play: opens your matches on the ROE-OS server, already signed in\n• Rewatch every match in the game, as a 2D replay in the browser or download it as a file\n\nMenu and navigation\n• Friends and chat are one menu item with a counter for requests, whispers and new world messages\n• Roadmap, settings and transparency now sit as small icons at the top right\n• Profiles have a back button that takes you where you came from\n• The news have pages, six per page\n• The transparency page is tidied up, all details can be expanded\n\nFixed\n• DirectX 12 could not be turned off for good\n• After a game started through Steam the launcher closed, now it comes back on its own",
+    "zh": "这次更新包含了许多来自社区的愿望。\n\n信箱\n• 每个对话都以记录形式显示，包括你发送和收到的消息\n• 勾号显示对方是否已读\n• 可直接在消息上举报，也可删除整个对话\n\n回放\n• “开始游戏”旁新增“回放”按钮：打开你在 ROE-OS 服务器上的比赛，已自动登录\n• 可在游戏中重看每场比赛、在浏览器中观看 2D 回放或下载为文件\n\n菜单与导航\n• 好友和聊天合并为一个菜单项，计数显示好友请求、私聊和新的世界消息\n• 路线图、设置和透明度改为右上角的小图标\n• 个人资料新增返回按钮，带你回到原来的位置\n• 新闻支持翻页，每页六条\n• 透明度页面已整理，所有详情均可展开\n\n修复\n• DirectX 12 无法永久关闭\n• 通过 Steam 启动游戏后启动器会关闭，现在会自动重新打开",
+    "ru": "Обновление с множеством пожеланий сообщества.\n\nПочта\n• Каждая переписка теперь показана целиком: твои и полученные сообщения\n• Галочка показывает, прочитано ли твоё сообщение\n• Жалоба прямо у сообщения, переписку можно удалить целиком\n\nПовторы\n• Новая кнопка «Повторы» рядом с «Играть»: открывает твои матчи на сервере ROE-OS, вход уже выполнен\n• Пересматривай каждый матч в игре, как 2D-повтор в браузере или скачай файлом\n\nМеню и навигация\n• Друзья и чат теперь один пункт меню со счётчиком заявок, личных и новых сообщений в общем чате\n• Дорожная карта, настройки и прозрачность теперь маленькие значки справа вверху\n• В профилях появилась кнопка «Назад», которая возвращает туда, откуда ты пришёл\n• Новости листаются, по шесть на странице\n• Страница прозрачности стала понятнее, подробности раскрываются по нажатию\n\nИсправлено\n• DirectX 12 нельзя было отключить насовсем\n• После игры, запущенной через Steam, лаунчер закрывался, теперь он открывается снова сам",
+    "ar": "تحديث مليء بأمنيات المجتمع.\n\nالبريد\n• تظهر كل محادثة الآن كسلسلة تضم رسائلك والرسائل المستلمة\n• علامة توضح ما إذا قُرئت رسالتك\n• الإبلاغ مباشرة من الرسالة، ويمكن حذف محادثة كاملة\n\nالإعادات\n• زر جديد «الإعادات» بجانب اللعب: يفتح مبارياتك على خادم ROE-OS وأنت مسجّل الدخول\n• شاهد كل مباراة مجددًا داخل اللعبة أو كإعادة ثنائية الأبعاد في المتصفح أو نزّلها كملف\n\nالقائمة والتنقل\n• الأصدقاء والدردشة عنصر واحد في القائمة مع عدّاد للطلبات والهمسات ورسائل الدردشة العامة الجديدة\n• خريطة الطريق والإعدادات والشفافية أصبحت رموزًا صغيرة أعلى اليمين\n• في الملفات الشخصية زر رجوع يعيدك إلى حيث كنت\n• الأخبار مقسمة إلى صفحات، ستة في كل صفحة\n• صفحة الشفافية أصبحت أوضح، ويمكن توسيع كل التفاصيل\n\nتم الإصلاح\n• لم يكن من الممكن إيقاف DirectX 12 بشكل دائم\n• بعد لعبة بدأت عبر Steam كان المشغّل يُغلق، والآن يعود من تلقاء نفسه"
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.28",
+   "type": "patch",
+   "date": "2026-12-08",
+   "image": "images/launcher-0.28.jpg",
+   "title": {
+    "de": "Launcher 0.28: Spielerprofile und Postfach",
+    "en": "Launcher 0.28: Player profiles and mailbox",
+    "zh": "启动器 0.28：玩家资料与信箱",
+    "ru": "Лаунчер 0.28: профили игроков и почта",
+    "ar": "المشغّل 0.28: الملفات الشخصية وصندوق البريد"
+   },
+   "text": {
+    "de": "Jeder Launcher-Spieler hat jetzt ein eigenes Profil, und Nachrichten kommen auch an, wenn jemand offline ist.\n\nProfile\n• Klick auf einen Namen in der Freundesliste, der Rangliste oder im Chat und wähle „Profil ansehen“\n• 30 Titelbilder zur Auswahl, Herkunft mit Flagge, Sprachen, „Über mich“ und Links zu Twitch, YouTube, TikTok, X, Instagram, Steam und Discord\n• Alle Platzierungen aus der Rangliste auf einen Blick, die beste zuerst\n• Solitär der letzten 30 Tage: Bestzeit und gelöste Tages-Challenges\n• Dein eigenes Profil findest du in der Freundesleiste unter „Mein Profil“ oder im Menü im Infobereich\n\nPostfach\n• Schreib anderen Launcher-Spielern, auch wenn sie gerade offline sind\n• Neue Nachrichten zeigt der Briefumschlag oben rechts, auf Wunsch auch mit Benachrichtigung\n• Du entscheidest, wer dir schreiben darf: alle, nur Freunde oder niemand\n• Blockieren und Melden sind eingebaut, Nachrichten werden nach 90 Tagen gelöscht\n\nAußerdem\n• Bei niedrigen Fenstern, zum Beispiel auf Laptops, rückt das Menü zusammen\n• Updates tauschen die Programmdatei nicht mehr per Umbenennen aus, das vermeidet Fehlalarme mancher Virenscanner\n• Neues Metall-Logo in der Seitenleiste",
+    "en": "Every launcher player now has a profile, and messages arrive even when someone is offline.\n\nProfiles\n• Click a name in the friend list, the leaderboard or the chat and choose \"View profile\"\n• 30 banners to choose from, country flag, languages, about me and links to Twitch, YouTube, TikTok, X, Instagram, Steam and Discord\n• All leaderboard placements at a glance, best first\n• Solitaire of the last 30 days: best time and solved daily challenges\n• Find your own profile in the friends panel under \"My profile\" or in the tray menu\n\nMailbox\n• Write to other launcher players, even when they are offline\n• The envelope at the top right shows new messages, with a notification if you like\n• You decide who may write to you: everyone, friends only or nobody\n• Block and report are built in, messages are deleted after 90 days\n\nAlso\n• On low windows, for example on laptops, the menu moves closer together\n• Updates no longer replace the program file by renaming it, which avoids false alarms from some antivirus programs\n• New metal logo in the sidebar",
+    "zh": "现在每位启动器玩家都有自己的资料页，即使对方离线也能收到消息。\n\n资料\n• 在好友列表、排行榜或聊天中点击名字，选择“查看资料”\n• 30 张封面图可选，国家/地区旗帜、语言、自我介绍，以及 Twitch、YouTube、TikTok、X、Instagram、Steam 和 Discord 链接\n• 一目了然地查看所有排行榜排名，最佳排名在前\n• 最近 30 天的纸牌：最佳时间和完成的每日挑战\n• 你的资料在好友栏的“我的资料”或托盘菜单中\n\n信箱\n• 给其他启动器玩家写信，即使对方离线\n• 右上角的信封显示新消息，也可以开启通知\n• 由你决定谁可以给你发消息：所有人、仅好友或任何人都不行\n• 支持屏蔽和举报，消息在 90 天后删除\n\n此外\n• 窗口较矮时（例如笔记本电脑），菜单会更紧凑\n• 更新不再通过重命名替换程序文件，避免部分杀毒软件误报\n• 侧栏换上新的金属徽标",
+    "ru": "Теперь у каждого игрока лаунчера есть свой профиль, а сообщения доходят, даже если человек не в сети.\n\nПрофили\n• Нажми на имя в списке друзей, рейтинге или чате и выбери «Открыть профиль»\n• 30 обложек на выбор, флаг страны, языки, «О себе» и ссылки на Twitch, YouTube, TikTok, X, Instagram, Steam и Discord\n• Все места в рейтинге сразу, лучшее первым\n• Пасьянс за последние 30 дней: лучшее время и решённые ежедневные задачи\n• Свой профиль ты найдёшь в панели друзей под «Мой профиль» или в меню в трее\n\nПочта\n• Пиши другим игрокам лаунчера, даже если они не в сети\n• Конверт справа вверху показывает новые сообщения, по желанию с уведомлением\n• Ты решаешь, кто может тебе писать: все, только друзья или никто\n• Есть блокировка и жалобы, сообщения удаляются через 90 дней\n\nКроме того\n• В невысоких окнах, например на ноутбуках, меню становится компактнее\n• Обновления больше не заменяют файл программы переименованием, это убирает ложные срабатывания некоторых антивирусов\n• Новый металлический логотип на боковой панели",
+    "ar": "أصبح لكل لاعب في المشغّل ملف شخصي خاص به، وتصل الرسائل حتى عندما يكون الشخص غير متصل.\n\nالملفات الشخصية\n• انقر على اسم في قائمة الأصدقاء أو قائمة الترتيب أو الدردشة واختر «عرض الملف الشخصي»\n• 30 صورة غلاف للاختيار، علم البلد، اللغات، «نبذة عني» وروابط إلى Twitch وYouTube وTikTok وX وInstagram وSteam وDiscord\n• كل المراكز في قائمة الترتيب بنظرة واحدة، الأفضل أولًا\n• السوليتير في آخر 30 يومًا: أفضل وقت والتحديات اليومية المحلولة\n• تجد ملفك الشخصي في لوحة الأصدقاء تحت «ملفي الشخصي» أو في قائمة شريط المهام\n\nصندوق البريد\n• راسل لاعبي المشغّل الآخرين حتى عندما يكونون غير متصلين\n• يعرض الظرف في الأعلى يمينًا الرسائل الجديدة، ومع إشعار إن أردت\n• أنت تقرر من يمكنه مراسلتك: الجميع أو الأصدقاء فقط أو لا أحد\n• الحظر والإبلاغ مدمجان، وتُحذف الرسائل بعد 90 يومًا\n\nأيضًا\n• في النوافذ المنخفضة، مثل الحواسيب المحمولة، تصبح القائمة أكثر إحكامًا\n• لم تعد التحديثات تستبدل ملف البرنامج بإعادة التسمية، مما يتجنب الإنذارات الكاذبة لبعض برامج مكافحة الفيروسات\n• شعار معدني جديد في الشريط الجانبي"
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.27",
+   "type": "patch",
+   "date": "2026-12-07",
+   "image": "images/launcher-0.27.jpg",
+   "title": {
+    "de": "Launcher 0.27: Lounge mit Solitär und Minesweeper",
+    "en": "Launcher 0.27: Lounge with Solitaire and Minesweeper",
+    "zh": "启动器 0.27：休息室上线纸牌接龙和扫雷",
+    "ru": "Лаунчер 0.27: лаунж с пасьянсом и сапёром",
+    "ar": "المشغّل 0.27: الاستراحة مع سوليتير وكاسحة الألغام"
+   },
+   "text": {
+    "de": "Für die Wartezeit gibt es jetzt die Lounge, und die Startseite zeigt mehr vom Server.\n\nLounge\n• Neuer Menüpunkt mit kleinen Spielen. Startet RoE, wird alles pausiert\n\nSolitär\n• Tages-Challenge: alle spielen dieselben Karten, garantiert lösbar\n• Tages-Bestenliste für deinen Server, nur echte Lösungen zählen\n• Freunde herausfordern: Rechtsklick auf einen Freund, ihr spielt dieselben Karten\n• Deine Freunde sehen, wenn du Solitär spielst (in den Einstellungen abschaltbar)\n• Karten ziehen und ablegen, ein Klick legt sie an den besten Platz\n\nMinesweeper\n• Im RoE-Stil mit Lawinen-Kacheln und orangen Flaggen\n• Drei Schwierigkeiten, das erste Feld ist immer sicher\n\nStartseite\n• Klick auf eine Region: laufende Matches, Custom-Lobbys mit Modus und Füllstand und wer gerade sucht\n• Läuft eine Custom-Lobby, siehst du es direkt an der Region\n\nAußerdem\n• Einstellungen in Reitern, Flüster-Chats schließbar, schmalere Scrollleisten, neue News-Kacheln\n• Start mit Windows wieder mit Ladebildschirm, kein schwarzes Fenster mehr\n• Im Spiel aktualisiert sich der Launcher, sobald du ihn nach vorn holst",
+    "en": "There's now a Lounge for the wait, and the start page shows more of the server.\n\nLounge\n• New menu entry with small games. When RoE starts, everything pauses\n\nSolitaire\n• Daily challenge: everyone plays the same cards, always solvable\n• Daily leaderboard for your server, only real solutions count\n• Challenge friends: right click a friend and you both play the same cards\n• Your friends see when you're playing Solitaire (can be turned off in the settings)\n• Drag and drop the cards, one click puts a card on the best spot\n\nMinesweeper\n• RoE style with avalanche tiles and orange flags\n• Three difficulties, the first tile is always safe\n\nStart page\n• Click a region: running matches, custom lobbies with mode and how full they are, and who is searching\n• When a custom lobby is running, you see it right at the region\n\nAlso\n• Settings in tabs, whisper chats can be closed, slimmer scrollbars, new news tiles\n• Starting with Windows shows the loading screen again, no more black window\n• While playing, the launcher updates as soon as you bring it to the front",
+    "zh": "现在有了可以打发等待时间的休息室，首页也能看到更多服务器信息。\n\n休息室\n• 新菜单项，内含小游戏。RoE 启动时全部自动暂停\n\n纸牌接龙\n• 每日挑战：所有人使用相同的牌，保证可解\n• 本服务器的每日排行榜，只有真正的解法才算数\n• 挑战好友：右键点击好友，你们会玩同一副牌\n• 好友能看到你正在玩纸牌（可在设置中关闭）\n• 拖放卡牌，单击即可放到最佳位置\n\n扫雷\n• RoE 风格，雪崩图块和橙色旗帜\n• 三种难度，第一格永远安全\n\n首页\n• 点击地区：查看进行中的比赛、带模式和人数的自定义房间以及正在匹配的玩家\n• 有自定义房间时，地区旁边会直接显示\n\n其他\n• 设置分为选项卡，私聊可以关闭，滚动条更细，新闻卡片焕新\n• 随 Windows 启动时重新显示加载画面，不再出现黑窗\n• 游戏中把启动器切到前台时会立即刷新",
+    "ru": "Теперь есть лаунж, чтобы скоротать ожидание, а стартовая страница показывает больше о сервере.\n\nЛаунж\n• Новый пункт меню с мини-играми. При запуске RoE всё ставится на паузу\n\nПасьянс\n• Испытание дня: у всех одни и те же карты, расклад всегда решаем\n• Таблица дня для твоего сервера, засчитываются только настоящие решения\n• Вызов друзьям: правый клик по другу, и вы играете одними картами\n• Друзья видят, что ты играешь в пасьянс (можно отключить в настройках)\n• Карты можно перетаскивать, один клик кладёт карту на лучшее место\n\nСапёр\n• В стиле RoE с плитками лавин и оранжевыми флагами\n• Три уровня сложности, первая клетка всегда безопасна\n\nСтартовая страница\n• Клик по региону: идущие матчи, пользовательские лобби с режимом и заполненностью и кто сейчас ищет игру\n• Если идёт пользовательское лобби, это видно сразу у региона\n\nА также\n• Настройки во вкладках, личные чаты можно закрыть, тонкие полосы прокрутки, новые плитки новостей\n• При запуске вместе с Windows снова есть экран загрузки, чёрного окна больше нет\n• Во время игры лаунчер обновляется, как только ты выводишь его на передний план",
+    "ar": "أصبح هناك الآن استراحة لوقت الانتظار، والصفحة الرئيسية تعرض المزيد عن الخادم.\n\nالاستراحة\n• بند جديد في القائمة فيه ألعاب صغيرة. عند تشغيل RoE يتوقف كل شيء مؤقتًا\n\nسوليتير\n• تحدي اليوم: الجميع يلعب الأوراق نفسها، ويمكن حلها دائمًا\n• قائمة متصدرين يومية لخادمك، ولا تُحتسب إلا الحلول الحقيقية\n• تحدَّ أصدقاءك: انقر بزر الفأرة الأيمن على صديق لتلعبا الأوراق نفسها\n• يرى أصدقاؤك أنك تلعب سوليتير (يمكن إيقاف ذلك من الإعدادات)\n• اسحب البطاقات وأفلتها، ونقرة واحدة تضع البطاقة في أفضل مكان\n\nكاسحة الألغام\n• بأسلوب RoE مع مربعات الانهيار الثلجي وأعلام برتقالية\n• ثلاث مستويات صعوبة، والمربع الأول آمن دائمًا\n\nالصفحة الرئيسية\n• انقر على منطقة لترى المباريات الجارية والردهات المخصصة مع النمط ومدى امتلائها ومن يبحث عن مباراة\n• عندما تكون هناك ردهة مخصصة تراها مباشرة عند المنطقة\n\nوأيضًا\n• الإعدادات في تبويبات، ويمكن إغلاق المحادثات الخاصة، وأشرطة تمرير أنحف، وبطاقات أخبار جديدة\n• عند التشغيل مع Windows تظهر شاشة التحميل مجددًا، ولا مزيد من النافذة السوداء\n• أثناء اللعب يتحدّث المشغّل فور إحضاره إلى الواجهة"
+   }
+  },
+  {
+   "id": "launcher-0.25",
+   "type": "patch",
+   "date": "2026-12-06",
+   "image": "images/launcher-0.25.jpg",
+   "title": {
+    "de": "Launcher 0.25: neues Design, Matches, Rangliste und Roadmap",
+    "en": "Launcher 0.25: new look, matches, leaderboard and roadmap",
+    "zh": "启动器 0.25：全新外观、比赛、排行榜和路线图",
+    "ru": "Лаунчер 0.25: новый облик, матчи, рейтинг и планы",
+    "ar": "المشغّل 0.25: مظهر جديد، المباريات، الترتيب وخارطة الطريق"
+   },
+   "text": {
+    "de": "Der Launcher hat ein neues Gesicht und drei neue Seiten.\n\nNeues Design\n• Neues Logo in der Seitenleiste, neues Programmsymbol und ein neuer Hintergrund\n• Beim Start ein Ladebildschirm mit leichtem Schneesturm\n• Rechtsklick auf das Symbol neben der Uhr: dein Profil, Spieler online, Matches, Freunde und die wichtigsten Aktionen auf einen Blick\n\nMatches\n• Was gerade auf dem Server los ist: laufende Matches mit Karte, Laufzeit, Zone und wie viele noch leben\n• Räume, die sich füllen, Custom-Räume und wer gerade sucht\n\nRangliste\n• Dieselbe Rangliste wie im Spiel, für jede Region, Solo oder Squad, TPP oder FPP\n• Dein Platz ist hervorgehoben, Freunde haben ein Symbol, Platz 1 bis 3 ihre Pokale\n• Klick auf einen Namen: flüstern oder als Freund hinzufügen\n\nRoadmap\n• Bugs im Launcher melden, Ideen vorschlagen und abstimmen\n• Sehen, woran wir arbeiten und was schon alles erledigt ist\n• Themen zum Spiel oder Server bitte im Discord an Barrufet",
+    "en": "The launcher has a new face and three new pages.\n\nNew look\n• New logo in the sidebar, new app icon and a new background\n• A loading screen with a light snowstorm when the launcher starts\n• Right-click the icon next to the clock: your profile, players online, matches, friends and the most important actions at a glance\n\nMatches\n• See what's happening on the server: running matches with map, time, zone and how many are still alive\n• Rooms filling up, custom rooms and who's searching\n\nLeaderboard\n• The same leaderboard as in game, for every region, solo or squad, TPP or FPP\n• Your place is highlighted, friends get an icon, places 1 to 3 their trophies\n• Click a name to whisper or add them as a friend\n\nRoadmap\n• Report launcher bugs, suggest ideas and vote\n• See what we're working on and everything that's already done\n• For topics about the game or the server, please reach out to Barrufet on Discord",
+    "zh": "启动器换上了新面貌，并新增了三个页面。\n\n全新外观\n• 侧边栏新标志、新程序图标和新背景\n• 启动时的加载画面，伴有轻微的暴风雪\n• 右键点击时钟旁的图标：你的资料、在线玩家、比赛、好友和常用操作一目了然\n\n比赛\n• 查看服务器上正在发生的一切：进行中的比赛，包括地图、时长、毒圈和存活人数\n• 正在集结的房间、自定义房间以及正在匹配的玩家\n\n排行榜\n• 与游戏内相同的排行榜，可按地区、单人或四排、TPP 或 FPP 查看\n• 你的名次会高亮显示，好友带有图标，前三名获得奖杯\n• 点击名字即可私聊或添加好友\n\n路线图\n• 报告启动器错误、提出建议并投票\n• 查看我们正在做的事情以及已完成的全部内容\n• 游戏或服务器相关问题请在 Discord 联系 Barrufet",
+    "ru": "У лаунчера новый облик и три новые страницы.\n\nНовый облик\n• Новый логотип в боковой панели, новый значок программы и новый фон\n• Экран загрузки с лёгкой метелью при запуске\n• Правый клик по значку рядом с часами: ваш профиль, игроки онлайн, матчи, друзья и главные действия\n\nМатчи\n• Что сейчас происходит на сервере: идущие матчи с картой, временем, зоной и числом живых\n• Комнаты, которые набираются, свои комнаты и кто ищет игру\n\nРейтинг\n• Тот же рейтинг, что и в игре, для каждого региона, соло или отряд, TPP или FPP\n• Ваше место выделено, у друзей есть значок, у мест 1–3 кубки\n• Нажмите на имя, чтобы шепнуть или добавить в друзья\n\nПланы\n• Сообщайте об ошибках лаунчера, предлагайте идеи и голосуйте\n• Смотрите, над чем мы работаем и что уже сделано\n• По игре и серверу пишите Barrufet в Discord",
+    "ar": "للمشغّل وجه جديد وثلاث صفحات جديدة.\n\nمظهر جديد\n• شعار جديد في الشريط الجانبي، أيقونة جديدة للبرنامج وخلفية جديدة\n• شاشة تحميل مع عاصفة ثلجية خفيفة عند بدء المشغّل\n• انقر بزر الفأرة الأيمن على الأيقونة بجانب الساعة: ملفك واللاعبون المتصلون والمباريات والأصدقاء وأهم الإجراءات في لمحة\n\nالمباريات\n• شاهد ما يحدث على الخادم: المباريات الجارية مع الخريطة والوقت والمنطقة وعدد الأحياء\n• الغرف التي تمتلئ والغرف المخصصة ومن يبحث عن مباراة\n\nالترتيب\n• الترتيب نفسه الموجود في اللعبة، لكل منطقة، فردي أو فريق، TPP أو FPP\n• مركزك مميّز، ولأصدقائك أيقونة، وللمراكز من 1 إلى 3 كؤوسها\n• انقر على اسم للهمس أو لإضافته كصديق\n\nخارطة الطريق\n• أبلغ عن أخطاء المشغّل واقترح الأفكار وصوّت\n• شاهد ما نعمل عليه وكل ما تم إنجازه\n• لمواضيع اللعبة أو الخادم يرجى التواصل مع Barrufet على Discord"
+   }
+  },
+  {
+   "id": "launcher-0.23",
+   "type": "patch",
+   "date": "2026-12-06",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.23: Avatare",
+    "en": "Launcher 0.23: Avatars",
+    "zh": "启动器 0.23：头像",
+    "ru": "Лаунчер 0.23: аватары",
+    "ar": "المشغّل 0.23: الصور الرمزية"
+   },
+   "text": {
+    "de": "Schluss mit Buchstaben: Jeder Spieler hat jetzt einen Avatar.\n\n• 24 eigene Avatare, vom Neon-Visier bis zum Axolotl-Piloten\n• Klick auf deinen Avatar in der Freundesleiste oder Einstellungen → Avatar ändern\n• Deine Freunde sehen deinen Avatar in der Freundesliste, im Chat und in den Hinweisen\n• Wer noch keinen gewählt hat, bekommt automatisch einen\n• Optional: dein Discord-Profilbild als Avatar\n• Hinweise unten rechts und die Freundesleiste haben einen neuen, aufgeräumteren Look",
+    "en": "No more letters: every player now has an avatar.\n\n• 24 avatars of our own, from Neon Visor to Axolotl Pilot\n• Click your avatar in the friends bar or go to Settings → Change avatar\n• Your friends see your avatar in the friend list, in chat and in notifications\n• If you haven't picked one yet, you get one automatically\n• Optional: use your Discord profile picture as avatar\n• Notifications and the friends bar have a new, cleaner look",
+    "zh": "告别字母：现在每位玩家都有头像了。\n\n• 24 个原创头像，从霓虹面罩到美西螈飞行员\n• 点击好友栏中的头像，或进入“设置 → 更换头像”\n• 你的好友会在好友列表、聊天和提示中看到你的头像\n• 尚未选择的玩家会自动获得一个头像\n• 可选：使用你的 Discord 头像\n• 右下角提示和好友栏换上了更简洁的新外观",
+    "ru": "Больше никаких букв: теперь у каждого игрока есть аватар.\n\n• 24 собственных аватара, от неонового визора до аксолотля-пилота\n• Нажмите на свой аватар в панели друзей или «Настройки → Сменить аватар»\n• Друзья видят ваш аватар в списке друзей, в чате и в уведомлениях\n• Кто ещё не выбрал, получает аватар автоматически\n• По желанию: картинка профиля Discord в качестве аватара\n• Уведомления и панель друзей получили новый, более аккуратный вид",
+    "ar": "وداعًا للحروف: أصبح لكل لاعب الآن صورة رمزية.\n\n• 24 صورة رمزية خاصة بنا، من القناع النيوني إلى طيار الأكسولوتل\n• انقر على صورتك في شريط الأصدقاء أو من الإعدادات ← تغيير الصورة الرمزية\n• يرى أصدقاؤك صورتك في قائمة الأصدقاء والدردشة والتنبيهات\n• من لم يختر بعد يحصل على صورة تلقائيًا\n• اختياري: صورة ملفك في Discord كصورة رمزية\n• التنبيهات وشريط الأصدقاء بمظهر جديد أكثر ترتيبًا"
+   }
+  },
+  {
+   "id": "launcher-0.22",
+   "type": "patch",
+   "date": "2026-12-05",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.22: Hinweise, Discord-Status und häufige Fragen",
+    "en": "Launcher 0.22: Notifications, Discord status and FAQ",
+    "zh": "启动器 0.22：提示、Discord 状态和常见问题",
+    "ru": "Лаунчер 0.22: уведомления, статус Discord и частые вопросы",
+    "ar": "المشغّل 0.22: التنبيهات وحالة Discord والأسئلة الشائعة"
+   },
+   "text": {
+    "de": "Mehr Gemeinschaft im Launcher.\n\n• Hinweise unten rechts, wenn ein Freund online kommt, das Spiel startet oder dir eine Anfrage schickt, ohne Ton. Ein Klick öffnet das Gespräch\n• Nennt jemand deinen Namen im World-Chat, wird die Nachricht hervorgehoben und du bekommst einen Hinweis\n• Discord-Status: Deine Freunde auf Discord sehen, dass du Ring of Elysium spielst und auf welchem Server\n• Der Launcher kann neben der Uhr weiterlaufen, damit nichts verloren geht, und auf Wunsch mit Windows starten\n• Häufige Fragen direkt unter „Problem melden“, passend zur gewählten Kategorie\n• Startet der Server neu, steht das jetzt da statt einer Fehlermeldung\n\nAlles lässt sich unter Einstellungen → Hinweise und → Programm einstellen.",
+    "en": "More community in the launcher.\n\n• Notifications in the bottom right when a friend comes online, starts the game or sends you a request, no sound. One click opens the conversation\n• If someone mentions your name in world chat, the message is highlighted and you get a notification\n• Discord status: your friends on Discord see that you're playing Ring of Elysium and on which server\n• The launcher can keep running next to the clock so nothing gets lost, and start with Windows if you like\n• Frequently asked questions right under “Report a problem”, matching the chosen category\n• When the server restarts, the launcher now says so instead of showing an error\n\nEverything can be adjusted under Settings → Notifications and → Application.",
+    "zh": "启动器里的社区感更强了。\n\n• 好友上线、启动游戏或向你发送请求时，右下角会显示提示，无声音。点击即可打开对话\n• 有人在世界聊天中提到你的名字时，该消息会被突出显示，你也会收到提示\n• Discord 状态：你在 Discord 上的好友可以看到你正在玩 Ring of Elysium 以及在哪个服务器\n• 启动器可以在时钟旁继续运行，不会错过任何消息，也可以选择随 Windows 启动\n• “报告问题”中会直接显示与所选类别相关的常见问题\n• 服务器重启时，启动器会如实显示，而不是报错\n\n所有选项都可以在“设置 → 提示”和“设置 → 程序”中调整。",
+    "ru": "Больше общения прямо в лаунчере.\n\n• Уведомления справа внизу, когда друг заходит в сеть, запускает игру или отправляет вам заявку, без звука. Клик открывает разговор\n• Если кто-то упоминает ваше имя в мировом чате, сообщение выделяется и приходит уведомление\n• Статус в Discord: ваши друзья в Discord видят, что вы играете в Ring of Elysium и на каком сервере\n• Лаунчер может продолжать работать рядом с часами, чтобы ничего не пропустить, и по желанию запускаться вместе с Windows\n• Частые вопросы прямо в «Сообщить о проблеме», по выбранной категории\n• При перезапуске сервера лаунчер теперь пишет об этом, а не показывает ошибку\n\nВсё настраивается в «Настройки → Уведомления» и «→ Программа».",
+    "ar": "المزيد من روح المجتمع داخل المشغّل.\n\n• تنبيهات في أسفل اليمين عندما يتصل صديق أو يبدأ اللعبة أو يرسل لك طلبًا، بدون صوت. نقرة واحدة تفتح المحادثة\n• إذا ذكر أحدهم اسمك في الدردشة العامة، تُميَّز الرسالة ويصلك تنبيه\n• حالة Discord: يرى أصدقاؤك على Discord أنك تلعب Ring of Elysium وعلى أي خادم\n• يمكن أن يستمر المشغّل بجوار الساعة حتى لا يفوتك شيء، وأن يبدأ مع Windows إذا أردت\n• الأسئلة الشائعة مباشرة في «الإبلاغ عن مشكلة» حسب الفئة المختارة\n• عند إعادة تشغيل الخادم يوضح المشغّل ذلك بدلًا من عرض خطأ\n\nيمكن ضبط كل شيء من الإعدادات ← التنبيهات و← البرنامج."
+   }
+  },
+  {
+   "id": "launcher-0.21",
+   "type": "patch",
+   "date": "2026-12-04",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.21: Support-Antworten im Launcher",
+    "en": "Launcher 0.21: Support replies in the launcher",
+    "zh": "启动器 0.21：在启动器中查看支持回复",
+    "ru": "Лаунчер 0.21: ответы поддержки в лаунчере",
+    "ar": "المشغّل 0.21: ردود الدعم داخل المشغّل"
+   },
+   "text": {
+    "de": "Wer über „Problem melden“ etwas schickt, sieht die Antwort jetzt direkt im Launcher.\n\n• Kommt eine Antwort auf dein Ticket, erscheint links ein Hinweis „Antwort auf dein Ticket …“, ein Klick zeigt sie an\n• Keine E-Mail-Adresse nötig, und du musst nicht mehr selbst auf der Statusseite nachsehen\n• Verständliche Meldung, wenn eine Serveradresse nicht gefunden wird, mit Hinweis, dass Server anderer Communitys eventuell deren eigenen Launcher brauchen\n• Beim Hinzufügen eines Servers wird die Adresse sofort geprüft",
+    "en": "If you send something via “Report a problem”, you now see the reply right in the launcher.\n\n• When your ticket gets a reply, a “Reply to your ticket …” notice appears on the left; one click shows it\n• No email address needed, and no more checking the status page yourself\n• A clear message when a server address can't be found, noting that servers of other communities may need their own launcher\n• The address is checked right away when you add a server",
+    "zh": "通过“报告问题”发送内容后，现在可以直接在启动器中看到回复。\n\n• 工单有回复时，左侧会出现“你的工单 … 有回复”的提示，点击即可查看\n• 无需提供电子邮件地址，也不必再自己查看状态页面\n• 找不到服务器地址时会显示清晰的提示，并说明其他社区的服务器可能需要其自己的启动器\n• 添加服务器时会立即检查地址",
+    "ru": "Если вы отправили что-то через «Сообщить о проблеме», ответ теперь виден прямо в лаунчере.\n\n• Когда на тикет приходит ответ, слева появляется отметка «Ответ на ваш тикет …», один клик открывает его\n• Адрес электронной почты не нужен, и больше не нужно самому проверять страницу статуса\n• Понятное сообщение, если адрес сервера не найден, с пояснением, что серверам других сообществ может требоваться их собственный лаунчер\n• При добавлении сервера адрес сразу проверяется",
+    "ar": "إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»، سترى الرد الآن داخل المشغّل مباشرة.\n\n• عند وصول رد على تذكرتك يظهر تنبيه «رد على تذكرتك …» على اليسار، ونقرة واحدة تعرضه\n• لا حاجة إلى بريد إلكتروني، ولا داعي لفحص صفحة الحالة بنفسك\n• رسالة واضحة عندما لا يُعثر على عنوان خادم، مع توضيح أن خوادم المجتمعات الأخرى قد تحتاج إلى مشغّلها الخاص\n• يتم التحقق من العنوان فورًا عند إضافة خادم"
+   }
+  },
+  {
+   "id": "launcher-0.20",
+   "type": "patch",
+   "date": "2026-12-03",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.20: Übersichtlicherer Chat",
+    "en": "Launcher 0.20: A clearer chat",
+    "zh": "启动器 0.20：更清晰的聊天",
+    "ru": "Лаунчер 0.20: более понятный чат",
+    "ar": "المشغّل 0.20: دردشة أوضح"
+   },
+   "text": {
+    "de": "Der Chat im Launcher ist jetzt deutlich übersichtlicher.\n\n• Nachrichten als Sprechblasen: deine eigenen rechts mit „Du“, die der anderen links mit Namen\n• Hinweis auf neue Nachrichten im World-Chat\n• Kommt eine Flüsternachricht, blinkt der Launcher in der Taskleiste (ohne Ton), auch wenn er minimiert ist\n• Flüsternachrichten bleiben nach einem Neustart erhalten: Sie werden nur auf deinem PC gespeichert, höchstens 30 Tage\n\nAlles lässt sich unter Einstellungen → Chat ein- und ausschalten, der Verlauf kann dort auch gelöscht werden.",
+    "en": "The chat in the launcher is now much clearer.\n\n• Messages as chat bubbles: yours on the right marked “You”, everyone else's on the left with their name\n• A hint for new messages in world chat\n• When a whisper arrives, the launcher flashes in the taskbar (no sound), even when minimized\n• Whispers are kept after a restart: they are stored only on your PC, for at most 30 days\n\nEverything can be turned on and off under Settings → Chat, where you can also delete the history.",
+    "zh": "启动器中的聊天现在清晰多了。\n\n• 消息以气泡显示：你自己的在右侧并标为“你”，其他人的在左侧并显示名字\n• 世界聊天有新消息时会显示提示\n• 收到私聊时，启动器会在任务栏闪烁（无声音），即使已最小化\n• 重启后私聊仍会保留：只保存在你的电脑上，最多 30 天\n\n所有功能都可以在“设置 → 聊天”中开启或关闭，也可以在那里删除记录。",
+    "ru": "Чат в лаунчере стал гораздо понятнее.\n\n• Сообщения в виде облачков: ваши справа с пометкой «Вы», чужие слева с именем\n• Отметка о новых сообщениях в мировом чате\n• При новом шёпоте лаунчер мигает на панели задач (без звука), даже свёрнутый\n• Шёпот сохраняется после перезапуска: только на вашем ПК и не дольше 30 дней\n\nВсё это включается и выключается в «Настройки → Чат», там же можно удалить историю.",
+    "ar": "أصبحت الدردشة في المشغّل أوضح بكثير.\n\n• الرسائل على شكل فقاعات: رسائلك على اليمين بعلامة «أنت»، ورسائل الآخرين على اليسار مع أسمائهم\n• تنبيه للرسائل الجديدة في الدردشة العامة\n• عند وصول همسة يومض المشغّل في شريط المهام (بدون صوت)، حتى وهو مصغّر\n• تبقى الهمسات بعد إعادة التشغيل: تُحفظ على حاسوبك فقط ولمدة 30 يومًا كحد أقصى\n\nيمكن تشغيل كل ذلك وإيقافه من الإعدادات ← الدردشة، ويمكن حذف السجل من هناك أيضًا."
+   }
+  },
+  {
+   "id": "launcher-0.19",
+   "type": "patch",
+   "date": "2026-12-02",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.19: Freundesleiste und größeres Fenster",
+    "en": "Launcher 0.19: Friends bar and a bigger window",
+    "zh": "启动器 0.19：好友栏与更大的窗口",
+    "ru": "Лаунчер 0.19: панель друзей и окно побольше",
+    "ar": "المشغّل 0.19: شريط الأصدقاء ونافذة أكبر"
+   },
+   "text": {
+    "de": "Die Freundesliste ist jetzt von überall erreichbar.\n\n• Neue Freundesleiste oben rechts: ein Klick zeigt deine Freunde, den Chat und Anfragen, ohne die aktuelle Seite zu verlassen\n• Freunde sind nach Status sortiert (Match, Raum, Suche, Lobby, Launcher, offline) und lassen sich durchsuchen\n• Klick auf einen Freund öffnet direkt das Flüstern\n• Die Seite heißt jetzt einfach „Freunde“\n• Das Fenster ist größer, News, Streams und Einstellungen nutzen die volle Breite\n• „Problem melden“ hat eine neue Kategorie „Feedback / Vorschlag“ für Ideen und Wünsche\n• Ein Update aus den Einstellungen zeigt jetzt auch dort den Fortschrittsbalken",
+    "en": "Your friend list is now reachable from anywhere.\n\n• New friends bar in the top right: one click shows your friends, chat and requests without leaving the current page\n• Friends are grouped by status (match, room, searching, lobby, launcher, offline) and can be searched\n• Click a friend to start a whisper right away\n• The page is now simply called “Friends”\n• The window is bigger, and news, streams and settings use the full width\n• “Report a problem” has a new “Feedback / suggestion” category for ideas and wishes\n• Updating from the settings now shows the progress bar there as well",
+    "zh": "现在可以随时随地打开好友列表。\n\n• 右上角新增好友栏：一键查看好友、聊天和请求，无需离开当前页面\n• 好友按状态分组（比赛、房间、匹配中、大厅、启动器、离线），并可搜索\n• 点击好友即可直接私聊\n• 页面现简称为“好友”\n• 窗口更大，新闻、直播和设置会使用整个宽度\n• “报告问题”新增“反馈 / 建议”类别，用于提交想法和愿望\n• 在设置中更新时，现在也会在那里显示进度条",
+    "ru": "Список друзей теперь доступен отовсюду.\n\n• Новая панель друзей справа вверху: один клик показывает друзей, чат и заявки, не покидая текущую страницу\n• Друзья сгруппированы по статусу (матч, комната, поиск, лобби, лаунчер, не в сети), есть поиск\n• Клик по другу сразу открывает шёпот\n• Страница теперь называется просто «Друзья»\n• Окно стало больше, новости, стримы и настройки используют всю ширину\n• В «Сообщить о проблеме» появилась категория «Отзыв / предложение» для идей и пожеланий\n• При обновлении из настроек полоса прогресса теперь видна и там",
+    "ar": "أصبحت قائمة الأصدقاء متاحة من أي مكان.\n\n• شريط أصدقاء جديد في أعلى اليمين: نقرة واحدة تعرض أصدقاءك والدردشة والطلبات دون مغادرة الصفحة الحالية\n• الأصدقاء مرتبون حسب الحالة (مباراة، غرفة، بحث، ردهة، المشغّل، غير متصل) ويمكن البحث بينهم\n• النقر على صديق يفتح الهمس مباشرة\n• أصبح اسم الصفحة ببساطة «الأصدقاء»\n• النافذة أكبر، والأخبار والبث والإعدادات تستخدم العرض الكامل\n• أضيفت إلى «الإبلاغ عن مشكلة» فئة «ملاحظات / اقتراح» للأفكار والرغبات\n• التحديث من الإعدادات يعرض الآن شريط التقدم هناك أيضًا"
+   }
+  },
+  {
+   "id": "launcher-0.18",
+   "type": "patch",
+   "date": "2026-11-30",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.18: Freunde und Chat",
+    "en": "Launcher 0.18: Friends and chat",
+    "zh": "启动器 0.18：好友与聊天",
+    "ru": "Лаунчер 0.18: друзья и чат",
+    "ar": "المشغّل 0.18: الأصدقاء والدردشة"
+   },
+   "text": {
+    "de": "Dank Barrufets neuer Server-Schnittstelle gibt es jetzt Freunde und Chat direkt im Launcher.\n\n• Neue Seite „Freunde“: sehen, wer online ist, in der Lobby, in einem Custom-Raum oder im Match (mit Karte und Modus)\n• Freunde hinzufügen, entfernen und Anfragen annehmen, genau wie im Spiel\n• World-Chat und Flüstern: Nachrichten aus dem Launcher erscheinen im Spiel und umgekehrt\n• Spieler im Chat ausblenden und Nachrichten melden\n• Chat im Spiel: Enter öffnet jetzt das Chatfenster\n• Konten mit Editor-Rolle öffnen Barrufets Custom-Room-Editor per Knopf\n\nFreunde und Chat erscheinen, sobald der gewählte Server sie anbietet und ein Konto ausgewählt ist.",
+    "en": "Thanks to Barrufet's new server interface, friends and chat are now available right in the launcher.\n\n• New “Friends” page: see who is online, in the lobby, in a custom room or in a match (with map and mode)\n• Add and remove friends and accept requests, just like in the game\n• World chat and whispers: messages from the launcher show up in the game and the other way round\n• Hide players in chat and report messages\n• In-game chat: Enter now opens the chat window\n• Accounts with the editor role open Barrufet's custom room editor with one click\n\nFriends and chat appear as soon as the selected server offers them and an account is selected.",
+    "zh": "借助 Barrufet 的新服务器接口，现在可以直接在启动器中使用好友和聊天功能。\n\n• 新的“好友”页面：查看谁在线、在大厅、在自定义房间或在比赛中（含地图和模式）\n• 添加、删除好友并接受请求，与游戏中完全相同\n• 世界聊天和私聊：启动器中的消息会出现在游戏中，反之亦然\n• 在聊天中隐藏玩家并举报消息\n• 游戏内聊天：现在按 Enter 即可打开聊天窗口\n• 拥有编辑者角色的账号可一键打开 Barrufet 的自定义房间编辑器\n\n当所选服务器支持且已选择账号时，好友和聊天功能就会出现。",
+    "ru": "Благодаря новому серверному интерфейсу от Barrufet друзья и чат теперь доступны прямо в лаунчере.\n\n• Новая страница «Друзья»: видно, кто в сети, в лобби, в пользовательской комнате или в матче (с картой и режимом)\n• Добавляйте и удаляйте друзей, принимайте заявки, как в игре\n• Мировой чат и шёпот: сообщения из лаунчера появляются в игре и наоборот\n• Скрывайте игроков в чате и жалуйтесь на сообщения\n• Чат в игре: Enter теперь открывает окно чата\n• Аккаунты с ролью редактора открывают редактор комнат Barrufet одной кнопкой\n\nДрузья и чат появляются, как только выбранный сервер их поддерживает и выбран аккаунт.",
+    "ar": "بفضل واجهة الخادم الجديدة من Barrufet، أصبح الأصدقاء والدردشة متاحين مباشرة في المشغّل.\n\n• صفحة «الأصدقاء» الجديدة: اعرف من متصل أو في الردهة أو في غرفة مخصصة أو في مباراة (مع الخريطة والوضع)\n• أضف الأصدقاء وأزلهم واقبل الطلبات تمامًا كما في اللعبة\n• دردشة العالم والهمس: تظهر رسائل المشغّل في اللعبة والعكس\n• أخفِ اللاعبين في الدردشة وأبلغ عن الرسائل\n• الدردشة داخل اللعبة: يفتح Enter الآن نافذة الدردشة\n• تفتح الحسابات ذات دور المحرر محرر الغرف المخصصة الخاص بـ Barrufet بنقرة واحدة\n\nتظهر الأصدقاء والدردشة عندما يوفرها الخادم المختار ويكون هناك حساب محدد."
+   }
+  },
+  {
+   "id": "news-1",
+   "type": "event",
+   "date": "2026-11-30",
+   "start": "2026-12-05 20:00",
+   "until": "2026-12-06",
+   "image": "images/events.jpg",
+   "title": {
+    "de": "ROE Jubiläums-Boost-Car-Rennen🏁",
+    "en": "ROE Anniversary Boost Car Race🏁",
+    "zh": "ROE 周年纪念加速车竞速赛🏁",
+    "ru": "Юбилейная гонка на ускоренных машинах ROE🏁",
+    "ar": "سباق سيارات التعزيز بمناسبة ذكرى ROE🏁"
+   },
+   "text": {
+    "de": "Hallo zusammen, wie einige von euch vielleicht wissen, sind die Server von Ring of Elysium am 1.12.2023 offline gegangen, also fast genau vor drei Jahren. Seitdem konnten wir das Spiel nicht mehr spielen. Doch jetzt haben wir das Spiel dank Beiträgen von Leuten aus der ganzen Community endlich zurückbekommen. 🎉\n\nUm dieses Jubiläum zu feiern, veranstalten wir am 5.12.2026 um 20 Uhr deutscher Zeit auf dem ROE-OS Client das größte Boost-Car-Rennen in der Geschichte des Spiels.\n\nDas Rennen startet an einem Strand bei Bay City unten links auf Europa und endet in Angel Town oben rechts auf der Karte. Wer als Erstes auf dem Kopf der Engelsstatue steht, gewinnt das Rennen.\n\nIhr tretet in Zweierteams an und bekommt zu Beginn des Rennens ein Boost Car. Einer von euch fährt, der andere schießt auf andere Teilnehmer, die versuchen, vor euch das Ziel zu erreichen. Teilnehmen kann eine volle Lobby, also 60 Spieler in Zweierteams = 30 Teams mit jeweils einem Auto. Dieser Beitrag soll euch nur über Datum und Uhrzeit informieren, damit ihr alles Nötige planen könnt. Genaue Informationen zum Ablauf des Events folgen im Laufe der Woche.\n\nNach dem Rennen geht es wie letzten Samstag mit dem Spieleabend und normalen Runden weiter, also bleibt gerne dabei. Bis dann. 🪐",
+    "en": "Hello everyone, as some of you might know, the Ring of Elysium servers went offline on 1.12.2023, almost exactly three years ago. Since then, we haven't been able to play the game. But now, with contributions from people across the community, we have finally gotten the game back. 🎉\n\nTo celebrate this anniversary, we will be hosting the biggest boost car race in the history of the game on 5.12.2026 at 8 PM CET on the ROE-OS Client.\n\nThe race will start on a beach near Bay City on the bottom left side of Europa and end in Angel Town on the top right side of the map. The first player to stand on the head of the Angel statue will be the winner of this race.\n\nYou will participate in teams of two and be provided with a boost car at the start of the race. One of you will do the driving and one will shoot at other participants who try to reach the destination before you do. One full lobby, so 60 players in teams of two = 30 teams, each with one car, can participate. This post is just to inform you of the date and time so you can make the necessary arrangements. Exact information about the event format will follow during the week. \n\nAfter the race, we will continue with game night like last Saturday with normal games, so stick around. See you there. 🪐",
+    "zh": "大家好，也许有些人已经知道，Ring of Elysium 的服务器于 2023 年 12 月 1 日关闭，距今差不多正好三年。从那以后，我们就再也无法玩这款游戏了。而现在，在社区各方的共同贡献下，我们终于让游戏回来了。🎉\n\n为庆祝这个周年纪念，我们将于 2026 年 12 月 5 日 20:00（CET/CEST）在 ROE-OS Client 上举办游戏史上规模最大的加速车竞速赛。\n\n比赛将从欧罗巴地图左下方 Bay City 附近的一处海滩出发，终点位于地图右上方的 Angel Town。第一个站上天使雕像头顶的玩家将赢得本次比赛。\n\n大家将以两人一队参赛，比赛开始时每队会获得一辆加速车。一人负责驾驶，另一人负责射击那些试图抢先到达终点的其他参赛者。一个满员房间可以参赛，即 60 名玩家两人一队，共 30 支队伍，每队一辆车。本帖仅用于通知日期和时间，方便大家提前做好安排。有关活动形式的详细信息将在本周内公布。\n\n比赛结束后，我们会像上周六一样继续进行普通对局的游戏之夜，欢迎留下来一起玩。到时见。🪐",
+    "ru": "Всем привет! Как некоторые из вас, возможно, знают, серверы Ring of Elysium были отключены 1.12.2023, почти ровно три года назад. С тех пор мы не могли играть в игру. Но теперь, благодаря вкладу людей со всего сообщества, мы наконец вернули игру. 🎉\n\nЧтобы отметить эту годовщину, 5.12.2026 в 20:00 по CET/CEST мы проведём на ROE-OS Client самую большую гонку на ускоренных машинах в истории игры.\n\nГонка начнётся на пляже возле Bay City в левой нижней части карты Европа и закончится в Angel Town в её правой верхней части. Победителем гонки станет игрок, который первым встанет на голову статуи ангела.\n\nВы будете участвовать в командах по двое и получите ускоренную машину на старте гонки. Один из вас ведёт машину, а другой стреляет по другим участникам, которые пытаются добраться до финиша раньше вас. Участвовать может одно полное лобби, то есть 60 игроков в командах по двое = 30 команд, у каждой по одной машине. Этот пост нужен лишь для того, чтобы сообщить дату и время и вы могли всё заранее спланировать. Точная информация о формате мероприятия появится в течение недели.\n\nПосле гонки мы, как и в прошлую субботу, продолжим игровой вечер с обычными матчами, так что оставайтесь. До встречи. 🪐",
+    "ar": "مرحبًا بالجميع، كما يعلم بعضكم، توقفت خوادم Ring of Elysium عن العمل في 1.12.2023، أي قبل ثلاث سنوات تقريبًا. ومنذ ذلك الحين لم نتمكن من لعب اللعبة. أما الآن، وبفضل مساهمات أشخاص من مختلف أنحاء المجتمع، فقد استعدنا اللعبة أخيرًا. 🎉\n\nللاحتفال بهذه الذكرى، سنقيم أكبر سباق لسيارات التعزيز في تاريخ اللعبة يوم 5.12.2026 الساعة 20:00 بتوقيت CET/CEST على ROE-OS Client.\n\nسينطلق السباق من شاطئ قرب Bay City في الجهة السفلية اليسرى من خريطة أوروبا، وينتهي في Angel Town في الجهة العلوية اليمنى من الخريطة. أول لاعب يقف على رأس تمثال الملاك سيكون الفائز بهذا السباق.\n\nستشاركون في فرق من لاعبَين، وستحصلون على سيارة تعزيز عند بدء السباق. يتولى أحدكما القيادة، بينما يطلق الآخر النار على المشاركين الآخرين الذين يحاولون الوصول إلى الوجهة قبلكما. يمكن أن تشارك ردهة كاملة واحدة، أي 60 لاعبًا في فرق من لاعبَين = 30 فريقًا، لكل فريق سيارة واحدة. هذا المنشور للإعلام بالموعد والتوقيت فقط حتى تتمكنوا من الاستعداد. ستتبع المعلومات الدقيقة حول شكل الفعالية خلال الأسبوع.\n\nبعد السباق، سنواصل ليلة الألعاب كما في السبت الماضي بمباريات عادية، فابقوا معنا. نراكم هناك. 🪐"
+   },
+   "link": "https://discord.gg/ringofelysium?event=1576733052846080111"
+  },
+  {
+   "id": "launcher-0.17",
+   "type": "patch",
+   "date": "2026-11-29",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.17: Sicherere Updates und bessere Fehlermeldungen",
+    "en": "Launcher 0.17: Safer updates and clearer error messages",
+    "zh": "启动器 0.17：更安全的更新和更清晰的错误提示",
+    "ru": "Лаунчер 0.17: более безопасные обновления и понятные сообщения об ошибках",
+    "ar": "المشغّل 0.17: تحديثات أكثر أمانًا ورسائل أخطاء أوضح"
+   },
+   "text": {
+    "de": "Dieses Update setzt Hinweise aus einem Code-Review von Barrufet um. Danke dafür!\n\n• Updates per Klick werden nur noch installiert, wenn sie vom Herausgeber signiert sind.\n• Antwortet der Server nicht rechtzeitig, erscheint jetzt eine verständliche Meldung statt „Abgebrochen“.\n• Ist die Firewall-Funktion ausgeschaltet, entfällt die Abfrage beim Beitritt.\n• Alte .NET-Versionen werden nach einem Update aufgeräumt, eigene Dateien im Ordner bleiben unberührt.\n• Kleinere Korrekturen bei Spielpfaden mit Sonderzeichen und bei Serveradressen mit Port.",
+    "en": "This update addresses findings from a code review by Barrufet. Thank you!\n\n• One-click updates are only installed if they are signed by the publisher.\n• If the server does not respond in time, you now see a clear message instead of “Cancelled”.\n• With the firewall feature turned off, the firewall query on joining is skipped.\n• Old .NET versions are cleaned up after an update; your own files in the folder are left untouched.\n• Minor fixes for game paths with special characters and server addresses with a port.",
+    "zh": "本次更新采纳了 Barrufet 代码审查中的建议，感谢！\n\n• 一键更新仅在发布者签名后才会安装。\n• 服务器未及时响应时，现在会显示清晰的提示，而不是“已取消”。\n• 关闭防火墙功能后，加入时不再查询防火墙。\n• 更新后会清理旧的 .NET 版本，文件夹中的其他文件不受影响。\n• 修复了含特殊字符的游戏路径和带端口的服务器地址的小问题。",
+    "ru": "Это обновление учитывает замечания из ревью кода от Barrufet. Спасибо!\n\n• Обновления в один клик устанавливаются, только если они подписаны издателем.\n• Если сервер не отвечает вовремя, теперь показывается понятное сообщение вместо «Отменено».\n• При выключенной функции брандмауэра проверка при подключении больше не выполняется.\n• Старые версии .NET удаляются после обновления, ваши собственные файлы в папке не затрагиваются.\n• Небольшие исправления для путей к игре со специальными символами и адресов серверов с портом.",
+    "ar": "يتضمن هذا التحديث ملاحظات من مراجعة الشيفرة التي أجراها Barrufet. شكرًا له!\n\n• لا تُثبَّت التحديثات بنقرة واحدة إلا إذا كانت موقّعة من الناشر.\n• إذا لم يستجب الخادم في الوقت المناسب، تظهر الآن رسالة واضحة بدلاً من «تم الإلغاء».\n• عند إيقاف ميزة جدار الحماية، لا يتم فحصه عند الانضمام.\n• تُحذف إصدارات .NET القديمة بعد التحديث، وتبقى ملفاتك الأخرى في المجلد كما هي.\n• إصلاحات بسيطة لمسارات اللعبة التي تحتوي على رموز خاصة ولعناوين الخوادم مع المنفذ."
+   }
+  },
+  {
+   "id": "launcher-0.16",
+   "type": "patch",
+   "date": "2026-11-29",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.16: Twitch-Livestreams im Launcher",
+    "en": "Launcher 0.16: Twitch live streams in the launcher",
+    "zh": "启动器 0.16：启动器内的 Twitch 直播",
+    "ru": "Лаунчер 0.16: трансляции Twitch прямо в лаунчере",
+    "ar": "المشغّل 0.16: البث المباشر من Twitch داخل المشغّل"
+   },
+   "text": {
+    "de": "Wer streamt gerade Ring of Elysium? Der Launcher zeigt es jetzt direkt an – mit Vorschaubild und Zuschauerzahl.\n\n• Spielen-Seite: die vier Streams mit den meisten Zuschauern unter „Live auf Twitch“.\n• Neue Seite „Streams“ mit allen Livestreams der Kategorie Ring of Elysium, inklusive Titel, Sprache und Startzeit.\n• Ein roter Zähler in der Seitenleiste zeigt, wie viele gerade live sind.\n• Ein Klick öffnet den Stream im Browser. Der Launcher selbst verbindet sich dabei nicht mit Twitch.\n\nDu streamst Ring of Elysium? Wähle auf Twitch die Kategorie „Ring of Elysium“ – dein Stream erscheint automatisch im Launcher.",
+    "en": "Who is streaming Ring of Elysium right now? The launcher now shows it directly – with thumbnail and viewer count.\n\n• Play page: the four streams with the most viewers under “Live on Twitch”.\n• New “Streams” page with all live streams in the Ring of Elysium category, including title, language and start time.\n• A red counter in the sidebar shows how many are live.\n• One click opens the stream in your browser. The launcher itself does not connect to Twitch.\n\nYou stream Ring of Elysium? Choose the Twitch category “Ring of Elysium” – your stream will appear in the launcher automatically.",
+    "zh": "现在谁在直播 Ring of Elysium？启动器会直接显示——附带预览图和观众人数。\n\n• “开始游戏”页面：在“Twitch 直播中”下显示观众最多的四个直播。\n• 新增“直播”页面，列出 Ring of Elysium 分类下的所有直播，包括标题、语言和开播时间。\n• 侧边栏的红色计数显示当前直播数量。\n• 点击即可在浏览器中打开直播。启动器本身不会连接 Twitch。\n\n你在直播 Ring of Elysium？在 Twitch 上选择“Ring of Elysium”分类——你的直播会自动出现在启动器中。",
+    "ru": "Кто сейчас стримит Ring of Elysium? Теперь лаунчер показывает это сразу – с превью и числом зрителей.\n\n• Страница «Играть»: четыре трансляции с наибольшим числом зрителей в блоке «Сейчас на Twitch».\n• Новая страница «Стримы» со всеми трансляциями категории Ring of Elysium, включая название, язык и время начала.\n• Красный счётчик на боковой панели показывает, сколько трансляций идёт.\n• Нажатие открывает трансляцию в браузере. Сам лаунчер к Twitch не подключается.\n\nСтримите Ring of Elysium? Выберите на Twitch категорию «Ring of Elysium» – ваша трансляция автоматически появится в лаунчере.",
+    "ar": "من يبث Ring of Elysium الآن؟ يعرض المشغّل ذلك مباشرة – مع صورة مصغّرة وعدد المشاهدين.\n\n• صفحة اللعب: البثوث الأربعة الأكثر مشاهدة تحت „مباشر على Twitch“.\n• صفحة جديدة „البث المباشر“ بكل البثوث في فئة Ring of Elysium، مع العنوان واللغة ووقت البدء.\n• عدّاد أحمر في الشريط الجانبي يُظهر عدد البثوث المباشرة.\n• نقرة واحدة تفتح البث في المتصفح. لا يتصل المشغّل نفسه بـ Twitch.\n\nهل تبث Ring of Elysium؟ اختر فئة „Ring of Elysium“ على Twitch – وسيظهر بثك في المشغّل تلقائيًا."
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.14",
+   "type": "patch",
+   "date": "2026-11-29",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.14 und 0.15: Ping, neue Symbole und Feinschliff",
+    "en": "Launcher 0.14 and 0.15: Ping, new icons and polish",
+    "zh": "启动器 0.14 和 0.15：延迟显示、新图标与细节打磨",
+    "ru": "Лаунчер 0.14 и 0.15: пинг, новые значки и доработки",
+    "ar": "المشغّل 0.14 و0.15: زمن الاستجابة ورموز جديدة وتحسينات"
+   },
+   "text": {
+    "de": "Der Launcher zeigt jetzt die Antwortzeit zum Server und hat ein überarbeitetes, ruhigeres Design bekommen.\n\n• Ping zum Spielserver unter der Serverauswahl und im Serverstatus – farbig von grün bis rot.\n• Neue Symbole in Navigation und Knöpfen, mit den Logos von Discord und Steam.\n• Sanft abgerundete Ecken bei Karten, Kacheln, Knöpfen und Eingabefeldern; Titelbilder sauber zugeschnitten.\n• „Über Steam“ als schlanker Knopf in derselben Form wie SPIELEN, ruhigerer Hover-Effekt.\n• „Problem melden“ ist dauerhaft in der Seitenleiste erreichbar.",
+    "en": "The launcher now shows the response time to the server and has a refined, calmer design.\n\n• Ping to the game server below the server selection and in the server status – coloured from green to red.\n• New icons in navigation and buttons, including the Discord and Steam logos.\n• Softly rounded corners on cards, tiles, buttons and input fields; cover images cleanly cropped.\n• “Via Steam” as a slim button in the same shape as PLAY, calmer hover effect.\n• “Report a problem” is always available in the sidebar.",
+    "zh": "启动器现在会显示到服务器的响应时间，并采用了更精致、更沉稳的设计。\n\n• 在服务器选择下方和服务器状态中显示到游戏服务器的延迟——颜色从绿到红。\n• 导航和按钮使用新图标，包括 Discord 和 Steam 标志。\n• 卡片、方块、按钮和输入框采用柔和圆角；封面图片裁剪更整齐。\n• “通过 Steam”改为与“开始游戏”同形的细长按钮，悬停效果更柔和。\n• “报告问题”始终在侧边栏中可用。",
+    "ru": "Лаунчер теперь показывает время отклика сервера и получил доработанный, более спокойный дизайн.\n\n• Пинг до игрового сервера под выбором сервера и в статусе сервера – с цветом от зелёного до красного.\n• Новые значки в навигации и на кнопках, включая логотипы Discord и Steam.\n• Мягко скруглённые углы у карточек, плиток, кнопок и полей ввода; обложки аккуратно обрезаны.\n• «Через Steam» – узкая кнопка той же формы, что и «ИГРАТЬ», более спокойный эффект наведения.\n• «Сообщить о проблеме» всегда доступно на боковой панели.",
+    "ar": "يعرض المشغّل الآن زمن الاستجابة للخادم وحصل على تصميم محسّن وأكثر هدوءًا.\n\n• زمن الاستجابة لخادم اللعبة أسفل اختيار الخادم وفي حالة الخادم – بألوان من الأخضر إلى الأحمر.\n• رموز جديدة في التنقل والأزرار، بما فيها شعارا Discord وSteam.\n• زوايا مستديرة بلطف للبطاقات والمربعات والأزرار وحقول الإدخال؛ وصور الغلاف مقصوصة بدقة.\n• „عبر Steam“ كزر نحيف بنفس شكل „العب“، وتأثير تمرير أهدأ.\n• „الإبلاغ عن مشكلة“ متاح دائمًا في الشريط الجانبي."
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.12",
+   "type": "patch",
+   "date": "2026-11-29",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.12: Probleme direkt aus dem Launcher melden",
+    "en": "Launcher 0.12: Report problems right from the launcher",
+    "zh": "启动器 0.12：直接在启动器中报告问题",
+    "ru": "Лаунчер 0.12: сообщайте о проблемах прямо из лаунчера",
+    "ar": "المشغّل 0.12: أبلغ عن المشكلات مباشرة من المشغّل"
+   },
+   "text": {
+    "de": "Etwas funktioniert nicht? Mit „Problem melden“ erreicht dein Hinweis direkt das Support-Team – inklusive allem, was wir zur Hilfe brauchen.\n\n• Neuer Knopf „Problem melden“ in der Seitenleiste, auf jeder Seite erreichbar.\n• Kategorie wählen, kurz beschreiben, absenden – optional mit Launcher-Protokoll und Verbindungsdiagnose.\n• Vor dem Senden zeigt eine Vorschau alle Daten; Benutzernamen und Zugangsschlüssel werden entfernt.\n• Du erhältst eine Ticketnummer und einen Code, mit denen du die Antwort auf der Support-Seite abrufst – auf Wunsch auch per E-Mail.\n• Ohne Launcher geht es über das Formular auf der Support-Seite.\n\nDas Update ist per Klick verfügbar.",
+    "en": "Something not working? With “Report a problem” your report goes straight to the support team – including everything we need to help.\n\n• New “Report a problem” button in the sidebar, available on every page.\n• Choose a category, describe the issue, send – optionally with the launcher log and a connection check.\n• A preview shows all data before sending; user names and access keys are removed.\n• You receive a ticket number and a code to check the answer on the support page – by e-mail too, if you like.\n• Without the launcher, use the form on the support page.\n\nThe update is available with one click.",
+    "zh": "遇到问题了吗？通过“报告问题”，你的反馈会直接送达支持团队——并附上我们提供帮助所需的一切信息。\n\n• 侧边栏新增“报告问题”按钮，在每个页面都可使用。\n• 选择类型、简要描述并发送——可选附上启动器日志和连接诊断。\n• 发送前会预览所有数据；用户名和访问密钥会被移除。\n• 你会获得工单号和访问码，可在支持页面查看回复——也可选择通过电子邮件接收。\n• 没有启动器时，可使用支持页面上的表单。\n\n可一键更新。",
+    "ru": "Что-то не работает? Кнопка «Сообщить о проблеме» отправит ваше сообщение прямо команде поддержки – со всем, что нужно для помощи.\n\n• Новая кнопка «Сообщить о проблеме» на боковой панели, доступна на каждой странице.\n• Выберите тему, кратко опишите проблему и отправьте – при желании с журналом лаунчера и диагностикой подключения.\n• Перед отправкой предпросмотр показывает все данные; имена пользователей и ключи доступа удаляются.\n• Вы получите номер обращения и код, чтобы узнать ответ на странице поддержки – по желанию и по e-mail.\n• Без лаунчера можно воспользоваться формой на странице поддержки.\n\nОбновление доступно в один клик.",
+    "ar": "هل هناك ما لا يعمل؟ مع „الإبلاغ عن مشكلة“ يصل بلاغك مباشرة إلى فريق الدعم – مع كل ما نحتاجه للمساعدة.\n\n• زر جديد „الإبلاغ عن مشكلة“ في الشريط الجانبي، متاح في كل صفحة.\n• اختر الموضوع، وصِف المشكلة باختصار، وأرسل – مع سجل المشغّل وتشخيص الاتصال اختياريًا.\n• تعرض المعاينة جميع البيانات قبل الإرسال؛ وتُزال أسماء المستخدمين ومفاتيح الوصول.\n• تحصل على رقم تذكرة ورمز للاطلاع على الرد في صفحة الدعم – وبالبريد الإلكتروني إن رغبت.\n• بدون المشغّل، استخدم النموذج في صفحة الدعم.\n\nالتحديث متاح بنقرة واحدة."
+   },
+   "link": "https://www.void-creation.de/roe-support/"
+  },
+  {
+   "id": "playtest-2026-11-28",
+   "type": "event",
+   "date": "2026-11-28",
+   "start": "2026-11-28 20:00",
+   "end": "2026-11-29 02:59",
+   "image": "images/events.jpg",
+   "title": {
+    "de": "Community-Playtest am 28. November",
+    "en": "Community playtest on 28 November",
+    "zh": "11 月 28 日社区测试",
+    "ru": "Тест сообщества 28 ноября",
+    "ar": "اختبار المجتمع في 28 نوفمبر"
+   },
+   "text": {
+    "de": "Am Samstag, 28. November, haben wir von 20:00 bis 2:59 Uhr gemeinsam auf ROE-OS gespielt – mit über 75 Spielern gleichzeitig online.\n\n• Server: ROE-OS (roe-os.de), Regionen EU und NA\n• Danke an alle, die dabei waren und Feedback gegeben haben!\n• Playtests finden regelmäßig am Wochenende statt. Termine und Absprachen gibt es im Discord und als Countdown im Launcher.",
+    "en": "On Saturday, 28 November, we played together on ROE-OS from 8:00 pm to 2:59 am (CET) – with more than 75 players online at the same time.\n\n• Server: ROE-OS (roe-os.de), regions EU and NA\n• Thanks to everyone who joined and gave feedback!\n• Playtests take place regularly on weekends. Dates and coordination on Discord and as a countdown in the launcher.",
+    "zh": "11 月 28 日（周六）中欧时间 20:00 至次日凌晨 2:59，我们在 ROE-OS 上一起游玩——同时在线玩家超过 75 人。\n\n• 服务器：ROE-OS（roe-os.de），欧洲和北美地区\n• 感谢所有参与并提供反馈的玩家！\n• 测试会定期在周末举行。日期与安排请见 Discord，启动器中也会显示倒计时。",
+    "ru": "В субботу, 28 ноября, мы играли вместе на ROE-OS с 20:00 до 2:59 ночи (CET) – одновременно в сети было более 75 игроков.\n\n• Сервер: ROE-OS (roe-os.de), регионы EU и NA\n• Спасибо всем, кто участвовал и оставил отзывы!\n• Тесты проходят регулярно по выходным. Даты и договорённости – в Discord и в виде обратного отсчёта в лаунчере.",
+    "ar": "يوم السبت 28 نوفمبر لعبنا معًا على ROE-OS من الساعة 20:00 حتى 2:59 فجرًا بتوقيت وسط أوروبا – بأكثر من 75 لاعبًا متصلين في الوقت نفسه.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)، منطقتا أوروبا وأمريكا الشمالية\n• شكرًا لكل من شارك وقدّم ملاحظاته!\n• تُقام الاختبارات بانتظام في عطلات نهاية الأسبوع. المواعيد والتنسيق على Discord وكعدّ تنازلي في المشغّل."
+   },
+   "link": "https://discord.gg/4rwvTUkXY"
+  },
+  {
+   "id": "launcher-0.11",
+   "type": "patch",
+   "date": "2026-11-28",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.11: Übersichtlicher, auf Arabisch und über Steam",
+    "en": "Launcher 0.11: Clearer layout, Arabic and start via Steam",
+    "zh": "启动器 0.11：更清晰的布局、阿拉伯语与通过 Steam 启动",
+    "ru": "Лаунчер 0.11: понятнее, на арабском и запуск через Steam",
+    "ar": "المشغّل 0.11: واجهة أوضح، واللغة العربية، والتشغيل عبر Steam"
+   },
+   "text": {
+    "de": "Die Spielen-Seite ist aufgeräumt, der Launcher spricht Arabisch und startet das Spiel auf Wunsch über Steam.\n\nÜbersicht\n• Serverstatus kompakt: Summen und Warteschlangen in einer Karte, jede Region in einer Zeile – ohne Scrollen.\n\nSprachen\n• Arabisch als fünfte Sprache, mit Darstellung von rechts nach links.\n\nÜber Steam starten\n• Neuer Knopf „Über Steam“ neben SPIELEN: Steam zählt die Spielzeit, das Steam-Overlay steht zur Verfügung.\n• Einmalig die Startoption unter Einstellungen → Start über Steam kopieren und in Steam eintragen; der Launcher führt durch die Schritte.\n\nLeistung\n• Protokolle sind begrenzt, bei minimiertem Fenster fragt der Launcher keine Serverdaten ab.\n\nDas Update ist per Klick verfügbar.",
+    "en": "The Play page has been tidied up, the launcher speaks Arabic and can start the game via Steam.\n\nOverview\n• Compact server status: totals and queues in one card, each region in a single row – no more scrolling.\n\nLanguages\n• Arabic as the fifth language, displayed right to left.\n\nStart via Steam\n• New “Via Steam” button next to PLAY: Steam tracks your playtime and the Steam overlay is available.\n• Copy the launch option once under Settings → Start from Steam and add it in Steam; the launcher guides you through the steps.\n\nPerformance\n• Logs are limited in size, and the launcher does not query server data while minimized.\n\nThe update is available with one click.",
+    "zh": "“开始游戏”页面更加简洁，启动器支持阿拉伯语，并可通过 Steam 启动游戏。\n\n概览\n• 精简的服务器状态：总数和匹配队列集中在一张卡片中，每个地区一行——无需滚动。\n\n语言\n• 新增第五种语言阿拉伯语，从右向左显示。\n\n通过 Steam 启动\n• “开始游戏”旁新增“通过 STEAM”按钮：Steam 会记录游戏时长，并可使用 Steam 内置界面。\n• 在“设置 → 通过 Steam 启动”中复制一次启动选项并添加到 Steam；启动器会引导你完成步骤。\n\n性能\n• 日志大小受限，窗口最小化时启动器不会查询服务器数据。\n\n可一键更新。",
+    "ru": "Страница «Играть» стала аккуратнее, лаунчер говорит по-арабски и может запускать игру через Steam.\n\nОбзор\n• Компактный статус сервера: итоги и очереди в одной карточке, каждый регион – одной строкой, без прокрутки.\n\nЯзыки\n• Арабский – пятый язык, с отображением справа налево.\n\nЗапуск через Steam\n• Новая кнопка «Через Steam» рядом с «ИГРАТЬ»: Steam учитывает время в игре, доступен оверлей Steam.\n• Один раз скопируйте параметр запуска в «Настройки → Запуск через Steam» и добавьте его в Steam; лаунчер подскажет шаги.\n\nПроизводительность\n• Размер журналов ограничен, при свёрнутом окне лаунчер не запрашивает данные сервера.\n\nОбновление доступно в один клик.",
+    "ar": "أصبحت صفحة اللعب أكثر ترتيبًا، والمشغّل يتحدث العربية ويمكنه بدء اللعبة عبر Steam.\n\nنظرة عامة\n• حالة خادم مختصرة: الإجماليات وقوائم الانتظار في بطاقة واحدة، وكل منطقة في سطر واحد – دون تمرير.\n\nاللغات\n• العربية لغةً خامسة، مع العرض من اليمين إلى اليسار.\n\nالتشغيل عبر Steam\n• زر جديد „عبر STEAM“ بجانب „العب“: يسجّل Steam وقت اللعب وتتوفر واجهة Steam.\n• انسخ خيار التشغيل مرة واحدة من الإعدادات ← التشغيل عبر Steam وأضفه في Steam؛ يرشدك المشغّل خلال الخطوات.\n\nالأداء\n• حجم السجلات محدود، ولا يستعلم المشغّل عن بيانات الخادم عندما تكون النافذة مصغّرة.\n\nالتحديث متاح بنقرة واحدة."
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.10",
+   "type": "patch",
+   "date": "2026-11-28",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.9 und 0.10: Event-Countdown und aufgeräumter Ordner",
+    "en": "Launcher 0.9 and 0.10: Event countdown and a tidy folder",
+    "zh": "启动器 0.9 和 0.10：活动倒计时与整洁的文件夹",
+    "ru": "Лаунчер 0.9 и 0.10: обратный отсчёт событий и аккуратная папка",
+    "ar": "المشغّل 0.9 و0.10: عدّ تنازلي للفعاليات ومجلد مرتب"
+   },
+   "text": {
+    "de": "Playtests und Events erscheinen mit Countdown auf der Spielen-Seite, und der Programmordner ist deutlich übersichtlicher.\n\n• Event-Countdown in der Ortszeit jedes Spielers, während des Events „Läuft jetzt“.\n• Steams Spielen-Knopf kann den Launcher starten (Startoption unter Einstellungen).\n• Programmordner mit nur noch wenigen Einträgen; die .NET-Laufzeit liegt im Unterordner „runtime“.\n• Beim ersten Start auf Englisch, Sprachwahl direkt im Einrichtungsassistenten.\n• Verbindung zum Kontodienst wie im Skript von Barrufet – zuverlässiger in Netzen mit Filtern.\n• Die Administratorabfrage für die Firewall erscheint im Vordergrund.\n• Neuer Name: RoE Community Launcher. Lizenz: GPL-3.0.",
+    "en": "Playtests and events appear with a countdown on the Play page, and the program folder is much tidier.\n\n• Event countdown in each player’s local time, “Live now” during the event.\n• Steam’s Play button can start the launcher (launch option under Settings).\n• Program folder with only a few entries; the .NET runtime lives in the “runtime” subfolder.\n• English on first start, language choice right in the setup assistant.\n• Connection to the account service as in Barrufet’s script – more reliable on filtered networks.\n• The administrator prompt for the firewall appears in the foreground.\n• New name: RoE Community Launcher. License: GPL-3.0.",
+    "zh": "测试和活动会在“开始游戏”页面以倒计时显示，程序文件夹也更加整洁。\n\n• 活动倒计时按每位玩家的本地时间显示，活动期间显示“正在进行”。\n• Steam 的“开始游戏”按钮可以启动本启动器（启动选项见“设置”）。\n• 程序文件夹只剩少量条目；.NET 运行时位于“runtime”子文件夹。\n• 首次启动为英语，可在设置向导中直接选择语言。\n• 与账号服务的连接方式与 Barrufet 的脚本一致——在有网络过滤的环境中更可靠。\n• 防火墙的管理员确认窗口会显示在最前面。\n• 新名称：RoE Community Launcher。许可证：GPL-3.0。",
+    "ru": "Тесты и события отображаются с обратным отсчётом на странице «Играть», а папка программы стала заметно аккуратнее.\n\n• Обратный отсчёт по местному времени каждого игрока, во время события – «Идёт сейчас».\n• Кнопка «Играть» в Steam может запускать лаунчер (параметр запуска – в настройках).\n• В папке программы осталось всего несколько элементов; среда .NET находится в подпапке «runtime».\n• При первом запуске – английский, выбор языка прямо в мастере настройки.\n• Подключение к службе аккаунтов как в скрипте Barrufet – надёжнее в сетях с фильтрацией.\n• Запрос прав администратора для брандмауэра появляется на переднем плане.\n• Новое название: RoE Community Launcher. Лицензия: GPL-3.0.",
+    "ar": "تظهر الاختبارات والفعاليات مع عدّ تنازلي في صفحة اللعب، وأصبح مجلد البرنامج أكثر ترتيبًا بكثير.\n\n• عدّ تنازلي للفعاليات بالتوقيت المحلي لكل لاعب، و„مباشر الآن“ أثناء الفعالية.\n• يمكن لزر „العب“ في Steam تشغيل المشغّل (خيار التشغيل في الإعدادات).\n• مجلد البرنامج يضم عناصر قليلة فقط؛ وبيئة ‎.NET موجودة في المجلد الفرعي „runtime“.\n• الإنجليزية عند التشغيل الأول، واختيار اللغة مباشرة في مساعد الإعداد.\n• الاتصال بخدمة الحسابات كما في نص Barrufet – أكثر موثوقية في الشبكات المفلترة.\n• يظهر طلب إذن المسؤول لجدار الحماية في المقدمة.\n• اسم جديد: RoE Community Launcher. الترخيص: GPL-3.0."
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.8",
+   "type": "patch",
+   "date": "2026-11-28",
+   "pinned": false,
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.8: Updates per Klick und Live-Warteschlangen",
+    "en": "Launcher 0.8: One-click updates and live queues",
+    "zh": "启动器 0.8：一键更新与实时匹配队列",
+    "ru": "Лаунчер 0.8: обновление в один клик и очереди в реальном времени",
+    "ar": "المشغّل 0.8: تحديث بنقرة واحدة وقوائم انتظار مباشرة"
+   },
+   "text": {
+    "de": "Neue Versionen lassen sich ab sofort mit einem Klick installieren. Dazu zeigt der Serverstatus wieder, wer in welchem Modus sucht.\n\nUpdates\n• „Jetzt aktualisieren“ lädt die neue Version aus den offiziellen GitHub-Releases, prüft die Prüfsumme, ersetzt die Programmdateien und startet den Launcher neu.\n• Konten und Einstellungen bleiben erhalten. Schlägt ein Update fehl, bleibt die bisherige Version unverändert.\n• Neue Versionen werden beim Start, über eine Hinweisleiste und in der Seitenleiste angezeigt – auch während der Launcher geöffnet ist.\n\nServerstatus\n• Suchende je Modus (Solo, Duo, Squad, Training, TPP/FPP) in jeder Region.\n• Warteschlangen des Servers mit maximaler Wartezeit.\n• Aktualisierung alle 15 Sekunden, zusätzlich per ↻-Knopf.\n\nNeuigkeiten\n• Übersicht als Kacheln, Beiträge öffnen sich in einer eigenen Artikelansicht.\n\nHinweis: Wer noch Version 0.6 oder 0.7 nutzt, installiert 0.8 einmalig manuell. Alle weiteren Updates erfolgen per Klick.",
+    "en": "New versions can now be installed with a single click. The server status also shows again who is searching in which mode.\n\nUpdates\n• “Update now” downloads the new version from the official GitHub releases, verifies the checksum, replaces the program files and restarts the launcher.\n• Accounts and settings are kept. If an update fails, the current version remains unchanged.\n• New versions are announced on startup, in a banner and in the sidebar – even while the launcher is open.\n\nServer status\n• Players searching per mode (Solo, Duo, Squad, Training, TPP/FPP) in every region.\n• Server queues with maximum waiting time.\n• Refresh every 15 seconds, plus a ↻ button.\n\nNews\n• Overview as tiles; posts open in a dedicated article view.\n\nNote: if you are still on version 0.6 or 0.7, install 0.8 manually once. All further updates are one click.",
+    "zh": "新版本现在可以一键安装。服务器状态也再次显示各模式的匹配情况。\n\n更新\n• “立即更新”会从官方 GitHub Releases 下载新版本、校验文件、替换程序文件并重新启动启动器。\n• 账号和设置将被保留。更新失败时，当前版本保持不变。\n• 新版本会在启动时、提示栏以及侧边栏中显示——启动器开启期间同样适用。\n\n服务器状态\n• 每个地区按模式（单人、双人、小队、训练，TPP/FPP）显示匹配人数。\n• 服务器匹配队列及最长等待时间。\n• 每 15 秒刷新一次，也可点击 ↻ 按钮手动刷新。\n\n新闻\n• 以卡片形式展示，点击后在独立的文章页面中打开。\n\n提示：仍在使用 0.6 或 0.7 版本的玩家需手动安装一次 0.8。之后的所有更新均可一键完成。",
+    "ru": "Новые версии теперь устанавливаются одним щелчком. Статус сервера снова показывает, кто ищет матч в каком режиме.\n\nОбновления\n• «Обновить сейчас» загружает новую версию из официальных релизов GitHub, проверяет контрольную сумму, заменяет файлы программы и перезапускает лаунчер.\n• Аккаунты и настройки сохраняются. Если обновление не удалось, текущая версия остаётся без изменений.\n• О новых версиях сообщается при запуске, в панели уведомлений и на боковой панели – в том числе пока лаунчер открыт.\n\nСтатус сервера\n• Ищущие игроки по режимам (Соло, Дуэт, Отряд, Тренировка, TPP/FPP) в каждом регионе.\n• Очереди сервера с максимальным временем ожидания.\n• Обновление каждые 15 секунд, а также кнопкой ↻.\n\nНовости\n• Обзор в виде плиток; публикации открываются в отдельном окне статьи.\n\nПримечание: если у вас версия 0.6 или 0.7, установите 0.8 один раз вручную. Все дальнейшие обновления – в один клик.",
+    "ar": "يمكن الآن تثبيت الإصدارات الجديدة بنقرة واحدة. وتُظهر حالة الخادم مجددًا من يبحث في أي وضع.\n\nالتحديثات\n• „حدّث الآن“ ينزّل الإصدار الجديد من إصدارات GitHub الرسمية، ويتحقق من المجموع الاختباري، ويستبدل ملفات البرنامج، ثم يعيد تشغيل المشغّل.\n• تبقى الحسابات والإعدادات محفوظة. وإذا فشل التحديث يبقى الإصدار الحالي دون تغيير.\n\nحالة الخادم\n• الباحثون حسب الوضع في كل منطقة، وقوائم انتظار الخادم مع أقصى وقت انتظار، وتحديث كل 15 ثانية."
+   },
+   "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+  },
+  {
+   "id": "launcher-0.7",
+   "type": "patch",
+   "date": "2026-11-28",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.7: Neuigkeiten mit Titelbildern",
+    "en": "Launcher 0.7: News with cover images",
+    "zh": "启动器 0.7：带封面图片的新闻",
+    "ru": "Лаунчер 0.7: новости с обложками",
+    "ar": "المشغّل 0.7: أخبار مع صور غلاف"
+   },
+   "text": {
+    "de": "Neuigkeiten erscheinen jetzt im Blog-Stil mit Titelbildern.\n\n• Jeder Beitrag kann ein eigenes Titelbild enthalten.\n• Die Hinweisleiste auf der Spielen-Seite zeigt ein Vorschaubild.\n• Bilder werden zwischengespeichert und stehen auch offline zur Verfügung.\n• Aus Sicherheitsgründen werden nur Bilder aus dem offiziellen News-Ordner geladen.",
+    "en": "News now appears in a blog style with cover images.\n\n• Every post can include its own cover image.\n• The banner on the Play page shows a thumbnail.\n• Images are cached and remain available offline.\n• For security reasons, images are only loaded from the official news folder.",
+    "zh": "新闻现在以博客形式展示，并配有封面图片。\n\n• 每篇文章都可以有自己的封面图片。\n• “开始游戏”页面的提示栏会显示缩略图。\n• 图片会被缓存，离线时也可查看。\n• 出于安全考虑，只会加载官方新闻文件夹中的图片。",
+    "ru": "Новости теперь оформлены в стиле блога с обложками.\n\n• Каждая публикация может иметь собственную обложку.\n• Панель уведомлений на странице «Играть» показывает миниатюру.\n• Изображения кэшируются и доступны без подключения.\n• В целях безопасности загружаются только изображения из официальной папки новостей.",
+    "ar": "تظهر الأخبار الآن بأسلوب المدونة مع صور غلاف.\n\n• يمكن لكل منشور أن يحتوي على صورة غلاف خاصة به.\n• تُحفظ الصور مؤقتًا وتبقى متاحة دون اتصال.\n• لأسباب أمنية تُحمَّل الصور من مجلد الأخبار الرسمي فقط."
+   }
+  },
+  {
+   "id": "launcher-0.6",
+   "type": "patch",
+   "date": "2026-11-28",
+   "image": "images/launcher-updates-v2.jpg",
+   "title": {
+    "de": "Launcher 0.6: Neuigkeiten, Discord und neue Dialoge",
+    "en": "Launcher 0.6: News, Discord and new dialogs",
+    "zh": "启动器 0.6：新闻、Discord 与全新对话框",
+    "ru": "Лаунчер 0.6: новости, Discord и новые диалоги",
+    "ar": "المشغّل 0.6: الأخبار وDiscord ونوافذ حوار جديدة"
+   },
+   "text": {
+    "de": "Mit Version 0.6 erhält der Launcher einen eigenen Bereich für Neuigkeiten.\n\n• Ankündigungen, Events, Updates und Wartungen direkt im Launcher, in vier Sprachen.\n• Ungelesene Beiträge werden in der Seitenleiste angezeigt.\n• Direkter Zugang zur Community über Discord.\n• Überarbeitete Dialoge und Fenster im einheitlichen Design.\n• Zusätzliche Schutzmaßnahmen bei Serververbindungen und Kontodaten.",
+    "en": "With version 0.6 the launcher gets its own news section.\n\n• Announcements, events, updates and maintenance directly in the launcher, in four languages.\n• Unread posts are highlighted in the sidebar.\n• Direct access to the community via Discord.\n• Redesigned dialogs and windows in a consistent style.\n• Additional safeguards for server connections and account data.",
+    "zh": "从 0.6 版本起，启动器拥有独立的新闻栏目。\n\n• 公告、活动、更新与维护信息直接在启动器中显示，支持四种语言。\n• 侧边栏会提示未读文章。\n• 通过 Discord 直接加入社区。\n• 统一风格的全新对话框与窗口。\n• 针对服务器连接和账号数据的额外安全措施。",
+    "ru": "С версией 0.6 в лаунчере появился собственный раздел новостей.\n\n• Объявления, события, обновления и техобслуживание прямо в лаунчере, на четырёх языках.\n• Непрочитанные публикации отмечаются на боковой панели.\n• Прямой доступ к сообществу через Discord.\n• Обновлённые диалоги и окна в едином стиле.\n• Дополнительная защита серверных соединений и данных аккаунтов.",
+    "ar": "مع الإصدار 0.6 أصبح للمشغّل قسم أخبار خاص به.\n\n• الإعلانات والفعاليات والتحديثات والصيانة مباشرة في المشغّل.\n• وصول مباشر إلى المجتمع عبر Discord.\n• نوافذ حوار ونوافذ بتصميم موحّد.\n• حماية إضافية لاتصالات الخادم وبيانات الحسابات."
+   },
+   "link": "https://discord.gg/4rwvTUkXY"
+  },
+  {
+   "id": "welcome",
+   "type": "info",
+   "date": "2026-11-28",
+   "image": "images/info.jpg",
+   "title": {
+    "de": "Willkommen im RoE Community Launcher",
+    "en": "Welcome to the RoE Community Launcher",
+    "zh": "欢迎使用 RoE Community Launcher",
+    "ru": "Добро пожаловать в RoE Community Launcher",
+    "ar": "مرحبًا بك في RoE Community Launcher"
+   },
+   "text": {
+    "de": "Der RoE Community Launcher bringt Ring of Elysium zurück auf die Community-Server – mit einem Klick auf „Spielen“.\n\n• Erkennt eine vorhandene Steam-Installation automatisch.\n• Zeigt Spieler, Matchmaking und Matches je Region live an.\n• Verwaltet Konten, Sprachchat und optionale Firewall-Regeln.\n• Die Seite „Transparenz“ dokumentiert jede Verbindung und Systemänderung.\n\nDer Launcher ist ein unabhängiges Community-Projekt von vo1dhaX; Protokoll und Server stammen von Barrufet. Fragen, Feedback und Termine für gemeinsame Runden gibt es auf Discord.",
+    "en": "The RoE Community Launcher brings Ring of Elysium back to the community servers – with a single click on “Play”.\n\n• Detects an existing Steam installation automatically.\n• Shows players, matchmaking and matches per region live.\n• Manages accounts, voice chat and optional firewall rules.\n• The “Transparency” page documents every connection and system change.\n\nThe launcher is an independent community project by vo1dhaX; protocol and servers are provided by Barrufet. Questions, feedback and game nights are on Discord.",
+    "zh": "RoE Community Launcher 让 Ring of Elysium 重返社区服务器——只需点击“开始游戏”。\n\n• 自动检测已有的 Steam 安装。\n• 实时显示各地区的在线玩家、匹配人数和对局。\n• 管理账号、语音聊天及可选的防火墙规则。\n• “透明说明”页面记录每一次连接和系统更改。\n\n本启动器是由 vo1dhaX 开发的独立社区项目；协议与服务器由 Barrufet 提供。问题、反馈及组队活动请前往 Discord。",
+    "ru": "RoE Community Launcher возвращает Ring of Elysium на серверы сообщества – одним нажатием «Играть».\n\n• Автоматически находит существующую установку Steam.\n• Показывает игроков, поиск матчей и матчи по регионам в реальном времени.\n• Управляет аккаунтами, голосовым чатом и необязательными правилами брандмауэра.\n• Страница «Прозрачность» документирует каждое соединение и изменение в системе.\n\nЛаунчер – независимый проект сообщества от vo1dhaX; протокол и серверы предоставлены Barrufet. Вопросы, отзывы и совместные игры – в Discord.",
+    "ar": "يعيد RoE Community Launcher لعبة Ring of Elysium إلى خوادم المجتمع – بنقرة واحدة على „العب“.\n\n• يكتشف تثبيت Steam الموجود تلقائيًا.\n• يعرض اللاعبين والبحث عن المباريات والمباريات لكل منطقة مباشرة.\n• يدير الحسابات والدردشة الصوتية وقواعد جدار الحماية الاختيارية.\n• توثّق صفحة „الشفافية“ كل اتصال وكل تغيير في النظام.\n\nالمشغّل مشروع مجتمعي مستقل من vo1dhaX؛ ويوفّر Barrufet البروتوكول والخوادم. الأسئلة والملاحظات ومواعيد اللعب الجماعي على Discord."
+   },
+   "link": "https://discord.gg/4rwvTUkXY"
+  }
+ ]
 }
