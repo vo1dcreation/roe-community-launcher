@@ -107,27 +107,30 @@
          </Border>
         </DockPanel>
        </RadioButton>
+       <RadioButton x:Name="ChatNav" GroupName="nav" Click="ChatNav_Click" Visibility="Collapsed">
+        <DockPanel LastChildFill="False">
+         <TextBlock Text="&#xf086;" Style="{StaticResource Icon}" Width="26" DockPanel.Dock="Left"/>
+         <TextBlock Text="{loc:T nav_chat}" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+         <Border x:Name="ChatBadge" DockPanel.Dock="Right" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0" VerticalAlignment="Center">
+          <TextBlock x:Name="ChatBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         </Border>
+        </DockPanel>
+       </RadioButton>
        <RadioButton x:Name="LiveNav" GroupName="nav" Click="LiveNav_Click" Visibility="Collapsed">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf05b;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_live}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="LeaderboardNav" GroupName="nav" Click="LeaderboardNav_Click" Visibility="Collapsed">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf091;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_leaderboard}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
-       <RadioButton x:Name="RoadmapNav" GroupName="nav" Click="RoadmapNav_Click" Visibility="Collapsed">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf018;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_roadmap}" VerticalAlignment="Center"/></StackPanel>
-       </RadioButton>
+       
        <RadioButton x:Name="LoungeNav" GroupName="nav" Click="LoungeNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_lounge}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="SetupNav" GroupName="nav" Click="SetupNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf019;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_setup}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
-       <RadioButton x:Name="SettingsNav" GroupName="nav" Click="SettingsNav_Click">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf013;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_settings}" VerticalAlignment="Center"/></StackPanel>
-       </RadioButton>
-       <RadioButton x:Name="TransNav" GroupName="nav" Click="TransNav_Click">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf3ed;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_trans}" VerticalAlignment="Center"/></StackPanel>
-       </RadioButton>
+       
+       
       </StackPanel>
 
       <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20">
@@ -158,6 +161,14 @@
 
      <!-- Titelleiste -->
      <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,10,0" Panel.ZIndex="11">
+      <!-- Roadmap, Einstellungen, Transparenz: kleine Symbole statt eigener Menüpunkte -->
+      <Border Background="#CC0E151D" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="4" Height="36" Margin="0,0,10,0" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+       <StackPanel Orientation="Horizontal">
+        <Button x:Name="RoadmapTop" Style="{StaticResource TopIcon}" Click="RoadmapNav_Click" Visibility="Collapsed" ToolTip="{loc:T nav_roadmap}" AutomationProperties.Name="{loc:T nav_roadmap}"><TextBlock Text="&#xf018;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/></Button>
+        <Button x:Name="SettingsTop" Style="{StaticResource TopIcon}" Click="SettingsNav_Click" ToolTip="{loc:T nav_settings}" AutomationProperties.Name="{loc:T nav_settings}"><TextBlock Text="&#xf013;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/></Button>
+        <Button x:Name="TransTop" Style="{StaticResource TopIcon}" Click="TransNav_Click" ToolTip="{loc:T nav_trans}" AutomationProperties.Name="{loc:T nav_trans}"><TextBlock Text="&#xf3ed;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/></Button>
+       </StackPanel>
+      </Border>
       <!-- Postfach: ungelesene Nachrichten -->
       <Button x:Name="MailPill" Visibility="Collapsed" Click="MailPill_Click" Margin="0,0,10,0" Padding="12,3" Height="36" Cursor="Hand"
               shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:T mbx_title}" AutomationProperties.Name="{loc:T mbx_title}">
@@ -595,12 +606,21 @@
          <Button x:Name="LogToggle" Content="{loc:T log_show}" Click="LogToggle_Click" Style="{StaticResource LinkButton}" Margin="0,6,0,0" HorizontalAlignment="Left"/>
         </StackPanel>
         <!-- Raum-Editor bzw. Admin-Seite: gleich neben dem Spielen-Knopf, nur für Konten mit passender Rolle -->
-        <Button x:Name="AdminButton" Grid.Column="1" Style="{StaticResource SkewOutlineButton}" Height="60" MinWidth="210" Margin="0,0,14,0" Click="Admin_Click" Visibility="Collapsed">
-         <StackPanel Orientation="Horizontal" Margin="24,2,24,0" HorizontalAlignment="Center">
-          <TextBlock Text="&#xf1de;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,2"/>
-          <TextBlock x:Name="AdminButtonText" FontSize="16" FontWeight="Black" VerticalAlignment="Center" Margin="0,2,0,0"/>
-         </StackPanel>
-        </Button>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+         <!-- Replays: Barrufets Seite „Meine Matches“ (eigene Sicht, 2D-Replay, Download), gleiche Einmal-Anmeldung wie der Raum-Editor -->
+         <Button x:Name="ReplaysButton" Style="{StaticResource SkewOutlineButton}" Height="60" Margin="0,0,14,0" Click="Replays_Click" Visibility="Collapsed" ToolTip="{loc:T btn_replays_tip}">
+          <StackPanel Orientation="Horizontal" Margin="22,2,22,0" HorizontalAlignment="Center">
+           <TextBlock Text="&#xf144;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,2"/>
+           <TextBlock x:Name="ReplaysButtonText" FontSize="16" FontWeight="Black" VerticalAlignment="Center" Margin="0,2,0,0"/>
+          </StackPanel>
+         </Button>
+         <Button x:Name="AdminButton" Style="{StaticResource SkewOutlineButton}" Height="60" MinWidth="210" Margin="0,0,14,0" Click="Admin_Click" Visibility="Collapsed">
+          <StackPanel Orientation="Horizontal" Margin="24,2,24,0" HorizontalAlignment="Center">
+           <TextBlock Text="&#xf1de;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,2"/>
+           <TextBlock x:Name="AdminButtonText" FontSize="16" FontWeight="Black" VerticalAlignment="Center" Margin="0,2,0,0"/>
+          </StackPanel>
+         </Button>
+        </StackPanel>
         <Button x:Name="SteamPlayButton" Grid.Column="2" Style="{StaticResource SkewOutlineButton}" ToolTip="{loc:T steam_play_tip}" AutomationProperties.Name="{loc:T btn_steam_play}" Width="74" Height="60" Margin="0,0,14,0" Click="SteamPlay_Click" Visibility="Collapsed"><TextBlock Text="&#xf1b6;" Style="{StaticResource BrandIcon}" FontSize="26" Margin="0"/></Button>
         <Button x:Name="PlayButton" Grid.Column="3" Style="{StaticResource PlayButton}" Width="300" Height="60" Click="Play_Click" Margin="0"/>
        </Grid>
@@ -1144,7 +1164,12 @@
          <Border CornerRadius="8">
           <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0A0F16" Offset="0"/><GradientStop Color="#1A0A0F16" Offset="0.45"/><GradientStop Color="#E60A0F16" Offset="1"/></LinearGradientBrush></Border.Background>
           <Grid>
-           <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" Margin="20,18,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+           <StackPanel Orientation="Horizontal" Margin="14,12,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+            <Button x:Name="PfBackButton" Click="PfBack_Click" Padding="12,7" Margin="0,0,12,0" Background="#B30A0F16" ToolTip="{loc:T prf_back}" AutomationProperties.Name="{loc:T prf_back}">
+             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf060;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_back}" FontWeight="Bold" FontSize="11"/></StackPanel>
+            </Button>
+            <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" Margin="0"/>
+           </StackPanel>
            <Button x:Name="PfBannerButton" Visibility="Collapsed" Click="PfBanner_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Padding="12,7" Background="#B30A0F16">
             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf03e;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_banner_change}" FontWeight="Bold" FontSize="11"/></StackPanel>
            </Button>

@@ -17,7 +17,7 @@ public partial class MainWindow
 
     private void InitRoadmap()
     {
-        RoadmapNav.Visibility = RoadmapService.Enabled(_cfg.SupportUrl) ? Visibility.Visible : Visibility.Collapsed;
+        RoadmapTop.Visibility = RoadmapService.Enabled(_cfg.SupportUrl) ? Visibility.Visible : Visibility.Collapsed;
         SetRmTabTexts(null);
         _rmReady = true;
     }

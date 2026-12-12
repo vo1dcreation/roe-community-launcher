@@ -148,6 +148,11 @@ public partial class MainWindow : Window
     // ---------- Navigation ----------
     private void ShowPage(string page)
     {
+        // „chat“ ist die Freunde-Seite mit dem Chat im Blick (eigener Menüpunkt mit Zähler)
+        var nav = page;
+        if (page == "chat") page = "friends";
+        if (!_navBack && page != _page) PushPageHistory();
+        _page = page;
         foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("lounge", LoungePage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage), ("profile", ProfilePage), ("mail", MailPage) })
         {
             var show = name == page;
@@ -158,20 +163,47 @@ public partial class MainWindow : Window
         PlayNav.IsChecked = page == "play";
         NewsNav.IsChecked = page == "news";
         StreamsNav.IsChecked = page == "streams";
-        FriendsNav.IsChecked = page == "friends";
+        FriendsNav.IsChecked = nav == "friends";
+        ChatNav.IsChecked = nav == "chat";
         LeaderboardNav.IsChecked = page == "leaderboard";
         LiveNav.IsChecked = page == "live";
         OnLivePageShown(page == "live");
         if (page == "play") RefreshLiveSoon();
-        RoadmapNav.IsChecked = page == "roadmap";
+        RoadmapTop.Tag = page == "roadmap" ? "on" : null;
         LoungeNav.IsChecked = page == "lounge";
         OnLoungeShown(page == "lounge");
-        SettingsNav.IsChecked = page == "settings";
-        TransNav.IsChecked = page == "trans";
+        SettingsTop.Tag = page == "settings" ? "on" : null;
+        TransTop.Tag = page == "trans" ? "on" : null;
         SetupNav.IsChecked = false;
         if (page == "settings") LoadSettingsPage();
         OnFriendsPageShown(page == "friends");
         if (page == "trans") BuildTransparencyPage();
+        if (nav == "chat") Dispatcher.BeginInvoke(() => { if (ChatInput.IsEnabled) ChatInput.Focus(); }, DispatcherPriority.Loaded);
+    }
+
+    // ---------- Verlauf für „Zurück“ (Profil) ----------
+    private string _page = "play";
+    private bool _navBack;
+    private readonly List<(string Page, string Profile)> _pageBack = new();
+
+    /// <summary>Aktuelle Seite merken, bevor eine andere angezeigt wird (beim Profil auch, wessen Profil).</summary>
+    private void PushPageHistory()
+    {
+        _pageBack.Add((_page, _page == "profile" ? _pfName : ""));
+        if (_pageBack.Count > 20) _pageBack.RemoveAt(0);
+    }
+
+    private void PfBack_Click(object sender, RoutedEventArgs e)
+    {
+        var (page, profile) = _pageBack.Count > 0 ? _pageBack[^1] : ("play", "");
+        if (_pageBack.Count > 0) _pageBack.RemoveAt(_pageBack.Count - 1);
+        _navBack = true;
+        try
+        {
+            if (page == "profile" && profile != "") _ = OpenProfileAsync(profile);
+            else ShowPage(page == "profile" ? "play" : page);
+        }
+        finally { _navBack = false; }
     }
 
     private static void FadeIn(UIElement el)
@@ -356,6 +388,7 @@ public partial class MainWindow : Window
     private void AccountBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         AdminButton.Visibility = Visibility.Collapsed;
+        ReplaysButton.Visibility = Visibility.Collapsed;
         var item = SelectedAccount;
         AccountHint.Text = item?.Account == null ? Loc.T("acct_new_hint") : "";
         AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
@@ -513,6 +546,8 @@ public partial class MainWindow : Window
                 AdminButtonText.Text = Loc.T(role == "editor" ? "btn_room_editor" : "btn_admin").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
                 AdminButton.ToolTip = Loc.T(role == "editor" ? "btn_room_editor_tip" : "btn_admin_tip");
                 AdminButton.Visibility = Visibility.Visible;
+                ReplaysButtonText.Text = Loc.T("btn_replays").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+                ReplaysButton.Visibility = Visibility.Visible;
             }
         }
         catch { /* keine Admin-Seite anzeigen */ }
@@ -551,7 +586,12 @@ public partial class MainWindow : Window
         await RunDiagnosticAsync();
     }
 
-    private async void Admin_Click(object sender, RoutedEventArgs e)
+    private async void Admin_Click(object sender, RoutedEventArgs e) => await OpenAdminPageAsync(null);
+
+    /// <summary>„Replays ansehen“: dieselbe Seite, direkt auf „Meine Matches“.</summary>
+    private async void Replays_Click(object sender, RoutedEventArgs e) => await OpenAdminPageAsync("my");
+
+    private async Task OpenAdminPageAsync(string? fragment)
     {
         var sv = SelectedServer; var acc = SelectedAccount?.Account;
         if (sv == null || acc == null) return;
@@ -563,8 +603,9 @@ public partial class MainWindow : Window
             if (url == "") { Dlg.Show(this, problem, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
             var u = new Uri(url);
             // Der Link enthält ein Einmal-Ticket: Ziel vorher anzeigen (ohne Ticket).
-            if (Dlg.Show(this, Loc.T("dlg_admin_confirm", $"{u.Scheme}://{u.Authority}"), Loc.T("dlg_admin"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-            ActivityLog.Net($"browser: {u.Host} (admin page, one-time login)");
+            if (Dlg.Show(this, Loc.T(fragment == "my" ? "btn_replays_confirm" : "dlg_admin_confirm", $"{u.Scheme}://{u.Authority}"), Loc.T(fragment == "my" ? "btn_replays" : "dlg_admin"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (fragment != null) u = new UriBuilder(u) { Fragment = fragment }.Uri;
+            ActivityLog.Net($"browser: {u.Host} ({(fragment == "my" ? "replays" : "admin page")}, one-time login)");
             Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true });
         }
         catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Warning); }
@@ -581,6 +622,15 @@ public partial class MainWindow : Window
     private void Dx12_Changed(object sender, RoutedEventArgs e)
     {
         if (_updating) return;
+        // Die Wahl steckt im gespeicherten Spielordner (…\XVersion = DirectX 12). Ohne Speichern setzte die nächste
+        // Aktualisierung den Haken wieder auf den alten Stand, und das Spiel startete weiter mit DirectX 12.
+        if (_gameBase != "")
+        {
+            var dx12 = Dx12Box.IsChecked == true;
+            _s.Client = dx12 ? Path.Combine(_gameBase, "XVersion") : _gameBase;
+            _s.Save();
+            ActivityLog.Sys("DirectX 12 " + (dx12 ? "on" : "off"));
+        }
         PlayButton.IsEnabled = HasGame && !_busy;
     }
 

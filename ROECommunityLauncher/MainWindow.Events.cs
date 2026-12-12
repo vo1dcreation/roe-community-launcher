@@ -141,9 +141,24 @@ public partial class MainWindow
         _steamTimer.Stop();
         SteamBanner.Visibility = Visibility.Collapsed;
         var ok = await PlayAsync();
-        // Von Steam gestartet: nach dem Spiel schließen, damit Steam das Spielende (und die Spielzeit) richtig erkennt.
-        if (ok && _steamCloseAfterGame) Close();
+        // Von Steam gestartet: Dieser Prozess muss nach dem Spiel enden, damit Steam das Spielende (und die Spielzeit) erkennt.
+        // Damit der Launcher trotzdem offen bleibt, startet er sich vorher über den Explorer neu (nicht als Kind dieses
+        // Prozesses, sonst würde Steam ihn weiter als laufendes Spiel zählen).
+        if (ok && _steamCloseAfterGame) { RestartOutsideSteam(); Close(); }
         _steamCloseAfterGame = false;
+    }
+
+    private void RestartOutsideSteam()
+    {
+        try
+        {
+            ((App)Application.Current).ReleaseSingleInstance();
+            var exe = SteamExe;
+            var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(explorer) { ArgumentList = { exe }, UseShellExecute = false });
+            ActivityLog.Sys("after Steam game: launcher reopened outside Steam");
+        }
+        catch (Exception ex) { Services.Log.Write("reopen after Steam: " + ex.Message); }
     }
 
     private void SteamCancel_Click(object sender, RoutedEventArgs e)

@@ -177,6 +177,8 @@ public partial class MainWindow
         if (name == "") return;
         if (!RoadmapService.Enabled(_cfg.SupportUrl)) { Dlg.Show(this, Loc.T("prf_offline"), Loc.T("prf_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
         var load = ++_pfLoad;
+        // Von einem Profil zum nächsten: das vorige für „Zurück“ merken
+        if (!_navBack && _page == "profile" && !_pfName.Equals(name, StringComparison.OrdinalIgnoreCase)) PushPageHistory();
         _pfName = name; _pfProfile = null;
         ShowPage("profile");
         ProfilePage.ScrollToTop();

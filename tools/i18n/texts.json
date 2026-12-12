@@ -7152,5 +7152,96 @@
   "zh": "删除与 {0} 的全部对话？只会从你这里删除，{0} 仍然可以看到。",
   "ru": "Удалить всю переписку с {0}? Она исчезнет только у тебя, {0} по-прежнему её видит.",
   "ar": "حذف المحادثة كاملة مع {0}؟ تُحذف عندك فقط، وسيظل {0} يراها."
+ },
+ "nav_chat": {
+  "de": "Chat",
+  "en": "Chat",
+  "zh": "聊天",
+  "ru": "Чат",
+  "ar": "الدردشة"
+ },
+ "prf_back": {
+  "de": "Zurück",
+  "en": "Back",
+  "zh": "返回",
+  "ru": "Назад",
+  "ar": "رجوع"
+ },
+ "btn_replays": {
+  "de": "Replays",
+  "en": "Replays",
+  "zh": "回放",
+  "ru": "Повторы",
+  "ar": "الإعادات"
+ },
+ "btn_replays_tip": {
+  "de": "Deine Matches und Replays auf dem ROE-OS-Server: nochmal im Spiel ansehen, als 2D-Replay im Browser oder als Datei herunterladen.",
+  "en": "Your matches and replays on the ROE-OS server: rewatch them in the game, as a 2D replay in the browser or download them as a file.",
+  "zh": "你在 ROE-OS 服务器上的比赛和回放：在游戏中重看、在浏览器中观看 2D 回放或下载为文件。",
+  "ru": "Твои матчи и повторы на сервере ROE-OS: пересмотри в игре, как 2D-повтор в браузере или скачай файлом.",
+  "ar": "مبارياتك وإعاداتك على خادم ROE-OS: شاهدها مجددًا داخل اللعبة أو كإعادة ثنائية الأبعاد في المتصفح أو نزّلها كملف."
+ },
+ "btn_replays_confirm": {
+  "de": "Deine Matches und Replays werden im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
+  "en": "Your matches and replays will open in the browser:\n{0}\n\nThe link signs you in once and is valid for one minute. Continue?",
+  "zh": "将在浏览器中打开你的比赛和回放：\n{0}\n\n该链接只能登录一次，有效期一分钟。继续吗？",
+  "ru": "Твои матчи и повторы откроются в браузере:\n{0}\n\nСсылка входит один раз и действует одну минуту. Продолжить?",
+  "ar": "ستُفتح مبارياتك وإعاداتك في المتصفح:\n{0}\n\nيسجّل الرابط دخولك مرة واحدة وهو صالح لدقيقة واحدة. متابعة؟"
+ },
+ "tr_pub_h": {
+  "de": "Herausgeber",
+  "en": "Publisher",
+  "zh": "发布者",
+  "ru": "Издатель",
+  "ar": "الناشر"
+ },
+ "tr_pub_d": {
+  "de": "Der RoE Community Launcher wird von Dennis Pritz (vo1dhaX) unter dem Namen vo1dcreation entwickelt, herausgegeben und betreut. vo1dcreation steht für Grafik-, Web- und Softwaredesign aus Siegen. Die Technik der Community-Server stammt von Barrufet.",
+  "en": "The RoE Community Launcher is developed, published and maintained by Dennis Pritz (vo1dhaX) under the name vo1dcreation, a graphic, web and software design studio from Siegen, Germany. The technology behind the community servers comes from Barrufet.",
+  "zh": "RoE Community Launcher 由 Dennis Pritz（vo1dhaX）以 vo1dcreation 的名义开发、发布和维护。vo1dcreation 是来自德国锡根的平面、网页和软件设计工作室。社区服务器的技术来自 Barrufet。",
+  "ru": "RoE Community Launcher разрабатывает, выпускает и поддерживает Dennis Pritz (vo1dhaX) под именем vo1dcreation — студия графического, веб- и программного дизайна из Зигена (Германия). Технологии серверов сообщества — от Barrufet.",
+  "ar": "يطوّر Dennis Pritz ‏(vo1dhaX) مشغّل RoE Community Launcher وينشره ويعتني به تحت اسم vo1dcreation، وهو استوديو تصميم جرافيك وويب وبرمجيات من زيغن في ألمانيا. تقنية خوادم المجتمع من Barrufet."
+ },
+ "tr_pub_meta": {
+  "de": "Version {0} · Open Source (GPL-3.0) · jede Version öffentlich auf GitHub gebaut",
+  "en": "Version {0} · open source (GPL-3.0) · every version built publicly on GitHub",
+  "zh": "版本 {0} · 开源（GPL-3.0）· 每个版本都在 GitHub 上公开构建",
+  "ru": "Версия {0} · открытый код (GPL-3.0) · каждая версия собирается открыто на GitHub",
+  "ar": "الإصدار {0} · مفتوح المصدر (GPL-3.0) · كل إصدار يُبنى علنًا على GitHub"
+ },
+ "tr_details": {
+  "de": "Alle Einzelheiten zum Aufklappen:",
+  "en": "All details, click to expand:",
+  "zh": "所有详情，点击展开：",
+  "ru": "Все подробности, нажми, чтобы раскрыть:",
+  "ar": "كل التفاصيل، انقر للتوسيع:"
+ },
+ "tr_orig_s": {
+  "de": "Woher dein Launcher stammt und wie du die Dateien selbst prüfst.",
+  "en": "Where your launcher comes from and how to check the files yourself.",
+  "zh": "你的启动器来自哪里，以及如何自己校验文件。",
+  "ru": "Откуда твой лаунчер и как самому проверить файлы.",
+  "ar": "من أين جاء مشغّلك وكيف تتحقق من الملفات بنفسك."
+ },
+ "tr_net_s": {
+  "de": "Mit welchen Servern der Launcher spricht und wofür.",
+  "en": "Which servers the launcher talks to and why.",
+  "zh": "启动器与哪些服务器通信以及原因。",
+  "ru": "С какими серверами связывается лаунчер и зачем.",
+  "ar": "الخوادم التي يتصل بها المشغّل ولماذا."
+ },
+ "tr_files_s": {
+  "de": "Welche Dateien und Ordner der Launcher anlegt oder ändert.",
+  "en": "Which files and folders the launcher creates or changes.",
+  "zh": "启动器创建或修改哪些文件和文件夹。",
+  "ru": "Какие файлы и папки лаунчер создаёт или меняет.",
+  "ar": "الملفات والمجلدات التي ينشئها المشغّل أو يغيّرها."
+ },
+ "tr_sys_s": {
+  "de": "Was der Launcher an Windows einstellt, etwa Firewall-Regeln.",
+  "en": "What the launcher sets up in Windows, such as firewall rules.",
+  "zh": "启动器在 Windows 中的设置，例如防火墙规则。",
+  "ru": "Что лаунчер настраивает в Windows, например правила брандмауэра.",
+  "ar": "ما يضبطه المشغّل في Windows، مثل قواعد جدار الحماية."
  }
 }

@@ -1029,6 +1029,19 @@ internal static class Strings
         ["mbx_thread_empty"] = "Noch keine Nachrichten mit {0}. Schreib unten die erste.",
         ["mbx_delete_thread"] = "Gespräch löschen",
         ["mbx_delete_thread_q"] = "Das ganze Gespräch mit {0} löschen? Es verschwindet nur bei dir, {0} sieht es weiterhin.",
+        ["nav_chat"] = "Chat",
+        ["prf_back"] = "Zurück",
+        ["btn_replays"] = "Replays",
+        ["btn_replays_tip"] = "Deine Matches und Replays auf dem ROE-OS-Server: nochmal im Spiel ansehen, als 2D-Replay im Browser oder als Datei herunterladen.",
+        ["btn_replays_confirm"] = "Deine Matches und Replays werden im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
+        ["tr_pub_h"] = "Herausgeber",
+        ["tr_pub_d"] = "Der RoE Community Launcher wird von Dennis Pritz (vo1dhaX) unter dem Namen vo1dcreation entwickelt, herausgegeben und betreut. vo1dcreation steht für Grafik-, Web- und Softwaredesign aus Siegen. Die Technik der Community-Server stammt von Barrufet.",
+        ["tr_pub_meta"] = "Version {0} · Open Source (GPL-3.0) · jede Version öffentlich auf GitHub gebaut",
+        ["tr_details"] = "Alle Einzelheiten zum Aufklappen:",
+        ["tr_orig_s"] = "Woher dein Launcher stammt und wie du die Dateien selbst prüfst.",
+        ["tr_net_s"] = "Mit welchen Servern der Launcher spricht und wofür.",
+        ["tr_files_s"] = "Welche Dateien und Ordner der Launcher anlegt oder ändert.",
+        ["tr_sys_s"] = "Was der Launcher an Windows einstellt, etwa Firewall-Regeln.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2055,6 +2068,19 @@ internal static class Strings
         ["mbx_thread_empty"] = "No messages with {0} yet. Write the first one below.",
         ["mbx_delete_thread"] = "Delete conversation",
         ["mbx_delete_thread_q"] = "Delete the whole conversation with {0}? It is only removed for you, {0} can still see it.",
+        ["nav_chat"] = "Chat",
+        ["prf_back"] = "Back",
+        ["btn_replays"] = "Replays",
+        ["btn_replays_tip"] = "Your matches and replays on the ROE-OS server: rewatch them in the game, as a 2D replay in the browser or download them as a file.",
+        ["btn_replays_confirm"] = "Your matches and replays will open in the browser:\n{0}\n\nThe link signs you in once and is valid for one minute. Continue?",
+        ["tr_pub_h"] = "Publisher",
+        ["tr_pub_d"] = "The RoE Community Launcher is developed, published and maintained by Dennis Pritz (vo1dhaX) under the name vo1dcreation, a graphic, web and software design studio from Siegen, Germany. The technology behind the community servers comes from Barrufet.",
+        ["tr_pub_meta"] = "Version {0} · open source (GPL-3.0) · every version built publicly on GitHub",
+        ["tr_details"] = "All details, click to expand:",
+        ["tr_orig_s"] = "Where your launcher comes from and how to check the files yourself.",
+        ["tr_net_s"] = "Which servers the launcher talks to and why.",
+        ["tr_files_s"] = "Which files and folders the launcher creates or changes.",
+        ["tr_sys_s"] = "What the launcher sets up in Windows, such as firewall rules.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3081,6 +3107,19 @@ internal static class Strings
         ["mbx_thread_empty"] = "你和 {0} 还没有消息。在下方写第一条吧。",
         ["mbx_delete_thread"] = "删除对话",
         ["mbx_delete_thread_q"] = "删除与 {0} 的全部对话？只会从你这里删除，{0} 仍然可以看到。",
+        ["nav_chat"] = "聊天",
+        ["prf_back"] = "返回",
+        ["btn_replays"] = "回放",
+        ["btn_replays_tip"] = "你在 ROE-OS 服务器上的比赛和回放：在游戏中重看、在浏览器中观看 2D 回放或下载为文件。",
+        ["btn_replays_confirm"] = "将在浏览器中打开你的比赛和回放：\n{0}\n\n该链接只能登录一次，有效期一分钟。继续吗？",
+        ["tr_pub_h"] = "发布者",
+        ["tr_pub_d"] = "RoE Community Launcher 由 Dennis Pritz（vo1dhaX）以 vo1dcreation 的名义开发、发布和维护。vo1dcreation 是来自德国锡根的平面、网页和软件设计工作室。社区服务器的技术来自 Barrufet。",
+        ["tr_pub_meta"] = "版本 {0} · 开源（GPL-3.0）· 每个版本都在 GitHub 上公开构建",
+        ["tr_details"] = "所有详情，点击展开：",
+        ["tr_orig_s"] = "你的启动器来自哪里，以及如何自己校验文件。",
+        ["tr_net_s"] = "启动器与哪些服务器通信以及原因。",
+        ["tr_files_s"] = "启动器创建或修改哪些文件和文件夹。",
+        ["tr_sys_s"] = "启动器在 Windows 中的设置，例如防火墙规则。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4107,6 +4146,19 @@ internal static class Strings
         ["mbx_thread_empty"] = "С {0} пока нет сообщений. Напиши первое ниже.",
         ["mbx_delete_thread"] = "Удалить переписку",
         ["mbx_delete_thread_q"] = "Удалить всю переписку с {0}? Она исчезнет только у тебя, {0} по-прежнему её видит.",
+        ["nav_chat"] = "Чат",
+        ["prf_back"] = "Назад",
+        ["btn_replays"] = "Повторы",
+        ["btn_replays_tip"] = "Твои матчи и повторы на сервере ROE-OS: пересмотри в игре, как 2D-повтор в браузере или скачай файлом.",
+        ["btn_replays_confirm"] = "Твои матчи и повторы откроются в браузере:\n{0}\n\nСсылка входит один раз и действует одну минуту. Продолжить?",
+        ["tr_pub_h"] = "Издатель",
+        ["tr_pub_d"] = "RoE Community Launcher разрабатывает, выпускает и поддерживает Dennis Pritz (vo1dhaX) под именем vo1dcreation — студия графического, веб- и программного дизайна из Зигена (Германия). Технологии серверов сообщества — от Barrufet.",
+        ["tr_pub_meta"] = "Версия {0} · открытый код (GPL-3.0) · каждая версия собирается открыто на GitHub",
+        ["tr_details"] = "Все подробности, нажми, чтобы раскрыть:",
+        ["tr_orig_s"] = "Откуда твой лаунчер и как самому проверить файлы.",
+        ["tr_net_s"] = "С какими серверами связывается лаунчер и зачем.",
+        ["tr_files_s"] = "Какие файлы и папки лаунчер создаёт или меняет.",
+        ["tr_sys_s"] = "Что лаунчер настраивает в Windows, например правила брандмауэра.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5133,6 +5185,19 @@ internal static class Strings
         ["mbx_thread_empty"] = "لا توجد رسائل مع {0} بعد. اكتب أول رسالة بالأسفل.",
         ["mbx_delete_thread"] = "حذف المحادثة",
         ["mbx_delete_thread_q"] = "حذف المحادثة كاملة مع {0}؟ تُحذف عندك فقط، وسيظل {0} يراها.",
+        ["nav_chat"] = "الدردشة",
+        ["prf_back"] = "رجوع",
+        ["btn_replays"] = "الإعادات",
+        ["btn_replays_tip"] = "مبارياتك وإعاداتك على خادم ROE-OS: شاهدها مجددًا داخل اللعبة أو كإعادة ثنائية الأبعاد في المتصفح أو نزّلها كملف.",
+        ["btn_replays_confirm"] = "ستُفتح مبارياتك وإعاداتك في المتصفح:\n{0}\n\nيسجّل الرابط دخولك مرة واحدة وهو صالح لدقيقة واحدة. متابعة؟",
+        ["tr_pub_h"] = "الناشر",
+        ["tr_pub_d"] = "يطوّر Dennis Pritz ‏(vo1dhaX) مشغّل RoE Community Launcher وينشره ويعتني به تحت اسم vo1dcreation، وهو استوديو تصميم جرافيك وويب وبرمجيات من زيغن في ألمانيا. تقنية خوادم المجتمع من Barrufet.",
+        ["tr_pub_meta"] = "الإصدار {0} · مفتوح المصدر (GPL-3.0) · كل إصدار يُبنى علنًا على GitHub",
+        ["tr_details"] = "كل التفاصيل، انقر للتوسيع:",
+        ["tr_orig_s"] = "من أين جاء مشغّلك وكيف تتحقق من الملفات بنفسك.",
+        ["tr_net_s"] = "الخوادم التي يتصل بها المشغّل ولماذا.",
+        ["tr_files_s"] = "الملفات والمجلدات التي ينشئها المشغّل أو يغيّرها.",
+        ["tr_sys_s"] = "ما يضبطه المشغّل في Windows، مثل قواعد جدار الحماية.",
     };
 
 }
