@@ -271,10 +271,21 @@ public static class ProfileService
     public static async Task<bool> EraseAsync(string supportUrl, RmIdentity who) => Ok(await PostAsync(supportUrl, "erase", Who(who)));
 
     /// <summary>Ungelesene Nachrichten. -1 = unbekannt.</summary>
-    public static async Task<int> UnreadAsync(string supportUrl, RmIdentity who)
+    /// <summary>Ungelesene Nachrichten (-1 = unbekannt) und freigeschaltete Belohnungen (null = unbekannt).</summary>
+    public static async Task<(int Unread, List<string>? Owned)> UnreadAsync(string supportUrl, RmIdentity who)
     {
         var j = await PostAsync(supportUrl, "unread", Who(who));
-        return Ok(j) ? (int)Num(j!.Value, "unread") : -1;
+        if (!Ok(j)) return (-1, null);
+        return ((int)Num(j!.Value, "unread"), Owned(j.Value));
+    }
+
+    private static List<string>? Owned(JsonElement j)
+    {
+        if (!j.TryGetProperty("owned", out var ow) || ow.ValueKind != JsonValueKind.Array) return null;
+        var owned = new List<string>();
+        foreach (var o in ow.EnumerateArray().Take(200))
+            if (o.ValueKind == JsonValueKind.String && RewardService.IsReward(o.GetString() ?? "")) owned.Add(o.GetString()!);
+        return owned;
     }
 
     public static async Task<List<MailItem>?> InboxAsync(string supportUrl, RmIdentity who)

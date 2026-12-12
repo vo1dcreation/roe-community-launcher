@@ -119,7 +119,17 @@ public partial class MainWindow
             _myOwned = me.Owned;
             _ = NotifyNewRewardsAsync(me.Owned);
         }
-        else n = await ProfileService.UnreadAsync(_cfg.SupportUrl!, who);
+        else
+        {
+            var u = await ProfileService.UnreadAsync(_cfg.SupportUrl!, who);
+            n = u.Unread;
+            // Neue Belohnung, während der Launcher läuft: gleich Bescheid geben
+            if (u.Owned != null && RmWho?.Name == who.Name)
+            {
+                _myOwned = u.Owned;
+                _ = NotifyNewRewardsAsync(u.Owned);
+            }
+        }
         if (n < 0 || RmWho?.Name != who.Name) return;
         MailPill.Visibility = Visibility.Visible;
         var before = _mailUnread;
