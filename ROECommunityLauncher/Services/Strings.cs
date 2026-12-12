@@ -1042,6 +1042,10 @@ internal static class Strings
         ["tr_net_s"] = "Mit welchen Servern der Launcher spricht und wofür.",
         ["tr_files_s"] = "Welche Dateien und Ordner der Launcher anlegt oder ändert.",
         ["tr_sys_s"] = "Was der Launcher an Windows einstellt, etwa Firewall-Regeln.",
+        ["nav_friends_chat"] = "FREUNDE & CHAT",
+        ["news_prev"] = "Vorherige Seite",
+        ["news_next"] = "Nächste Seite",
+        ["news_page"] = "Seite {0} von {1}",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2081,6 +2085,10 @@ internal static class Strings
         ["tr_net_s"] = "Which servers the launcher talks to and why.",
         ["tr_files_s"] = "Which files and folders the launcher creates or changes.",
         ["tr_sys_s"] = "What the launcher sets up in Windows, such as firewall rules.",
+        ["nav_friends_chat"] = "FRIENDS & CHAT",
+        ["news_prev"] = "Previous page",
+        ["news_next"] = "Next page",
+        ["news_page"] = "Page {0} of {1}",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3120,6 +3128,10 @@ internal static class Strings
         ["tr_net_s"] = "启动器与哪些服务器通信以及原因。",
         ["tr_files_s"] = "启动器创建或修改哪些文件和文件夹。",
         ["tr_sys_s"] = "启动器在 Windows 中的设置，例如防火墙规则。",
+        ["nav_friends_chat"] = "好友与聊天",
+        ["news_prev"] = "上一页",
+        ["news_next"] = "下一页",
+        ["news_page"] = "第 {0} 页，共 {1} 页",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4159,6 +4171,10 @@ internal static class Strings
         ["tr_net_s"] = "С какими серверами связывается лаунчер и зачем.",
         ["tr_files_s"] = "Какие файлы и папки лаунчер создаёт или меняет.",
         ["tr_sys_s"] = "Что лаунчер настраивает в Windows, например правила брандмауэра.",
+        ["nav_friends_chat"] = "ДРУЗЬЯ И ЧАТ",
+        ["news_prev"] = "Предыдущая страница",
+        ["news_next"] = "Следующая страница",
+        ["news_page"] = "Страница {0} из {1}",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5198,6 +5214,10 @@ internal static class Strings
         ["tr_net_s"] = "الخوادم التي يتصل بها المشغّل ولماذا.",
         ["tr_files_s"] = "الملفات والمجلدات التي ينشئها المشغّل أو يغيّرها.",
         ["tr_sys_s"] = "ما يضبطه المشغّل في Windows، مثل قواعد جدار الحماية.",
+        ["nav_friends_chat"] = "الأصدقاء والدردشة",
+        ["news_prev"] = "الصفحة السابقة",
+        ["news_next"] = "الصفحة التالية",
+        ["news_page"] = "الصفحة {0} من {1}",
     };
 
 }

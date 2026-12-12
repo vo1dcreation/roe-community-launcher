@@ -101,22 +101,13 @@
        <RadioButton x:Name="FriendsNav" GroupName="nav" Click="FriendsNav_Click" Visibility="Collapsed">
         <DockPanel LastChildFill="False" Width="170">
          <TextBlock Text="&#xf500;" Style="{StaticResource Icon}" Width="26"/>
-         <TextBlock Text="{loc:T nav_friends}" VerticalAlignment="Center"/>
+         <TextBlock Text="{loc:T nav_friends_chat}" VerticalAlignment="Center"/>
          <Border x:Name="FriendsBadge" DockPanel.Dock="Right" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0" VerticalAlignment="Center">
           <TextBlock x:Name="FriendsBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          </Border>
         </DockPanel>
        </RadioButton>
-       <RadioButton x:Name="ChatNav" GroupName="nav" Click="ChatNav_Click" Visibility="Collapsed">
-        <DockPanel LastChildFill="False">
-         <TextBlock Text="&#xf086;" Style="{StaticResource Icon}" Width="26" DockPanel.Dock="Left"/>
-         <TextBlock Text="{loc:T nav_chat}" VerticalAlignment="Center" DockPanel.Dock="Left"/>
-         <Border x:Name="ChatBadge" DockPanel.Dock="Right" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0" VerticalAlignment="Center">
-          <TextBlock x:Name="ChatBadgeText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-         </Border>
-        </DockPanel>
-       </RadioButton>
-       <RadioButton x:Name="LiveNav" GroupName="nav" Click="LiveNav_Click" Visibility="Collapsed">
+              <RadioButton x:Name="LiveNav" GroupName="nav" Click="LiveNav_Click" Visibility="Collapsed">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf05b;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_live}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="LeaderboardNav" GroupName="nav" Click="LeaderboardNav_Click" Visibility="Collapsed">
@@ -699,6 +690,8 @@
           </DataTemplate>
          </ItemsControl.ItemTemplate>
         </ItemsControl>
+        <!-- Blättern: 6 News pro Seite -->
+        <StackPanel x:Name="NewsPager" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,14,0" Visibility="Collapsed"/>
        </StackPanel>
 
        <!-- Artikel -->

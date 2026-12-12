@@ -99,7 +99,6 @@ public partial class MainWindow
     }
 
     private void FriendsNav_Click(object sender, RoutedEventArgs e) => ShowPage("friends");
-    private void ChatNav_Click(object sender, RoutedEventArgs e) { ShowPage("chat"); MarkChannelRead(); RenderChannels(); UpdateFriendsBadge(); }
 
     // ---------- Freundesleiste rechts ----------
     private void SocialPill_Click(object sender, RoutedEventArgs e) => SetPanel(!PanelOpen);
@@ -160,7 +159,6 @@ public partial class MainWindow
         var folder = RoePaths.AccountFolder(sv.Address);
         _feat = await SocialClient.FeaturesAsync(ip, folder);
         FriendsNav.Visibility = _feat.Friends || _feat.Chat ? Visibility.Visible : Visibility.Collapsed;
-        ChatNav.Visibility = _feat.Chat ? Visibility.Visible : Visibility.Collapsed;
         if (!_feat.Friends && !_feat.Chat) return null;
         if (acc == null || acc.Token == "") return new SocialContext("", ip, folder, "", "", sv.Label);
         return new SocialContext(sv.Address + "|" + acc.Name, ip, folder, acc.Token, acc.Name, sv.Label);
@@ -301,12 +299,12 @@ public partial class MainWindow
     {
         if (!IsInitialized) return;
         int req = _friends?.RequestsIn.Count ?? 0, unread = _unread.Values.Sum(), n = req + unread;
-        FriendsBadge.Visibility = SocialPillBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
-        FriendsBadgeText.Text = SocialPillBadgeText.Text = n > 99 ? "99+" : n.ToString();
-        // Menüpunkt Chat: Flüstern und (wenn gewünscht) neue World-Nachrichten
-        var chatN = unread + (_u.ChatWorldHint ? _worldUnread : 0);
-        ChatBadge.Visibility = chatN > 0 ? Visibility.Visible : Visibility.Collapsed;
-        ChatBadgeText.Text = chatN > 99 ? "99+" : chatN.ToString();
+        SocialPillBadge.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
+        SocialPillBadgeText.Text = n > 99 ? "99+" : n.ToString();
+        // Menüpunkt „Freunde & Chat“: Anfragen, Flüstern und (wenn gewünscht) neue World-Nachrichten
+        var navN = n + (_u.ChatWorldHint ? _worldUnread : 0);
+        FriendsBadge.Visibility = navN > 0 ? Visibility.Visible : Visibility.Collapsed;
+        FriendsBadgeText.Text = navN > 99 ? "99+" : navN.ToString();
         SpChatBadge.Visibility = unread > 0 ? Visibility.Visible : Visibility.Collapsed;
         SpChatBadgeText.Text = unread > 99 ? "99+" : unread.ToString();
         // World-Chat: nur ein Punkt, keine Zahl (sonst stünde dort ständig etwas)

@@ -163,8 +163,7 @@ public partial class MainWindow : Window
         PlayNav.IsChecked = page == "play";
         NewsNav.IsChecked = page == "news";
         StreamsNav.IsChecked = page == "streams";
-        FriendsNav.IsChecked = nav == "friends";
-        ChatNav.IsChecked = nav == "chat";
+        FriendsNav.IsChecked = page == "friends";
         LeaderboardNav.IsChecked = page == "leaderboard";
         LiveNav.IsChecked = page == "live";
         OnLivePageShown(page == "live");
@@ -914,10 +913,44 @@ public partial class MainWindow : Window
         _ => Frozen(0x8F, 0xB8, 0xE8)
     };
 
+    private const int NewsPerPage = 6;
+    private int _newsPage;
+
+    private void RenderNewsPager(int pages)
+    {
+        NewsPager.Children.Clear();
+        NewsPager.Visibility = pages > 1 ? Visibility.Visible : Visibility.Collapsed;
+        if (pages <= 1) return;
+        Button B(string text, int target, bool icon, bool on = false)
+        {
+            var b = new Button
+            {
+                Content = icon ? new TextBlock { Text = text, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0) } : text,
+                MinWidth = 38, Padding = new Thickness(10, 7, 10, 7), Margin = new Thickness(3, 0, 3, 0), FontSize = 12, FontWeight = FontWeights.Bold,
+                IsEnabled = target >= 0 && target < pages && target != _newsPage || on,
+            };
+            if (on) b.Style = (Style)FindResource("PrimaryButton");
+            b.Click += (_, _) => { if (target == _newsPage) return; _newsPage = target; RenderNews(); NewsPage.ScrollToTop(); };
+            return b;
+        }
+        var prev = B(FlowDirection == FlowDirection.RightToLeft ? "\uf054" : "\uf053", _newsPage - 1, true);
+        System.Windows.Automation.AutomationProperties.SetName(prev, Loc.T("news_prev"));
+        NewsPager.Children.Add(prev);
+        for (int i = 0; i < pages; i++)
+        {
+            var b = B((i + 1).ToString(UiCulture), i, false, i == _newsPage);
+            System.Windows.Automation.AutomationProperties.SetName(b, Loc.T("news_page", i + 1, pages));
+            NewsPager.Children.Add(b);
+        }
+        var next = B(FlowDirection == FlowDirection.RightToLeft ? "\uf053" : "\uf054", _newsPage + 1, true);
+        System.Windows.Automation.AutomationProperties.SetName(next, Loc.T("news_next"));
+        NewsPager.Children.Add(next);
+    }
+
     private void RenderNews()
     {
         string Date(DateTime d) => d.ToString("d", System.Globalization.CultureInfo.CurrentCulture);
-        NewsList.ItemsSource = _news.Select(n => new NewsVm(
+        var all = _news.Select(n => new NewsVm(
             n.TitleText, n.BodyText, n.BodyText == "" ? Visibility.Collapsed : Visibility.Visible,
             Loc.T("news_type_" + n.Type), NewsBrush(n.Type),
             Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : "")
@@ -926,6 +959,11 @@ public partial class MainWindow : Window
             Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible,
             CoverOf(n), CoverOf(n) != null ? Visibility.Visible : Visibility.Collapsed,
             n.Id, Date(n.Date), Excerpt(n.BodyText), Loc.T("news_read"))).ToList();
+        // Blättern: 6 Kacheln pro Seite
+        var pages = Math.Max(1, (all.Count + NewsPerPage - 1) / NewsPerPage);
+        _newsPage = Math.Clamp(_newsPage, 0, pages - 1);
+        NewsList.ItemsSource = all.Skip(_newsPage * NewsPerPage).Take(NewsPerPage).ToList();
+        RenderNewsPager(pages);
         if (_openArticle != null) ShowArticle(_openArticle, scroll: false); // Ansicht aktualisieren, Leseposition behalten
         NewsEmpty.Visibility = _news.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         NewsSourceText.Text = _newsSource switch
