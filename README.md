@@ -6,7 +6,7 @@
   <a href="https://github.com/vo1dcreation/roe-community-launcher/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/vo1dcreation/roe-community-launcher?label=version&color=ff9800&style=for-the-badge"></a>
   <a href="https://github.com/vo1dcreation/roe-community-launcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/vo1dcreation/roe-community-launcher/total?color=ff9800&style=for-the-badge"></a>
   <a href="https://github.com/vo1dcreation/roe-community-launcher/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/vo1dcreation/roe-community-launcher?color=ff9800&style=for-the-badge"></a>
-  <a href="https://discord.gg/4rwvTUkXY"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white&style=for-the-badge"></a>
+  <a href="https://discord.gg/ringofelysium"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white&style=for-the-badge"></a>
   <br>
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/github/license/vo1dcreation/roe-community-launcher?color=555"></a>
@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://github.com/vo1dcreation/roe-community-launcher/releases/latest"><b>⬇ Download the latest version</b></a>
   &nbsp;·&nbsp; <a href="https://roelauncher.com/">Website</a>
-  &nbsp;·&nbsp; <a href="https://discord.gg/4rwvTUkXY">Discord</a>
+  &nbsp;·&nbsp; <a href="https://discord.gg/ringofelysium">Discord</a>
   &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -66,7 +66,7 @@
 
 ## Help and community
 
-- **Discord:** [discord.gg/4rwvTUkXY](https://discord.gg/4rwvTUkXY) for questions, events and game nights.
+- **Discord:** [discord.gg/ringofelysium](https://discord.gg/ringofelysium) for questions, events and game nights.
 - **Something broken?** In the launcher: *Settings → Help → Report a problem*, or on the [website](https://roelauncher.com/report.php).
 - **Ideas:** vote and comment on the roadmap inside the launcher, or open a [discussion](https://github.com/vo1dcreation/roe-community-launcher/discussions).
 

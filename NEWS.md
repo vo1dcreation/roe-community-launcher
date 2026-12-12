@@ -44,7 +44,7 @@ Nach wenigen Minuten sehen alle Spieler die Neuigkeit.
     "de": "Der Server ist von 18:00 bis 20:00 Uhr nicht erreichbar.\n\nDanach stehen neue Matchmaking-Einstellungen bereit.",
     "en": "The server is unavailable from 6:00 pm to 8:00 pm CET.\n\nNew matchmaking settings are available afterwards."
   },
-  "link": "https://discord.gg/4rwvTUkXY"
+  "link": "https://discord.gg/ringofelysium"
 },
 ```
 
@@ -84,7 +84,7 @@ Vorlage für das Wochenende. `date` ist der Tag, ab dem die Ankündigung erschei
     "de": "Am Samstag ab 20:00 Uhr spielen wir gemeinsam. Treffpunkt ist der Discord.",
     "en": "Join us on Saturday from 8:00 pm (CET). We meet on Discord."
   },
-  "link": "https://discord.gg/4rwvTUkXY"
+  "link": "https://discord.gg/ringofelysium"
 },
 ```
 Liegen mehrere Events in der Zukunft, zeigt der Launcher immer das nächste.

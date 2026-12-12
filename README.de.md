@@ -6,7 +6,7 @@
 Windows-Launcher für **Ring of Elysium** auf den Community-Servern (Spielversion 2022-0.2.989.0).
 Entwickelt von **vo1dhaX** – https://www.void-creation.de
 Technologie, Protokoll und Server: **Barrufet** (GitHub: [mschnati](https://github.com/mschnati), [roe-os-client](https://github.com/mschnati/roe-os-client))
-Community: [Discord](https://discord.gg/4rwvTUkXY)
+Community: [Discord](https://discord.gg/ringofelysium)
 
 > *English:* A Windows launcher that connects Ring of Elysium (Steam version 2022-0.2.989.0) to the community servers. Download the latest release, unzip it into an empty folder and start `ROECommunityLauncher.exe`. The launcher is available in English, German, Chinese, Russian and Arabic.
 
