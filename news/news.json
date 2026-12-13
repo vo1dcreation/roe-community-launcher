@@ -2,6 +2,27 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.30",
+      "type": "patch",
+      "date": "2026-12-13",
+      "image": "images/launcher-0.30.jpg",
+      "title": {
+        "de": "Launcher 0.30: Belohnungen mit Abzeichen, exklusiven Titelbildern und Avataren",
+        "en": "Launcher 0.30: Rewards with badges, exclusive banners and avatars",
+        "zh": "启动器 0.30：奖励系统，包含徽章、专属横幅和头像",
+        "ru": "Лаунчер 0.30: награды со значками, эксклюзивными баннерами и аватарами",
+        "ar": "المشغّل 0.30: مكافآت مع شارات ولافتات وصور رمزية حصرية"
+      },
+      "text": {
+        "de": "Mit diesem Update kommen Belohnungen in den RoE Community Launcher. Das Team vergibt sie für Turniere, Events und besondere Beiträge zur Community.\n\nAbzeichen\n• Deine Abzeichen stehen im Profil direkt unter deinem Namen\n• Beim Überfahren siehst du, wofür und wann es das Abzeichen gab\n• Zum Start gibt es Abzeichen für den Back From Ashes Duo Cup sowie Early Supporter, Content Creator, Staff und Developer\n\nExklusive Titelbilder und Avatare\n• Manche Titelbilder und Avatare gibt es nur als Belohnung, zum Beispiel für Turniersieger und Teilnehmer\n• In der Auswahl siehst du sie schon vorher, gesperrte sind ausgegraut und zeigen, wie du sie bekommst\n• Die Titelbild-Auswahl ist jetzt in Gruppen sortiert: Standard, Ring of Elysium, Figuren und Exklusiv\n\nHinweis bei neuen Belohnungen\n• Bekommst du eine neue Belohnung, meldet sich der Launcher sofort, auch wenn er gerade läuft\n• Ein Klick auf den Hinweis öffnet dein Profil\n\nDie ersten Belohnungen gibt es beim Back From Ashes Duo Cup am 18. Dezember: Alle Teilnehmer erhalten ein Abzeichen und ein Titelbild, die Top 3 und die Sieger noch mehr.",
+        "en": "This update brings rewards to the RoE Community Launcher. The team hands them out for tournaments, events and special contributions to the community.\n\nBadges\n• Your badges show in your profile right below your name\n• Hover over a badge to see what it was for and when you got it\n• To start with, there are badges for the Back From Ashes Duo Cup as well as Early Supporter, Content Creator, Staff and Developer\n\nExclusive banners and avatars\n• Some banners and avatars are only available as rewards, for example for tournament winners and players\n• You can already see them in the selection, locked ones are greyed out and show how to get them\n• The banner selection is now sorted into groups: Default, Ring of Elysium, Characters and Exclusive\n\nNew reward alerts\n• When you get a new reward, the launcher lets you know right away, even while it is running\n• Click the alert to open your profile\n\nThe first rewards come with the Back From Ashes Duo Cup on 18 December: every player gets a badge and a banner, the top 3 and the winners get even more.",
+        "zh": "本次更新为 RoE Community Launcher 带来了奖励系统。团队会为赛事、活动以及对社区的特别贡献发放奖励。\n\n徽章\n• 你的徽章显示在个人资料中，就在你的名字下方\n• 将鼠标悬停在徽章上，可查看获得原因和时间\n• 首批徽章包括 Back From Ashes 双人杯徽章，以及早期支持者、内容创作者、工作人员和开发者\n\n专属横幅和头像\n• 部分横幅和头像只能作为奖励获得，例如授予赛事冠军和参赛选手\n• 你可以提前在选择界面中看到它们，未解锁的会显示为灰色，并说明获得方式\n• 横幅选择现已按分组排列：默认、无限法则、角色和专属\n\n新奖励提醒\n• 获得新奖励时，启动器会立即通知你，即使它正在运行\n• 点击提醒即可打开你的个人资料\n\n首批奖励将在 12 月 18 日的 Back From Ashes 双人杯上发放：所有参赛选手都将获得一枚徽章和一张横幅，前三名和冠军还会获得更多奖励。",
+        "ru": "Это обновление добавляет в RoE Community Launcher награды. Команда выдаёт их за турниры, события и особый вклад в сообщество.\n\nЗначки\n• Твои значки отображаются в профиле прямо под именем\n• Наведи курсор на значок, чтобы увидеть, за что и когда он получен\n• Для начала есть значки Back From Ashes Duo Cup, а также «Ранний сторонник», «Автор контента», «Команда» и «Разработчик»\n\nЭксклюзивные баннеры и аватары\n• Некоторые баннеры и аватары можно получить только в награду, например победителям и участникам турниров\n• Их уже видно в выборе: закрытые отображаются серыми и подсказывают, как их получить\n• Выбор баннеров теперь разделён на группы: «Стандарт», «Ring of Elysium», «Персонажи» и «Эксклюзив»\n\nУведомления о новых наградах\n• Когда ты получаешь новую награду, лаунчер сразу сообщает об этом, даже если он уже запущен\n• Нажми на уведомление, чтобы открыть свой профиль\n\nПервые награды будут выданы на Back From Ashes Duo Cup 18 декабря: каждый участник получит значок и баннер, а топ-3 и победители ещё больше.",
+        "ar": "يضيف هذا التحديث المكافآت إلى RoE Community Launcher. يمنحها الفريق مقابل البطولات والفعاليات والمساهمات المميزة في المجتمع.\n\nالشارات\n• تظهر شاراتك في ملفك الشخصي أسفل اسمك مباشرة\n• مرّر المؤشر فوق الشارة لترى سبب الحصول عليها وتاريخه\n• في البداية تتوفر شارات بطولة Back From Ashes للثنائيات، إلى جانب داعم مبكر وصانع محتوى وفريق العمل ومطوّر\n\nلافتات وصور رمزية حصرية\n• بعض اللافتات والصور الرمزية متاحة كمكافآت فقط، مثلًا للفائزين في البطولات والمشاركين فيها\n• يمكنك رؤيتها مسبقًا في قائمة الاختيار، والمقفلة منها تظهر باللون الرمادي وتوضح طريقة الحصول عليها\n• أصبح اختيار اللافتات مقسمًا إلى مجموعات: الافتراضي وRing of Elysium والشخصيات والحصري\n\nتنبيه بالمكافآت الجديدة\n• عندما تحصل على مكافأة جديدة يخبرك المشغّل فورًا، حتى أثناء تشغيله\n• انقر على التنبيه لفتح ملفك الشخصي\n\nتُمنح أولى المكافآت في بطولة Back From Ashes للثنائيات يوم 18 ديسمبر: يحصل كل مشارك على شارة ولافتة، ويحصل أصحاب المراكز الثلاثة الأولى والفائزون على المزيد."
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/latest"
+    },
+    {
       "id": "duo-cup-2026",
       "type": "event",
       "date": "2026-12-12",
