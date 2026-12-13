@@ -100,14 +100,14 @@
  "banner_steam": {
   "de": "Ring of Elysium wurde in deiner Steam-Bibliothek gefunden:\n{0}",
   "en": "Ring of Elysium was found in your Steam library:\n{0}",
-  "zh": "已在你的 Steam 库中找到 Ring of Elysium：\n{0}",
+  "zh": "已在你的 Steam 库中找到《无限法则》（Ring of Elysium）：\n{0}",
   "ru": "Ring of Elysium найден в вашей библиотеке Steam:\n{0}",
   "ar": "تم العثور على Ring of Elysium في مكتبة Steam:\n{0}"
  },
  "banner_setup": {
   "de": "Der Assistent führt Schritt für Schritt durch die Installation.",
   "en": "The assistant guides you through the installation step by step.",
-  "zh": "向导将一步步引导你完成安装。",
+  "zh": "安装向导将逐步引导你完成安装。",
   "ru": "Мастер шаг за шагом проведёт вас через установку.",
   "ar": "يرشدك المساعد خلال التثبيت خطوة بخطوة."
  },
@@ -121,7 +121,7 @@
  "btn_setup_start": {
   "de": "ASSISTENT STARTEN",
   "en": "START ASSISTANT",
-  "zh": "启动向导",
+  "zh": "启动安装向导",
   "ru": "ЗАПУСТИТЬ МАСТЕР",
   "ar": "بدء المساعد"
  },
@@ -135,7 +135,7 @@
  "btn_add_server": {
   "de": "＋ SERVER",
   "en": "＋ SERVER",
-  "zh": "＋ 服务器",
+  "zh": "＋ 添加服务器",
   "ru": "＋ СЕРВЕР",
   "ar": "＋ خادم"
  },
@@ -247,7 +247,7 @@
  "stat_queue": {
   "de": "IM MATCHMAKING",
   "en": "IN QUEUE",
-  "zh": "匹配中",
+  "zh": "排队中",
   "ru": "В ПОИСКЕ",
   "ar": "في الانتظار"
  },
@@ -296,7 +296,7 @@
  "stat_noreply": {
   "de": "Keine Antwort vom Account-Dienst. Die Diagnose zeigt die Ursache.",
   "en": "No response from the account service. Diagnostics shows the cause.",
-  "zh": "账号服务无响应。诊断功能可显示原因。",
+  "zh": "账号服务未响应。请查看“诊断”以了解原因。",
   "ru": "Нет ответа от сервиса аккаунтов. Диагностика покажет причину.",
   "ar": "لا يوجد رد من خدمة الحسابات. يُظهر التشخيص السبب."
  },
@@ -310,7 +310,7 @@
  "stat_reachable": {
   "de": "Server erreichbar",
   "en": "Server reachable",
-  "zh": "服务器可连接",
+  "zh": "服务器连接正常",
   "ru": "Сервер доступен",
   "ar": "الخادم متاح"
  },
@@ -345,21 +345,21 @@
  "info_line": {
   "de": "{0} Spieler online · {1} Matches · {2} im Matchmaking",
   "en": "{0} players online · {1} matches · {2} in queue",
-  "zh": "{0} 名玩家在线 · {1} 场对局 · {2} 人匹配中",
+  "zh": "{0} 名玩家在线 · {1} 场对局 · {2} 人排队中",
   "ru": "{0} игроков онлайн · {1} матчей · {2} в поиске",
   "ar": "{0} لاعب متصل · {1} مباراة · {2} في الانتظار"
  },
  "info_restart": {
   "de": "Der Server wird in Kürze für ein Update neu gestartet; neue Suchen werden bis dahin abgelehnt.",
   "en": "The server will restart shortly for an update; new searches are declined until then.",
-  "zh": "服务器即将重启以进行更新，在此之前将拒绝新的匹配。",
+  "zh": "服务器即将重启以进行更新；在此期间将暂时拒绝新的匹配请求。",
   "ru": "Сервер скоро перезапустится для обновления; до этого новые поиски отклоняются.",
   "ar": "سيُعاد تشغيل الخادم قريبًا لإجراء تحديث؛ وحتى ذلك الحين تُرفض عمليات البحث الجديدة."
  },
  "upd_available": {
   "de": "Version {0} ist verfügbar.",
   "en": "Version {0} is available.",
-  "zh": "新版本 {0} 已发布。",
+  "zh": "有可用的新版本：{0}。",
   "ru": "Доступна версия {0}.",
   "ar": "الإصدار {0} متاح."
  },
@@ -541,7 +541,7 @@
  "dlg_folder_title": {
   "de": "Ring-of-Elysium-Ordner wählen (enthält Europa_Client.exe)",
   "en": "Select the Ring of Elysium folder (contains Europa_Client.exe)",
-  "zh": "选择 Ring of Elysium 文件夹（包含 Europa_Client.exe）",
+  "zh": "选择《无限法则》（Ring of Elysium）的游戏文件夹（包含 Europa_Client.exe）",
   "ru": "Выберите папку Ring of Elysium (содержит Europa_Client.exe)",
   "ar": "اختر مجلد Ring of Elysium (يحتوي على Europa_Client.exe)"
  },
@@ -870,7 +870,7 @@
  "su_t_new": {
   "de": "Ring of Elysium installieren",
   "en": "Install Ring of Elysium",
-  "zh": "安装 Ring of Elysium",
+  "zh": "安装《无限法则》",
   "ru": "Установка Ring of Elysium",
   "ar": "تثبيت Ring of Elysium"
  },
@@ -898,7 +898,7 @@
  "su_has": {
   "de": "Ring of Elysium ist bereits installiert",
   "en": "Ring of Elysium is already installed",
-  "zh": "已安装 Ring of Elysium",
+  "zh": "《无限法则》已安装",
   "ru": "Ring of Elysium уже установлен",
   "ar": "Ring of Elysium مثبتة بالفعل"
  },
@@ -912,7 +912,7 @@
  "su_new": {
   "de": "Ring of Elysium neu installieren",
   "en": "Install Ring of Elysium",
-  "zh": "安装 Ring of Elysium",
+  "zh": "安装《无限法则》",
   "ru": "Установить Ring of Elysium",
   "ar": "تثبيت Ring of Elysium"
  },
@@ -975,7 +975,7 @@
  "su_optA_d": {
   "de": "Ist Ring of Elysium in deiner Steam-Bibliothek, installiere es dort und klicke anschließend auf „Installation suchen“.",
   "en": "If Ring of Elysium is in your Steam library, install it there and then click “Find installation”.",
-  "zh": "如果 Ring of Elysium 在你的 Steam 库中，请在 Steam 中安装，然后点击“查找安装”。",
+  "zh": "如果你的 Steam 库中有 Ring of Elysium（《无限法则》），请先通过 Steam 安装游戏，然后点击“查找安装”。",
   "ru": "Если Ring of Elysium есть в вашей библиотеке Steam, установите его там, затем нажмите «Найти установку».",
   "ar": "إذا كانت Ring of Elysium في مكتبة Steam، فثبّتها هناك ثم انقر „البحث عن التثبيت“."
  },
@@ -1206,7 +1206,7 @@
  "gf_choose_none": {
   "de": "Bitte wähle den Ring-of-Elysium-Ordner.",
   "en": "Please select the Ring of Elysium folder.",
-  "zh": "请选择 Ring of Elysium 文件夹。",
+  "zh": "请选择《无限法则》（Ring of Elysium）的游戏文件夹。",
   "ru": "Выберите папку Ring of Elysium.",
   "ar": "يُرجى اختيار مجلد Ring of Elysium."
  },
@@ -1227,7 +1227,7 @@
  "gf_no_exe": {
   "de": "Keine Europa_Client.exe gefunden. Bitte wähle den Ring-of-Elysium-Ordner.",
   "en": "Europa_Client.exe not found. Please select the Ring of Elysium folder.",
-  "zh": "未找到 Europa_Client.exe。请选择 Ring of Elysium 文件夹。",
+  "zh": "未找到 Europa_Client.exe。请选择《无限法则》（Ring of Elysium）的游戏文件夹。",
   "ru": "Europa_Client.exe не найден. Выберите папку Ring of Elysium.",
   "ar": "لم يُعثر على Europa_Client.exe. يُرجى اختيار مجلد Ring of Elysium."
  },
@@ -1283,7 +1283,7 @@
  "verify_hint": {
   "de": "Steam: Ring of Elysium → Eigenschaften → Installierte Dateien → Spieldateien auf Fehler überprüfen",
   "en": "Steam: Ring of Elysium → Properties → Installed Files → Verify integrity of game files",
-  "zh": "Steam：Ring of Elysium → 属性 → 已安装文件 → 验证游戏文件的完整性",
+  "zh": "Steam：Ring of Elysium（《无限法则》）→ 属性 → 已安装文件 → 验证游戏文件的完整性",
   "ru": "Steam: Ring of Elysium → Свойства → Установленные файлы → Проверить целостность файлов игры",
   "ar": "Steam: ‏Ring of Elysium ← الخصائص ← الملفات المثبتة ← التحقق من سلامة ملفات اللعبة"
  },
@@ -2879,7 +2879,7 @@
  "steam_d": {
   "de": "Damit startet der Spielen-Knopf in Steam den Launcher: Er verwendet den zuletzt gewählten Server und das zuletzt gewählte Konto und startet das Spiel nach 3 Sekunden. Steam zählt die Spielzeit, das Steam-Overlay steht zur Verfügung.\n\nEinrichten: Zeile kopieren und in Steam unter Ring of Elysium › Eigenschaften › Allgemein › Startoptionen einfügen. Entfernen: Startoptionen leeren. Nach dem Verschieben des Launcher-Ordners die Zeile neu kopieren.",
   "en": "With this, the Play button in Steam opens the launcher: it uses the most recently selected server and account and starts the game after 3 seconds. Steam tracks your playtime and the Steam overlay is available.\n\nSetup: copy the line and paste it in Steam under Ring of Elysium › Properties › General › Launch Options. To remove it, clear the launch options. If you move the launcher folder, copy the line again.",
-  "zh": "设置后，Steam 中的“开始游戏”按钮会打开启动器：它使用上次选择的服务器和账号，并在 3 秒后启动游戏。Steam 会记录游戏时长，并可使用 Steam 内置界面。\n\n设置方法：复制此行，粘贴到 Steam 中 Ring of Elysium › 属性 › 通用 › 启动选项。移除：清空启动选项。移动启动器文件夹后，请重新复制此行。",
+  "zh": "设置后，Steam 中的“开始游戏”按钮会打开启动器：启动器会使用你最近一次选择的服务器和账号，并在 3 秒后启动游戏。Steam 会记录你的游戏时长，你也可以使用 Steam 游戏内覆盖界面。\n\n设置方法：复制这行内容，并将其粘贴到 Steam 中 Ring of Elysium（《无限法则》）→ 属性 → 通用 → 启动选项。若要移除，请清空启动选项。若你移动了启动器文件夹，请重新复制这行内容。",
   "ru": "После настройки кнопка «Играть» в Steam открывает лаунчер: он использует последний выбранный сервер и аккаунт и запускает игру через 3 секунды. Steam учитывает время в игре, оверлей Steam доступен.\n\nНастройка: скопируйте строку и вставьте её в Steam: Ring of Elysium › Свойства › Общие › Параметры запуска. Чтобы отключить, очистите параметры запуска. После перемещения папки лаунчера скопируйте строку заново.",
   "ar": "بهذا يفتح زر „العب“ في Steam هذا المشغّل: يستخدم آخر خادم وحساب تم اختيارهما ويبدأ اللعبة بعد 3 ثوانٍ. يسجّل Steam وقت اللعب، وتتوفر واجهة Steam داخل اللعبة.\n\nالإعداد: انسخ السطر والصقه في Steam ضمن Ring of Elysium › الخصائص › عام › خيارات التشغيل. للإزالة: امسح خيارات التشغيل. إذا نقلت مجلد المشغّل، فانسخ السطر من جديد."
  },
@@ -2942,14 +2942,14 @@
  "steam_need_setup": {
   "de": "Damit Steam diesen Launcher startet, muss die Startoption einmalig in Steam eingetragen werden:\n\n{0}\n\nDie Zeile ist bereits in der Zwischenablage. In Steam: Ring of Elysium › Eigenschaften › Allgemein › Startoptionen › einfügen.\n\nIst die Zeile eingetragen? Dann jetzt über Steam starten.",
   "en": "For Steam to start this launcher, the launch option has to be added in Steam once:\n\n{0}\n\nThe line is already on your clipboard. In Steam: Ring of Elysium › Properties › General › Launch Options › paste.\n\nHave you added the line? Then start via Steam now.",
-  "zh": "要让 Steam 启动本启动器，需要在 Steam 中添加一次启动选项：\n\n{0}\n\n此行已复制到剪贴板。在 Steam 中：Ring of Elysium › 属性 › 通用 › 启动选项 › 粘贴。\n\n已添加此行？那么现在通过 Steam 启动。",
+  "zh": "要通过 Steam 启动此启动器，你需要先在 Steam 中添加一次启动选项：\n\n{0}\n\n启动选项已复制到剪贴板。在 Steam 中打开 Ring of Elysium（《无限法则》）→ 属性 → 通用 → 启动选项，然后粘贴。\n\n添加完成了吗？现在即可通过 Steam 启动。",
   "ru": "Чтобы Steam запускал этот лаунчер, один раз добавьте параметр запуска в Steam:\n\n{0}\n\nСтрока уже скопирована в буфер обмена. В Steam: Ring of Elysium › Свойства › Общие › Параметры запуска › вставить.\n\nСтрока добавлена? Тогда запустить через Steam сейчас.",
   "ar": "لكي يشغّل Steam هذا المشغّل، يجب إضافة خيار التشغيل في Steam مرة واحدة:\n\n{0}\n\nالسطر موجود بالفعل في الحافظة. في Steam: ‏Ring of Elysium › الخصائص › عام › خيارات التشغيل › لصق.\n\nهل أضفت السطر؟ إذن ابدأ عبر Steam الآن."
  },
  "steam_need_other": {
   "de": "In Steam ist eine andere Startoption eingetragen:\n{0}\n\nFür diesen Launcher muss sie lauten:\n{1}\n\nDie Zeile ist bereits in der Zwischenablage. In Steam: Ring of Elysium › Eigenschaften › Allgemein › Startoptionen › ersetzen.\n\nIst die Zeile ersetzt? Dann jetzt über Steam starten.",
   "en": "Steam has a different launch option set:\n{0}\n\nFor this launcher it has to be:\n{1}\n\nThe line is already on your clipboard. In Steam: Ring of Elysium › Properties › General › Launch Options › replace.\n\nHave you replaced the line? Then start via Steam now.",
-  "zh": "Steam 中设置了其他启动选项：\n{0}\n\n本启动器需要的是：\n{1}\n\n此行已复制到剪贴板。在 Steam 中：Ring of Elysium › 属性 › 通用 › 启动选项 › 替换。\n\n已替换此行？那么现在通过 Steam 启动。",
+  "zh": "Steam 当前设置了其他启动选项：\n{0}\n\n本启动器需要使用以下启动选项：\n{1}\n\n所需内容已复制到剪贴板。在 Steam 中打开 Ring of Elysium（《无限法则》）→ 属性 → 通用 → 启动选项，然后替换原有内容。\n\n替换完成了吗？现在即可通过 Steam 启动。",
   "ru": "В Steam задан другой параметр запуска:\n{0}\n\nДля этого лаунчера он должен быть таким:\n{1}\n\nСтрока уже скопирована в буфер обмена. В Steam: Ring of Elysium › Свойства › Общие › Параметры запуска › заменить.\n\nСтрока заменена? Тогда запустить через Steam сейчас.",
   "ar": "تم تعيين خيار تشغيل مختلف في Steam:\n{0}\n\nلهذا المشغّل يجب أن يكون:\n{1}\n\nالسطر موجود بالفعل في الحافظة. في Steam: ‏Ring of Elysium › الخصائص › عام › خيارات التشغيل › استبدال.\n\nهل استبدلت السطر؟ إذن ابدأ عبر Steam الآن."
  },
@@ -4020,7 +4020,7 @@
  "set_chat_flash": {
   "de": "Taskleiste blinken lassen, wenn eine Flüsternachricht kommt (ohne Ton)",
   "en": "Flash the taskbar when a whisper arrives (no sound)",
-  "zh": "收到私聊时任务栏闪烁（无声音）",
+  "zh": "收到私聊消息时，任务栏会闪烁（不播放声音）",
   "ru": "Мигать на панели задач при новом шёпоте (без звука)",
   "ar": "وميض شريط المهام عند وصول همسة (بدون صوت)"
  },
@@ -4034,14 +4034,14 @@
  "set_chat_store": {
   "de": "Chatverlauf auf diesem PC speichern (World 7 Tage, Flüstern 30 Tage)",
   "en": "Keep chat history on this PC (world 7 days, whispers 30 days)",
-  "zh": "在此电脑上保存聊天记录（世界 7 天，私聊 30 天）",
+  "zh": "在本机保存聊天记录（世界聊天保留 7 天，私聊保留 30 天）",
   "ru": "Сохранять историю чата на этом ПК (мир 7 дней, шёпот 30 дней)",
   "ar": "حفظ سجل الدردشة على هذا الحاسوب (العالم 7 أيام، الهمسات 30 يومًا)"
  },
  "set_chat_d": {
   "de": "Der Verlauf liegt nur auf diesem PC und wird nirgendwohin gesendet.",
   "en": "The history stays on this PC and is not sent anywhere.",
-  "zh": "聊天记录只保存在此电脑上，不会发送到任何地方。",
+  "zh": "聊天记录仅保存在本机，不会发送到其他地方。",
   "ru": "История хранится только на этом ПК и никуда не отправляется.",
   "ar": "يبقى السجل على هذا الحاسوب فقط ولا يُرسل إلى أي مكان."
  },
@@ -4160,7 +4160,7 @@
  "nt_game": {
   "de": "hat Ring of Elysium gestartet",
   "en": "started Ring of Elysium",
-  "zh": "启动了 Ring of Elysium",
+  "zh": "开始玩《无限法则》",
   "ru": "запустил(а) Ring of Elysium",
   "ar": "بدأ تشغيل Ring of Elysium"
  },
@@ -4209,14 +4209,14 @@
  "set_notify_d": {
   "de": "Kleine Kärtchen unten rechts, ohne Ton. Ein Klick öffnet das Gespräch.",
   "en": "Small cards in the bottom right, no sound. Click one to open the conversation.",
-  "zh": "右下角的小卡片，无声音。点击即可打开对话。",
+  "zh": "通知会以无声的小卡片形式显示在屏幕右下角。点击卡片即可打开对话。",
   "ru": "Небольшие карточки справа внизу, без звука. Клик открывает разговор.",
   "ar": "بطاقات صغيرة في أسفل اليمين، بدون صوت. انقر عليها لفتح المحادثة."
  },
  "set_nt_online": {
   "de": "Ein Freund ist online (Launcher)",
   "en": "A friend comes online (launcher)",
-  "zh": "好友上线（启动器）",
+  "zh": "好友在启动器中上线",
   "ru": "Друг в сети (лаунчер)",
   "ar": "صديق أصبح متصلًا (المشغّل)"
  },
@@ -4230,28 +4230,28 @@
  "set_nt_match": {
   "de": "Ein Freund startet ein Match",
   "en": "A friend starts a match",
-  "zh": "好友开始比赛",
+  "zh": "好友开始一场对局",
   "ru": "Друг начинает матч",
   "ar": "صديق يبدأ مباراة"
  },
  "set_nt_request": {
   "de": "Neue Freundschaftsanfrage",
   "en": "New friend request",
-  "zh": "新的好友请求",
+  "zh": "收到新的好友请求",
   "ru": "Новая заявка в друзья",
   "ar": "طلب صداقة جديد"
  },
  "set_nt_mention": {
   "de": "Jemand nennt meinen Namen im World-Chat",
   "en": "Someone mentions my name in world chat",
-  "zh": "有人在世界聊天中提到我的名字",
+  "zh": "有人在世界聊天中提及我",
   "ru": "Кто-то упоминает моё имя в мировом чате",
   "ar": "شخص يذكر اسمي في الدردشة العامة"
  },
  "set_nt_playing": {
   "de": "Hinweise auch, während ich spiele",
   "en": "Also while I'm playing",
-  "zh": "游戏时也显示提示",
+  "zh": "我在游戏中时也显示通知",
   "ru": "Также во время игры",
   "ar": "التنبيهات أثناء اللعب أيضًا"
  },
@@ -4265,14 +4265,14 @@
  "set_app_h": {
   "de": "Programm",
   "en": "Application",
-  "zh": "程序",
+  "zh": "应用程序",
   "ru": "Программа",
   "ar": "البرنامج"
  },
  "set_tray": {
   "de": "Beim Schließen neben der Uhr weiterlaufen (Nachrichten und Hinweise kommen weiter an)",
   "en": "Keep running next to the clock when closed (messages and notifications still arrive)",
-  "zh": "关闭时在时钟旁继续运行（仍可接收消息和提示）",
+  "zh": "关闭窗口后仍在系统托盘中运行（仍可接收消息和通知）",
   "ru": "При закрытии продолжать работать рядом с часами (сообщения и уведомления продолжают приходить)",
   "ar": "الاستمرار بجوار الساعة عند الإغلاق (تستمر الرسائل والتنبيهات في الوصول)"
  },
@@ -4286,21 +4286,21 @@
  "set_discord": {
   "de": "Discord-Status zeigen (\"Spielt Ring of Elysium\")",
   "en": "Show Discord status (\"Playing Ring of Elysium\")",
-  "zh": "显示 Discord 状态（“正在玩 Ring of Elysium”）",
+  "zh": "显示 Discord 状态（“正在玩《无限法则》”）",
   "ru": "Показывать статус в Discord («Играет в Ring of Elysium»)",
   "ar": "إظهار حالة Discord (\"يلعب Ring of Elysium\")"
  },
  "set_discord_d": {
   "de": "Nur wenn Discord auf diesem PC läuft. Der Launcher sagt dem Discord-Programm, ob du im Launcher oder im Spiel bist und auf welchem Server, sonst nichts.",
   "en": "Only when Discord is running on this PC. The launcher tells the Discord app whether you're in the launcher or in game and on which server, nothing else.",
-  "zh": "仅当此电脑上运行 Discord 时生效。启动器只会告诉 Discord 程序你是在启动器中还是在游戏中以及在哪个服务器上，不会发送其他内容。",
+  "zh": "仅当此电脑上运行 Discord 时生效。启动器只会向 Discord 应用报告你当前是在启动器中还是在游戏中，以及你所在的服务器；不会发送其他信息。",
   "ru": "Только если Discord запущен на этом ПК. Лаунчер сообщает программе Discord лишь то, в лаунчере вы или в игре и на каком сервере.",
   "ar": "فقط عندما يعمل Discord على هذا الحاسوب. يخبر المشغّل برنامج Discord فقط ما إذا كنت في المشغّل أو في اللعبة وعلى أي خادم، ولا شيء غير ذلك."
  },
  "set_discord_off": {
   "de": "In dieser Version noch nicht eingerichtet.",
   "en": "Not set up in this version yet.",
-  "zh": "此版本尚未设置。",
+  "zh": "此版本暂未提供此功能。",
   "ru": "В этой версии ещё не настроено.",
   "ar": "لم يتم إعداده في هذا الإصدار بعد."
  },
@@ -5665,7 +5665,7 @@
  "set_tab_social": {
   "de": "Benachrichtigungen & Chat",
   "en": "Notifications & chat",
-  "zh": "通知和聊天",
+  "zh": "通知与聊天",
   "ru": "Уведомления и чат",
   "ar": "الإشعارات والدردشة"
  },
@@ -5679,7 +5679,7 @@
  "set_tab_help": {
   "de": "Konten & Hilfe",
   "en": "Accounts & help",
-  "zh": "账户和帮助",
+  "zh": "账号与帮助",
   "ru": "Аккаунты и помощь",
   "ar": "الحسابات والمساعدة"
  },
@@ -5700,7 +5700,7 @@
  "set_autostart_open": {
   "de": "Dabei das Fenster mit Ladebildschirm öffnen (sonst nur unauffällig neben der Uhr)",
   "en": "Open the window with the loading screen (otherwise only quietly next to the clock)",
-  "zh": "同时打开带加载画面的窗口（否则只在时钟旁安静运行）",
+  "zh": "启动时打开带加载界面的窗口（否则仅在系统托盘中静默运行）",
   "ru": "При этом открывать окно с экраном загрузки (иначе только тихо рядом с часами)",
   "ar": "فتح النافذة مع شاشة التحميل (وإلا بهدوء بجوار الساعة فقط)"
  },
@@ -6015,7 +6015,7 @@
  "set_sol_status": {
   "de": "Freunden zeigen, wenn ich in der Lounge Solitär spiele",
   "en": "Show friends when I'm playing Solitaire in the Lounge",
-  "zh": "在休息室玩纸牌时让好友看到",
+  "zh": "在休息室玩纸牌时向好友显示我的状态",
   "ru": "Показывать друзьям, что я играю в пасьянс в лаунже",
   "ar": "أظهر لأصدقائي عندما ألعب سوليتير في الاستراحة"
  },
@@ -7037,7 +7037,7 @@
  "set_community_d": {
   "de": "Avatare, Roadmap, Solitär online, Profile, Postfach und Streams. Dafür sendet der Launcher Server, Spielernamen und einen Fingerabdruck (nicht deinen Kontoschlüssel) an die Support-Seite. Aus: nichts davon wird gesendet, „Problem melden“ funktioniert weiter. Vollständig wirksam nach einem Neustart des Launchers.",
   "en": "Avatars, roadmap, online Solitaire, profiles, mailbox and streams. For this the launcher sends the server, player names and a fingerprint (not your account key) to the support site. Off: none of this is sent, \"Report a problem\" keeps working. Fully effective after restarting the launcher.",
-  "zh": "头像、路线图、在线纸牌、个人资料、信箱和直播。为此启动器会向支持网站发送服务器、玩家名称和一个指纹（不是你的账号密钥）。关闭后不会发送这些内容，“报告问题”仍可使用。重启启动器后完全生效。",
+  "zh": "头像、路线图、在线纸牌、个人资料、邮箱和直播。启用这些社区功能时，启动器会向支持网站发送服务器、玩家名称和设备指纹（不会发送你的账号密钥）。关闭后，这些信息均不会发送，但“报告问题”功能仍可正常使用。重启启动器后，设置才会完全生效。",
   "ru": "Аватары, дорожная карта, пасьянс онлайн, профили, почта и стримы. Для этого лаунчер отправляет на сайт поддержки сервер, имена игроков и отпечаток (не ключ аккаунта). Выкл.: ничего из этого не отправляется, «Сообщить о проблеме» продолжает работать. Полностью действует после перезапуска лаунчера.",
   "ar": "الصور الرمزية وخارطة الطريق والسوليتير عبر الإنترنت والملفات الشخصية وصندوق البريد والبث. لذلك يرسل المشغّل الخادم وأسماء اللاعبين وبصمة (وليس مفتاح حسابك) إلى موقع الدعم. عند الإيقاف: لا يُرسل أي من ذلك، ويستمر «الإبلاغ عن مشكلة» في العمل. يسري بالكامل بعد إعادة تشغيل المشغّل."
  },
