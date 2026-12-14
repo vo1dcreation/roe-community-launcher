@@ -4286,7 +4286,7 @@
  "set_discord": {
   "de": "Discord-Status zeigen (\"Spielt Ring of Elysium\")",
   "en": "Show Discord status (\"Playing Ring of Elysium\")",
-  "zh": "显示 Discord 状态（“正在玩《无限法则》”）",
+  "zh": "显示 Discord 状态（“正在玩 Ring of Elysium”）",
   "ru": "Показывать статус в Discord («Играет в Ring of Elysium»)",
   "ar": "إظهار حالة Discord (\"يلعب Ring of Elysium\")"
  },
@@ -7037,7 +7037,7 @@
  "set_community_d": {
   "de": "Avatare, Roadmap, Solitär online, Profile, Postfach und Streams. Dafür sendet der Launcher Server, Spielernamen und einen Fingerabdruck (nicht deinen Kontoschlüssel) an die Support-Seite. Aus: nichts davon wird gesendet, „Problem melden“ funktioniert weiter. Vollständig wirksam nach einem Neustart des Launchers.",
   "en": "Avatars, roadmap, online Solitaire, profiles, mailbox and streams. For this the launcher sends the server, player names and a fingerprint (not your account key) to the support site. Off: none of this is sent, \"Report a problem\" keeps working. Fully effective after restarting the launcher.",
-  "zh": "头像、路线图、在线纸牌、个人资料、邮箱和直播。启用这些社区功能时，启动器会向支持网站发送服务器、玩家名称和设备指纹（不会发送你的账号密钥）。关闭后，这些信息均不会发送，但“报告问题”功能仍可正常使用。重启启动器后，设置才会完全生效。",
+  "zh": "头像、路线图、在线纸牌、个人资料、信箱和直播。启用这些社区功能时，启动器会向支持网站发送服务器、玩家名称和设备指纹（不会发送你的账号密钥）。关闭后，这些信息均不会发送，但“报告问题”功能仍可正常使用。重启启动器后，设置才会完全生效。",
   "ru": "Аватары, дорожная карта, пасьянс онлайн, профили, почта и стримы. Для этого лаунчер отправляет на сайт поддержки сервер, имена игроков и отпечаток (не ключ аккаунта). Выкл.: ничего из этого не отправляется, «Сообщить о проблеме» продолжает работать. Полностью действует после перезапуска лаунчера.",
   "ar": "الصور الرمزية وخارطة الطريق والسوليتير عبر الإنترنت والملفات الشخصية وصندوق البريد والبث. لذلك يرسل المشغّل الخادم وأسماء اللاعبين وبصمة (وليس مفتاح حسابك) إلى موقع الدعم. عند الإيقاف: لا يُرسل أي من ذلك، ويستمر «الإبلاغ عن مشكلة» في العمل. يسري بالكامل بعد إعادة تشغيل المشغّل."
  },
