@@ -1055,8 +1055,9 @@ internal static class Strings
         ["pfe_banner_group_std"] = "Standard",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "Figuren",
-        ["btn_webui"] = "Server WebUI",
-        ["btn_webui_tip"] = "Dein Profil, Teams, Turniere, eigene Räume und Waffenstatistik im Browser (Staff-Werkzeuge für GM-Konten). Einmal-Anmeldung.",
+        ["nav_tournaments"] = "TURNIERE",
+        ["nav_tournaments_tip"] = "Turniere auf dem Server: anmelden, einchecken, Punkte und Ergebnisse (öffnet sich im Browser)",
+        ["tour_confirm"] = "Die Turniere des Servers werden im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2109,8 +2110,9 @@ internal static class Strings
         ["pfe_banner_group_std"] = "Default",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "Characters",
-        ["btn_webui"] = "Server WebUI",
-        ["btn_webui_tip"] = "Your profile, teams, tournaments, custom rooms and weapon stats in the browser (staff tools for GM accounts). One-time login.",
+        ["nav_tournaments"] = "TOURNAMENTS",
+        ["nav_tournaments_tip"] = "Tournaments on the server: sign up, check in, points and results (opens in the browser)",
+        ["tour_confirm"] = "The server's tournaments will open in the browser:\n{0}\n\nThe link signs you in once and is valid for one minute. Continue?",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3163,8 +3165,9 @@ internal static class Strings
         ["pfe_banner_group_std"] = "默认",
         ["pfe_banner_group_roe"] = "无限法则",
         ["pfe_banner_group_chars"] = "角色",
-        ["btn_webui"] = "服务器网页",
-        ["btn_webui_tip"] = "在浏览器中查看你的个人资料、战队、赛事、自定义房间和武器数据（GM 账号可使用管理工具）。一次性登录。",
+        ["nav_tournaments"] = "赛事",
+        ["nav_tournaments_tip"] = "服务器上的赛事：报名、签到、积分与结果（在浏览器中打开）",
+        ["tour_confirm"] = "将在浏览器中打开服务器的赛事页面：\n{0}\n\n该链接只能登录一次，有效期一分钟。继续吗？",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4217,8 +4220,9 @@ internal static class Strings
         ["pfe_banner_group_std"] = "Стандарт",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "Персонажи",
-        ["btn_webui"] = "Веб-панель сервера",
-        ["btn_webui_tip"] = "Твой профиль, команды, турниры, свои комнаты и статистика оружия в браузере (для GM-аккаунтов — инструменты команды). Одноразовый вход.",
+        ["nav_tournaments"] = "ТУРНИРЫ",
+        ["nav_tournaments_tip"] = "Турниры на сервере: регистрация, чек-ин, очки и результаты (откроется в браузере)",
+        ["tour_confirm"] = "Турниры сервера откроются в браузере:\n{0}\n\nСсылка входит один раз и действует одну минуту. Продолжить?",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5271,8 +5275,9 @@ internal static class Strings
         ["pfe_banner_group_std"] = "الافتراضي",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "الشخصيات",
-        ["btn_webui"] = "واجهة الخادم",
-        ["btn_webui_tip"] = "ملفك الشخصي والفرق والبطولات والغرف الخاصة وإحصاءات الأسلحة في المتصفح (أدوات الفريق لحسابات GM). تسجيل دخول لمرة واحدة.",
+        ["nav_tournaments"] = "البطولات",
+        ["nav_tournaments_tip"] = "البطولات على الخادم: التسجيل وتأكيد الحضور والنقاط والنتائج (تُفتح في المتصفح)",
+        ["tour_confirm"] = "ستُفتح بطولات الخادم في المتصفح:\n{0}\n\nيسجّل الرابط دخولك مرة واحدة وهو صالح لدقيقة واحدة. متابعة؟",
     };
 
 }

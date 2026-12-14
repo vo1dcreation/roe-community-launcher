@@ -388,6 +388,7 @@ public partial class MainWindow : Window
     {
         AdminButton.Visibility = Visibility.Collapsed;
         ReplaysButton.Visibility = Visibility.Collapsed;
+        TournamentsNav.Visibility = Visibility.Collapsed;
         var item = SelectedAccount;
         AccountHint.Text = item?.Account == null ? Loc.T("acct_new_hint") : "";
         AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
@@ -544,8 +545,11 @@ public partial class MainWindow : Window
             // Konto, das der Server auf seine Webseite lässt (wie in Barrufets join-roe-os, 14.12.2026)
             if (role is "gm" or "admin" or "editor" or "public")
             {
-                AdminButtonText.Text = Loc.T("btn_webui").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
-                AdminButton.ToolTip = Loc.T("btn_webui_tip");
+                // GMs und Admins: Admin-Seite; alle anderen mit Webzugang: Raum-Editor (eigene Räume)
+                var admin = role is "gm" or "admin";
+                AdminButtonText.Text = Loc.T(admin ? "btn_admin" : "btn_room_editor").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+                AdminButton.ToolTip = Loc.T(admin ? "btn_admin_tip" : "btn_room_editor_tip");
+                TournamentsNav.Visibility = Visibility.Visible;
                 AdminButton.Visibility = Visibility.Visible;
                 ReplaysButtonText.Text = Loc.T("btn_replays").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
                 ReplaysButton.Visibility = Visibility.Visible;
@@ -592,6 +596,13 @@ public partial class MainWindow : Window
     /// <summary>„Replays ansehen“: dieselbe Seite, direkt auf „Meine Matches“.</summary>
     private async void Replays_Click(object sender, RoutedEventArgs e) => await OpenAdminPageAsync("my");
 
+    /// <summary>„Turniere“: dieselbe Seite, direkt im Turnierbereich (Barrufets Turniersystem). Keine eigene Launcher-Seite.</summary>
+    private async void TournamentsNav_Click(object sender, RoutedEventArgs e)
+    {
+        TournamentsNav.IsChecked = false;
+        await OpenAdminPageAsync("tournaments");
+    }
+
     private async Task OpenAdminPageAsync(string? fragment)
     {
         var sv = SelectedServer; var acc = SelectedAccount?.Account;
@@ -604,9 +615,10 @@ public partial class MainWindow : Window
             if (url == "") { Dlg.Show(this, problem, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
             var u = new Uri(url);
             // Der Link enthält ein Einmal-Ticket: Ziel vorher anzeigen (ohne Ticket).
-            if (Dlg.Show(this, Loc.T(fragment == "my" ? "btn_replays_confirm" : "dlg_admin_confirm", $"{u.Scheme}://{u.Authority}"), Loc.T(fragment == "my" ? "btn_replays" : "dlg_admin"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            var (confirm, title) = fragment switch { "my" => ("btn_replays_confirm", "btn_replays"), "tournaments" => ("tour_confirm", "nav_tournaments"), _ => ("dlg_admin_confirm", "dlg_admin") };
+            if (Dlg.Show(this, Loc.T(confirm, $"{u.Scheme}://{u.Authority}"), Loc.T(title), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             if (fragment != null) u = new UriBuilder(u) { Fragment = fragment }.Uri;
-            ActivityLog.Net($"browser: {u.Host} ({(fragment == "my" ? "replays" : "admin page")}, one-time login)");
+            ActivityLog.Net($"browser: {u.Host} ({(fragment == "my" ? "replays" : fragment == "tournaments" ? "tournaments" : "admin page")}, one-time login)");
             Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true });
         }
         catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Warning); }

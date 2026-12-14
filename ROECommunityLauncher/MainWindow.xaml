@@ -114,6 +114,10 @@
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf091;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_leaderboard}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        
+       <!-- Turniere: öffnet Barrufets Turnierbereich im Browser (eingeloggt), keine eigene Seite -->
+       <RadioButton x:Name="TournamentsNav" GroupName="navlink" Click="TournamentsNav_Click" Visibility="Collapsed" ToolTip="{loc:T nav_tournaments_tip}">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf5a2;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_tournaments}" VerticalAlignment="Center"/><TextBlock Text="&#xf35d;" Style="{StaticResource Icon}" FontSize="10" Opacity="0.6" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel>
+       </RadioButton>
        <RadioButton x:Name="LoungeNav" GroupName="nav" Click="LoungeNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_lounge}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
