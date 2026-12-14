@@ -2,6 +2,27 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.30.1",
+      "type": "patch",
+      "date": "2026-12-14",
+      "image": "images/launcher-0.30.1.jpg",
+      "title": {
+        "de": "Launcher 0.30.1: Turniere im Menü, Raum-Editor für alle und eine leichtere Lounge",
+        "en": "Launcher 0.30.1: Tournaments in the menu, room editor for everyone and a lighter lounge",
+        "zh": "启动器 0.30.1：菜单新增赛事、所有人可用房间编辑器、更轻量的休息室",
+        "ru": "Лаунчер 0.30.1: турниры в меню, редактор комнат для всех и более лёгкий лаунж",
+        "ar": "المشغّل 0.30.1: البطولات في القائمة ومحرر الغرف للجميع وصالة أخف"
+      },
+      "text": {
+        "de": "Ein kleines Update, das den Launcher näher an den ROE-OS-Server bringt.\n\nTurniere\n• Neuer Menüpunkt „Turniere“: Er öffnet das Turniersystem des Servers im Browser, direkt angemeldet mit deinem Konto\n• Dort meldest du dich mit deinem Team an, checkst ein und siehst Punkte, Tabellen und Sieger live\n\nRaum-Editor und Replays für alle\n• Die Knöpfe „Raum-Editor“ und „Replays“ siehst du jetzt mit jedem Konto, das der Server auf seine Webseite lässt, nicht nur als GM\n\nChat im Spiel\n• Der Chat im Spiel mit Enter ist jetzt nur noch für Konten aktiv, denen der Server ihn erlaubt, genau wie im ROE-OS-Client\n\nLeichtere Lounge\n• Solitär und Minesweeper laden erst, wenn du die Lounge öffnest, und arbeiten im Hintergrund nicht weiter\n\nBesseres Chinesisch\n• Die chinesischen Texte wurden von einem Spieler aus der Community überarbeitet. Danke dafür!\n\nDas Update kommt automatisch beim nächsten Start.",
+        "en": "A small update that brings the launcher closer to the ROE-OS server.\n\nTournaments\n• New menu entry \"Tournaments\": it opens the server's tournament system in your browser, already signed in with your account\n• There you sign up with your team, check in and follow points, standings and winners live\n\nRoom editor and replays for everyone\n• The \"Room editor\" and \"Replays\" buttons now show for every account the server lets onto its web page, not only for GMs\n\nIn-game chat\n• The in-game chat with Enter is now only enabled for accounts the server allows it for, just like in the ROE-OS client\n\nLighter lounge\n• Solitaire and Minesweeper only load when you open the lounge and no longer keep working in the background\n\nBetter Chinese\n• The Chinese texts were polished by a player from the community. Thank you!\n\nThe update installs automatically on your next start.",
+        "zh": "这是一次小更新，让启动器与 ROE-OS 服务器结合得更紧密。\n\n赛事\n• 新菜单项“赛事”：在浏览器中打开服务器的赛事系统，并自动以你的账号登录\n• 你可以在那里带队报名、签到，并实时查看积分、排名和冠军\n\n所有人可用房间编辑器和回放\n• 现在只要服务器允许你访问其网页，任何账号都能看到“房间编辑器”和“回放”按钮，不再仅限 GM\n\n游戏内聊天\n• 按 Enter 打开的游戏内聊天现在只对服务器允许的账号开启，与 ROE-OS 客户端一致\n\n更轻量的休息室\n• 纸牌和扫雷只在你打开休息室时才会加载，离开后不再在后台运行\n\n更好的中文\n• 中文文本由社区玩家进行了润色，感谢！\n\n下次启动时会自动安装更新。",
+        "ru": "Небольшое обновление, которое сближает лаунчер с сервером ROE-OS.\n\nТурниры\n• Новый пункт меню «Турниры»: открывает турнирную систему сервера в браузере, сразу с входом в твой аккаунт\n• Там ты регистрируешься с командой, проходишь чек-ин и следишь за очками, таблицами и победителями в реальном времени\n\nРедактор комнат и повторы для всех\n• Кнопки «Редактор комнат» и «Повторы» теперь видны каждому аккаунту, которого сервер пускает на свою веб-страницу, а не только GM\n\nЧат в игре\n• Чат в игре по Enter теперь включается только для аккаунтов, которым его разрешает сервер, как и в клиенте ROE-OS\n\nБолее лёгкий лаунж\n• Пасьянс и сапёр загружаются только при открытии лаунжа и больше не работают в фоне\n\nЛучший китайский\n• Китайские тексты доработал игрок из сообщества. Спасибо!\n\nОбновление установится автоматически при следующем запуске.",
+        "ar": "تحديث صغير يقرّب المشغّل أكثر من خادم ROE-OS.\n\nالبطولات\n• عنصر جديد في القائمة \"البطولات\": يفتح نظام بطولات الخادم في المتصفح مع تسجيل دخولك بحسابك مباشرة\n• هناك تسجّل مع فريقك وتؤكد حضورك وتتابع النقاط والترتيب والفائزين مباشرة\n\nمحرر الغرف والإعادات للجميع\n• يظهر زرا \"محرر الغرف\" و\"الإعادات\" الآن لكل حساب يسمح له الخادم بدخول صفحته، وليس فقط لمشرفي اللعبة\n\nالدردشة داخل اللعبة\n• أصبحت الدردشة داخل اللعبة عبر Enter مفعّلة فقط للحسابات التي يسمح بها الخادم، تمامًا كما في عميل ROE-OS\n\nصالة أخف\n• لا يتم تحميل السوليتير وكاسحة الألغام إلا عند فتح الصالة، ولم تعد تعمل في الخلفية\n\nصينية أفضل\n• قام لاعب من المجتمع بتحسين النصوص الصينية. شكرًا!\n\nيتم تثبيت التحديث تلقائيًا عند التشغيل التالي."
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases/tag/v0.30.1"
+    },
+    {
       "id": "launcher-0.30",
       "type": "patch",
       "date": "2026-12-13",
