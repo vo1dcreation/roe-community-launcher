@@ -930,7 +930,7 @@
         <Button Style="{StaticResource TileButton}" Click="LgOpenSol_Click" Margin="0,0,14,14" Height="372">
          <DockPanel>
           <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
-           <Image FlowDirection="LeftToRight" Source="/Assets/lounge/solitaire.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+           <Image x:Name="LgSolTileImg" FlowDirection="LeftToRight" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
            <Border VerticalAlignment="Bottom" Height="60">
             <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#D90E1621" Offset="1"/></LinearGradientBrush></Border.Background>
            </Border>
@@ -965,7 +965,7 @@
         <Button Style="{StaticResource TileButton}" Click="LgOpenMs_Click" Margin="0,0,14,14" Height="372">
          <DockPanel>
           <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
-           <Image FlowDirection="LeftToRight" Source="/Assets/lounge/minesweeper.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+           <Image x:Name="LgMsTileImg" FlowDirection="LeftToRight" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
            <Border VerticalAlignment="Bottom" Height="60">
             <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#D90E1621" Offset="1"/></LinearGradientBrush></Border.Background>
            </Border>

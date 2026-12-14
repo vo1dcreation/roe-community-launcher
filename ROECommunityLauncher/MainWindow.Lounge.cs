@@ -1,3 +1,4 @@
+using System.Windows.Media.Imaging;
 using System.Diagnostics;
 using System.Threading;
 using System.Windows;
@@ -26,8 +27,15 @@ public partial class MainWindow
 
     private void OnLoungeShown(bool shown)
     {
-        if (!shown) { SaveLounge(); SaveMines(); if (_solPresenceOn) _ = SendSolPresenceAsync(false); return; }
+        if (!shown)
+        {
+            _lgTimer.Stop();   // Takt nur, solange die Lounge offen ist
+            SaveLounge(); SaveMines(); if (_solPresenceOn) _ = SendSolPresenceAsync(false); return;
+        }
+        // Erst beim ersten Öffnen laden: Spielstände, Kachelbilder (die Spielfelder entstehen erst beim Öffnen eines Spiels)
         _lg ??= SolitaireStore.Load();
+        LgSolTileImg.Source ??= new BitmapImage(new Uri("pack://application:,,,/Assets/lounge/solitaire.jpg"));
+        LgMsTileImg.Source ??= new BitmapImage(new Uri("pack://application:,,,/Assets/lounge/minesweeper.jpg"));
         if (!_lgTimerHooked) { _lgTimer.Tick += (_, _) => { TickLounge(); TickMines(); }; _lgTimerHooked = true; }
         _lgTimer.Start();
         _lgClock.Restart();
