@@ -40,7 +40,7 @@ LICENSE.txt
 - **Fünf Sprachen:** Englisch (Standard beim ersten Start), Deutsch, Chinesisch, Russisch, Arabisch (von rechts nach links).
 - **Sicherheit:** optionale Firewall-Regeln (das Spiel erreicht nur vertrauenswürdige Server), Prüfung veränderter Spieldateien, festes Server-Zertifikat, Konten-Backup.
 - **Freunde und Chat:** Freundesliste mit Status (offline, Lobby, sucht, Custom-Raum, Match mit Karte und Modus), Freunde hinzufügen, entfernen, Anfragen annehmen; World-Chat und Flüstern, dasselbe wie im Spiel. Spieler im Chat ausblenden (nur lokal) und Nachrichten melden. Auf Servern, die das anbieten (Barrufets roe_server ab 01.12.2026).
-- **Chat im Spiel:** Während das Spiel läuft, liegt die Datei `FileDriven\_GM_CONTROL_` im Spielordner, damit Enter den Chat öffnet (wie in Barrufets Skript).
+- **Chat im Spiel:** Für Konten, denen der Server den Chat im Spiel erlaubt (GM, Moderator, Admin, Betreiber; Abfrage `GMCHAT`), liegt während des Spiels die Datei `FileDriven\_GM_CONTROL_` im Spielordner, damit Enter den Chat öffnet (wie in Barrufets Skript).
 - **Raum-Editor:** Konten mit Editor-Rolle öffnen Barrufets Custom-Room-Editor per Knopf; Admin-Seite und Editor öffnen sich in der Sprache des Launchers.
 - **Twitch-Livestreams:** Die vier meistgesehenen Ring-of-Elysium-Streams auf der Spielen-Seite, alle auf der Seite *Streams* – ein Klick öffnet den Stream im Browser.
 - **Problem melden:** *Einstellungen → Hilfe → Problem melden* schickt nach Vorschau und Zustimmung einen Bericht (optional mit Protokoll und Verbindungsdiagnose) an das Support-Team; Spieler erhalten Ticketnummer und Code für die Antwort.

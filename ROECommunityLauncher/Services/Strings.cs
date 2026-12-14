@@ -1055,6 +1055,8 @@ internal static class Strings
         ["pfe_banner_group_std"] = "Standard",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "Figuren",
+        ["btn_webui"] = "Server WebUI",
+        ["btn_webui_tip"] = "Dein Profil, Teams, Turniere, eigene Räume und Waffenstatistik im Browser (Staff-Werkzeuge für GM-Konten). Einmal-Anmeldung.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2107,6 +2109,8 @@ internal static class Strings
         ["pfe_banner_group_std"] = "Default",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "Characters",
+        ["btn_webui"] = "Server WebUI",
+        ["btn_webui_tip"] = "Your profile, teams, tournaments, custom rooms and weapon stats in the browser (staff tools for GM accounts). One-time login.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3159,6 +3163,8 @@ internal static class Strings
         ["pfe_banner_group_std"] = "默认",
         ["pfe_banner_group_roe"] = "无限法则",
         ["pfe_banner_group_chars"] = "角色",
+        ["btn_webui"] = "服务器网页",
+        ["btn_webui_tip"] = "在浏览器中查看你的个人资料、战队、赛事、自定义房间和武器数据（GM 账号可使用管理工具）。一次性登录。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4211,6 +4217,8 @@ internal static class Strings
         ["pfe_banner_group_std"] = "Стандарт",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "Персонажи",
+        ["btn_webui"] = "Веб-панель сервера",
+        ["btn_webui_tip"] = "Твой профиль, команды, турниры, свои комнаты и статистика оружия в браузере (для GM-аккаунтов — инструменты команды). Одноразовый вход.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5263,6 +5271,8 @@ internal static class Strings
         ["pfe_banner_group_std"] = "الافتراضي",
         ["pfe_banner_group_roe"] = "Ring of Elysium",
         ["pfe_banner_group_chars"] = "الشخصيات",
+        ["btn_webui"] = "واجهة الخادم",
+        ["btn_webui_tip"] = "ملفك الشخصي والفرق والبطولات والغرف الخاصة وإحصاءات الأسلحة في المتصفح (أدوات الفريق لحسابات GM). تسجيل دخول لمرة واحدة.",
     };
 
 }

@@ -140,7 +140,10 @@ public sealed class PlayService
         ActivityLog.Sys($"start {Path.Combine(client, RoePaths.ClientExe)} -language=en -garena -uid=<account-id> -server={serverIp}:{RoePaths.LobbyPort}");
         bool voiceOn = false;
         if (o.UseVoice) voiceOn = await Task.Run(() => VoiceService.Install(client, VoiceService.BundledDll, _log));
-        bool chatMarker = await Task.Run(() => ChatMarker.Add(client, _log));   // Chat im Spiel mit Enter
+        // Chat im Spiel mit Enter: nur, wenn der Server es für dieses Konto erlaubt (GMCHAT)
+        var chatToken = (entry ?? accounts.FirstOrDefault(a => a.Name == login.Name))?.Token ?? "";
+        bool chatMarker = service && await AccountClient.GameChatAsync(serverIp, folder, chatToken)
+                          && await Task.Run(() => ChatMarker.Add(client, _log));
         Process game;
         try
         {

@@ -540,10 +540,12 @@ public partial class MainWindow : Window
             var ips = await PlayService.ResolveIpsAsync(PlayService.ServerHost(sv.Address));
             var role = await AccountClient.RoleOfAsync(ips[0], RoePaths.AccountFolder(sv.Address), account);
             if (token != _roleToken) return;
-            if (role is "gm" or "admin" or "editor")
+            // Server WebUI (Profil, Teams, Turniere, eigene Räume, Waffenstatistik; Staff-Werkzeuge für GMs) für jedes
+            // Konto, das der Server auf seine Webseite lässt (wie in Barrufets join-roe-os, 14.12.2026)
+            if (role is "gm" or "admin" or "editor" or "public")
             {
-                AdminButtonText.Text = Loc.T(role == "editor" ? "btn_room_editor" : "btn_admin").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
-                AdminButton.ToolTip = Loc.T(role == "editor" ? "btn_room_editor_tip" : "btn_admin_tip");
+                AdminButtonText.Text = Loc.T("btn_webui").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+                AdminButton.ToolTip = Loc.T("btn_webui_tip");
                 AdminButton.Visibility = Visibility.Visible;
                 ReplaysButtonText.Text = Loc.T("btn_replays").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
                 ReplaysButton.Visibility = Visibility.Visible;

@@ -7334,5 +7334,19 @@
   "zh": "角色",
   "ru": "Персонажи",
   "ar": "الشخصيات"
+ },
+ "btn_webui": {
+  "de": "Server WebUI",
+  "en": "Server WebUI",
+  "zh": "服务器网页",
+  "ru": "Веб-панель сервера",
+  "ar": "واجهة الخادم"
+ },
+ "btn_webui_tip": {
+  "de": "Dein Profil, Teams, Turniere, eigene Räume und Waffenstatistik im Browser (Staff-Werkzeuge für GM-Konten). Einmal-Anmeldung.",
+  "en": "Your profile, teams, tournaments, custom rooms and weapon stats in the browser (staff tools for GM accounts). One-time login.",
+  "zh": "在浏览器中查看你的个人资料、战队、赛事、自定义房间和武器数据（GM 账号可使用管理工具）。一次性登录。",
+  "ru": "Твой профиль, команды, турниры, свои комнаты и статистика оружия в браузере (для GM-аккаунтов — инструменты команды). Одноразовый вход.",
+  "ar": "ملفك الشخصي والفرق والبطولات والغرف الخاصة وإحصاءات الأسلحة في المتصفح (أدوات الفريق لحسابات GM). تسجيل دخول لمرة واحدة."
  }
 }

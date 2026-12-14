@@ -308,7 +308,19 @@ public static class AccountClient
     }
 
     /// <summary>admin, gm, editor (nur Custom-Room-Editor), player; unbekannt = "" (laut API: nicht als Spieler behandeln).</summary>
-    public static string Role(string? reply) => reply switch { "OK admin" => "admin", "OK gm" => "gm", "OK editor" => "editor", "OK player" => "player", _ => "" };
+    public static string Role(string? reply) => reply switch { "OK admin" => "admin", "OK gm" => "gm", "OK editor" => "editor", "OK public" => "public", "OK player" => "player", _ => "" };
+
+    /// <summary>
+    /// Chat im Spiel nur, wenn der Server es für dieses Konto erlaubt (GMCHAT, seit 13.12.2026 wie in Barrufets
+    /// join-roe-os): „OK on“ nur für GM, Moderator, Admin und den Betreiber. Alles andere (OK off, INVALID eines
+    /// älteren Servers, keine Antwort) heißt nein.
+    /// </summary>
+    public static async Task<bool> GameChatAsync(string ip, string folder, string token)
+    {
+        if (token == "") return false;
+        try { return await InvokeAsync(ip, folder, $"GMCHAT {token}") == "OK on"; }
+        catch { return false; }
+    }
 
     // ---------- Server-Kontakt ----------
     public sealed class Contact
