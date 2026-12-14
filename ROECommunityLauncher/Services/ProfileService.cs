@@ -203,6 +203,14 @@ public static class ProfileService
     }
 
     private static Dictionary<string, object?> Who(RmIdentity who) => new() { ["server"] = who.Server, ["name"] = who.Name, ["owner"] = who.Owner };
+    /// <summary>Umbenennung im Spiel: Daten vom alten auf den neuen Namen umziehen. Leer = erledigt, sonst Fehlercode.</summary>
+    public static async Task<string> RenameAsync(string? supportUrl, string server, string oldName, string newName, string owner)
+    {
+        if (supportUrl == null) return "off";
+        var j = await PostAsync(supportUrl, "rename", new() { ["server"] = server, ["name"] = oldName, ["new_name"] = newName, ["owner"] = owner });
+        return Ok(j) ? "" : Err(j);
+    }
+
     private static bool Ok(JsonElement? j) => j is { } r && r.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True;
     private static string Err(JsonElement? j) => j is { } r && r.TryGetProperty("error", out var e) && e.ValueKind == JsonValueKind.String ? e.GetString() ?? "" : "offline";
     private static string Str(JsonElement e, string k, int max) =>

@@ -14,7 +14,7 @@ namespace ROECommunityLauncher.Roe;
 public static class AccountClient
 {
     /// <summary>Version des Join-Protokolls, die dieser Launcher dem Server gegenüber anbietet (wie join-roe-os.cmd 1.0).</summary>
-    public const string JoinVersion = "1.0";
+    public const string JoinVersion = "1.1";
     public const string DefaultUrl = "https://github.com/mschnati/roe-os-client";
 
     /// <summary>Eine Anfrage; null, wenn der Dienst nicht antwortet (Server ohne Account-Dienst).</summary>

@@ -100,7 +100,7 @@ public partial class MainWindow : Window
         InitLeaderboard();
         InitRoadmap();
         InitSolitaireOnline();
-        InitFriends(); InitTickets(); InitNotify(); InitProfile();
+        InitFriends(); InitTickets(); InitNotify(); InitProfile(); InitNames();
         FitToScreen();
         OnReady(async () =>
         {
@@ -381,7 +381,8 @@ public partial class MainWindow : Window
         var items = accounts.Select(a => new AccountItem(a, a.Token == "" ? Loc.T("acct_nokey", a.Name) : a.Name)).ToList();
         items.Add(new AccountItem(null, Loc.T("acct_new")));
         AccountBox.ItemsSource = items;
-        AccountBox.SelectedItem = items.FirstOrDefault(i => keep != null && i.Account != null && i.Account.Token == keep.Token && i.Account.Name == keep.Name) ?? items[0];
+        // Gleiches Konto auch nach einer Umbenennung wiederfinden (der Token bleibt gleich)
+        AccountBox.SelectedItem = items.FirstOrDefault(i => keep != null && i.Account != null && i.Account.Token == keep.Token && (keep.Token != "" || i.Account.Name == keep.Name)) ?? items[0];
     }
 
     private void AccountBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -617,7 +618,12 @@ public partial class MainWindow : Window
             // Der Link enthält ein Einmal-Ticket: Ziel vorher anzeigen (ohne Ticket).
             var (confirm, title) = fragment switch { "my" => ("btn_replays_confirm", "btn_replays"), "tournaments" => ("tour_confirm", "nav_tournaments"), _ => ("dlg_admin_confirm", "dlg_admin") };
             if (Dlg.Show(this, Loc.T(confirm, $"{u.Scheme}://{u.Authority}"), Loc.T(title), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-            if (fragment != null) u = new UriBuilder(u) { Fragment = fragment }.Uri;
+            // Seite in der Sprache des Launchers öffnen (der Server kennt en, da, de, fr, es, ru, pt; sonst Englisch)
+            var lang = Loc.Lang is "de" or "ru" ? Loc.Lang : "en";
+            var ub = new UriBuilder(u);
+            if (!ub.Query.Contains("lang=", StringComparison.Ordinal)) ub.Query = (ub.Query.TrimStart('?') is { Length: > 0 } q ? q + "&" : "") + "lang=" + lang;
+            if (fragment != null) ub.Fragment = fragment;
+            u = ub.Uri;
             ActivityLog.Net($"browser: {u.Host} ({(fragment == "my" ? "replays" : fragment == "tournaments" ? "tournaments" : "admin page")}, one-time login)");
             Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true });
         }
@@ -732,6 +738,7 @@ public partial class MainWindow : Window
             RefreshAll();
             StatusText.Text = status;
             LoadAccounts();
+            _ = RefreshNamesAsync();   // im Spiel umbenannt? (Protokoll 1.1)
             if (ok) { _u.PlayCount++; SettingsService.Save(_u); _ = Dispatcher.BeginInvoke(ShowStarHintOnce, System.Windows.Threading.DispatcherPriority.ApplicationIdle); }
         }
         return ok;

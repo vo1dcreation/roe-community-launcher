@@ -1058,6 +1058,7 @@ internal static class Strings
         ["nav_tournaments"] = "TURNIERE",
         ["nav_tournaments_tip"] = "Turniere auf dem Server: anmelden, einchecken, Punkte und Ergebnisse (öffnet sich im Browser)",
         ["tour_confirm"] = "Die Turniere des Servers werden im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
+        ["acct_renamed"] = "Konto im Spiel umbenannt: {0} → {1}. Profil, Avatar, Belohnungen und Postfach wurden übernommen.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2113,6 +2114,7 @@ internal static class Strings
         ["nav_tournaments"] = "TOURNAMENTS",
         ["nav_tournaments_tip"] = "Tournaments on the server: sign up, check in, points and results (opens in the browser)",
         ["tour_confirm"] = "The server's tournaments will open in the browser:\n{0}\n\nThe link signs you in once and is valid for one minute. Continue?",
+        ["acct_renamed"] = "Account renamed in the game: {0} → {1}. Profile, avatar, rewards and mailbox were carried over.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3168,6 +3170,7 @@ internal static class Strings
         ["nav_tournaments"] = "赛事",
         ["nav_tournaments_tip"] = "服务器上的赛事：报名、签到、积分与结果（在浏览器中打开）",
         ["tour_confirm"] = "将在浏览器中打开服务器的赛事页面：\n{0}\n\n该链接只能登录一次，有效期一分钟。继续吗？",
+        ["acct_renamed"] = "账号已在游戏中改名：{0} → {1}。个人资料、头像、奖励和信箱已一并转移。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4223,6 +4226,7 @@ internal static class Strings
         ["nav_tournaments"] = "ТУРНИРЫ",
         ["nav_tournaments_tip"] = "Турниры на сервере: регистрация, чек-ин, очки и результаты (откроется в браузере)",
         ["tour_confirm"] = "Турниры сервера откроются в браузере:\n{0}\n\nСсылка входит один раз и действует одну минуту. Продолжить?",
+        ["acct_renamed"] = "Аккаунт переименован в игре: {0} → {1}. Профиль, аватар, награды и почта перенесены.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5278,6 +5282,7 @@ internal static class Strings
         ["nav_tournaments"] = "البطولات",
         ["nav_tournaments_tip"] = "البطولات على الخادم: التسجيل وتأكيد الحضور والنقاط والنتائج (تُفتح في المتصفح)",
         ["tour_confirm"] = "ستُفتح بطولات الخادم في المتصفح:\n{0}\n\nيسجّل الرابط دخولك مرة واحدة وهو صالح لدقيقة واحدة. متابعة؟",
+        ["acct_renamed"] = "تمت إعادة تسمية الحساب في اللعبة: {0} → {1}. تم نقل الملف الشخصي والصورة الرمزية والمكافآت وصندوق البريد.",
     };
 
 }
