@@ -144,7 +144,8 @@ public sealed class LiveState
 
 /// <summary>
 /// Rangliste über die öffentliche Schnittstelle des Servers (Barrufets PUBLIC-API, Version 1):
-/// https://admin.&lt;Serveradresse&gt;/api/public/v1. Nur lesen, ohne Anmeldung, ohne Konto-Token.
+/// https://&lt;Serveradresse&gt;/api/public/v1 (seit 15.12.2026 bei ROE-OS; ältere Server: https://admin.&lt;Serveradresse&gt;/api/public/v1,
+/// wird automatisch versucht). Nur lesen, ohne Anmeldung, ohne Konto-Token.
 /// Der Server baut eine Rangliste höchstens jede Minute neu; der Launcher fragt nur, wenn die Seite offen ist,
 /// höchstens jede Minute je Auswahl, und schickt dabei das ETag mit (unverändert: 304 ohne Inhalt).
 /// </summary>
@@ -165,10 +166,30 @@ public static class LeaderboardService
         if (colon > 0 && !host.Contains(']')) host = host[..colon];
         if (host == "" || IPAddress.TryParse(host, out _)) return null;
         if (!Regex.IsMatch(host, @"^[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$")) return null;
-        return $"https://admin.{host}/api/public/v1";
+        return $"https://{host}/api/public/v1";
     }
 
+    /// <summary>
+    /// Abruf mit Ausweichadresse: Die öffentliche Schnittstelle liegt bei ROE-OS seit 15.12.2026 direkt unter der Domain
+    /// (vorher unter admin.&lt;Domain&gt;, das jetzt weiterleitet). Antwortet die Hauptadresse nicht mit JSON, wird
+    /// admin.&lt;Domain&gt; versucht; welche geklappt hat, merkt sich der Launcher je Server.
+    /// </summary>
+    private static readonly Dictionary<string, bool> UseAdmin = new();
     private static async Task<string?> GetAsync(string url, TimeSpan fresh)
+    {
+        var u = new Uri(url);
+        var host = u.Host;
+        var alt = new UriBuilder(u) { Host = "admin." + host }.Uri.AbsoluteUri;
+        if (UseAdmin.TryGetValue(host, out var admin) && admin) return await GetOneAsync(alt, fresh);
+        var body = await GetOneAsync(url, fresh);
+        if (!string.IsNullOrEmpty(body)) { UseAdmin[host] = false; return body; }
+        if (UseAdmin.ContainsKey(host)) return body;
+        var other = await GetOneAsync(alt, fresh);
+        if (!string.IsNullOrEmpty(other)) { UseAdmin[host] = true; return other; }
+        return body ?? other;
+    }
+
+    private static async Task<string?> GetOneAsync(string url, TimeSpan fresh)
     {
         if (Cache.TryGetValue(url, out var c) && DateTime.UtcNow - c.At < fresh) return c.Body;
         var uri = new Uri(url);
@@ -184,6 +205,7 @@ public static class LeaderboardService
             if (resp.Content.Headers.ContentLength > MaxBytes) return null;
             var body = await resp.Content.ReadAsStringAsync();
             if (body.Length > MaxBytes) return null;
+            if (!body.TrimStart().StartsWith('{')) return null;   // z. B. eine Webseite statt JSON nach einer Weiterleitung
             Cache[url] = (DateTime.UtcNow, resp.Headers.ETag?.ToString(), body);
             return body;
         }
