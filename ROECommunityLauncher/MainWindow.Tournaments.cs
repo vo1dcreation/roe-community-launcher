@@ -27,6 +27,19 @@ public partial class MainWindow
     private DateTime _listedAt = DateTime.MinValue;
     private bool _tourBusy;
     private string _tourKey = "";
+    private string _tourBannerName = "";
+
+    private bool SameAsTourBanner(string title) =>
+        _tourBannerName != "" && title != "" &&
+        (title.Contains(_tourBannerName, StringComparison.OrdinalIgnoreCase) || _tourBannerName.Contains(title, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Name in der Turnierleiste merken und die Event-Leiste neu prüfen (kein doppelter Countdown).</summary>
+    private void SetTourBannerName(string name)
+    {
+        if (name == _tourBannerName) return;
+        _tourBannerName = name;
+        RenderEvent();
+    }
 
     private void InitTournaments()
     {
@@ -100,6 +113,7 @@ public partial class MainWindow
         var t = _tours.FirstOrDefault();
         if (t == null) { RenderNextTournamentBanner(); return; }
         TourBanner.Visibility = Visibility.Visible;
+        SetTourBannerName(t.Name);
         var now = DateTimeOffset.UtcNow;
         var running = t.State == "running" || (t.Start <= now && t.Start != DateTimeOffset.MinValue);
 
@@ -233,6 +247,7 @@ public partial class MainWindow
         var now = DateTimeOffset.UtcNow;
         var n = _listed.FirstOrDefault(l => l.SignupOpen && l.Start > now);
         TourBanner.Visibility = n != null ? Visibility.Visible : Visibility.Collapsed;
+        SetTourBannerName(n?.Name ?? "");
         if (n == null) { TourBanner.Child = null; return; }
         var dock = new DockPanel();
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };

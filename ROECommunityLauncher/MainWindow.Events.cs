@@ -91,7 +91,8 @@ public partial class MainWindow
     private void RenderEvent()
     {
         var now = DateTimeOffset.Now;
-        var ev = _news.Where(n => n.Start != null && n.End > now).OrderBy(n => n.Start).FirstOrDefault();
+        // Ein Event zum selben Turnier, das schon die Turnierleiste zeigt, nicht doppelt anzeigen
+        var ev = _news.Where(n => n.Start != null && n.End > now && !SameAsTourBanner(n.TitleText)).OrderBy(n => n.Start).FirstOrDefault();
         _eventId = ev?.Id;
         EventBanner.Visibility = ev != null ? Visibility.Visible : Visibility.Collapsed;
         if (ev == null) { _eventTimer.Stop(); return; }
