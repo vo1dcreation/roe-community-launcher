@@ -15,10 +15,17 @@ public partial class ReportWindow : Window
     private string? _diagnostics;   // einmal ausgeführt, dann wiederverwendet
     /// <summary>Ticket wurde dem Spielkonto zugeordnet (dann im Launcher unter „Meine Tickets“).</summary>
     public bool Linked { get; private set; }
+    /// <summary>Der Spieler will statt einer neuen Meldung seine Tickets sehen.</summary>
+    public bool WantsMyTickets { get; private set; }
 
-    public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "", ReportService.TicketAccount? account = null)
+    private void MyTickets_Click(object sender, RoutedEventArgs e) { WantsMyTickets = true; Close(); }
+
+    public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "", ReportService.TicketAccount? account = null, int myTickets = 0)
     {
         InitializeComponent();
+        // Link zu „Meine Tickets“, auch wenn alle erledigt sind (der Knopf in der Seitenleiste zeigt nur offene)
+        MyTicketsLink.Visibility = myTickets > 0 ? Visibility.Visible : Visibility.Collapsed;
+        MyTicketsLink.Content = Loc.T("tk_mine_btn", myTickets);
         _account = account;
         AccountBox.Visibility = account != null ? Visibility.Visible : Visibility.Collapsed;
         if (account != null) AccountBox.Content = Loc.T("rep_link_account", account.Name);

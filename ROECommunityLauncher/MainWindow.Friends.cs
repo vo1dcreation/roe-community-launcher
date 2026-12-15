@@ -473,7 +473,7 @@ public partial class MainWindow
 
     private string FriendState(SocialClient.Friend f)
     {
-        if ((f.State is "lobby" || (f.State == "offline" && f.Launcher)) && _solPlaying.ContainsKey(f.Name)) return Loc.T("fr_st_solitaire");
+        if ((f.State is "lobby" || (f.State == "offline" && f.Launcher)) && _solPlaying.ContainsKey(f.Name)) return Loc.T("fr_st_solitaire") + (IsAway(f) ? " · " + Loc.T("fr_st_away") : "");
         var s = f.State switch
         {
             "lobby" => Loc.T("fr_st_lobby"),
@@ -482,10 +482,15 @@ public partial class MainWindow
             "match" => string.Join(" · ", new[] { Loc.T(f.Custom ? "fr_st_match_custom" : "fr_st_match"), f.MapTitle, f.ModeTitle }.Where(x => x != "")),
             _ => Loc.T("fr_st_offline")
         };
-        return f.State == "offline" && f.Launcher ? s + " · " + Loc.T("fr_st_launcher") : s;
+        // Spiel aus, Launcher offen: für den Chat ist er erreichbar, also „Online · Launcher offen“ statt „Offline“
+        if (f.State == "offline" && f.Launcher) s = Loc.T("fr_st_online") + " · " + Loc.T("fr_st_launcher");
+        return IsAway(f) ? s + " · " + Loc.T("fr_st_away") : s;
     }
 
-    private static Brush StateBrush(SocialClient.Friend f) => f.State switch
+    /// <summary>Abwesend: nur bei jemandem, der gerade da ist (im Spiel oder mit offenem Launcher).</summary>
+    private bool IsAway(SocialClient.Friend f) => (f.State != "offline" || f.Launcher) && _friendAway.Contains(f.Name);
+
+    private Brush StateBrush(SocialClient.Friend f) => IsAway(f) ? new SolidColorBrush(Color.FromRgb(0xF2, 0xC1, 0x4E)) : f.State switch
     {
         "lobby" => new SolidColorBrush(Color.FromRgb(0x7F, 0xD6, 0xA0)),
         "searching" => new SolidColorBrush(Color.FromRgb(0xFF, 0x99, 0x00)),

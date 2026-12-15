@@ -37,8 +37,9 @@ public partial class MainWindow
     {
         var server = SelectedServer?.Address ?? "";
         var system = ReportService.SystemInfo(server, Dx12Box.IsChecked == true, VoiceBox.IsChecked == true, _s.Firewall);
-        var w = new ReportWindow(this, _cfg.SupportUrl, server, system, preset, TicketAccount);
+        var w = new ReportWindow(this, _cfg.SupportUrl, server, system, preset, TicketAccount, _ticketList.Count);
         w.ShowDialog();
+        if (w.WantsMyTickets) { ShowMyTickets(); return; }
         if (w.Sent is { } r)
         {
             _u.Tickets.RemoveAll(t => t.Ticket == r.Ticket);
@@ -93,8 +94,10 @@ public partial class MainWindow
         var first = _ticketNew.Values.FirstOrDefault();
         SideTicketButton.Visibility = first != null ? Visibility.Visible : Visibility.Collapsed;
         if (first != null) SideTicketText.Text = _ticketNew.Count > 1 ? Loc.T("tk_new_many", _ticketNew.Count) : Loc.T("tk_new", first.Ticket);
-        SideMyTicketsButton.Visibility = _ticketList.Count > 0 && first == null ? Visibility.Visible : Visibility.Collapsed;
-        SideMyTicketsText.Text = Loc.T("tk_mine_btn", _ticketList.Count);
+        // Nur offene Tickets zählen: erledigte bleiben über „Problem melden“ → „Meine Tickets“ erreichbar
+        var open = _ticketList.Count(t => t.Status != "closed");
+        SideMyTicketsButton.Visibility = open > 0 && first == null ? Visibility.Visible : Visibility.Collapsed;
+        SideMyTicketsText.Text = Loc.T("tk_mine_btn", open);
     }
 
     private void SideTicket_Click(object sender, RoutedEventArgs e) => ShowMyTickets();
@@ -147,6 +150,14 @@ public partial class MainWindow
                 });
             }
             else card.Children.Add(new TextBlock { Text = Loc.T("tk_waiting"), FontSize = 12, Opacity = 0.6, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+            if (t.Status != "closed")
+            {
+                // „Problem gelöst“: schließt das Ticket auch im Support-Backend
+                var solved = new Button { Content = Loc.T("tk_solved"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = Loc.T("tk_solved_tip") };
+                var id = t.Ticket;
+                solved.Click += async (_, _) => { solved.IsEnabled = false; await CloseTicketAsync(id); };
+                card.Children.Add(solved);
+            }
             list.Children.Add(new Border
             {
                 Child = card, Margin = new Thickness(0, 0, 0, 12), Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(8),
@@ -188,6 +199,27 @@ public partial class MainWindow
     }
 
     private void SideMyTickets_Click(object sender, RoutedEventArgs e) => ShowMyTickets();
+
+    private async Task CloseTicketAsync(string id)
+    {
+        try
+        {
+            var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, TicketAccount, _u.Tickets.Where(t => t.Code != ""), id);
+            foreach (var st in list)
+                if (_u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket) is { } r) { r.Status = st.Status; if (st.Answered != "") r.Seen = st.Answered; }
+            SettingsService.Save(_u);
+            _ticketList = list;
+            _ticketNew.Remove(id);
+            ShowTicketButton();
+            ShowMyTickets();
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("tickets close: " + ex.Message);
+            Dlg.Show(this, Loc.T("tk_solved_fail"), Loc.T("tk_mine"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            ShowMyTickets();
+        }
+    }
 
     private static string Local(string utc) =>
         DateTime.TryParse(utc, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var d)

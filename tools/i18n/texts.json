@@ -153,13 +153,6 @@
   "ru": "АККАУНТ",
   "ar": "الحساب"
  },
- "btn_admin": {
-  "de": "ADMIN-SEITE",
-  "en": "ADMIN PAGE",
-  "zh": "管理页面",
-  "ru": "СТРАНИЦА АДМИНА",
-  "ar": "صفحة الإدارة"
- },
  "acct_new": {
   "de": "＋ Neues Konto anlegen",
   "en": "＋ Create new account",
@@ -602,18 +595,18 @@
   "ar": "تعذّر بدء اللعبة"
  },
  "dlg_admin": {
-  "de": "Admin-Seite",
-  "en": "Admin page",
-  "zh": "管理页面",
-  "ru": "Страница администратора",
-  "ar": "صفحة الإدارة"
+  "en": "Server website",
+  "de": "Server-Webseite",
+  "zh": "服务器网站",
+  "ru": "Сайт сервера",
+  "ar": "موقع الخادم"
  },
  "dlg_admin_confirm": {
-  "de": "Die Admin-Seite wird im Browser geöffnet:\n{0}\n\nFortfahren?",
-  "en": "The admin page will open in your browser:\n{0}\n\nContinue?",
-  "zh": "将在浏览器中打开管理页面：\n{0}\n\n是否继续？",
-  "ru": "Страница администратора откроется в браузере:\n{0}\n\nПродолжить?",
-  "ar": "ستُفتح صفحة الإدارة في متصفحك:\n{0}\n\nهل تريد المتابعة؟"
+  "en": "The server's website will open in your browser:\n{0}\n\nThe link signs you in once and is valid for one minute. Continue?",
+  "de": "Die Webseite des Servers wird im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
+  "zh": "将在浏览器中打开服务器网站：\n{0}\n\n该链接只能登录一次，有效期一分钟。继续吗？",
+  "ru": "Сайт сервера откроется в браузере:\n{0}\n\nСсылка выполняет вход один раз и действует одну минуту. Продолжить?",
+  "ar": "سيُفتح موقع الخادم في المتصفح:\n{0}\n\nالرابط يسجّل دخولك مرة واحدة وصالح لمدة دقيقة. هل تريد المتابعة؟"
  },
  "dlg_steam": {
   "de": "Steam-Installation",
@@ -3855,27 +3848,6 @@
   "zh": "游戏内聊天：无法删除 {0}（{1}）。下次启动时会重试。",
   "ru": "Чат в игре: не удалось удалить {0} ({1}). Повторная попытка при следующем запуске.",
   "ar": "الدردشة داخل اللعبة: تعذر حذف {0} ({1}). ستتم المحاولة عند التشغيل التالي."
- },
- "btn_room_editor": {
-  "de": "RAUM-EDITOR",
-  "en": "ROOM EDITOR",
-  "zh": "房间编辑器",
-  "ru": "РЕДАКТОР КОМНАТ",
-  "ar": "محرر الغرف"
- },
- "btn_room_editor_tip": {
-  "de": "Öffnet Barrufets Custom-Room-Editor im Browser: Modus, Bots, Teams und Karte deiner eigenen Custom-Räume einstellen.",
-  "en": "Opens Barrufet's custom room editor in the browser: set the mode, bots, teams and map of your own custom rooms.",
-  "zh": "在浏览器中打开 Barrufet 的自定义房间编辑器：设置你自己房间的模式、机器人、队伍和地图。",
-  "ru": "Открывает редактор комнат Barrufet в браузере: режим, боты, команды и карта ваших комнат.",
-  "ar": "يفتح محرر الغرف المخصصة الخاص بـ Barrufet في المتصفح: الوضع والروبوتات والفرق والخريطة لغرفك."
- },
- "btn_admin_tip": {
-  "de": "Öffnet die Admin-Seite des Servers im Browser (einmaliger Login).",
-  "en": "Opens the server's admin page in the browser (one-time login).",
-  "zh": "在浏览器中打开服务器管理页面（一次性登录）。",
-  "ru": "Открывает страницу администратора сервера в браузере (одноразовый вход).",
-  "ar": "يفتح صفحة إدارة الخادم في المتصفح (تسجيل دخول لمرة واحدة)."
  },
  "sp_open_tip": {
   "de": "Freundesleiste öffnen oder schließen",
@@ -7460,5 +7432,271 @@
   "zh": "谢谢！你的报告已收到。\n\n工单号：{0}\n访问码：{1}\n\n该工单已关联到你的账号。你可以在启动器的“我的工单”中查看回复，无需访问码。工单号和访问码也已复制到剪贴板。",
   "ru": "Спасибо! Твой отчёт получен.\n\nНомер: {0}\nКод доступа: {1}\n\nОбращение привязано к твоему аккаунту. Ответ появится в лаунчере в разделе «Мои обращения», код не нужен. Номер и код также скопированы в буфер обмена.",
   "ar": "شكرًا! تم استلام بلاغك.\n\nرقم التذكرة: {0}\nرمز الوصول: {1}\n\nالتذكرة مرتبطة بحسابك. سترى الرد في المشغل ضمن \"تذاكري\" دون الحاجة إلى رمز. تم نسخ الرقم والرمز أيضًا إلى الحافظة."
+ },
+ "btn_server_web": {
+  "en": "Server website",
+  "de": "Server-Webseite",
+  "zh": "服务器网站",
+  "ru": "Сайт сервера",
+  "ar": "موقع الخادم"
+ },
+ "btn_server_web_tip": {
+  "en": "Opens the server's website in your browser, already signed in with your account: tournaments, replays, your custom rooms, profile and more.",
+  "de": "Öffnet die Webseite des Servers im Browser, schon mit deinem Konto angemeldet: Turniere, Replays, eigene Custom-Räume, Profil und mehr.",
+  "zh": "在浏览器中打开服务器网站，并已用你的账号登录：赛事、回放、自定义房间、个人资料等。",
+  "ru": "Открывает сайт сервера в браузере с уже выполненным входом: турниры, повторы, свои комнаты, профиль и многое другое.",
+  "ar": "يفتح موقع الخادم في المتصفح وأنت مسجّل الدخول بحسابك: البطولات والإعادات وغرفك المخصصة والملف الشخصي والمزيد."
+ },
+ "tk_solved": {
+  "en": "Problem solved",
+  "de": "Problem gelöst",
+  "zh": "问题已解决",
+  "ru": "Проблема решена",
+  "ar": "تم حل المشكلة"
+ },
+ "tk_solved_tip": {
+  "en": "Closes the ticket, also for the support team.",
+  "de": "Schließt das Ticket, auch beim Support.",
+  "zh": "关闭该工单，客服那边也会关闭。",
+  "ru": "Закрывает обращение, в том числе для поддержки.",
+  "ar": "يغلق التذكرة، لدى فريق الدعم أيضًا."
+ },
+ "tk_solved_fail": {
+  "en": "The ticket could not be closed right now. Please try again later.",
+  "de": "Das Ticket konnte gerade nicht geschlossen werden. Versuch es später noch einmal.",
+  "zh": "暂时无法关闭该工单，请稍后再试。",
+  "ru": "Сейчас не удалось закрыть обращение. Попробуй позже.",
+  "ar": "تعذّر إغلاق التذكرة الآن. حاول مرة أخرى لاحقًا."
+ },
+ "fr_st_online": {
+  "en": "Online",
+  "de": "Online",
+  "zh": "在线",
+  "ru": "В сети",
+  "ar": "متصل"
+ },
+ "fr_st_away": {
+  "en": "away",
+  "de": "abwesend",
+  "zh": "离开",
+  "ru": "отошёл",
+  "ar": "بعيد"
+ },
+ "set_away": {
+  "en": "Show friends that I'm away after 10 minutes without mouse or keyboard input",
+  "de": "Freunden „abwesend“ zeigen, wenn ich 10 Minuten keine Maus oder Tastatur benutze",
+  "zh": "10 分钟未使用鼠标或键盘时，向好友显示“离开”",
+  "ru": "Показывать друзьям «отошёл», если 10 минут нет ввода с мыши или клавиатуры",
+  "ar": "إظهار «بعيد» للأصدقاء بعد 10 دقائق دون استخدام الفأرة أو لوحة المفاتيح"
+ },
+ "tc_chip_signed": {
+  "en": "TOURNAMENT",
+  "de": "TURNIER",
+  "zh": "赛事",
+  "ru": "ТУРНИР",
+  "ar": "بطولة"
+ },
+ "tc_chip_waiting": {
+  "en": "WAITING LIST",
+  "de": "WARTELISTE",
+  "zh": "候补",
+  "ru": "ЛИСТ ОЖИДАНИЯ",
+  "ar": "قائمة الانتظار"
+ },
+ "tc_chip_checkin": {
+  "en": "CHECK-IN OPEN",
+  "de": "CHECK-IN OFFEN",
+  "zh": "签到开放",
+  "ru": "ЧЕК-ИН ОТКРЫТ",
+  "ar": "تأكيد الحضور مفتوح"
+ },
+ "tc_chip_done": {
+  "en": "CHECKED IN",
+  "de": "EINGECHECKT",
+  "zh": "已签到",
+  "ru": "ЧЕК-ИН ПРОЙДЕН",
+  "ar": "تم تأكيد الحضور"
+ },
+ "tc_chip_live": {
+  "en": "RUNNING",
+  "de": "LÄUFT",
+  "zh": "进行中",
+  "ru": "ИДЁТ",
+  "ar": "جارية"
+ },
+ "tc_st_open": {
+  "en": "Check-in open until {0} ({1})",
+  "de": "Check-in offen bis {0} ({1})",
+  "zh": "签到开放至 {0}（{1}）",
+  "ru": "Чек-ин открыт до {0} ({1})",
+  "ar": "تأكيد الحضور مفتوح حتى {0} ({1})"
+ },
+ "tc_st_not_open": {
+  "en": "Check-in from {0}",
+  "de": "Check-in ab {0}",
+  "zh": "签到于 {0} 开放",
+  "ru": "Чек-ин с {0}",
+  "ar": "تأكيد الحضور يبدأ {0}"
+ },
+ "tc_st_done": {
+  "en": "Your entry is checked in",
+  "de": "Ihr seid eingecheckt",
+  "zh": "你们已签到",
+  "ru": "Вы прошли чек-ин",
+  "ar": "تم تأكيد حضوركم"
+ },
+ "tc_st_closed": {
+  "en": "Check-in closed",
+  "de": "Check-in geschlossen",
+  "zh": "签到已关闭",
+  "ru": "Чек-ин закрыт",
+  "ar": "تأكيد الحضور مغلق"
+ },
+ "tc_st_out": {
+  "en": "Your entry is not in the tournament any more.",
+  "de": "Ihr seid nicht mehr im Turnier.",
+  "zh": "你们已不在本次赛事中。",
+  "ru": "Вашей заявки больше нет в турнире.",
+  "ar": "لم تعودوا ضمن البطولة."
+ },
+ "tc_st_running": {
+  "en": "The tournament is running",
+  "de": "Das Turnier läuft",
+  "zh": "赛事正在进行",
+  "ru": "Турнир идёт",
+  "ar": "البطولة جارية"
+ },
+ "tc_start": {
+  "en": "Start {0}",
+  "de": "Start {0}",
+  "zh": "开始 {0}",
+  "ru": "Старт {0}",
+  "ar": "البداية {0}"
+ },
+ "tc_team": {
+  "en": "Team {0}",
+  "de": "Team {0}",
+  "zh": "队伍 {0}",
+  "ru": "Команда {0}",
+  "ar": "فريق {0}"
+ },
+ "tc_role_captain": {
+  "en": "Captain",
+  "de": "Captain",
+  "zh": "队长",
+  "ru": "Капитан",
+  "ar": "القائد"
+ },
+ "tc_role_co_captain": {
+  "en": "Co-captain",
+  "de": "Co-Captain",
+  "zh": "副队长",
+  "ru": "Заместитель капитана",
+  "ar": "مساعد القائد"
+ },
+ "tc_role_member": {
+  "en": "Member",
+  "de": "Mitglied",
+  "zh": "队员",
+  "ru": "Участник",
+  "ar": "عضو"
+ },
+ "tc_more": {
+  "en": "(+{0} more)",
+  "de": "(+{0} weitere)",
+  "zh": "（另有 {0} 个）",
+  "ru": "(ещё {0})",
+  "ar": "(+{0} أخرى)"
+ },
+ "tc_checkin": {
+  "en": "CHECK IN NOW",
+  "de": "JETZT EINCHECKEN",
+  "zh": "立即签到",
+  "ru": "ПРОЙТИ ЧЕК-ИН",
+  "ar": "أكّد الحضور الآن"
+ },
+ "tc_page": {
+  "en": "TOURNAMENT PAGE",
+  "de": "TURNIERSEITE",
+  "zh": "赛事页面",
+  "ru": "СТРАНИЦА ТУРНИРА",
+  "ar": "صفحة البطولة"
+ },
+ "tc_calendar_tip": {
+  "en": "Add the date with a reminder to your calendar",
+  "de": "Termin mit Erinnerung in deinen Kalender übernehmen",
+  "zh": "将时间和提醒添加到你的日历",
+  "ru": "Добавить дату с напоминанием в календарь",
+  "ar": "أضف الموعد مع تذكير إلى تقويمك"
+ },
+ "tc_nt_title": {
+  "en": "Tournament check-in",
+  "de": "Turnier-Check-in",
+  "zh": "赛事签到",
+  "ru": "Чек-ин турнира",
+  "ar": "تأكيد الحضور في البطولة"
+ },
+ "tc_nt_open": {
+  "en": "Check-in for {0} is open until {1}. Anyone in your team can check you in.",
+  "de": "Der Check-in für {0} ist offen, bis {1}. Jeder aus deinem Team kann euch einchecken.",
+  "zh": "{0} 的签到已开放，截止 {1}。队伍中任何人都可以为你们签到。",
+  "ru": "Чек-ин на {0} открыт до {1}. Любой из команды может отметить вас.",
+  "ar": "تأكيد الحضور في {0} مفتوح حتى {1}. يمكن لأي عضو في فريقك تأكيد حضوركم."
+ },
+ "tc_nt_late": {
+  "en": "Only {0} min left: check-in for {1} closes soon. Entries that are not checked in drop out.",
+  "de": "Nur noch {0} Min.: Der Check-in für {1} schließt gleich. Wer nicht eingecheckt ist, fliegt raus.",
+  "zh": "只剩 {0} 分钟：{1} 的签到即将关闭。未签到的队伍将被移出。",
+  "ru": "Осталось {0} мин.: чек-ин на {1} скоро закроется. Кто не прошёл чек-ин, выбывает.",
+  "ar": "تبقّى {0} دقيقة فقط: سيُغلق تأكيد الحضور في {1} قريبًا. من لم يؤكد حضوره يُستبعد."
+ },
+ "tc_done_ok": {
+  "en": "Checked in for {0}. Good luck!",
+  "de": "Für {0} eingecheckt. Viel Erfolg!",
+  "zh": "已签到 {0}。祝你好运！",
+  "ru": "Чек-ин на {0} пройден. Удачи!",
+  "ar": "تم تأكيد الحضور في {0}. بالتوفيق!"
+ },
+ "tc_err_closed": {
+  "en": "Check-in is not open right now.",
+  "de": "Der Check-in ist gerade nicht offen.",
+  "zh": "签到当前未开放。",
+  "ru": "Чек-ин сейчас не открыт.",
+  "ar": "تأكيد الحضور غير مفتوح الآن."
+ },
+ "tc_err_denied": {
+  "en": "This account can't check in this entry.",
+  "de": "Dieses Konto kann diesen Eintrag nicht einchecken.",
+  "zh": "此账号无法为该队伍签到。",
+  "ru": "Этот аккаунт не может отметить эту заявку.",
+  "ar": "لا يمكن لهذا الحساب تأكيد حضور هذا الفريق."
+ },
+ "tc_err": {
+  "en": "Check-in didn't work. Please try it on the tournament page.",
+  "de": "Einchecken hat nicht geklappt. Versuch es bitte auf der Turnierseite.",
+  "zh": "签到失败。请在赛事页面上重试。",
+  "ru": "Не удалось пройти чек-ин. Попробуй на странице турнира.",
+  "ar": "لم ينجح تأكيد الحضور. جرّب من صفحة البطولة."
+ },
+ "err_ban_forever": {
+  "en": "The ban has no end date.",
+  "de": "Die Sperre gilt ohne Enddatum.",
+  "zh": "该封禁没有结束日期。",
+  "ru": "Блокировка бессрочная.",
+  "ar": "الحظر بلا تاريخ انتهاء."
+ },
+ "err_ban_until": {
+  "en": "The ban ends on {0}.",
+  "de": "Die Sperre endet am {0}.",
+  "zh": "封禁将于 {0} 结束。",
+  "ru": "Блокировка закончится {0}.",
+  "ar": "ينتهي الحظر في {0}."
+ },
+ "err_ban_reason": {
+  "en": "Reason: {0}",
+  "de": "Grund: {0}",
+  "zh": "原因：{0}",
+  "ru": "Причина: {0}",
+  "ar": "السبب: {0}"
  }
 }

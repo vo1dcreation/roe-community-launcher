@@ -56,6 +56,10 @@ public sealed class UserSettings
     public bool AutostartOpen { get; set; } = true;
     /// <summary>Freunden zeigen, wenn man in der Lounge Solitär spielt (Status über die Support-Seite).</summary>
     public bool SolitaireStatus { get; set; } = true;
+    /// <summary>Anderen „abwesend“ zeigen, wenn seit 10 Minuten keine Eingabe kam.</summary>
+    public bool ShowAway { get; set; } = true;
+    /// <summary>Schon gezeigte Turnier-Hinweise ("open:Eintrag", "late:Eintrag"), damit nach einem Neustart nichts doppelt kommt.</summary>
+    public List<string> TourNotified { get; set; } = new();
     /// <summary>Community-Funktionen der Support-Seite (Avatare, Roadmap, Solitär online, Profile, Postfach, Streams).</summary>
     public bool CommunityOnline { get; set; } = true;
     /// <summary>Hinweis zum Datenschutz beim ersten Start schon gezeigt.</summary>

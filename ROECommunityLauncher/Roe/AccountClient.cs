@@ -352,12 +352,36 @@ public static class AccountClient
     }
 
     // ---------- Konten ----------
-    private static async Task<string> StopRefused(string reply, string? name)
+    private static async Task<string> StopRefused(string reply, string? name, string ip, string folder, string token = "")
     {
-        await Task.CompletedTask;
         if (reply == "LIMIT") throw new InvalidOperationException(Loc.T("err_limit"));
-        if (reply == "BANNED") throw new InvalidOperationException(string.IsNullOrEmpty(name) ? Loc.T("err_banned_addr") : Loc.T("err_banned", name));
+        if (reply == "BANNED")
+        {
+            var text = string.IsNullOrEmpty(name) ? Loc.T("err_banned_addr") : Loc.T("err_banned", name);
+            throw new InvalidOperationException(text + await BanDetailsAsync(ip, folder, token));
+        }
         throw new InvalidOperationException(Loc.T("err_reply", SafeName(reply)));
+    }
+
+    /// <summary>
+    /// Nach BANNED: bis wann und warum (BAN, seit 05.12.2026). „OK &lt;bis&gt; &lt;Grund&gt;“, bis = Unix-Sekunden, 0 = dauerhaft,
+    /// Grund prozentkodiert oder „-“. Ältere Server kennen BAN nicht: dann bleibt es beim allgemeinen Text.
+    /// </summary>
+    private static async Task<string> BanDetailsAsync(string ip, string folder, string token)
+    {
+        try
+        {
+            var reply = await InvokeAsync(ip, folder, token != "" ? $"BAN {token}" : "BAN") ?? "";
+            var m = Regex.Match(reply, @"^OK (\d{1,12}) (\S+)");
+            if (!m.Success) return "";
+            var until = long.Parse(m.Groups[1].Value);
+            var reason = m.Groups[2].Value == "-" ? "" : Uri.UnescapeDataString(m.Groups[2].Value);
+            reason = new string(reason.Where(c => !char.IsControl(c)).Take(200).ToArray()).Trim();
+            var when = until == 0 ? Loc.T("err_ban_forever")
+                : Loc.T("err_ban_until", DateTimeOffset.FromUnixTimeSeconds(until).ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture));
+            return "\n\n" + when + (reason != "" ? "\n" + Loc.T("err_ban_reason", reason) : "");
+        }
+        catch { return ""; }
     }
 
     /// <summary>Neues Konto; null, wenn der Server keinen Account-Dienst hat.</summary>
@@ -374,7 +398,7 @@ public static class AccountClient
                 accounts.Insert(0, e); AccountStore.Save(folder, accounts);
                 return e;
             }
-            if (reply != "NAME-REQUIRED") await StopRefused(reply, null);
+            if (reply != "NAME-REQUIRED") await StopRefused(reply, null, ip, folder);
             name = await prompt.AskNameAsync(null) ?? throw new OperationCanceledException();
         }
         while (true)
@@ -388,7 +412,7 @@ public static class AccountClient
                 accounts.Insert(0, e); AccountStore.Save(folder, accounts);
                 return e;
             }
-            if (reply != "TAKEN" && reply != "INVALID") await StopRefused(reply, name);
+            if (reply != "TAKEN" && reply != "INVALID") await StopRefused(reply, name, ip, folder);
             name = await prompt.AskNameAsync(Loc.T("ask_name_taken", name)) ?? throw new OperationCanceledException();
         }
     }
@@ -453,7 +477,7 @@ public static class AccountClient
                 AccountStore.SortByUse(accounts); AccountStore.Save(folder, accounts);
                 return new Login { Uid = m.Groups[1].Value, Name = entry.Name };
             }
-            await StopRefused(reply, entry.Name);
+            await StopRefused(reply, entry.Name, ip, folder, entry.Token);
         }
     }
 

@@ -91,14 +91,15 @@ public static class ReportService
     /// Eigene Tickets: über das angemeldete Konto (auch Tickets von anderen PCs) und über gespeicherte Nummer und Code.
     /// Gesendet werden nur Server, Name, Fingerabdruck und Nummer/Code; zurück kommen Beschreibung, Stand und Antwort.
     /// </summary>
-    public static async Task<List<TicketView>> MyTicketsAsync(string supportUrl, TicketAccount? account, IEnumerable<Models.TicketRef> tickets)
+    public static async Task<List<TicketView>> MyTicketsAsync(string supportUrl, TicketAccount? account, IEnumerable<Models.TicketRef> tickets, string? close = null)
     {
         var refs = tickets.Where(t => t.Code != "").Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
         var result = new List<TicketView>();
         if (refs.Count == 0 && account == null) return result;
         var url = supportUrl.TrimEnd('/') + "/api/my-tickets.php";
-        ActivityLog.Net($"HTTPS {new Uri(url).Host} · my tickets ({(account != null ? "account, " : "")}{refs.Count} saved)");
+        ActivityLog.Net($"HTTPS {new Uri(url).Host} · my tickets ({(account != null ? "account, " : "")}{refs.Count} saved{(close != null ? ", close " + close : "")})");
         var body = new Dictionary<string, object> { ["tickets"] = refs };
+        if (close != null) body["close"] = close;   // „Problem gelöst“: Ticket schließen (nur ein eigenes)
         if (account != null) { body["server"] = account.Server; body["name"] = account.Name; body["owner"] = account.Owner; }
         using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
         using var resp = await Http.PostAsync(url, content);

@@ -95,8 +95,17 @@ public static class SolitaireService
         await PostAsync(supportUrl, "status", b);
     }
 
-    /// <summary>Welche der Namen gerade Solitär spielen (Name klein → seit).</summary>
-    public static async Task<Dictionary<string, DateTimeOffset>?> WhoAsync(string supportUrl, string server, IEnumerable<string> names)
+    /// <summary>„Abwesend“ an/aus (keine Eingabe seit einigen Minuten). Nur wenn in den Einstellungen erlaubt.</summary>
+    public static async Task AwayAsync(string supportUrl, RmIdentity who, bool away)
+    {
+        var b = Body("away", who); b["away"] = away;
+        await PostAsync(supportUrl, "away", b);
+    }
+
+    /// <summary>Wer der Genannten gerade Solitär spielt (Name → seit) und wer abwesend ist.</summary>
+    public sealed record WhoState(Dictionary<string, DateTimeOffset> Playing, HashSet<string> Away);
+
+    public static async Task<WhoState?> WhoAsync(string supportUrl, string server, IEnumerable<string> names)
     {
         var b = Body("who", null); b["server"] = server; b["names"] = names.Take(200).ToArray();
         var j = await PostAsync(supportUrl, "friends", b);
@@ -104,6 +113,9 @@ public static class SolitaireService
         var d = new Dictionary<string, DateTimeOffset>(StringComparer.OrdinalIgnoreCase);
         if (j!.Value.TryGetProperty("playing", out var arr) && arr.ValueKind == JsonValueKind.Array)
             foreach (var x in arr.EnumerateArray()) { var n = Str(x, "name"); if (n != "") d[n] = DateTimeOffset.FromUnixTimeSeconds(Math.Max(0, Long(x, "since"))); }
-        return d;
+        var away = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (j.Value.TryGetProperty("away", out var aw) && aw.ValueKind == JsonValueKind.Array)
+            foreach (var x in aw.EnumerateArray()) { var n = Str(x, "name"); if (n != "") away.Add(n); }
+        return new WhoState(d, away);
     }
 }

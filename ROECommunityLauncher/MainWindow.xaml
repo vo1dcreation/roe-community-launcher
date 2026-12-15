@@ -327,6 +327,8 @@
          <TextBlock x:Name="SteamBannerText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
         </DockPanel>
        </Border>
+       <!-- Eigene Turniere (ROE-OS): Anmeldung, Check-in mit Knopf, Turnierseite, Kalender -->
+       <Border CornerRadius="5" x:Name="TourBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
        <!-- Nächstes Event (News-Eintrag mit "start"): Countdown in Ortszeit -->
        <Border CornerRadius="5" x:Name="EventBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
         <DockPanel>
@@ -614,7 +616,7 @@
          </Button>
          <Button x:Name="AdminButton" Style="{StaticResource SkewOutlineButton}" Height="60" MinWidth="210" Margin="0,0,14,0" Click="Admin_Click" Visibility="Collapsed">
           <StackPanel Orientation="Horizontal" Margin="24,2,24,0" HorizontalAlignment="Center">
-           <TextBlock Text="&#xf1de;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,2"/>
+           <TextBlock Text="&#xf0ac;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,12,2"/>
            <TextBlock x:Name="AdminButtonText" FontSize="16" FontWeight="Black" VerticalAlignment="Center" Margin="0,2,0,0"/>
           </StackPanel>
          </Button>
@@ -1537,6 +1539,7 @@
          <CheckBox x:Name="ChatWorldBox" Content="{loc:T set_chat_world}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="ChatStoreBox" Content="{loc:T set_chat_store}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="SolStatusBox" Content="{loc:T set_sol_status}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
+         <CheckBox x:Name="AwayBox" Content="{loc:T set_away}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="CommunityBox" Content="{loc:T set_community}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,4"/>
          <TextBlock Text="{loc:T set_community_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,10"/>
          <DockPanel>

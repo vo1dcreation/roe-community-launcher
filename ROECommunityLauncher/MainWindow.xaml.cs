@@ -100,6 +100,8 @@ public partial class MainWindow : Window
         InitLeaderboard();
         InitRoadmap();
         InitSolitaireOnline();
+        InitAway();
+        InitTournaments();
         InitFriends(); InitTickets(); InitNotify(); InitProfile(); InitNames();
         FitToScreen();
         OnReady(async () =>
@@ -371,6 +373,7 @@ public partial class MainWindow : Window
         _ = UpdatePresenceAsync();
         OnProfileIdentityChanged();
         if (IsInitialized && _ticketAt != DateTime.MinValue) _ = CheckTicketsAsync(true);
+        if (IsInitialized) _ = RefreshTournamentsAsync();
     }
 
     private void LoadAccounts()
@@ -397,6 +400,7 @@ public partial class MainWindow : Window
         if (item?.Account is { Token: not "" }) _ = RefreshRoleAsync(item.Account);
         if (IsInitialized && _social?.Key != (SelectedServer?.Address + "|" + item?.Account?.Name)) ResetSocial();
         OnProfileIdentityChanged();
+        if (IsInitialized) _ = RefreshTournamentsAsync();
     }
 
     // ---------- Serverstatus ----------
@@ -547,10 +551,10 @@ public partial class MainWindow : Window
             // Konto, das der Server auf seine Webseite lässt (wie in Barrufets join-roe-os, 14.12.2026)
             if (role is "gm" or "admin" or "editor" or "public")
             {
-                // GMs und Admins: Admin-Seite; alle anderen mit Webzugang: Raum-Editor (eigene Räume)
-                var admin = role is "gm" or "admin";
-                AdminButtonText.Text = Loc.T(admin ? "btn_admin" : "btn_room_editor").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
-                AdminButton.ToolTip = Loc.T(admin ? "btn_admin_tip" : "btn_room_editor_tip");
+                // Seit 15.12. ist alles eine Seite (roe-os.de/app). Ein Knopf für alle Rollen, gleich benannt wie in
+                // Barrufets Launcher („Server Website“), damit der Support bei beiden „der Knopf neben Spielen“ sagen kann.
+                AdminButtonText.Text = Loc.T("btn_server_web").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+                AdminButton.ToolTip = Loc.T("btn_server_web_tip");
                 TournamentsNav.Visibility = Visibility.Visible;
                 AdminButton.Visibility = Visibility.Visible;
                 ReplaysButtonText.Text = Loc.T("btn_replays").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
@@ -734,6 +738,7 @@ public partial class MainWindow : Window
             _busy = false;
             _gameRunning = false;
             _ = UpdatePresenceAsync();
+            _ = RefreshTournamentsAsync();
             _s = RoeSettings.Load();
             var status = StatusText.Text;
             RefreshAll();
@@ -867,6 +872,8 @@ public partial class MainWindow : Window
         var sol = SolStatusBox.IsChecked == true;
         if (!sol && _u.SolitaireStatus) _ = SendSolPresenceAsync(false);
         _u.SolitaireStatus = sol;
+        _u.ShowAway = AwayBox.IsChecked == true;
+        if (!_u.ShowAway && _awayOn) _ = UpdateAwayAsync();
         var community = CommunityBox.IsChecked == true;
         if (community != _u.CommunityOnline)
         {
@@ -1104,6 +1111,7 @@ public partial class MainWindow : Window
             ChatWorldBox.IsChecked = _u.ChatWorldHint;
             ChatStoreBox.IsChecked = _u.ChatStore;
             SolStatusBox.IsChecked = _u.SolitaireStatus;
+            AwayBox.IsChecked = _u.ShowAway;
             CommunityBox.IsChecked = _u.CommunityOnline;
             LoadNotifySettings();
             UpdateState.Text = UpdateService.Configured(_cfg.UpdateRepo) ? Loc.T("upd_current", UpdateService.Current.ToString(3)) : Loc.T("upd_off");

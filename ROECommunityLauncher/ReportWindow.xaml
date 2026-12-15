@@ -47,6 +47,7 @@
 
     <DockPanel Margin="0,18,0,0">
      <Button x:Name="PreviewButton" DockPanel.Dock="Left" Content="{loc:T rep_preview}" Click="Preview_Click" MinWidth="110"/>
+     <Button x:Name="MyTicketsLink" DockPanel.Dock="Left" Style="{StaticResource LinkButton}" Click="MyTickets_Click" VerticalAlignment="Center" Margin="14,0,0,0" Visibility="Collapsed"/>
      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
       <Button Content="{loc:T btn_cancel}" IsCancel="True" MinWidth="110" Margin="0,0,10,0"/>
       <Button x:Name="SendButton" Content="{loc:T rep_send}" Click="Send_Click" Style="{StaticResource PrimaryButton}" MinWidth="130" Margin="0"/>
