@@ -22,7 +22,7 @@ public static class UpdateService
 
     private static HttpClient CreateClient()
     {
-        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = 1024 * 1024 };
+        var c = new HttpClient(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = 1024 * 1024 };
         c.DefaultRequestHeaders.UserAgent.ParseAdd($"ROECommunityLauncher/{Current.ToString(3)}");
         c.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         return c;

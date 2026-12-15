@@ -40,7 +40,7 @@ public sealed record MailItem(int Id, string From, string Body, DateTimeOffset A
 /// </summary>
 public static class ProfileService
 {
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10) };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(10) };
 
     /// <summary>Erlaubte Social-Links: nur Benutzernamen, die Adresse baut der Launcher selbst (wie auf der Support-Seite geprüft).</summary>
     public static readonly (string Key, string Icon, string Color, string Pattern)[] LinkKinds =

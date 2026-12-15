@@ -40,14 +40,14 @@ public static class NewsService
 
     private static HttpClient CreateClient()
     {
-        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = MaxBytes };
+        var c = new HttpClient(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = MaxBytes };
         c.DefaultRequestHeaders.UserAgent.ParseAdd($"ROECommunityLauncher/{UpdateService.Current.ToString(3)}");
         return c;
     }
 
     public static string CacheFile => Path.Combine(AppPaths.ConfigDir, "news.cache.json");
     public static string ImageCacheDir => Path.Combine(AppPaths.ConfigDir, "news-images");
-    private static readonly HttpClient ImageHttp = new() { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = MaxImageBytes };
+    private static readonly HttpClient ImageHttp = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = MaxImageBytes };
 
     public static bool Configured(string url) => Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps;
 

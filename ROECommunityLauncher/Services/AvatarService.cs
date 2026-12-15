@@ -26,7 +26,7 @@ public sealed class AvatarService
 
     private sealed class Entry { public string Id = ""; public string Discord = ""; public bool DiscordLinked; public DateTime At; }
 
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(8) };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(8) };
     private static readonly Dictionary<string, ImageSource> Builtin = new();
     private readonly Dictionary<string, Entry> _known = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ImageSource?> _discordImages = new();

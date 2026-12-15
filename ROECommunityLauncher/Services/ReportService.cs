@@ -16,7 +16,7 @@ public static class ReportService
 
     private static HttpClient CreateClient()
     {
-        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        var c = new HttpClient(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(30) };
         c.DefaultRequestHeaders.UserAgent.ParseAdd($"ROECommunityLauncher/{UpdateService.Current.ToString(3)}");
         c.DefaultRequestHeaders.Add("X-RoE-Launcher", UpdateService.Current.ToString(3));
         return c;

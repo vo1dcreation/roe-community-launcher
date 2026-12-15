@@ -39,7 +39,7 @@ public sealed class LiveStream : INotifyPropertyChanged
 public static class StreamService
 {
     private const int MaxFeedBytes = 256 * 1024, MaxThumbBytes = 1024 * 1024;
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = MaxThumbBytes };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = MaxThumbBytes };
     private static readonly Dictionary<string, ImageSource> ThumbCache = new();
 
     static StreamService() => Http.DefaultRequestHeaders.UserAgent.ParseAdd($"ROECommunityLauncher/{UpdateService.Current.ToString(3)}");

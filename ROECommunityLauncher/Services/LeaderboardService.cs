@@ -152,7 +152,7 @@ public sealed class LiveState
 public static class LeaderboardService
 {
     private const int MaxBytes = 512 * 1024;
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(12), MaxResponseContentBufferSize = MaxBytes };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(12), MaxResponseContentBufferSize = MaxBytes };
     private static readonly Dictionary<string, (DateTime At, string? ETag, string Body)> Cache = new();
     private static readonly Regex Word = new("^[a-z0-9-]{1,16}$");
 

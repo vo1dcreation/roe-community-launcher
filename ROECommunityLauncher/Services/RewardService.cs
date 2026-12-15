@@ -21,7 +21,7 @@ public sealed record PlayerBadge(string Id, string Note, DateTime? At);
 /// </summary>
 public static class RewardService
 {
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10) };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(10) };
     private static readonly Regex IdRx = new("^rw_[a-z0-9_]{1,56}$", RegexOptions.Compiled);
     private static readonly Regex PathRx = new("^assets/rewards/[a-z0-9_\\-]{1,80}\\.(png|jpg)$", RegexOptions.Compiled);
     private static Dictionary<string, Reward> _catalog = new();

@@ -11,7 +11,7 @@ public static class FaqService
 {
     public sealed record Item(int Id, string Category, string Question, string Answer);
 
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(8) };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(8) };
     private static List<Item>? _cache;
     private static string _cacheLang = "";
     private static DateTime _at = DateTime.MinValue;

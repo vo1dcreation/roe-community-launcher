@@ -20,7 +20,7 @@ public static class DownloadService
 
     private static HttpClient CreateClient()
     {
-        var c = new HttpClient(new HttpClientHandler { AllowAutoRedirect = true }) { Timeout = Timeout.InfiniteTimeSpan, MaxResponseContentBufferSize = 16 * 1024 * 1024 };
+        var c = new HttpClient(NetHandler.Create()) { Timeout = Timeout.InfiniteTimeSpan, MaxResponseContentBufferSize = 16 * 1024 * 1024 };
         c.DefaultRequestHeaders.UserAgent.ParseAdd("ROECommunityLauncher/0.3");
         return c;
     }

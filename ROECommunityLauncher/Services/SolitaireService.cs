@@ -16,7 +16,7 @@ public sealed record SolSubmit(bool Ok, string Error, int Rank, int Total, long 
 /// </summary>
 public static class SolitaireService
 {
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10) };
+    private static readonly HttpClient Http = new(NetHandler.Create()) { Timeout = TimeSpan.FromSeconds(10) };
 
     static SolitaireService()
     {
