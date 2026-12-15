@@ -370,6 +370,7 @@ public partial class MainWindow : Window
         ResetSocial();
         _ = UpdatePresenceAsync();
         OnProfileIdentityChanged();
+        if (IsInitialized && _ticketAt != DateTime.MinValue) _ = CheckTicketsAsync(true);
     }
 
     private void LoadAccounts()

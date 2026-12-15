@@ -35,7 +35,8 @@
     <CheckBox x:Name="NotifyBox" Content="{loc:T rep_notify}" Margin="0,0,0,14"/>
 
     <CheckBox x:Name="LogBox" Content="{loc:T rep_attach_log}" IsChecked="True" Margin="0,0,0,8"/>
-    <CheckBox x:Name="DiagBox" Content="{loc:T rep_attach_diag}" IsChecked="True" Margin="0,0,0,14"/>
+    <CheckBox x:Name="DiagBox" Content="{loc:T rep_attach_diag}" IsChecked="True" Margin="0,0,0,8"/>
+    <CheckBox x:Name="AccountBox" IsChecked="True" Visibility="Collapsed" Margin="0,0,0,14"/>
 
     <DockPanel Margin="0,0,0,6">
      <Button DockPanel.Dock="Right" Content="{loc:T rep_privacy}" Style="{StaticResource LinkButton}" Click="Privacy_Click" VerticalAlignment="Center" Margin="10,0,0,0"/>

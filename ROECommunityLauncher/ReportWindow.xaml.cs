@@ -11,11 +11,17 @@ namespace ROECommunityLauncher;
 public partial class ReportWindow : Window
 {
     private readonly string _supportUrl, _server, _system;
+    private readonly ReportService.TicketAccount? _account;
     private string? _diagnostics;   // einmal ausgeführt, dann wiederverwendet
+    /// <summary>Ticket wurde dem Spielkonto zugeordnet (dann im Launcher unter „Meine Tickets“).</summary>
+    public bool Linked { get; private set; }
 
-    public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "")
+    public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "", ReportService.TicketAccount? account = null)
     {
         InitializeComponent();
+        _account = account;
+        AccountBox.Visibility = account != null ? Visibility.Visible : Visibility.Collapsed;
+        if (account != null) AccountBox.Content = Loc.T("rep_link_account", account.Name);
         SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
         Owner = owner;
         _supportUrl = supportUrl; _server = server; _system = system;
@@ -123,11 +129,14 @@ public partial class ReportWindow : Window
             var r = await BuildAsync();
             if (r == null) return;
             State(Loc.T("rep_sending"));
-            var res = await ReportService.SendAsync(_supportUrl, r);
+            var res = await ReportService.SendAsync(_supportUrl, r, AccountBox.IsChecked == true ? _account : null);
+            Linked = AccountBox.IsChecked == true && _account != null;
             Sent = res;
             try { Clipboard.SetText($"{res.Ticket}  {res.Code}"); } catch { }
             State("");
-            if (Dlg.Show(this, Loc.T("rep_done", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            if (Linked)
+                Dlg.Show(this, Loc.T("rep_done_linked", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
+            else if (Dlg.Show(this, Loc.T("rep_done", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
                 try { Process.Start(new ProcessStartInfo(res.StatusUrl) { UseShellExecute = true }); } catch { }
             DialogResult = true;
         }

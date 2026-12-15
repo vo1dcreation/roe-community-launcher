@@ -4108,13 +4108,6 @@
   "ru": "Ответ поддержки",
   "ar": "رد من الدعم"
  },
- "tk_answer": {
-  "de": "Ticket {0} · {1}\n\n{2}\n\nStatusseite im Browser öffnen?",
-  "en": "Ticket {0} · {1}\n\n{2}\n\nOpen the status page in your browser?",
-  "zh": "工单 {0} · {1}\n\n{2}\n\n在浏览器中打开状态页面吗？",
-  "ru": "Тикет {0} · {1}\n\n{2}\n\nОткрыть страницу статуса в браузере?",
-  "ar": "التذكرة {0} · {1}\n\n{2}\n\nهل تريد فتح صفحة الحالة في المتصفح؟"
- },
  "tr_net11_h": {
   "de": "Antworten auf eigene Meldungen",
   "en": "Replies to your own reports",
@@ -7362,5 +7355,110 @@
   "zh": "账号已在游戏中改名：{0} → {1}。个人资料、头像、奖励和信箱已一并转移。",
   "ru": "Аккаунт переименован в игре: {0} → {1}. Профиль, аватар, награды и почта перенесены.",
   "ar": "تمت إعادة تسمية الحساب في اللعبة: {0} → {1}. تم نقل الملف الشخصي والصورة الرمزية والمكافآت وصندوق البريد."
+ },
+ "tk_new_many": {
+  "en": "{0} new support replies",
+  "de": "{0} neue Antworten vom Support",
+  "zh": "{0} 条新的客服回复",
+  "ru": "Новых ответов поддержки: {0}",
+  "ar": "{0} ردود جديدة من الدعم"
+ },
+ "tk_mine_btn": {
+  "en": "My tickets ({0})",
+  "de": "Meine Tickets ({0})",
+  "zh": "我的工单 ({0})",
+  "ru": "Мои обращения ({0})",
+  "ar": "تذاكري ({0})"
+ },
+ "tk_mine": {
+  "en": "My tickets",
+  "de": "Meine Tickets",
+  "zh": "我的工单",
+  "ru": "Мои обращения",
+  "ar": "تذاكري"
+ },
+ "tk_mine_empty": {
+  "en": "No tickets yet. If something doesn't work, use \"Report a problem\".",
+  "de": "Noch keine Tickets. Wenn etwas nicht klappt, nutze „Problem melden“.",
+  "zh": "还没有工单。遇到问题时，请使用“报告问题”。",
+  "ru": "Обращений пока нет. Если что-то не работает, нажми «Сообщить о проблеме».",
+  "ar": "لا توجد تذاكر بعد. إذا لم يعمل شيء، استخدم \"الإبلاغ عن مشكلة\"."
+ },
+ "tk_mine_noacc": {
+  "en": "Choose your game account at the top to also see tickets you sent from another PC.",
+  "de": "Wähle oben dein Spielkonto, dann siehst du auch Tickets, die du von einem anderen PC gesendet hast.",
+  "zh": "在上方选择你的游戏账号，即可同时查看你在其他电脑上提交的工单。",
+  "ru": "Выбери вверху свой игровой аккаунт, чтобы видеть и обращения, отправленные с другого ПК.",
+  "ar": "اختر حساب اللعبة في الأعلى لترى أيضًا التذاكر التي أرسلتها من جهاز آخر."
+ },
+ "tk_status_new": {
+  "en": "RECEIVED",
+  "de": "EINGEGANGEN",
+  "zh": "已收到",
+  "ru": "ПОЛУЧЕНО",
+  "ar": "تم الاستلام"
+ },
+ "tk_status_open": {
+  "en": "IN PROGRESS",
+  "de": "IN BEARBEITUNG",
+  "zh": "处理中",
+  "ru": "В РАБОТЕ",
+  "ar": "قيد المعالجة"
+ },
+ "tk_status_answered": {
+  "en": "ANSWERED",
+  "de": "BEANTWORTET",
+  "zh": "已回复",
+  "ru": "ЕСТЬ ОТВЕТ",
+  "ar": "تم الرد"
+ },
+ "tk_status_closed": {
+  "en": "CLOSED",
+  "de": "ERLEDIGT",
+  "zh": "已关闭",
+  "ru": "ЗАКРЫТО",
+  "ar": "مغلقة"
+ },
+ "tk_unread": {
+  "en": "new reply",
+  "de": "neue Antwort",
+  "zh": "新回复",
+  "ru": "новый ответ",
+  "ar": "رد جديد"
+ },
+ "tk_yours": {
+  "en": "Your report",
+  "de": "Deine Meldung",
+  "zh": "你的报告",
+  "ru": "Твоё сообщение",
+  "ar": "بلاغك"
+ },
+ "tk_reply": {
+  "en": "Support reply · {0}",
+  "de": "Antwort vom Support · {0}",
+  "zh": "客服回复 · {0}",
+  "ru": "Ответ поддержки · {0}",
+  "ar": "رد الدعم · {0}"
+ },
+ "tk_waiting": {
+  "en": "No reply yet. You'll get a notice here as soon as we answer.",
+  "de": "Noch keine Antwort. Sobald wir antworten, bekommst du hier einen Hinweis.",
+  "zh": "暂无回复。我们回复后，你会在这里收到提示。",
+  "ru": "Ответа пока нет. Как только мы ответим, здесь появится уведомление.",
+  "ar": "لا يوجد رد بعد. ستصلك إشارة هنا فور ردنا."
+ },
+ "rep_link_account": {
+  "en": "Link to my account {0} (see the reply in the launcher, also on other PCs)",
+  "de": "Mit meinem Konto {0} verknüpfen (Antwort im Launcher sehen, auch auf anderen PCs)",
+  "zh": "关联到我的账号 {0}（在启动器中查看回复，其他电脑也可以）",
+  "ru": "Привязать к аккаунту {0} (ответ виден в лаунчере, и на других ПК)",
+  "ar": "ربط بحسابي {0} (رؤية الرد في المشغل، حتى على أجهزة أخرى)"
+ },
+ "rep_done_linked": {
+  "en": "Thanks! Your report has been received.\n\nTicket: {0}\nAccess code: {1}\n\nThe ticket is linked to your account. You'll see the reply under \"My tickets\" in the launcher, no code needed. Ticket and code were also copied to the clipboard.",
+  "de": "Danke! Dein Bericht ist eingegangen.\n\nTicketnummer: {0}\nZugangscode: {1}\n\nDas Ticket hängt an deinem Konto. Die Antwort siehst du im Launcher unter „Meine Tickets“, ganz ohne Code. Nummer und Code liegen zusätzlich in der Zwischenablage.",
+  "zh": "谢谢！你的报告已收到。\n\n工单号：{0}\n访问码：{1}\n\n该工单已关联到你的账号。你可以在启动器的“我的工单”中查看回复，无需访问码。工单号和访问码也已复制到剪贴板。",
+  "ru": "Спасибо! Твой отчёт получен.\n\nНомер: {0}\nКод доступа: {1}\n\nОбращение привязано к твоему аккаунту. Ответ появится в лаунчере в разделе «Мои обращения», код не нужен. Номер и код также скопированы в буфер обмена.",
+  "ar": "شكرًا! تم استلام بلاغك.\n\nرقم التذكرة: {0}\nرمز الوصول: {1}\n\nالتذكرة مرتبطة بحسابك. سترى الرد في المشغل ضمن \"تذاكري\" دون الحاجة إلى رمز. تم نسخ الرقم والرمز أيضًا إلى الحافظة."
  }
 }

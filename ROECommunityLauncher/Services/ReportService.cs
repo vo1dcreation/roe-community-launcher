@@ -81,27 +81,39 @@ public static class ReportService
 
     public sealed record TicketState(string Ticket, string Status, string Answered, string Answer);
 
-    /// <summary>Stand eigener Tickets abfragen (nur Nummer und Code werden gesendet; Antwort: Status und Antworttext).</summary>
-    public static async Task<List<TicketState>> TicketStatesAsync(string supportUrl, IEnumerable<Models.TicketRef> tickets)
+    /// <summary>Angemeldetes Spielkonto (Server, Name, Fingerabdruck wie bei Profil und Avatar) für „Meine Tickets“.</summary>
+    public sealed record TicketAccount(string Server, string Name, string Owner);
+
+    /// <summary>Ein eigenes Ticket mit Beschreibung, Stand und Antwort (Zeiten als UTC-Text vom Server).</summary>
+    public sealed record TicketView(string Ticket, string Created, string Status, string Category, string Description, string Answered, string Answer);
+
+    /// <summary>
+    /// Eigene Tickets: über das angemeldete Konto (auch Tickets von anderen PCs) und über gespeicherte Nummer und Code.
+    /// Gesendet werden nur Server, Name, Fingerabdruck und Nummer/Code; zurück kommen Beschreibung, Stand und Antwort.
+    /// </summary>
+    public static async Task<List<TicketView>> MyTicketsAsync(string supportUrl, TicketAccount? account, IEnumerable<Models.TicketRef> tickets)
     {
-        var list = tickets.Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
-        var result = new List<TicketState>();
-        if (list.Count == 0) return result;
-        var url = supportUrl.TrimEnd('/') + "/api/ticket-status.php";
-        ActivityLog.Net($"HTTPS {new Uri(url).Host} · ticket status ({list.Count})");
-        using var content = new StringContent(JsonSerializer.Serialize(new { tickets = list }), Encoding.UTF8, "application/json");
+        var refs = tickets.Where(t => t.Code != "").Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
+        var result = new List<TicketView>();
+        if (refs.Count == 0 && account == null) return result;
+        var url = supportUrl.TrimEnd('/') + "/api/my-tickets.php";
+        ActivityLog.Net($"HTTPS {new Uri(url).Host} · my tickets ({(account != null ? "account, " : "")}{refs.Count} saved)");
+        var body = new Dictionary<string, object> { ["tickets"] = refs };
+        if (account != null) { body["server"] = account.Server; body["name"] = account.Name; body["owner"] = account.Owner; }
+        using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
         using var resp = await Http.PostAsync(url, content);
         if (!resp.IsSuccessStatusCode) throw new InvalidOperationException($"HTTP {(int)resp.StatusCode}");
         var text = await resp.Content.ReadAsStringAsync();
-        if (text.Length > 256 * 1024) throw new InvalidOperationException("response too large");
+        if (text.Length > 512 * 1024) throw new InvalidOperationException("response too large");
         using var doc = JsonDocument.Parse(text);
         if (!doc.RootElement.TryGetProperty("tickets", out var arr) || arr.ValueKind != JsonValueKind.Array) return result;
-        foreach (var el in arr.EnumerateArray())
+        foreach (var el in arr.EnumerateArray().Take(40))
         {
-            string S(string k) => el.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
-            var ticket = S("ticket");
+            string S(string k, int max) => el.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
+                ? new string((v.GetString() ?? "").Where(c => c == '\n' || !char.IsControl(c)).Take(max).ToArray()) : "";
+            var ticket = S("ticket", 16);
             if (!Regex.IsMatch(ticket, "^RoE-[A-Z0-9]{6}$")) continue;
-            result.Add(new TicketState(ticket, S("status"), S("answered"), S("answer")));
+            result.Add(new TicketView(ticket, S("created", 24), S("status", 12), S("category", 16), S("description", 4000), S("answered", 24), S("answer", 8000)));
         }
         return result;
     }
@@ -109,14 +121,16 @@ public static class ReportService
     public static string StatusUrl(string supportUrl, string ticket) =>
         supportUrl.TrimEnd('/') + "/status.php?lang=" + Uri.EscapeDataString(Loc.Lang) + "&t=" + Uri.EscapeDataString(ticket);
 
-    public static async Task<Result> SendAsync(string supportUrl, Report r)
+    public static async Task<Result> SendAsync(string supportUrl, Report r, TicketAccount? account = null)
     {
         var url = supportUrl.TrimEnd('/') + "/api/report.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · problem report ({r.Category}, log {(r.Log == "" ? "no" : "yes")}, diagnostics {(r.Diagnostics == "" ? "no" : "yes")})");
         var body = new
         {
             lang = Loc.Lang, category = r.Category, description = r.Description, contact = r.Contact, notify = r.Notify,
-            consent = true, system = r.System, diagnostics = r.Diagnostics, log = r.Log
+            consent = true, system = r.System, diagnostics = r.Diagnostics, log = r.Log,
+            // Dem Spielkonto zuordnen, damit der Spieler das Ticket unter „Meine Tickets“ sieht (nur wenn gewünscht)
+            account = account == null ? null : new { server = account.Server, name = account.Name, owner = account.Owner }
         };
         // Als fertiger Text mit Content-Length senden: Manche Webhoster (z. B. Strato) lehnen gestückelte Übertragung ab (HTTP 411).
         using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");

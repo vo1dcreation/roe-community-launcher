@@ -1,5 +1,6 @@
-using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using ROECommunityLauncher.Models;
 using ROECommunityLauncher.Services;
@@ -7,10 +8,10 @@ using ROECommunityLauncher.Services;
 namespace ROECommunityLauncher;
 
 /// <summary>
-/// Antworten auf eigene Meldungen: Der Launcher merkt sich Ticketnummer und Code und fragt beim Start, alle 5 Minuten
-/// und beim Zurückkehren ins Fenster (frühestens 2 Minuten nach der letzten Abfrage) nach, solange ein Ticket offen ist.
-/// Neue Antwort → Knopf in der Seitenleiste.
-/// Tickets fallen nach 60 Tagen oder nach gelesener Antwort auf ein geschlossenes Ticket aus der Liste.
+/// Eigene Meldungen: Tickets hängen am angemeldeten Spielkonto (auch von anderen PCs) und zusätzlich an gespeicherter
+/// Nummer und Code (ältere Tickets, Meldungen ohne Konto). Abfrage beim Start, alle 5 Minuten und beim Zurückkehren
+/// ins Fenster (frühestens 2 Minuten nach der letzten). Neue Antwort → Knopf in der Seitenleiste; „Meine Tickets“ zeigt
+/// Meldung und Antwort direkt im Launcher, ohne Statusseite und ohne Code.
 /// </summary>
 public partial class MainWindow
 {
@@ -18,6 +19,10 @@ public partial class MainWindow
     private DateTime _ticketAt = DateTime.MinValue;
     private readonly Dictionary<string, ReportService.TicketState> _ticketNew = new();
     private bool _ticketBusy;
+    private List<ReportService.TicketView> _ticketList = new();
+
+    private ReportService.TicketAccount? TicketAccount =>
+        RmWho is { } w && ReportService.Configured(_cfg.SupportUrl) ? new ReportService.TicketAccount(w.Server, w.Name, w.Owner) : null;
 
     private void InitTickets()
     {
@@ -32,41 +37,53 @@ public partial class MainWindow
     {
         var server = SelectedServer?.Address ?? "";
         var system = ReportService.SystemInfo(server, Dx12Box.IsChecked == true, VoiceBox.IsChecked == true, _s.Firewall);
-        var w = new ReportWindow(this, _cfg.SupportUrl, server, system, preset);
+        var w = new ReportWindow(this, _cfg.SupportUrl, server, system, preset, TicketAccount);
         w.ShowDialog();
         if (w.Sent is { } r)
         {
             _u.Tickets.RemoveAll(t => t.Ticket == r.Ticket);
             _u.Tickets.Add(new TicketRef { Ticket = r.Ticket, Code = r.Code, Created = DateTime.UtcNow, Status = "new" });
-            while (_u.Tickets.Count > 10) _u.Tickets.RemoveAt(0);
+            while (_u.Tickets.Count > 20) _u.Tickets.RemoveAt(0);
             SettingsService.Save(_u);
+            _ = CheckTicketsAsync(true);
         }
     }
 
-    private async Task CheckTicketsAsync()
+    private async Task CheckTicketsAsync(bool force = false)
     {
         if (_ticketBusy || !ReportService.Configured(_cfg.SupportUrl)) return;
         // Alte Einträge entfernen
         if (_u.Tickets.RemoveAll(t => DateTime.UtcNow - t.Created > TimeSpan.FromDays(60)) > 0) SettingsService.Save(_u);
-        var ask = _u.Tickets.Where(t => t.Status != "closed").ToList();
-        if (ask.Count == 0) return;
+        var account = TicketAccount;
+        var ask = _u.Tickets.Where(t => t.Code != "" && t.Status != "closed").ToList();
+        if (ask.Count == 0 && account == null) { _ticketList.Clear(); ShowTicketButton(); return; }
         _ticketBusy = true;
         _ticketAt = DateTime.UtcNow;
         try
         {
-            var states = await ReportService.TicketStatesAsync(_cfg.SupportUrl, ask);
-            foreach (var st in states)
+            var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, account, ask);
+            _ticketNew.Clear();
+            foreach (var st in list)
             {
                 var t = _u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket);
-                if (t == null) continue;
+                if (t == null)
+                {
+                    // Ticket vom Konto (z. B. auf einem anderen PC gemeldet): nur zum Merken, ob die Antwort gelesen ist
+                    var created = DateTime.TryParse(st.Created, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var c) ? c : DateTime.UtcNow;
+                    t = new TicketRef { Ticket = st.Ticket, Code = "", Created = created };
+                    _u.Tickets.Add(t);
+                }
                 t.Status = st.Status;
-                if (st.Answered != "" && st.Answer != "" && st.Answered != t.Seen) _ticketNew[st.Ticket] = st;
+                if (st.Answered != "" && st.Answer != "" && st.Answered != t.Seen)
+                    _ticketNew[st.Ticket] = new ReportService.TicketState(st.Ticket, st.Status, st.Answered, st.Answer);
             }
+            while (_u.Tickets.Count > 20) _u.Tickets.RemoveAt(0);
             SettingsService.Save(_u);
+            _ticketList = list;
             ShowTicketButton();
             if (_ticketNew.Count > 0 && _u.ChatFlash) TaskbarFlash.Start(this);
         }
-        catch (Exception ex) { Services.Log.Write("ticket status: " + ex.Message); }
+        catch (Exception ex) { Services.Log.Write("tickets: " + ex.Message); }
         finally { _ticketBusy = false; }
     }
 
@@ -75,26 +92,104 @@ public partial class MainWindow
         if (!IsInitialized) return;
         var first = _ticketNew.Values.FirstOrDefault();
         SideTicketButton.Visibility = first != null ? Visibility.Visible : Visibility.Collapsed;
-        if (first != null) SideTicketText.Text = Loc.T("tk_new", first.Ticket);
+        if (first != null) SideTicketText.Text = _ticketNew.Count > 1 ? Loc.T("tk_new_many", _ticketNew.Count) : Loc.T("tk_new", first.Ticket);
+        SideMyTicketsButton.Visibility = _ticketList.Count > 0 && first == null ? Visibility.Visible : Visibility.Collapsed;
+        SideMyTicketsText.Text = Loc.T("tk_mine_btn", _ticketList.Count);
     }
 
-    private void SideTicket_Click(object sender, RoutedEventArgs e)
+    private void SideTicket_Click(object sender, RoutedEventArgs e) => ShowMyTickets();
+
+    /// <summary>„Meine Tickets“: jede Meldung mit Stand, eigenem Text und Antwort. Öffnen markiert alle Antworten als gelesen.</summary>
+    private void ShowMyTickets()
     {
-        var st = _ticketNew.Values.FirstOrDefault();
-        if (st == null) return;
-        var when = DateTime.TryParse(st.Answered, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var d)
-            ? d.ToLocalTime().ToString("g") : "";
-        var open = Dlg.Show(this, Loc.T("tk_answer", st.Ticket, when, st.Answer), Loc.T("tk_title"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes;
-        var t = _u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket);
-        if (t != null)
+        var list = new StackPanel();
+        if (_ticketList.Count == 0)
+            list.Children.Add(new TextBlock { Text = Loc.T("tk_mine_empty"), Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 6) });
+        foreach (var t in _ticketList)
         {
-            t.Seen = st.Answered;
-            if (t.Status == "closed") _u.Tickets.Remove(t);
-            SettingsService.Save(_u);
+            var isNew = _ticketNew.ContainsKey(t.Ticket);
+            var card = new StackPanel();
+            var head = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
+            var badge = new Border
+            {
+                CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 2, 8, 2), Margin = new Thickness(10, 0, 0, 0),
+                Background = new SolidColorBrush(t.Status switch { "answered" => Color.FromRgb(0x2E, 0x7D, 0x4F), "closed" => Color.FromRgb(0x44, 0x4C, 0x58), _ => Color.FromRgb(0x8A, 0x5A, 0x12) }),
+                Child = new TextBlock { Text = Loc.T("tk_status_" + (t.Status is "new" or "open" or "answered" or "closed" ? t.Status : "open")), FontSize = 11, FontWeight = FontWeights.Bold }
+            };
+            DockPanel.SetDock(badge, Dock.Right);
+            head.Children.Add(badge);
+            head.Children.Add(new TextBlock
+            {
+                Text = $"{t.Ticket}  ·  {Loc.T("rep_cat_" + t.Category)}  ·  {Local(t.Created)}" + (isNew ? "  ·  " + Loc.T("tk_unread") : ""),
+                FontWeight = FontWeights.Bold, FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
+            });
+            card.Children.Add(head);
+            card.Children.Add(new TextBlock { Text = Loc.T("tk_yours"), FontSize = 11, Opacity = 0.6, Margin = new Thickness(0, 2, 0, 2) });
+            card.Children.Add(new TextBox
+            {
+                Text = t.Description, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
+                Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)), Padding = new Thickness(0), MaxHeight = 140,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+            });
+            if (t.Answer != "")
+            {
+                var ans = new StackPanel();
+                ans.Children.Add(new TextBlock { Text = Loc.T("tk_reply", Local(t.Answered)), FontSize = 11, Opacity = 0.7, Margin = new Thickness(0, 0, 0, 3) });
+                ans.Children.Add(new TextBox
+                {
+                    Text = t.Answer, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
+                    Foreground = Brushes.White, Padding = new Thickness(0)
+                });
+                card.Children.Add(new Border
+                {
+                    Child = ans, Margin = new Thickness(0, 10, 0, 0), Padding = new Thickness(12, 8, 12, 10), CornerRadius = new CornerRadius(6),
+                    Background = new SolidColorBrush(Color.FromArgb(0x22, 0x3C, 0xC8, 0x7A)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x3C, 0xC8, 0x7A)), BorderThickness = new Thickness(1)
+                });
+            }
+            else card.Children.Add(new TextBlock { Text = Loc.T("tk_waiting"), FontSize = 12, Opacity = 0.6, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+            list.Children.Add(new Border
+            {
+                Child = card, Margin = new Thickness(0, 0, 0, 12), Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(8),
+                Background = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new SolidColorBrush(isNew ? Color.FromArgb(0x99, 0x3C, 0xC8, 0x7A) : Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1)
+            });
         }
-        _ticketNew.Remove(st.Ticket);
+        var head2 = new DockPanel { Margin = new Thickness(0, 0, 0, 14) };
+        var close = new Button { Content = Loc.T("btn_close"), Padding = new Thickness(14, 6, 14, 6) };
+        close.Click += (_, _) => CloseProfileEditor();
+        var report = new Button { Content = Loc.T("btn_report"), Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(0, 0, 8, 0) };
+        report.Click += (_, _) => { CloseProfileEditor(); OpenReport(""); };
+        DockPanel.SetDock(close, Dock.Right); DockPanel.SetDock(report, Dock.Right);
+        head2.Children.Add(close); head2.Children.Add(report);
+        head2.Children.Add(new TextBlock { Text = Loc.T("tk_mine").ToUpper(UiCulture), FontSize = 18, FontWeight = FontWeights.Black, VerticalAlignment = VerticalAlignment.Center });
+        var root = new DockPanel();
+        DockPanel.SetDock(head2, Dock.Top);
+        root.Children.Add(head2);
+        if (TicketAccount == null)
+        {
+            var hint = new TextBlock { Text = Loc.T("tk_mine_noacc"), FontSize = 12, Opacity = 0.65, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
+            DockPanel.SetDock(hint, Dock.Top);
+            root.Children.Add(hint);
+        }
+        root.Children.Add(new ScrollViewer { Content = list, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = Math.Max(300, ContentRoot.ActualHeight - 200) });
+        CloseProfileEditor();
+        ShowOverlay(root, Math.Min(820, Math.Max(560, ContentRoot.ActualWidth - 80)), false);
+
+        // Alle gezeigten Antworten gelten als gelesen
+        foreach (var st in _ticketNew.Values)
+        {
+            var r = _u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket);
+            if (r != null) r.Seen = st.Answered;
+        }
+        _u.Tickets.RemoveAll(x => x.Status == "closed" && x.Seen != "" && x.Code != "" && TicketAccount == null && DateTime.UtcNow - x.Created > TimeSpan.FromDays(14));
+        SettingsService.Save(_u);
+        _ticketNew.Clear();
         ShowTicketButton();
-        if (open)
-            try { Process.Start(new ProcessStartInfo(ReportService.StatusUrl(_cfg.SupportUrl, st.Ticket)) { UseShellExecute = true }); } catch { }
     }
+
+    private void SideMyTickets_Click(object sender, RoutedEventArgs e) => ShowMyTickets();
+
+    private static string Local(string utc) =>
+        DateTime.TryParse(utc, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var d)
+            ? d.ToLocalTime().ToString("g") : "";
 }
