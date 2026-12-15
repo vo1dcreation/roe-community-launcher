@@ -155,7 +155,7 @@ public partial class MainWindow : Window
         if (page == "chat") page = "friends";
         if (!_navBack && page != _page) PushPageHistory();
         _page = page;
-        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("roadmap", RoadmapPage), ("lounge", LoungePage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage), ("profile", ProfilePage), ("mail", MailPage) })
+        foreach (var (name, el) in new (string, UIElement)[] { ("play", PlayPage), ("news", NewsPage), ("streams", StreamsPage), ("live", LivePage), ("leaderboard", LeaderboardPage), ("tournaments", TournamentsPage), ("roadmap", RoadmapPage), ("lounge", LoungePage), ("friends", FriendsPage), ("settings", SettingsPage), ("trans", TransPage), ("profile", ProfilePage), ("mail", MailPage) })
         {
             var show = name == page;
             if (show && el.Visibility != Visibility.Visible) FadeIn(el);
@@ -168,6 +168,8 @@ public partial class MainWindow : Window
         FriendsNav.IsChecked = page == "friends";
         LeaderboardNav.IsChecked = page == "leaderboard";
         LiveNav.IsChecked = page == "live";
+        TournamentsNav.IsChecked = page == "tournaments";
+        if (page == "tournaments") _ = LoadTournamentsPageAsync();
         OnLivePageShown(page == "live");
         if (page == "play") RefreshLiveSoon();
         RoadmapTop.Tag = page == "roadmap" ? "on" : null;
@@ -393,7 +395,8 @@ public partial class MainWindow : Window
     {
         AdminButton.Visibility = Visibility.Collapsed;
         ReplaysButton.Visibility = Visibility.Collapsed;
-        TournamentsNav.Visibility = Visibility.Collapsed;
+        // Turniere: für jeden Server mit Domain (die Liste ist öffentlich; Einchecken braucht ein Konto)
+        TournamentsNav.Visibility = TournamentService.Host(SelectedServer?.Address) != null ? Visibility.Visible : Visibility.Collapsed;
         var item = SelectedAccount;
         AccountHint.Text = item?.Account == null ? Loc.T("acct_new_hint") : "";
         AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
@@ -555,7 +558,6 @@ public partial class MainWindow : Window
                 // Barrufets Launcher („Server Website“), damit der Support bei beiden „der Knopf neben Spielen“ sagen kann.
                 AdminButtonText.Text = Loc.T("btn_server_web").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
                 AdminButton.ToolTip = Loc.T("btn_server_web_tip");
-                TournamentsNav.Visibility = Visibility.Visible;
                 AdminButton.Visibility = Visibility.Visible;
                 ReplaysButtonText.Text = Loc.T("btn_replays").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
                 ReplaysButton.Visibility = Visibility.Visible;
@@ -602,12 +604,8 @@ public partial class MainWindow : Window
     /// <summary>„Replays ansehen“: dieselbe Seite, direkt auf „Meine Matches“.</summary>
     private async void Replays_Click(object sender, RoutedEventArgs e) => await OpenAdminPageAsync("my");
 
-    /// <summary>„Turniere“: dieselbe Seite, direkt im Turnierbereich (Barrufets Turniersystem). Keine eigene Launcher-Seite.</summary>
-    private async void TournamentsNav_Click(object sender, RoutedEventArgs e)
-    {
-        TournamentsNav.IsChecked = false;
-        await OpenAdminPageAsync("tournaments");
-    }
+    /// <summary>„Turniere“: eigene Seite mit den Turnieren des Servers (Anmelden/Einchecken über ROE-OS).</summary>
+    private void TournamentsNav_Click(object sender, RoutedEventArgs e) => ShowPage("tournaments");
 
     private async Task OpenAdminPageAsync(string? fragment)
     {

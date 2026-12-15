@@ -114,9 +114,9 @@
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf091;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_leaderboard}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        
-       <!-- Turniere: öffnet Barrufets Turnierbereich im Browser (eingeloggt), keine eigene Seite -->
-       <RadioButton x:Name="TournamentsNav" GroupName="navlink" Click="TournamentsNav_Click" Visibility="Collapsed" ToolTip="{loc:T nav_tournaments_tip}">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf5a2;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_tournaments}" VerticalAlignment="Center"/><TextBlock Text="&#xf35d;" Style="{StaticResource Icon}" FontSize="10" Opacity="0.6" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel>
+       <!-- Turniere: eigene Seite (Anzeige aus ROE-OS' Schnittstelle); Anmeldung und Teams auf der Turnierseite des Servers -->
+       <RadioButton x:Name="TournamentsNav" GroupName="nav" Click="TournamentsNav_Click" Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf5a2;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_tournaments}" VerticalAlignment="Center"/></StackPanel>
        </RadioButton>
        <RadioButton x:Name="LoungeNav" GroupName="nav" Click="LoungeNav_Click">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Width="26"/><TextBlock Text="{loc:T nav_lounge}" VerticalAlignment="Center"/></StackPanel>
@@ -868,6 +868,16 @@
      </ScrollViewer>
 
      <!-- ===== RANGLISTE ===== -->
+     <ScrollViewer x:Name="TournamentsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="36,0,36,30">
+       <DockPanel Margin="0,0,0,4">
+        <Button DockPanel.Dock="Right" Click="TrRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
+        <TextBlock Text="{loc:T tc_title}" FontSize="34" FontWeight="Black"/>
+       </DockPanel>
+       <TextBlock Text="{loc:T tc_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,18"/>
+       <StackPanel x:Name="TrHost"/>
+      </StackPanel>
+     </ScrollViewer>
      <ScrollViewer x:Name="LeaderboardPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,36,30">
        <DockPanel Margin="0,0,0,4">

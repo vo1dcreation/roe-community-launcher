@@ -7698,5 +7698,201 @@
   "zh": "原因：{0}",
   "ru": "Причина: {0}",
   "ar": "السبب: {0}"
+ },
+ "tc_title": {
+  "en": "Tournaments",
+  "de": "Turniere",
+  "zh": "赛事",
+  "ru": "Турниры",
+  "ar": "البطولات"
+ },
+ "tc_intro": {
+  "en": "Tournaments announced on this server. Times in your time zone. Sign-up and teams are handled on the server's tournament page, which the launcher opens already signed in; check-in works right here.",
+  "de": "Turniere, die auf diesem Server angekündigt sind. Zeiten in deiner Zeitzone. Anmeldung und Teams laufen auf der Turnierseite des Servers, die der Launcher schon eingeloggt öffnet; einchecken kannst du direkt hier.",
+  "zh": "本服务器公布的赛事。时间按你的时区显示。报名和组队在服务器的赛事页面进行，启动器会以登录状态打开该页面；签到可以直接在这里完成。",
+  "ru": "Турниры, объявленные на этом сервере. Время в твоём часовом поясе. Регистрация и команды — на странице турнира на сервере, лаунчер открывает её уже с входом; чек-ин можно пройти прямо здесь.",
+  "ar": "البطولات المعلنة على هذا الخادم. الأوقات بحسب منطقتك الزمنية. التسجيل والفرق يتمّان في صفحة البطولة على الخادم، ويفتحها المشغّل وأنت مسجّل الدخول؛ ويمكنك تأكيد الحضور هنا مباشرة."
+ },
+ "tc_mine": {
+  "en": "Your tournaments",
+  "de": "Deine Turniere",
+  "zh": "你的赛事",
+  "ru": "Твои турниры",
+  "ar": "بطولاتك"
+ },
+ "tc_upcoming": {
+  "en": "Upcoming tournaments",
+  "de": "Kommende Turniere",
+  "zh": "即将开始的赛事",
+  "ru": "Ближайшие турниры",
+  "ar": "البطولات القادمة"
+ },
+ "tc_empty": {
+  "en": "No tournament is announced right now. New ones are posted in the Discord first.",
+  "de": "Gerade ist kein Turnier angekündigt. Neue Turniere gibt es zuerst im Discord.",
+  "zh": "目前没有公布的赛事。新赛事会先在 Discord 发布。",
+  "ru": "Сейчас турниров не объявлено. Новые сначала появляются в Discord.",
+  "ar": "لا توجد بطولة معلنة حاليًا. تُنشر البطولات الجديدة أولًا في Discord."
+ },
+ "tc_no_server": {
+  "en": "This server has no tournament list (only servers with a web address have one).",
+  "de": "Dieser Server hat keine Turnierliste (nur Server mit Webadresse haben eine).",
+  "zh": "该服务器没有赛事列表（只有带网址的服务器才有）。",
+  "ru": "У этого сервера нет списка турниров (он есть только у серверов с веб-адресом).",
+  "ar": "لا توجد قائمة بطولات لهذا الخادم (فقط الخوادم ذات العنوان على الويب لديها قائمة)."
+ },
+ "tc_need_account": {
+  "en": "Choose your game account at the top to sign up and check in.",
+  "de": "Wähle oben dein Spielkonto, um dich anzumelden und einzuchecken.",
+  "zh": "在上方选择你的游戏账号即可报名和签到。",
+  "ru": "Выбери вверху свой игровой аккаунт, чтобы регистрироваться и проходить чек-ин.",
+  "ar": "اختر حساب اللعبة في الأعلى للتسجيل وتأكيد الحضور."
+ },
+ "tc_how": {
+  "en": "Check-in: when it opens you get a notice here. Anyone in your team can check in for everyone; entries that are not checked in when it closes drop out.",
+  "de": "Check-in: Sobald er öffnet, bekommst du hier einen Hinweis. Jeder aus deinem Team kann für alle einchecken; wer beim Schließen nicht eingecheckt ist, fliegt raus.",
+  "zh": "签到：开放时你会在这里收到提示。队伍中任何人都可以为全队签到；关闭时未签到的队伍将被移出。",
+  "ru": "Чек-ин: когда он откроется, здесь появится уведомление. Любой из команды может отметить всех; кто не прошёл чек-ин к закрытию, выбывает.",
+  "ar": "تأكيد الحضور: عند فتحه يصلك تنبيه هنا. يمكن لأي عضو في فريقك تأكيد الحضور للجميع؛ ومن لم يؤكد حضوره عند الإغلاق يُستبعد."
+ },
+ "tc_chip_in": {
+  "en": "SIGNED UP",
+  "de": "ANGEMELDET",
+  "zh": "已报名",
+  "ru": "ЗАРЕГИСТРИРОВАН",
+  "ar": "مسجّل"
+ },
+ "tc_chip_open": {
+  "en": "SIGN-UP OPEN",
+  "de": "ANMELDUNG OFFEN",
+  "zh": "报名中",
+  "ru": "РЕГИСТРАЦИЯ ОТКРЫТА",
+  "ar": "التسجيل مفتوح"
+ },
+ "tc_chip_full": {
+  "en": "FULL",
+  "de": "VOLL",
+  "zh": "已满",
+  "ru": "МЕСТ НЕТ",
+  "ar": "مكتمل"
+ },
+ "tc_chip_closed": {
+  "en": "SIGN-UP CLOSED",
+  "de": "ANMELDUNG ZU",
+  "zh": "报名截止",
+  "ru": "РЕГИСТРАЦИЯ ЗАКРЫТА",
+  "ar": "التسجيل مغلق"
+ },
+ "tc_signup": {
+  "en": "SIGN UP",
+  "de": "ANMELDEN",
+  "zh": "报名",
+  "ru": "ЗАРЕГИСТРИРОВАТЬСЯ",
+  "ar": "سجّل"
+ },
+ "tc_all": {
+  "en": "ALL TOURNAMENTS",
+  "de": "ALLE TURNIERE",
+  "zh": "全部赛事",
+  "ru": "ВСЕ ТУРНИРЫ",
+  "ar": "كل البطولات"
+ },
+ "tc_follow": {
+  "en": "FOLLOW LIVE",
+  "de": "LIVE VERFOLGEN",
+  "zh": "观看直播",
+  "ru": "СМОТРЕТЬ",
+  "ar": "تابع مباشرة"
+ },
+ "tc_f_start": {
+  "en": "Start",
+  "de": "Start",
+  "zh": "开始",
+  "ru": "Старт",
+  "ar": "البداية"
+ },
+ "tc_f_format": {
+  "en": "Format",
+  "de": "Format",
+  "zh": "赛制",
+  "ru": "Формат",
+  "ar": "النظام"
+ },
+ "tc_f_region": {
+  "en": "Region",
+  "de": "Region",
+  "zh": "地区",
+  "ru": "Регион",
+  "ar": "المنطقة"
+ },
+ "tc_f_entries": {
+  "en": "Teams",
+  "de": "Teams",
+  "zh": "队伍",
+  "ru": "Команды",
+  "ar": "الفرق"
+ },
+ "tc_f_org": {
+  "en": "Organizer",
+  "de": "Veranstalter",
+  "zh": "主办",
+  "ru": "Организатор",
+  "ar": "المنظِّم"
+ },
+ "tc_f_team": {
+  "en": "Your team",
+  "de": "Dein Team",
+  "zh": "你的队伍",
+  "ru": "Твоя команда",
+  "ar": "فريقك"
+ },
+ "tc_size_1": {
+  "en": "Solo",
+  "de": "Solo",
+  "zh": "单人",
+  "ru": "Соло",
+  "ar": "فردي"
+ },
+ "tc_size_2": {
+  "en": "Duo",
+  "de": "Duo",
+  "zh": "双人",
+  "ru": "Дуо",
+  "ar": "ثنائي"
+ },
+ "tc_size_3": {
+  "en": "Trio",
+  "de": "Trio",
+  "zh": "三人",
+  "ru": "Трио",
+  "ar": "ثلاثي"
+ },
+ "tc_size_4": {
+  "en": "Squad",
+  "de": "Squad",
+  "zh": "四人",
+  "ru": "Сквад",
+  "ar": "رباعي"
+ },
+ "tc_matches": {
+  "en": "{0} matches",
+  "de": "{0} Matches",
+  "zh": "{0} 场比赛",
+  "ru": "матчей: {0}",
+  "ar": "{0} مباريات"
+ },
+ "tc_entries": {
+  "en": "{0} of {1}",
+  "de": "{0} von {1}",
+  "zh": "{0} / {1}",
+  "ru": "{0} из {1}",
+  "ar": "{0} من {1}"
+ },
+ "tc_entries_open": {
+  "en": "{0} signed up",
+  "de": "{0} angemeldet",
+  "zh": "已报名 {0}",
+  "ru": "зарегистрировано: {0}",
+  "ar": "{0} مسجّل"
  }
 }
