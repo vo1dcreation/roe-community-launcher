@@ -142,8 +142,11 @@ public sealed class PlayService
         if (o.UseVoice) voiceOn = await Task.Run(() => VoiceService.Install(client, VoiceService.BundledDll, _log));
         // Chat im Spiel mit Enter: nur, wenn der Server es für dieses Konto erlaubt (GMCHAT)
         var chatToken = (entry ?? accounts.FirstOrDefault(a => a.Name == login.Name))?.Token ?? "";
-        bool chatMarker = service && await AccountClient.GameChatAsync(serverIp, folder, chatToken)
-                          && await Task.Run(() => ChatMarker.Add(client, _log));
+        var chatAllowed = service && await AccountClient.GameChatAsync(serverIp, folder, chatToken);
+        bool chatMarker = chatAllowed && await Task.Run(() => ChatMarker.Add(client, _log));
+        // Ohne Freigabe darf die Datei nicht liegen, auch keine fremde oder von Hand angelegte: Sie schaltet im Client von
+        // 2022 mehr frei als den Chat (u. a. einen Third-Person-Fehler). Wie Barrufets join-roe-os seit 15.12.2026.
+        if (service && !chatAllowed) await ChatMarker.RemoveAsync(client, 0, true, _log);
         Process game;
         try
         {
