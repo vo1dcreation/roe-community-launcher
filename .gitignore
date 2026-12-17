@@ -6,3 +6,7 @@ obj/
 *.private.key
 publish/
 __pycache__/
+
+# Claude Code: lokaler Zustand
+.claude/state/
+.claude/settings.local.json
