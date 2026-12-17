@@ -26,7 +26,8 @@
   &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
 </p>
 
-> ⭐ **Like the launcher? Give it a star.** Stars help the project get a free code signing certificate for open source, so Windows stops warning about an "unknown publisher" for everyone.
+> ⭐ **Like the launcher?** A star on GitHub helps other players find it.<br>
+> 🌍 **Speak Russian, Arabic or another language?** [Help translate](#help-translate), no programming needed.
 
 ---
 
@@ -70,11 +71,30 @@
 - **Something broken?** In the launcher: *Settings → Help → Report a problem*, or on the [website](https://roelauncher.com/report.php).
 - **Ideas:** vote and comment on the roadmap inside the launcher, or open a [discussion](https://github.com/vo1dcreation/roe-community-launcher/discussions).
 
+## Help translate
+
+The launcher speaks English, German, Chinese, Russian and Arabic. Native speakers make the difference between "understandable" and "feels right". These are open right now:
+
+| | What | Issue |
+|---|---|---|
+| 🇷🇺 | Review the Russian texts | [#2](https://github.com/vo1dcreation/roe-community-launcher/issues/2) |
+| 🇸🇦 | Review the Arabic texts | [#3](https://github.com/vo1dcreation/roe-community-launcher/issues/3) |
+| 🌍 | Add a new language (Spanish, Portuguese, Polish, Turkish, ...) | [#4](https://github.com/vo1dcreation/roe-community-launcher/issues/4) |
+
+**How it works, right in your browser:**
+1. Comment on the issue so nobody does the same work twice.
+2. Open [`tools/i18n/texts.json`](tools/i18n/texts.json) and click the pencil icon. GitHub makes a copy for you.
+3. Fix the entries of your language (`ru`, `ar`, ...). Keep placeholders like `{0}` and line breaks `\n`.
+4. Click *Commit changes* → *Propose changes* → *Create pull request*. Done, we take care of the rest.
+
+Everyone whose translation is merged is named under [Credits](#credits).
+
 ## Contributing
 
 Help is very welcome, no matter if you write code or not:
 
-- **Translations:** improve Chinese, Russian or Arabic texts, or add a new language. All texts live in one file: [`tools/i18n/texts.json`](tools/i18n/texts.json).
+- **Translations:** see [Help translate](#help-translate) above.
+- **Ideas:** a third lounge game is wanted, suggest one in [#5](https://github.com/vo1dcreation/roe-community-launcher/issues/5).
 - **Bugs and ideas:** open an [issue](https://github.com/vo1dcreation/roe-community-launcher/issues/new/choose).
 - **Code:** look for issues labelled [`good first issue`](https://github.com/vo1dcreation/roe-community-launcher/labels/good%20first%20issue).
 

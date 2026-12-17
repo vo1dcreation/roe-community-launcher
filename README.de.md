@@ -105,6 +105,17 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 | 0.6 | Neuigkeiten, Discord, eigene Dialoge, Sicherheitsverbesserungen |
 | 0.5 | Mehrsprachigkeit, neuer Serverstatus, Update-Hinweis, Sicherheits- und Optikkorrekturen |
 
+## Mitmachen und übersetzen
+
+Der Launcher spricht Englisch, Deutsch, Chinesisch, Russisch und Arabisch. Gesucht werden Muttersprachler, die die Texte prüfen oder eine neue Sprache beisteuern, ganz ohne Programmierkenntnisse:
+
+- Russisch prüfen: [#2](https://github.com/vo1dcreation/roe-community-launcher/issues/2)
+- Arabisch prüfen: [#3](https://github.com/vo1dcreation/roe-community-launcher/issues/3)
+- Neue Sprache (Spanisch, Portugiesisch, Polnisch, Türkisch, …): [#4](https://github.com/vo1dcreation/roe-community-launcher/issues/4)
+- Idee für ein drittes Lounge-Spiel: [#5](https://github.com/vo1dcreation/roe-community-launcher/issues/5)
+
+So geht’s im Browser: im Issue kurz Bescheid geben, [`tools/i18n/texts.json`](tools/i18n/texts.json) öffnen, auf den Stift klicken, die Einträge der eigenen Sprache anpassen (Platzhalter wie `{0}` bleiben) und mit *Propose changes* einen Pull Request erstellen. Wer eine Übersetzung beiträgt, steht im englischen README unter Credits.
+
 ## Für Entwickler
 - **Bauen:** Visual Studio 2022/2026 mit „.NET-Desktopentwicklung“ (.NET SDK 11), `ROECommunityLauncher.sln`, F5.
 - **Paket lokal:** `build.cmd` (wie die Pipeline, Ergebnis in `publish\ROECommunityLauncher`).
