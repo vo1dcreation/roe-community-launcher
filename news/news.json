@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "duo-cup-2026-results",
+      "type": "event",
+      "date": "2026-12-18",
+      "image": "images/duo-cup-2026-results.jpg",
+      "title": {
+        "de": "Back From Ashes Duo Cup: die Sieger stehen fest",
+        "en": "Back From Ashes Duo Cup: the winners are in",
+        "zh": "Back From Ashes 双人杯：冠军出炉",
+        "ru": "Back From Ashes Duo Cup: победители определены",
+        "ar": "بطولة Back From Ashes للثنائيات: الفائزون"
+      },
+      "text": {
+        "de": "Was für ein Abend! Danke an alle, die gespielt, zugeschaut und mitorganisiert haben.\n\n🥇 BDC: 1iq.Elka3d & neryeL\n🥈 Nine [IX]: IX.Kira & IX.simba\n🥉 NG: MMByoung & Dosenpenner\n\nGlückwunsch an die Sieger und an jedes Team, das dabei war!\n\nBelohnungen\n• Alle Teilnehmer: Abzeichen „Duo-Cup-Teilnehmer“ und das Titelbild „Back From Ashes“\n• Top 3: zusätzlich das Abzeichen „Duo Cup Top 3“\n• Sieger: zusätzlich das exklusive Sieger-Abzeichen, Titelbild und Avatar\n\nAlles ist schon vergeben. Öffne dein Profil im Launcher, um Titelbild und Avatar auszuwählen.",
+        "en": "What a night! Thanks to everyone who played, watched and helped organize.\n\n🥇 BDC: 1iq.Elka3d & neryeL\n🥈 Nine [IX]: IX.Kira & IX.simba\n🥉 NG: MMByoung & Dosenpenner\n\nCongrats to the champions and to every team that took part!\n\nRewards\n• All players: the Duo Cup Player badge and the Back From Ashes banner\n• Top 3: also the Duo Cup Top 3 badge\n• Champions: also the exclusive champion badge, banner and avatar\n\nEverything is already handed out. Open your profile in the launcher to equip your banner and avatar.",
+        "zh": "多么精彩的一晚！感谢所有参赛、观战和协助组织的朋友。\n\n🥇 BDC: 1iq.Elka3d & neryeL\n🥈 Nine [IX]: IX.Kira & IX.simba\n🥉 NG: MMByoung & Dosenpenner\n\n恭喜冠军，也恭喜每一支参赛队伍！\n\n奖励\n• 所有选手：“双人杯选手”徽章和 “Back From Ashes” 横幅\n• 前三名：另得“双人杯前三”徽章\n• 冠军：另得专属冠军徽章、横幅和头像\n\n奖励已全部发放。在启动器中打开你的个人资料即可装备横幅和头像。",
+        "ru": "Вот это был вечер! Спасибо всем, кто играл, смотрел и помогал с организацией.\n\n🥇 BDC: 1iq.Elka3d & neryeL\n🥈 Nine [IX]: IX.Kira & IX.simba\n🥉 NG: MMByoung & Dosenpenner\n\nПоздравляем чемпионов и каждую команду, которая приняла участие!\n\nНаграды\n• Все игроки: значок «Участник Duo Cup» и баннер «Back From Ashes»\n• Топ-3: дополнительно значок «Duo Cup: топ-3»\n• Чемпионы: дополнительно эксклюзивные значок, баннер и аватар чемпиона\n\nВсё уже выдано. Открой свой профиль в лаунчере, чтобы выбрать баннер и аватар.",
+        "ar": "يا لها من ليلة! شكرًا لكل من لعب وشاهد وساعد في التنظيم.\n\n🥇 BDC: 1iq.Elka3d & neryeL\n🥈 Nine [IX]: IX.Kira & IX.simba\n🥉 NG: MMByoung & Dosenpenner\n\nتهانينا للأبطال ولكل فريق شارك!\n\nالمكافآت\n• جميع اللاعبين: شارة «مشارك في كأس الثنائيات» ولافتة «Back From Ashes»\n• أفضل 3: بالإضافة إلى شارة «أفضل 3 في كأس الثنائيات»\n• الأبطال: بالإضافة إلى شارة ولافتة وصورة رمزية حصرية للبطل\n\nتم توزيع كل شيء بالفعل. افتح ملفك الشخصي في المشغّل لاختيار اللافتة والصورة الرمزية."
+      }
+    },
+    {
       "id": "game-night-3",
       "type": "event",
       "date": "2026-12-17",
