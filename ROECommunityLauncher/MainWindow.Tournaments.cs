@@ -26,6 +26,7 @@ public partial class MainWindow
     private List<TournamentService.Listed> _listed = new();
     private DateTime _listedAt = DateTime.MinValue;
     private bool _tourBusy;
+    private bool _tourRerun, _tourRerunList;
     private string _tourKey = "";
     private string _tourBannerName = "";
 
@@ -61,11 +62,12 @@ public partial class MainWindow
 
     private async Task RefreshTournamentsAsync(bool forceList = false)
     {
-        if (_tourBusy || _gameRunning) return;
+        if (_gameRunning) return;
         var host = TourHost;
         var acc = TourAccount();
         var key = (host ?? "") + "|" + (acc is { } a ? a.Token[..8] : "");
         if (key != _tourKey) { _tours.Clear(); _listed.Clear(); _listedAt = DateTime.MinValue; _tourKey = key; RenderTournaments(); }
+        if (_tourBusy) { _tourRerun = true; _tourRerunList |= forceList; return; }   // läuft noch (evtl. altes Konto): danach neu
         if (host == null) return;
         _tourBusy = true;
         try
@@ -93,7 +95,11 @@ public partial class MainWindow
             NotifyTournaments();
         }
         catch (Exception ex) { Log.Write("tournaments: " + ex.Message); }
-        finally { _tourBusy = false; }
+        finally
+        {
+            _tourBusy = false;
+            if (_tourRerun) { var fl = _tourRerunList; _tourRerun = false; _tourRerunList = false; _ = RefreshTournamentsAsync(fl); }
+        }
         if (_page == "tournaments") RenderTournamentsPage();
     }
 

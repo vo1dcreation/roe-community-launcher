@@ -17,6 +17,7 @@ public partial class MainWindow
     private HashSet<string> _friendAway = new(StringComparer.OrdinalIgnoreCase);
     private bool _awayOn;
     private string _awayWho = "";
+    private RmIdentity? _awayWhoId;
     private DateTime _awaySentAt = DateTime.MinValue;
 
     [StructLayout(LayoutKind.Sequential)]
@@ -37,7 +38,12 @@ public partial class MainWindow
     {
         _awayTimer.Tick += async (_, _) => await UpdateAwayAsync();
         _awayTimer.Start();
-        Closed += (_, _) => { if (_awayOn && SolWho is { } w && SolOnline) _ = SolitaireService.AwayAsync(_cfg.SupportUrl!, w, false); };
+        Closed += (_, _) =>
+        {
+            if (!_awayOn || _awayWhoId is not { } w) return;
+            try { Task.WhenAny(Task.Run(() => SolitaireService.AwayAsync(_cfg.SupportUrl!, w, false)), Task.Delay(1500)).Wait(); }
+            catch (Exception ex) { Log.Write("away: " + ex.Message); }
+        };
     }
 
     private async Task UpdateAwayAsync()
@@ -45,11 +51,20 @@ public partial class MainWindow
         if (!SolOnline || SolWho is not { } who) return;
         var key = who.Server + "|" + who.Name;
         // Konto gewechselt: das alte nicht abwesend stehen lassen
-        if (_awayOn && key != _awayWho) { _awayOn = false; }
+        if (_awayOn && key != _awayWho)
+        {
+            _awayOn = false;
+            if (_awayWhoId is { } old)
+            {
+                try { await SolitaireService.AwayAsync(_cfg.SupportUrl!, old, false); }
+                catch (Exception ex) { Log.Write("away: " + ex.Message); }
+            }
+        }
         var away = _u.ShowAway && IdleTime() >= AwayAfter;
         if (away == _awayOn && (!away || DateTime.UtcNow - _awaySentAt < TimeSpan.FromMinutes(5))) return;
         _awayOn = away;
         _awayWho = key;
+        _awayWhoId = who;
         _awaySentAt = DateTime.UtcNow;
         try { await SolitaireService.AwayAsync(_cfg.SupportUrl!, who, away); }
         catch (Exception ex) { Log.Write("away: " + ex.Message); }
