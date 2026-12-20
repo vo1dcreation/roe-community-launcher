@@ -3338,6 +3338,20 @@
   "ru": "Чтение брандмауэра Windows заняло слишком много времени. Правила брандмауэра не проверены.",
   "ar": "استغرقت قراءة جدار حماية Windows وقتًا طويلاً. لم يتم فحص قواعد جدار الحماية."
  },
+ "err_noservice": {
+  "de": "Der Konto-Dienst des Servers ({0}:{1}) antwortet nicht. Das Spiel wird nicht gestartet, weil du sonst ohne dein Konto beitreten würdest. Bitte später erneut versuchen oder die Verbindungsdiagnose ausführen.",
+  "en": "The server's account service ({0}:{1}) does not respond. The game was not started because you would otherwise join without your account. Please try again later or run the connection diagnostics.",
+  "zh": "服务器的账号服务（{0}:{1}）没有响应。为避免以未登录账号的身份加入，游戏未启动。请稍后重试或运行连接诊断。",
+  "ru": "Служба учётных записей сервера ({0}:{1}) не отвечает. Игра не запущена, иначе вы вошли бы без своей учётной записи. Повторите попытку позже или запустите диагностику подключения.",
+  "ar": "لا تستجيب خدمة الحسابات في الخادم ({0}:{1}). لم تبدأ اللعبة لأنك كنت ستنضم بدون حسابك. يُرجى المحاولة لاحقًا أو تشغيل تشخيص الاتصال."
+ },
+ "upd_err_stall": {
+  "de": "Der Download des Updates ist ins Stocken geraten (60 Sekunden keine Daten). Bitte die Verbindung prüfen und es erneut versuchen.",
+  "en": "The update download stalled (no data for 60 seconds). Please check your connection and try again.",
+  "zh": "更新下载已停滞（60 秒内没有数据）。请检查网络连接后重试。",
+  "ru": "Загрузка обновления остановилась (60 секунд нет данных). Проверьте подключение и повторите попытку.",
+  "ar": "توقف تنزيل التحديث (لا بيانات منذ 60 ثانية). يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
+ },
  "btn_remove_server": {
   "de": "Server aus der Liste entfernen",
   "en": "Remove server from the list",

@@ -373,7 +373,13 @@ exit 0
             };
             if (!admin) { psi.Verb = "runas"; psi.ErrorDialogParentHandle = OwnerWindow; }
             using var p = Process.Start(psi) ?? throw new InvalidOperationException("start failed");
-            await p.WaitForExitAsync();
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            try { await p.WaitForExitAsync(cts.Token); }
+            catch (OperationCanceledException)
+            {
+                try { p.Kill(true); } catch { }
+                return new StepResult { Reason = "failed", Detail = "timeout" };
+            }
             code = p.ExitCode;
         }
         catch (Win32Exception ex)
