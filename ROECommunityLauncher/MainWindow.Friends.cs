@@ -32,7 +32,7 @@ public partial class MainWindow
     private int _worldUnread;
     private string _historyKey = "";
     private long _chatCursor;
-    private bool _chatLoaded, _chatGap, _socialBusy, _chatBusy;
+    private bool _chatLoaded, _chatGap, _socialBusy, _chatBusy, _socialRerun;
     private string _channel = "";   // "" = World, sonst der Name des Gesprächspartners
     private string _myName = "";
     private string _spTab = "list";
@@ -147,6 +147,13 @@ public partial class MainWindow
         _ = PollSocialAsync(FriendsVisible, forceFriends: true);
     }
 
+    /// <summary>Schlüssel des gerade gewählten Servers/Kontos, wie in <see cref="SocialContext.Key"/>.</summary>
+    private string CurrentSocialKey()
+    {
+        var sv = SelectedServer; var acc = SelectedAccount?.Account;
+        return sv == null || acc == null || acc.Token == "" ? "" : sv.Address + "|" + acc.Name;
+    }
+
     private async Task<SocialContext?> SocialContextAsync()
     {
         var sv = SelectedServer; var acc = SelectedAccount?.Account;
@@ -174,6 +181,7 @@ public partial class MainWindow
         try
         {
             var ctx = await SocialContextAsync();
+            if (ctx != null && ctx.Token != "" && ctx.Key != CurrentSocialKey()) { _socialRerun = true; return; }   // inzwischen anderes Konto
             if (ctx?.Key != _social?.Key && _social != null)
             {
                 _friends = null; _chat.Clear(); _unread.Clear(); _worldUnread = 0; _historyKey = ""; _chatCursor = 0; _chatLoaded = false; _channel = "";
@@ -193,7 +201,9 @@ public partial class MainWindow
             if (_feat.Friends && friendsDue && (!Away || NotifyAny))
             {
                 var before = _friends;
-                _friends = await SocialClient.FriendsAsync(ctx.Ip, ctx.Folder, ctx.Token);
+                var fresh = await SocialClient.FriendsAsync(ctx.Ip, ctx.Folder, ctx.Token);
+                if (ctx.Key != CurrentSocialKey()) { _socialRerun = true; return; }   // inzwischen anderes Konto: Ergebnis verwerfen
+                _friends = fresh;
                 NotifyFriendChanges(before, _friends);
                 _friendsAt = DateTime.UtcNow;
                 RenderFriends();
@@ -208,7 +218,11 @@ public partial class MainWindow
             ShowSocialProblem(RestartLikely ? Loc.T("stat_restarting")
                 : ex is InvalidOperationException or TimeoutException ? ex.Message : Loc.T("fr_err_offline_server"));
         }
-        finally { _socialBusy = false; }
+        finally
+        {
+            _socialBusy = false;
+            if (_socialRerun) { _socialRerun = false; _ = PollSocialAsync(FriendsVisible, forceFriends: true); }
+        }
     }
 
     private async Task PollChatAsync(SocialContext ctx)
@@ -232,6 +246,7 @@ public partial class MainWindow
             for (int i = 0; i < 5; i++)
             {
                 var page = await SocialClient.ChatAsync(ctx.Ip, ctx.Folder, ctx.Token, _chatCursor);
+                if (ctx.Key != CurrentSocialKey()) { _socialRerun = true; return; }   // inzwischen anderes Konto: Seite verwerfen
                 if (page.Name != "") _myName = page.Name;
                 if (first && i == 0)
                     Services.Log.Write($"chat: first load {page.Lines.Count} lines (world {page.Lines.Count(l => l.Channel == "world")}, whisper {page.Lines.Count(l => l.Channel == "whisper")}), more={page.More}, gap={page.Gap}");
@@ -544,6 +559,7 @@ public partial class MainWindow
     {
         if (name != "" && _u.ClosedChats.Remove(name.ToLowerInvariant())) SettingsService.Save(_u);
         _channel = name;
+        _chatGap = false;   // Kanal neu geöffnet: Lückenhinweis zurücknehmen
         if (name == "") _worldUnread = 0; else _unread.Remove(name);
         if (PanelOpen && _spTab != "chat") ShowSpTab("chat");
         UpdateFriendsBadge();

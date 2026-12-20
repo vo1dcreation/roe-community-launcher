@@ -44,17 +44,26 @@ public partial class MainWindow
         {
             _u.Tickets.RemoveAll(t => t.Ticket == r.Ticket);
             _u.Tickets.Add(new TicketRef { Ticket = r.Ticket, Code = r.Code, Created = DateTime.UtcNow, Status = "new" });
-            while (_u.Tickets.Count > 20) _u.Tickets.RemoveAt(0);
+            TrimTickets();
             SettingsService.Save(_u);
             _ = CheckTicketsAsync(true);
         }
+    }
+
+    /// <summary>Tickets mit Code bleiben immer; von den Konto-Tickets (ohne Code) die neuesten 50 behalten, älteste zuerst entfernen.</summary>
+    private void TrimTickets()
+    {
+        var n = _u.Tickets.Count(t => t.Code == "") - 50;
+        for (int i = 0; i < _u.Tickets.Count && n > 0; i++)
+            if (_u.Tickets[i].Code == "") { _u.Tickets.RemoveAt(i--); n--; }
     }
 
     private async Task CheckTicketsAsync(bool force = false)
     {
         if (_ticketBusy || !ReportService.Configured(_cfg.SupportUrl)) return;
         // Alte Einträge entfernen
-        if (_u.Tickets.RemoveAll(t => DateTime.UtcNow - t.Created > TimeSpan.FromDays(60)) > 0) SettingsService.Save(_u);
+        // (nur mit Code: Konto-Tickets kämen sonst bei jeder Abfrage ohne „gesehen“ zurück und würden erneut gemeldet)
+        if (_u.Tickets.RemoveAll(t => t.Code != "" && DateTime.UtcNow - t.Created > TimeSpan.FromDays(60)) > 0) SettingsService.Save(_u);
         var account = TicketAccount;
         var ask = _u.Tickets.Where(t => t.Code != "" && t.Status != "closed").ToList();
         if (ask.Count == 0 && account == null) { _ticketList.Clear(); ShowTicketButton(); return; }
@@ -78,7 +87,7 @@ public partial class MainWindow
                 if (st.Answered != "" && st.Answer != "" && st.Answered != t.Seen)
                     _ticketNew[st.Ticket] = new ReportService.TicketState(st.Ticket, st.Status, st.Answered, st.Answer);
             }
-            while (_u.Tickets.Count > 20) _u.Tickets.RemoveAt(0);
+            TrimTickets();
             SettingsService.Save(_u);
             _ticketList = list;
             ShowTicketButton();
