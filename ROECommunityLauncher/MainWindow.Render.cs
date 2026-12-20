@@ -42,6 +42,20 @@ public partial class MainWindow
         _ = EnsureReachableAsync();
     }
 
+    /// <summary>Sofort ausführen, wenn das Fenster zu sehen ist; sonst (Start mit Windows) beim ersten Anzeigen.</summary>
+    private void WhenShown(Action a)
+    {
+        if (IsVisible) { a(); return; }
+        DependencyPropertyChangedEventHandler? h = null;
+        h = (_, _) =>
+        {
+            if (!IsVisible) return;
+            IsVisibleChanged -= h!;
+            Dispatcher.BeginInvoke(a);
+        };
+        IsVisibleChanged += h;
+    }
+
     public bool TrayReady => _tray == null || _tray.Visible;
 
     /// <summary>Nach dem Hochfahren mit Ladebildschirm öffnen.</summary>
@@ -115,6 +129,7 @@ public partial class MainWindow
             Process.Start(new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false, WorkingDirectory = AppContext.BaseDirectory });
         }
         catch (Exception ex) { Log.Write("restart: " + ex.Message); return; }
+        _exiting = true;
         Application.Current.Shutdown();
     }
 

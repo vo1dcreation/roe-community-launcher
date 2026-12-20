@@ -17,9 +17,17 @@ public partial class MainWindow
 
     private void InitRoadmap()
     {
-        RoadmapTop.Visibility = RoadmapService.Enabled(_cfg.SupportUrl) ? Visibility.Visible : Visibility.Collapsed;
+        ApplyRoadmapEnabled();
         SetRmTabTexts(null);
         _rmReady = true;
+    }
+
+    /// <summary>Menüpunkt je nach Einstellung „Community-Funktionen“ zeigen oder verbergen.</summary>
+    private void ApplyRoadmapEnabled()
+    {
+        var on = RoadmapService.Enabled(_cfg.SupportUrl);
+        RoadmapTop.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        if (!on && _page == "roadmap") ShowPage("play");
     }
 
     private RmIdentity? RmWho => RoadmapService.Identity(SelectedServer?.Address, (AccountBox.SelectedItem as AccountItem)?.Account);

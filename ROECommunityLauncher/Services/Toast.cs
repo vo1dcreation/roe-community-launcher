@@ -15,6 +15,14 @@ namespace ROECommunityLauncher.Services;
 public static class Toast
 {
     private static readonly List<Window> Open = new();
+    private static bool _off;
+
+    /// <summary>Beim Beenden des Launchers: offene Hinweise schließen, neue nicht mehr zeigen.</summary>
+    public static void CloseAll()
+    {
+        _off = true;
+        foreach (var w in Open.ToArray()) try { w.Close(); } catch { }
+    }
 
     public static readonly Brush Green = new SolidColorBrush(Color.FromRgb(0x7F, 0xD6, 0xA0));
 
@@ -23,6 +31,7 @@ public static class Toast
     {
         try
         {
+            if (_off) return;
             if (Open.Count >= 3) Open[0].Close();
             accent ??= (Brush)Application.Current.FindResource("OrangeBrush");
             var avatar = new Grid { Width = 44, Height = 44, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };

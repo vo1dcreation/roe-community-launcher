@@ -61,6 +61,7 @@ public partial class MainWindow
 
     private void BringToFront()
     {
+        if (_closed) return;   // Klick auf einen Hinweis nach dem Schließen: Fenster nicht erneut zeigen
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Show();
         Activate();
@@ -145,7 +146,7 @@ public partial class MainWindow
         // Von Steam gestartet: Dieser Prozess muss nach dem Spiel enden, damit Steam das Spielende (und die Spielzeit) erkennt.
         // Damit der Launcher trotzdem offen bleibt, startet er sich vorher über den Explorer neu (nicht als Kind dieses
         // Prozesses, sonst würde Steam ihn weiter als laufendes Spiel zählen).
-        if (ok && _steamCloseAfterGame) { RestartOutsideSteam(); Close(); }
+        if (ok && _steamCloseAfterGame) { RestartOutsideSteam(); _exiting = true; Close(); }
         _steamCloseAfterGame = false;
     }
 
@@ -219,6 +220,7 @@ public partial class MainWindow
             ((App)Application.Current).ReleaseSingleInstance();
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"steam://rungameid/{_cfg.SteamAppId}") { UseShellExecute = true });
             AddLog(Loc.T("steam_starting"));
+            _exiting = true;
             Close();
         }
         catch (Exception ex)

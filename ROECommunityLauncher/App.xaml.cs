@@ -62,9 +62,20 @@ public partial class App : Application
         // Ladebildschirm, außer beim Start mit Windows (dann im Hintergrund in den Infobereich)
         if (e.Args.Contains(Autostart.TrayArg))
         {
-            var quiet = new MainWindow();
-            MainWindow = quiet;
-            quiet.StartQuiet();
+            MainWindow quiet;
+            try
+            {
+                quiet = new MainWindow();
+                MainWindow = quiet;
+                quiet.StartQuiet();
+            }
+            catch (Exception ex)
+            {
+                // Sonst bliebe ein unsichtbarer Prozess mit der Einzelinstanz-Sperre zurück
+                Log.Write("Start mit Windows fehlgeschlagen: " + ex);
+                Shutdown();
+                return;
+            }
             if (SettingsService.Load().AutostartOpen) _ = OpenAfterBootAsync(quiet);
             return;
         }
@@ -74,7 +85,7 @@ public partial class App : Application
             var shownAt = DateTime.UtcNow;
             MainWindow main;
             try { main = new MainWindow(); }
-            catch { splash.Close(); throw; }
+            catch { splash.Close(); Shutdown(); throw; }
             MainWindow = main;
             var rest = SplashWindow.MinDuration - (DateTime.UtcNow - shownAt);
             if (rest > TimeSpan.Zero) await Task.Delay(rest);
