@@ -260,6 +260,8 @@ public partial class MainWindow : Window
         RefreshAll();
         LoadAccounts(); // Eintrag „Neues Konto anlegen“ und Hinweise in der neuen Sprache
         RenderStreams();
+        RefreshSuitNames();
+        RefreshMinesEndText();
         if (_busy)
         {
             // Während Verbindung/Spiel: Knopf und Statuszeile in der neuen Sprache (die Zeile im Protokoll bleibt wie geschrieben)

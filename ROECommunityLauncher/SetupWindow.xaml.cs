@@ -25,7 +25,9 @@ public partial class SetupWindow : Window
         InitializeComponent();
         SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
         _u = u; _cfg = cfg;
-        _gameRoot = GameValidator.FindClientRoot(RoeSettings.Load().Client);
+        var stored = RoeSettings.Load();
+        _gameRoot = GameValidator.FindClientRoot(stored.Client);
+        VoiceCheck.IsChecked = stored.Voice ?? true;
         TargetBox.Text = AppPaths.DefaultInstallDir;
 
         var gate = DownloadService.Evaluate(_cfg);
@@ -124,20 +126,34 @@ public partial class SetupWindow : Window
     // ----- Seite 1 -----
     private void Scan()
     {
+        var manual = _installs.Where(i => i.Manual).ToList();
         _installs.Clear();
-        try { _installs.AddRange(SteamLocator.FindInstalls(_cfg.SteamAppId)); }
+        _installs.AddRange(manual);
+        try { _installs.AddRange(SteamLocator.FindInstalls(_cfg.SteamAppId).Where(f => !manual.Any(m => SamePath(m.Path, f.Path)))); }
         catch (Exception ex) { ROECommunityLauncher.Services.Log.Write("Scan: " + ex); }
+        // Bereits eingestellten bzw. zuletzt gewählten Spielordner vorauswählen (ggf. als manuellen Eintrag ergänzen)
+        var cur = _gameRoot != null ? GameFiles.GameBase(_gameRoot) : null;
+        var curIdx = cur != null ? _installs.FindIndex(i => SamePath(i.Path, cur)) : -1;
+        if (cur != null && curIdx < 0) { _installs.Insert(0, new SteamInstall { Path = cur, Manual = true }); curIdx = 0; }
         InstallList.ItemsSource = null;
         InstallList.ItemsSource = _installs;
         ScanText.Text = _installs.Count > 0 ? Loc.T("su_scan_found", _installs.Count) : Loc.T("su_scan_none");
-        if (_installs.Count > 0) InstallList.SelectedIndex = 0; else UpdateButtons();
+        if (_installs.Count > 0) InstallList.SelectedIndex = curIdx >= 0 ? curIdx : 0; else UpdateButtons();
     }
+
+    private static bool SamePath(string a, string b) =>
+        string.Equals(a.TrimEnd('\\', '/'), b.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
 
     private void Rescan_Click(object sender, RoutedEventArgs e) => Scan();
 
     private void InstallList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (InstallList.SelectedItem is SteamInstall si) { _gameRoot = si.Path; UpdateButtons(); }
+        if (InstallList.SelectedItem is SteamInstall si)
+        {
+            // gleicher Hauptordner: gewählte Variante (XVersion) beibehalten
+            if (_gameRoot == null || !SamePath(si.Path, GameFiles.GameBase(_gameRoot))) _gameRoot = si.Path;
+            UpdateButtons();
+        }
     }
 
     private void PickFolder_Click(object sender, RoutedEventArgs e)

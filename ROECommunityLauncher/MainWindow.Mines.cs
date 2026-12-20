@@ -42,6 +42,25 @@ public partial class MainWindow
         SaveMines();
     }
 
+    private bool _msEndRecord;
+
+    /// <summary>Offene Ergebnis-Einblendung nach Sprachwechsel neu beschriften.</summary>
+    private void RefreshMinesEndText()
+    {
+        var g = _mines?.Game;
+        if (g == null || !g.Over || MsEnd.Visibility != Visibility.Visible) return;
+        if (g.Won)
+        {
+            MsEndTitle.Text = Loc.T("ms_win_title");
+            MsEndText.Text = Loc.T(_msEndRecord ? "ms_win_record" : "ms_win_text", Clock(g.ElapsedMs));
+        }
+        else
+        {
+            MsEndTitle.Text = Loc.T("ms_lose_title");
+            MsEndText.Text = Loc.T("ms_lose_text");
+        }
+    }
+
     private void OnMinesChanged()
     {
         var g = _mines?.Game; if (g == null || _lg == null) return;
@@ -54,6 +73,7 @@ public partial class MainWindow
                 var best = _lg.MsBest.TryGetValue(g.Level, out var b) ? b : 0;
                 var record = best == 0 || g.ElapsedMs < best;
                 if (record) _lg.MsBest[g.Level] = g.ElapsedMs;
+                _msEndRecord = record;
                 MsEndIcon.Text = ""; MsEndIcon.Foreground = new SolidColorBrush(Color.FromRgb(0x7F, 0xD6, 0xA0));
                 MsEndTitle.Text = Loc.T("ms_win_title");
                 MsEndText.Text = Loc.T(record ? "ms_win_record" : "ms_win_text", Clock(g.ElapsedMs));

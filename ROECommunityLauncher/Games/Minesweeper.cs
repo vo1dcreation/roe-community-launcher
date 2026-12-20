@@ -80,8 +80,8 @@ public sealed class Minesweeper
     public bool Open(int x, int y)
     {
         if (Over) return false;
-        if (!Started) Place(x, y);
         if (_state[x, y] == Cell.Flag) return false;
+        if (!Started) Place(x, y);
         if (_state[x, y] == Cell.Open) return Chord(x, y);
         Reveal(x, y);
         CheckWin();
