@@ -25,7 +25,7 @@ public sealed class DiscordPresence : IDisposable
     /// <summary>Status setzen (null = löschen). Fehler werden still protokolliert; neuer Versuch frühestens nach 60 s.</summary>
     public async Task SetAsync(string? details, string? state, DateTimeOffset? start, IReadOnlyList<(string Label, string Url)> buttons)
     {
-        if (!ValidId(_appId)) return;
+        if (!ValidId(_appId) || UiTestMode.Active) return;
         object? activity = details == null ? null : new Dictionary<string, object?>
         {
             ["details"] = Cut(details), ["state"] = state == null ? null : Cut(state),

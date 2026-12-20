@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "mail": [
+    {
+      "id": 1,
+      "from": "Eisfuchs",
+      "body": "Hast du Lust auf eine Runde Squad heute Abend?",
+      "at": "2026-12-18T19:42:00Z",
+      "read": false,
+      "reported": false
+    },
+    {
+      "id": 2,
+      "from": "Rival_Fox",
+      "body": "GG im Finale! Revanche nächste Woche? Lange Nachricht, damit der Umbruch sichtbar wird. Lange Nachricht, damit der Umbruch sichtbar wird. Lange Nachricht, damit der Umbruch sichtbar wird. Lange Nachricht, damit der Umbruch sichtbar wird. ",
+      "at": "2026-12-18T21:03:00Z",
+      "read": false,
+      "reported": false
+    },
+    {
+      "id": 3,
+      "from": "فارس_الشمال",
+      "body": "مرحبًا! هل ترغب في اللعب معًا؟",
+      "at": "2026-12-17T10:15:00Z",
+      "read": false,
+      "reported": false
+    },
+    {
+      "id": 4,
+      "from": "Graupelhexe",
+      "body": "Danke fürs Teilen der Einstellungen!",
+      "at": "2026-12-12T08:00:00Z",
+      "read": true,
+      "reported": false
+    }
+  ],
+  "sent": [
+    {
+      "id": 10,
+      "to": "Eisfuchs",
+      "body": "Klar, ab 20 Uhr bin ich dabei.",
+      "at": "2026-12-18T19:50:00Z",
+      "read": true
+    }
+  ]
+}

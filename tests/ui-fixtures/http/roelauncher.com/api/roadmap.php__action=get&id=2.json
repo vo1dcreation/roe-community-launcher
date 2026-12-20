@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "item": {
+    "id": 2,
+    "type": "bug",
+    "status": "open",
+    "title": "Chat scrolls to the top when a new whisper arrives",
+    "body": "Steps: open a whisper, scroll up, wait for a new line. The view jumps to the oldest line.",
+    "author": "Graupelhexe",
+    "score": 17,
+    "comments": 2,
+    "created": 1797249600,
+    "version": "",
+    "my_vote": 0
+  },
+  "comment_list": [
+    {
+      "author": "Nordlicht_Team",
+      "staff": true,
+      "body": "Thanks, we have this on our list.",
+      "created": 1797336000
+    },
+    {
+      "author": "Kaltwasser",
+      "staff": false,
+      "body": "+1, would use this every day.",
+      "created": 1797422400
+    }
+  ]
+}

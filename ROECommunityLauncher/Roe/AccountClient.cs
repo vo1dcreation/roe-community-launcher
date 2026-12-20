@@ -25,6 +25,8 @@ public static class AccountClient
     /// </remarks>
     public static async Task<string?> InvokeAsync(string ip, string folder, string line, CancellationToken ct = default, int maxBytes = 64 * 1024)
     {
+        // UI-Testmodus: nie ein Socket, die Antwort steht in einer Datei (fehlt sie: null wie bei einem Server ohne Antwort)
+        if (UiTestMode.Active) return UiTestMode.AccountReply(line, maxBytes);
         try { return await InvokeCoreAsync(ip, folder, line, ct, maxBytes); }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
@@ -493,6 +495,7 @@ public static class AccountClient
     /// <summary>Server ohne Account-Dienst: Name auf dem Lobby-Port anmelden.</summary>
     public static async Task<string> RegisterLobbyNameAsync(string ip, string name)
     {
+        if (UiTestMode.Active) { UiTestMode.Log("LOBBY MISS ROE-NAME (no socket in UI test mode)"); throw new InvalidOperationException(Loc.T("err_nolobby", ip, RoePaths.LobbyPort)); }
         ActivityLog.Net($"{ip}:{RoePaths.LobbyPort} · register player name (ROE-NAME)");
         using var tcp = new TcpClient();
         using var cts = new CancellationTokenSource(5000);

@@ -1,0 +1,65 @@
+{
+  "tournaments": [
+    {
+      "id": 101,
+      "name": "Testabend Squad Cup",
+      "organizer": "Team Nordlicht",
+      "state": "checkin",
+      "start_at": 2064333600,
+      "team_size": 4,
+      "region": "eu",
+      "plan": {
+        "matches": 5
+      },
+      "entries": 14,
+      "waiting": 2,
+      "max_entries": 16,
+      "signup_open": false,
+      "checkin": {
+        "opens_at": 1797591600,
+        "closes_at": 2064333600
+      },
+      "description": "Fünf Runden Squad TPP auf Frozen Valley. Check-in bis zehn Minuten vor Beginn.\nFive rounds of squad TPP on Frozen Valley.",
+      "page_url": "/tournaments/101",
+      "ics_url": "/tournaments/101.ics"
+    },
+    {
+      "id": 102,
+      "name": "Duo Sommerliga mit sehr langem Turniernamen für den Umbruchtest",
+      "organizer": "Pixel_Piratin",
+      "state": "open",
+      "start_at": 2064938400,
+      "team_size": 2,
+      "region": "eu",
+      "plan": {
+        "matches": 8
+      },
+      "entries": 9,
+      "waiting": 0,
+      "max_entries": 32,
+      "signup_open": true,
+      "description": "Offene Anmeldung für alle Spieler.",
+      "page_url": "/tournaments/102",
+      "ics_url": "/tournaments/102.ics"
+    },
+    {
+      "id": 103,
+      "name": "北境杯 / Nordcup",
+      "organizer": "北境猎手",
+      "state": "running",
+      "start_at": 1797588000,
+      "team_size": 1,
+      "region": "na",
+      "plan": {
+        "matches": 3
+      },
+      "entries": 24,
+      "waiting": 0,
+      "max_entries": 24,
+      "signup_open": false,
+      "description": "",
+      "page_url": "/tournaments/103",
+      "ics_url": ""
+    }
+  ]
+}

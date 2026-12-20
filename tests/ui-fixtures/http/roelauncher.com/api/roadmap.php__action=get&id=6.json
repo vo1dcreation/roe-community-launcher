@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "item": {
+    "id": 6,
+    "type": "bug",
+    "status": "done",
+    "title": "Leaderboard did not load over IPv6",
+    "body": "Fixed by racing IPv4 and IPv6.",
+    "author": "Sturmlaeufer",
+    "score": 24,
+    "comments": 1,
+    "created": 1794139200,
+    "version": "0.31.0",
+    "my_vote": 0
+  },
+  "comment_list": [
+    {
+      "author": "Nordlicht_Team",
+      "staff": true,
+      "body": "Thanks, we have this on our list.",
+      "created": 1797336000
+    }
+  ]
+}

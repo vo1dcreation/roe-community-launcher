@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "items": [
+    {
+      "id": 4,
+      "type": "idea",
+      "status": "progress",
+      "title": "Friend groups and party invites",
+      "body": "Create a party in the launcher and invite friends into the same lobby with one click. Include a very long description so the card has to wrap over several lines and we can see how the layout behaves with a wall of text in every language. Create a party in the launcher and invite friends into the same lobby with one click. Include a very long description so the card has to wrap over several lines and we can see how the layout behaves with a wall of text in every language. ",
+      "author": "Rival_Fox",
+      "score": 58,
+      "comments": 6,
+      "created": 1795003200,
+      "version": "",
+      "my_vote": 0
+    },
+    {
+      "id": 3,
+      "type": "idea",
+      "status": "planned",
+      "title": "Dark and light theme switch",
+      "body": "A light theme for daytime use. Keep the orange accent.",
+      "author": "Little_Owl",
+      "score": 31,
+      "comments": 1,
+      "created": 1795867200,
+      "version": "",
+      "my_vote": 0
+    },
+    {
+      "id": 5,
+      "type": "idea",
+      "status": "planned",
+      "title": "Show my K/D history as a chart",
+      "body": "A small chart on the profile page per season.",
+      "author": "Kaltwasser",
+      "score": 12,
+      "comments": 0,
+      "created": 1796558400,
+      "version": "",
+      "my_vote": 0
+    }
+  ],
+  "counts": {
+    "ideas": 5,
+    "roadmap": 3,
+    "done": 2
+  }
+}

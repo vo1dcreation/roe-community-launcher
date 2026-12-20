@@ -16,7 +16,7 @@ public static class RoePaths
     public const int AccountPort = 8002;
     public const string ClientExe = "Europa_Client.exe";
 
-    private static string AppData => Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+    private static string AppData => Services.UiTestMode.Active ? Services.UiTestMode.AppDataDir : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
     public static string Root => Path.Combine(AppData, "roe-join");
     public static string SettingsFile => Path.Combine(AppData, "roe-join.json");
     public static string VoiceBackups => Path.Combine(Root, "voice-backup");

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "profile": {
+    "name": "Rival_Fox",
+    "launcher": true,
+    "country": "jp",
+    "bio": "Top 3 im Duo Cup. Ich stream gelegentlich:\nhttps ist hier absichtlich kein Link.\nLange Biografie zum Prüfen des Umbruchs. Lange Biografie zum Prüfen des Umbruchs. Lange Biografie zum Prüfen des Umbruchs. Lange Biografie zum Prüfen des Umbruchs. Lange Biografie zum Prüfen des Umbruchs. Lange Biografie zum Prüfen des Umbruchs. ",
+    "banner": "rw_banner_ember",
+    "langs": [
+      "en",
+      "ja",
+      "zh",
+      "ru",
+      "ar"
+    ],
+    "links": {
+      "twitch": "rival_fox_tv",
+      "x": "rival_fox",
+      "steam": "76561198000000000",
+      "tiktok": "@rivalfox",
+      "instagram": "rival.fox"
+    },
+    "mail": "all",
+    "since": "2024-11-02",
+    "badges": [
+      {
+        "id": "rw_duo_cup_top3",
+        "note": "Platz 3",
+        "at": "2026-12-18"
+      },
+      {
+        "id": "rw_duo_cup_player",
+        "note": "",
+        "at": "2026-12-18"
+      },
+      {
+        "id": "rw_early_tester",
+        "note": "",
+        "at": "2025-04-01"
+      }
+    ]
+  },
+  "solitaire": {
+    "best_ms": 142500,
+    "days": 31
+  }
+}

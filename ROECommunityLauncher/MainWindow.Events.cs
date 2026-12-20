@@ -236,6 +236,8 @@ public partial class MainWindow
     {
         var ip = _serverIp;
         if (ip == null) return;
+        // UI-Testmodus: fester Wert, kein Socket
+        if (UiTestMode.Active) { UiTestMode.Log("PING fixture 23 ms (no socket)"); ShowPing(23); return; }
         int? ms = null;
         try
         {

@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "discord": false,
+  "avatars": {
+    "Eisfuchs": {
+      "id": "minzgeist"
+    },
+    "Graupelhexe": {
+      "id": "pilzhueter"
+    },
+    "Rival_Fox": {
+      "id": "rw_avatar_golem"
+    },
+    "Sturmlaeufer": {
+      "id": "goblin_mechaniker"
+    },
+    "北境猎手": {
+      "id": "axolotl_pilot"
+    },
+    "Hyperion_Vanguard_of_Frozen_Peak": {
+      "id": "chaos_alien"
+    },
+    "Kaltwasser": {
+      "id": "einaugen_narr"
+    },
+    "Testpilot": {
+      "id": "kristallwolf"
+    },
+    "Pixel_Piratin": {
+      "id": "wolkenengel"
+    },
+    "OlgaTheWolf": {
+      "id": "neon_visier"
+    },
+    "فارس_الشمال": {
+      "id": "glitch_schaedel"
+    },
+    "Zephyr_Nine": {
+      "id": "eisritter"
+    },
+    "DosenDrache": {
+      "id": "blitz_ninja"
+    },
+    "Mondscheinsonate": {
+      "id": "aufzieh_ente"
+    },
+    "Little_Owl": {
+      "id": "schiel_schleim"
+    }
+  }
+}

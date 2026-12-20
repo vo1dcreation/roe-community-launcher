@@ -1,0 +1,1 @@
+OK 1,eu,31,4,4,Europe%20SERVER,up,solo-tpp:2;squad-fpp:2 2,na,12,1,1,North%20America%20SERVER,up,solo-fpp:1 3,as,0,0,0,Asia%20SERVER,down

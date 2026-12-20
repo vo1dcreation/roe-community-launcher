@@ -56,6 +56,8 @@ public sealed class PlayService
 
     public static async Task<List<string>> ResolveIpsAsync(string host)
     {
+        // UI-Testmodus: keine DNS-Abfrage; die IP wird nie verbunden (Account-Dienst und HTTP antworten aus Dateien)
+        if (UiTestMode.Active) { UiTestMode.Log($"DNS skipped {host} -> 127.0.0.1"); return new List<string> { "127.0.0.1" }; }
         if (IPAddress.TryParse(host, out var ip) && ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) return new List<string> { ip.ToString() };
         // Nicht auflösbare Namen nicht bei jedem Takt erneut nachschlagen (5 min Pause)
         lock (DnsFailed)

@@ -67,6 +67,7 @@ public static class ServerDiagnostics
 
     public static async Task RunAsync(string server, Action<string> report)
     {
+        if (UiTestMode.Active) { UiTestMode.Log("DIAGNOSTICS skipped (no network in UI test mode)"); report("UI test mode: network diagnostics are skipped."); return; }
         string host;
         try { host = PlayService.ServerHost(server); }
         catch (Exception ex) { report("✘ " + ex.Message); return; }

@@ -16,7 +16,8 @@ public static class NetHandler
     private static readonly TimeSpan Stagger = TimeSpan.FromMilliseconds(300);
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(8);
 
-    public static SocketsHttpHandler Create(bool redirects = true) => new()
+    /// <summary>Im UI-Testmodus (<see cref="UiTestMode"/>) kein Netz, sondern <see cref="FixtureHttpHandler"/>; sonst wie immer.</summary>
+    public static HttpMessageHandler Create(bool redirects = true) => UiTestMode.Active ? new FixtureHttpHandler() : new SocketsHttpHandler
     {
         AllowAutoRedirect = redirects,
         PooledConnectionLifetime = TimeSpan.FromMinutes(5),

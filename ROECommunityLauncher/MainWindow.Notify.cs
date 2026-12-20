@@ -56,7 +56,7 @@ public partial class MainWindow
     // ---------- Infobereich ----------
     private void UpdateTray()
     {
-        if (_u.TrayOnClose && _tray == null)
+        if (_u.TrayOnClose && _tray == null && !UiTestMode.Active)
             _tray = new TrayIcon("RoE Community Launcher", () => Dispatcher.BeginInvoke(BringToFront), TrayMenu);
         else if (!_u.TrayOnClose && _tray != null) { _tray.Dispose(); _tray = null; if (!IsVisible) BringToFront(); }
     }

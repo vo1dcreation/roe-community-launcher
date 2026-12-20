@@ -4,6 +4,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ROECommunityLauncher", "ROECommunityLauncher\ROECommunityLauncher.csproj", "{7B3A8C21-4D6E-4A5B-9C10-1E2F3A4B5C6D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ROECommunityLauncher.Tests", "tests\ROECommunityLauncher.Tests\ROECommunityLauncher.Tests.csproj", "{3F9C1D52-8A47-4E6B-B2D0-5C71A9E4F803}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
   Debug|Any CPU = Debug|Any CPU
@@ -14,5 +16,9 @@ Global
   {7B3A8C21-4D6E-4A5B-9C10-1E2F3A4B5C6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
   {7B3A8C21-4D6E-4A5B-9C10-1E2F3A4B5C6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
   {7B3A8C21-4D6E-4A5B-9C10-1E2F3A4B5C6D}.Release|Any CPU.Build.0 = Release|Any CPU
+  {3F9C1D52-8A47-4E6B-B2D0-5C71A9E4F803}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {3F9C1D52-8A47-4E6B-B2D0-5C71A9E4F803}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {3F9C1D52-8A47-4E6B-B2D0-5C71A9E4F803}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {3F9C1D52-8A47-4E6B-B2D0-5C71A9E4F803}.Release|Any CPU.Build.0 = Release|Any CPU
  EndGlobalSection
 EndGlobal

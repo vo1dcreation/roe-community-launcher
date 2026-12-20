@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "item": {
+    "id": 4,
+    "type": "idea",
+    "status": "progress",
+    "title": "Friend groups and party invites",
+    "body": "Create a party in the launcher and invite friends into the same lobby with one click. Include a very long description so the card has to wrap over several lines and we can see how the layout behaves with a wall of text in every language. Create a party in the launcher and invite friends into the same lobby with one click. Include a very long description so the card has to wrap over several lines and we can see how the layout behaves with a wall of text in every language. ",
+    "author": "Rival_Fox",
+    "score": 58,
+    "comments": 6,
+    "created": 1795003200,
+    "version": "",
+    "my_vote": 0
+  },
+  "comment_list": [
+    {
+      "author": "Nordlicht_Team",
+      "staff": true,
+      "body": "Thanks, we have this on our list.",
+      "created": 1797336000
+    },
+    {
+      "author": "Kaltwasser",
+      "staff": false,
+      "body": "+1, would use this every day.",
+      "created": 1797422400
+    }
+  ]
+}

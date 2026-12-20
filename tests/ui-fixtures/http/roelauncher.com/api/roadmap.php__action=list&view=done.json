@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "items": [
+    {
+      "id": 6,
+      "type": "bug",
+      "status": "done",
+      "title": "Leaderboard did not load over IPv6",
+      "body": "Fixed by racing IPv4 and IPv6.",
+      "author": "Sturmlaeufer",
+      "score": 24,
+      "comments": 1,
+      "created": 1794139200,
+      "version": "0.31.0",
+      "my_vote": 0
+    },
+    {
+      "id": 7,
+      "type": "idea",
+      "status": "done",
+      "title": "Show the ping next to the server name",
+      "body": "Done.",
+      "author": "Pixel_Piratin",
+      "score": 19,
+      "comments": 0,
+      "created": 1792843200,
+      "version": "0.30.1",
+      "my_vote": 0
+    }
+  ],
+  "counts": {
+    "ideas": 5,
+    "roadmap": 3,
+    "done": 2
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "tickets": [
+    {
+      "ticket": "RoE-AB12CD",
+      "created": "2026-12-15 18:30:12",
+      "status": "answered",
+      "category": "connection",
+      "description": "Ich komme seit gestern Abend nicht mehr auf den Server, die Diagnose zeigt Port 8002 als blockiert.\nI cannot join the server since yesterday evening.",
+      "answered": "2026-12-16 09:12:40",
+      "answer": "Danke für die Meldung! Bitte prüfe, ob deine Firewall den Launcher blockiert, und teste es danach noch einmal. Wenn es weiter hakt, antworte einfach hier.\n\nThanks for the report! Please check whether your firewall blocks the launcher and try again."
+    },
+    {
+      "ticket": "RoE-XY98ZT",
+      "created": "2026-12-18 07:05:00",
+      "status": "open",
+      "category": "voice",
+      "description": "Sprachchat bleibt stumm, sobald ich in einer Squad-Lobby bin.",
+      "answered": "",
+      "answer": ""
+    },
+    {
+      "ticket": "RoE-QW45ER",
+      "created": "2026-12-01 20:44:31",
+      "status": "closed",
+      "category": "feedback",
+      "description": "Wunsch: Die Rangliste sollte nach Region filterbar sein.",
+      "answered": "2026-12-02 11:00:00",
+      "answer": "Das ist inzwischen eingebaut, viel Spaß!"
+    }
+  ]
+}

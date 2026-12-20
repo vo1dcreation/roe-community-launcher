@@ -123,6 +123,7 @@ public partial class MainWindow
 
     private void RestartSelf()
     {
+        if (UiTestMode.Active) { UiTestMode.Log("RESTART blocked (a restart would start the real launcher without test arguments)"); return; }
         try
         {
             ((App)Application.Current).ReleaseSingleInstance();

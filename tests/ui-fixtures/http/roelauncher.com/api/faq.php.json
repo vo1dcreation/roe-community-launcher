@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "category": "start",
+      "q": {
+        "de": "Das Spiel startet nicht. Was kann ich tun?",
+        "en": "The game does not start. What can I do?",
+        "zh": "游戏无法启动，我该怎么办？",
+        "ru": "Игра не запускается. Что делать?",
+        "ar": "اللعبة لا تعمل. ماذا أفعل؟"
+      },
+      "a": {
+        "de": "Prüfe zuerst, ob Europa_Client.exe im gewählten Ordner liegt, und starte den Launcher neu.",
+        "en": "First check that Europa_Client.exe exists in the selected folder, then restart the launcher.",
+        "zh": "请先确认所选文件夹中存在 Europa_Client.exe，然后重启启动器。",
+        "ru": "Сначала проверьте, что Europa_Client.exe лежит в выбранной папке, и перезапустите лаунчер.",
+        "ar": "تحقق أولًا من وجود Europa_Client.exe في المجلد المحدد ثم أعد تشغيل المشغّل."
+      }
+    },
+    {
+      "id": 2,
+      "category": "connection",
+      "q": {
+        "de": "Ich komme nicht auf den Server.",
+        "en": "I cannot reach the server.",
+        "zh": "我无法连接服务器。",
+        "ru": "Я не могу подключиться к серверу.",
+        "ar": "لا أستطيع الوصول إلى الخادم."
+      },
+      "a": {
+        "de": "Öffne die Seite „Transparenz“ und starte die Diagnose. Sie prüft Namensauflösung, Ping und die Ports 8001 und 8002.",
+        "en": "Open the Transparency page and run the diagnostics. It checks name resolution, ping and ports 8001 and 8002.",
+        "zh": "打开“透明度”页面并运行诊断，它会检查域名解析、延迟以及 8001 和 8002 端口。",
+        "ru": "Откройте страницу «Прозрачность» и запустите диагностику: она проверит DNS, пинг и порты 8001 и 8002.",
+        "ar": "افتح صفحة «الشفافية» وشغّل التشخيص؛ فهو يفحص تحليل الأسماء والاستجابة والمنفذين 8001 و8002."
+      }
+    },
+    {
+      "id": 3,
+      "category": "voice",
+      "q": {
+        "de": "Der Sprachchat funktioniert nicht.",
+        "en": "Voice chat does not work.",
+        "zh": "语音聊天无法使用。",
+        "ru": "Голосовой чат не работает.",
+        "ar": "الدردشة الصوتية لا تعمل."
+      },
+      "a": {
+        "de": "Aktiviere den Sprachchat im Launcher und starte das Spiel darüber neu.",
+        "en": "Enable voice chat in the launcher and restart the game through it.",
+        "zh": "在启动器中启用语音聊天，并通过启动器重新启动游戏。",
+        "ru": "Включите голосовой чат в лаунчере и перезапустите игру через него.",
+        "ar": "فعّل الدردشة الصوتية في المشغّل وأعد تشغيل اللعبة من خلاله."
+      }
+    },
+    {
+      "id": 4,
+      "category": "account",
+      "q": {
+        "de": "Wie ändere ich meinen Namen?",
+        "en": "How do I change my name?",
+        "zh": "如何更改名称？",
+        "ru": "Как изменить имя?",
+        "ar": "كيف أغيّر اسمي؟"
+      },
+      "a": {
+        "de": "Benenne dich im Spiel um. Der Launcher übernimmt den neuen Namen automatisch.",
+        "en": "Rename yourself in the game. The launcher picks up the new name automatically.",
+        "zh": "在游戏中改名，启动器会自动同步新名称。",
+        "ru": "Переименуйтесь в игре: лаунчер подхватит новое имя автоматически.",
+        "ar": "غيّر اسمك داخل اللعبة وسيعتمد المشغّل الاسم الجديد تلقائيًا."
+      }
+    }
+  ]
+}

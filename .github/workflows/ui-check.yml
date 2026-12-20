@@ -1,0 +1,113 @@
+# Oberflächen-Check: startet den Launcher im Testmodus (--ui-test) pro Sprache, macht Screenshots und lässt sie
+# optional von Claude prüfen (tests/UiReview). Nur von Hand: Actions -> "Oberflächen-Check" -> Run workflow.
+# Für die Claude-Prüfung muss das Secret ANTHROPIC_API_KEY gesetzt sein (Settings -> Secrets and variables -> Actions).
+name: Oberflächen-Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Sprachen, durch Leerzeichen getrennt'
+        default: 'en de zh ru ar'
+        required: true
+        type: string
+      review:
+        description: 'Screenshots von Claude prüfen lassen'
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  ui-check:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      # Annahme: Das SDK von setup-dotnet bringt unter Windows Microsoft.WindowsDesktop.App mit, deshalb läuft der
+      # Launcher hier ohne eigenen runtime\-Ordner (framework-abhängig). Falls nicht, startet die exe nicht
+      # und der Lauf meldet es als Absturz.
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Bauen
+        run: >
+          dotnet publish ROECommunityLauncher/ROECommunityLauncher.csproj
+          -c Release -r win-x64 --self-contained false
+          -p:ContinuousIntegrationBuild=true
+          -o publish/ROECommunityLauncher
+
+      - name: Launcher pro Sprache starten
+        shell: pwsh
+        env:
+          LANGUAGES: ${{ inputs.languages }}
+        run: |
+          $exe = (Resolve-Path 'publish/ROECommunityLauncher/ROECommunityLauncher.exe').Path
+          $fixtures = (Resolve-Path 'tests/ui-fixtures').Path
+          New-Item -ItemType Directory -Force ui-results | Out-Null
+          $out = (Resolve-Path 'ui-results').Path
+          $failed = @()
+          foreach ($lang in ($env:LANGUAGES -split '\s+' | Where-Object { $_ })) {
+            if ($lang -notmatch '^[a-z]{2,3}(-[A-Za-z]{2,4})?$') { Write-Host "::error::Ungültiger Sprachcode: $lang"; $failed += $lang; continue }
+            # Eigener Ordner pro Sprache, damit sich die manifest.json nicht überschreiben
+            $dir = Join-Path $out $lang
+            New-Item -ItemType Directory -Force $dir | Out-Null
+            Write-Host "::group::Sprache $lang"
+            $p = Start-Process -FilePath $exe -ArgumentList @('--ui-test', $lang, '--ui-out', "`"$dir`"", '--ui-fixtures', "`"$fixtures`"") -PassThru
+            if (-not $p.WaitForExit(300000)) {   # 5 Minuten
+              Write-Host "::error::Zeitüberschreitung bei Sprache $lang"
+              Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+              $failed += $lang
+            }
+            elseif ($p.ExitCode -ne 0) {
+              Write-Host "::error::Sprache $lang beendet mit Exitcode $($p.ExitCode)"
+              $failed += $lang
+            }
+            else { Write-Host "Sprache ${lang}: ok" }
+            if (Test-Path (Join-Path $dir 'ui-test.log')) { Get-Content (Join-Path $dir 'ui-test.log') -Tail 40 }
+            Write-Host '::endgroup::'
+          }
+          if ($failed.Count -gt 0) { "UI_FAILED=$($failed -join ' ')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+
+      - name: Claude-Prüfung
+        id: review
+        if: inputs.review
+        shell: pwsh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if (-not $env:ANTHROPIC_API_KEY) {
+            "### Claude-Prüfung übersprungen`nDas Secret ``ANTHROPIC_API_KEY`` ist nicht gesetzt (Settings -> Secrets and variables -> Actions)." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            Write-Host '::notice::ANTHROPIC_API_KEY fehlt, Claude-Prüfung übersprungen.'
+            exit 0
+          }
+          dotnet run --project tests/UiReview -c Release -- ui-results ui-results/report.md
+          "UI_REVIEW_EXIT=$LASTEXITCODE" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          exit 0   # Ergebnis wird im letzten Schritt ausgewertet, damit Bericht und Artefakt immer hochgeladen werden
+
+      - name: Bericht in die Zusammenfassung
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path ui-results/report.md) { Get-Content ui-results/report.md -Raw | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8 }
+
+      - name: Ergebnisse aufbewahren
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ui-check-results
+          path: ui-results/**
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Gesamtergebnis
+        if: always()
+        shell: pwsh
+        run: |
+          $bad = $false
+          if ($env:UI_FAILED) { Write-Host "::error::Abgestürzt oder Zeitüberschreitung: $env:UI_FAILED"; $bad = $true }
+          if ($env:UI_REVIEW_EXIT -and $env:UI_REVIEW_EXIT -ne '0') { Write-Host "::error::Claude-Prüfung meldet Fehler oder lief nicht durch (Exitcode $env:UI_REVIEW_EXIT), siehe Bericht."; $bad = $true }
+          if ($bad) { exit 1 }

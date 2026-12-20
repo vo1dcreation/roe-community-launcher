@@ -115,6 +115,7 @@ public static class Autostart
     {
         get
         {
+            if (UiTestMode.Active) return false;
             try { using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(Key); return k?.GetValue(Name) is string; }
             catch { return false; }
         }
@@ -126,6 +127,7 @@ public static class Autostart
     /// </summary>
     public static void Repair()
     {
+        if (UiTestMode.Active) return;
         try
         {
             using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(Key);
@@ -140,6 +142,7 @@ public static class Autostart
 
     public static void Set(bool on)
     {
+        if (UiTestMode.Active) { UiTestMode.Log("AUTOSTART blocked (no registry in UI test mode)"); return; }
         try
         {
             using var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(Key);

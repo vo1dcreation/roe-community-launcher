@@ -14,6 +14,7 @@ public static class SteamLocator
     /// </summary>
     public static (SteamLaunchSetup State, string Current) LaunchOptionState(int appId, string exePath, string marker)
     {
+        if (UiTestMode.Active) return (SteamLaunchSetup.NoSteam, "");
         var steam = GetSteamPath();
         if (steam == null) return (SteamLaunchSetup.NoSteam, "");
         var other = "";
@@ -96,6 +97,7 @@ public static class SteamLocator
     public static List<SteamInstall> FindInstalls(int appId)
     {
         var result = new List<SteamInstall>();
+        if (UiTestMode.Active) return result;
         var steam = GetSteamPath();
         if (steam == null) return result;
 
