@@ -384,6 +384,12 @@ public partial class MainWindow : Window
         if (sv == null) return;
         var keep = SelectedAccount?.Account;
         var accounts = AccountStore.Read(RoePaths.AccountFolder(sv.Address));
+        // Spiel gefunden und schon ein Konto angelegt (z. B. über join-roe-os oder einen anderen Launcher): Einrichtung gilt als erledigt.
+        if (!_u.SetupDone && accounts.Count > 0 && HasGame)
+        {
+            _u.SetupDone = true; SettingsService.Save(_u);
+            SetupNav.Visibility = Visibility.Collapsed;
+        }
         var items = accounts.Select(a => new AccountItem(a, a.Token == "" ? Loc.T("acct_nokey", a.Name) : a.Name)).ToList();
         items.Add(new AccountItem(null, Loc.T("acct_new")));
         AccountBox.ItemsSource = items;
