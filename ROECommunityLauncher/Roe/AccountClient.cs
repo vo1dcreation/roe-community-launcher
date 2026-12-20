@@ -438,6 +438,13 @@ public static class AccountClient
         return new Login { Uid = null, Name = name };
     }
 
+    /// <summary>Gibt es für den Server einen gespeicherten Pin, hatte er schon einen Account-Dienst: dann ist „keine Antwort“ ein Fehler.</summary>
+    private static void RequireService(string ip, string folder)
+    {
+        if (AccountStore.ReadPin(folder) != null)
+            throw new InvalidOperationException(Loc.T("err_noservice", ip, RoePaths.AccountPort));
+    }
+
     public static async Task<Login> LoginAsync(string ip, string folder, List<RoeAccount> accounts, RoeAccount? entry, IPrompt prompt)
     {
         if (entry != null && entry.Token == "")
@@ -445,13 +452,14 @@ public static class AccountClient
             var named = entry;
             entry = await NewAccountAsync(ip, folder, accounts, named.Name, prompt);
             if (entry != null) { accounts.Remove(named); AccountStore.Save(folder, accounts); }
-            else return SavePlainName(folder, accounts, named.Name);
+            else { RequireService(ip, folder); return SavePlainName(folder, accounts, named.Name); }
         }
         if (entry == null)
         {
             entry = await NewAccountAsync(ip, folder, accounts, null, prompt);
             if (entry == null)
             {
+                RequireService(ip, folder);
                 var n = await prompt.AskNameAsync(null) ?? throw new OperationCanceledException();
                 return SavePlainName(folder, accounts, n);
             }
@@ -460,7 +468,8 @@ public static class AccountClient
         while (true)
         {
             var reply = await InvokeAsync(ip, folder, $"LOGIN2 {entry.Token}");
-            if (reply == null) return new Login { Uid = null, Name = entry.Name };
+            // Konto mit Schlüssel: keine Antwort ist ein Fehler, sonst startet das Spiel stillschweigend ohne das Konto (-uid=1)
+            if (reply == null) throw new InvalidOperationException(Loc.T("err_noservice", ip, RoePaths.AccountPort));
             if (reply == "DENIED" && !reclaimed)
             {
                 var claim = Regex.Match(await InvokeAsync(ip, folder, $"CLAIM {entry.Name}") ?? "", "^OK ([0-9a-f]{64})$");

@@ -30,7 +30,7 @@ public static class SteamOverlay
     public static bool CanHop(string client, string args) =>
         (client + args).IndexOfAny(new[] { '"', '&', '|', '<', '>', '^', '%', '!' }) < 0;
 
-    /// <summary>Startet das Spiel über cmd.exe und gibt den Spielprozess zurück, sobald er läuft (höchstens 30 s).</summary>
+    /// <summary>Startet das Spiel über cmd.exe und gibt den Spielprozess zurück, sobald er läuft (höchstens 120 s).</summary>
     public static async Task<Process> StartWithoutAsync(string client, string args)
     {
         var exe = Path.Combine(client, RoePaths.ClientExe);
@@ -42,12 +42,15 @@ public static class SteamOverlay
         };
         using (var hop = Process.Start(psi) ?? throw new InvalidOperationException(Loc.T("dlg_play_failed")))
             await hop.WaitForExitAsync();
-        var until = DateTime.UtcNow.AddSeconds(30);
+        var until = DateTime.UtcNow.AddSeconds(120);
         while (DateTime.UtcNow < until)
         {
             foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(RoePaths.ClientExe)))
             {
-                try { if (string.Equals(p.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase)) return p; } catch { }
+                try { if (string.Equals(p.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase)) return p; }
+                // Zugriff auf den Pfad verweigert (z. B. Spiel mit Administratorrechten): Prozessname genügt
+                catch (System.ComponentModel.Win32Exception) { return p; }
+                catch { }
                 p.Dispose();
             }
             await Task.Delay(250);

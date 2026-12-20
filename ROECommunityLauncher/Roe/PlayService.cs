@@ -88,6 +88,7 @@ public sealed class PlayService
         }
 
         var hostName = ServerHost(o.Server);
+        ForgetDnsFailure(hostName);   // ausdrücklicher Beitritt: immer neu auflösen, nicht den 5-min-Merker abwarten
         var settings = RoeSettings.Load();
         settings.Client = client;
         settings.Voice = o.UseVoice;
@@ -290,7 +291,14 @@ public sealed class PlayService
 
         if (plan.NeedsCheck)
         {
-            var check = await FirewallService.CheckAsync(client, programs, plan.Wanted ?? Array.Empty<string>(), plan.RulesOn);
+            FwCheck check;
+            try { check = await FirewallService.CheckAsync(client, programs, plan.Wanted ?? Array.Empty<string>(), plan.RulesOn); }
+            catch (TimeoutException ex)
+            {
+                // Nur lesende Nachprüfung: hängt sie, den Beitritt nicht blockieren, sondern melden.
+                _log(ex.Message);
+                return;
+            }
             if (check.Problems.Count > 0)
             {
                 var text = Loc.T("fw_prompt_head") + "\n";

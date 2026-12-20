@@ -83,8 +83,14 @@ public static class UpdateInstaller
             await using var net = await r.Content.ReadAsStreamAsync(ct);
             await using var fs = new FileStream(zip, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true);
             var buf = new byte[81920]; long done = 0; int n, last = -1;
-            while ((n = await net.ReadAsync(buf, ct)) > 0)
+            using var stall = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            while (true)
             {
+                // Pro Lesevorgang höchstens 60 s ohne Daten, sonst hängt das Update bei abgerissener Verbindung
+                stall.CancelAfter(TimeSpan.FromSeconds(60));
+                try { n = await net.ReadAsync(buf, stall.Token); }
+                catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new UpdateFailed(Loc.T("upd_err_stall")); }
+                if (n <= 0) break;
                 done += n;
                 if (done > MaxZipBytes) throw new UpdateFailed(Loc.T("upd_err_package"));
                 await fs.WriteAsync(buf.AsMemory(0, n), ct);

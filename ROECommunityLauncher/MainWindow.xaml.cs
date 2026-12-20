@@ -301,7 +301,7 @@ public partial class MainWindow : Window
         DiscordButton.Visibility = DiscordValid ? Visibility.Visible : Visibility.Collapsed;
         SideReportButton.Visibility = ReportService.Configured(_cfg.SupportUrl) ? Visibility.Visible : Visibility.Collapsed;
         if (!_busy) { PlayButton.Content = Loc.T("btn_play"); StatusText.Text = ready ? Loc.T("ready_line") : ""; }
-        PlayButton.IsEnabled = ready && !_busy;
+        PlayButton.IsEnabled = ready && !_busy && !_installing;
         LoadServers();
     }
 
@@ -500,6 +500,8 @@ public partial class MainWindow : Window
 
     private async void StatsRefresh_Click(object sender, RoutedEventArgs e)
     {
+        // Manuelles Aktualisieren: den 5-min-Merker für nicht auflösbare Namen vergessen
+        if (SelectedServer != null) try { PlayService.ForgetDnsFailure(PlayService.ServerHost(SelectedServer.Address)); } catch { }
         if (_busy) { await StatsTickAsync(true); return; }
         await RefreshServerAsync();
     }
@@ -516,6 +518,8 @@ public partial class MainWindow : Window
     /// <summary>Alle 15 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
     private async Task StatsTickAsync(bool force = false)
     {
+        // Server nicht erreicht (_serverIp leer) oder Auswahl wechselte ohne Erfolg: nicht überspringen, sondern erneut verbinden
+        if ((_serverIp == null || SelectedServer?.Address != _serverAddress) && !HoldPolling && !Away && PlayPage.Visibility == Visibility.Visible && SelectedServer != null) { await RefreshServerAsync(); return; }
         if ((_busy && !(force && _gameRunning) && !LookingDuringGame) || Away || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
         try
         {
@@ -692,9 +696,9 @@ public partial class MainWindow : Window
     /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
     private async Task<bool> PlayAsync()
     {
-        if (_busy) return false;
+        if (_busy || _installing) return false;
         for (var i = 0; i < 150 && _namesBusy; i++) await Task.Delay(100);   // Namensabgleich schreibt die Konten: erst abwarten
-        if (_busy || _namesBusy) return false;
+        if (_busy || _namesBusy || _installing) return false;
         var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
         if (folder == null) { Dlg.Show(this, problem, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); return false; }
         var sv = SelectedServer;
