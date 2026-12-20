@@ -112,7 +112,8 @@ public partial class MainWindow : Window
             OnReady(() => _ = new UiTestRunner(this, new UiTestHost(
                 ShowPage, OpenProfileAsync, () => OpenMailAsync(null), ShowSettingsTab,
                 tab => { if (tab == null) SetPanel(false); else { SetPanel(true); ShowSpTab(tab); } },
-                () => MyName)).RunAsync());
+                () => MyName,
+                async page => { if (page == "leaderboard") await LoadLeaderboardAsync(_lbRows.Count == 0); else if (page == "roadmap") await LoadRoadmapAsync(); })).RunAsync());
         }
         else FitToScreen();
         OnReady(async () =>

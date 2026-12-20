@@ -71,6 +71,8 @@ jobs:
             }
             else { Write-Host "Sprache ${lang}: ok" }
             if (Test-Path (Join-Path $dir 'ui-test.log')) { Get-Content (Join-Path $dir 'ui-test.log') -Tail 40 }
+            # VORÜBERGEHEND (Entwicklung, vor dem Mergen entfernen): alle Anfragen und Konto-Zugriffe der Sprache de ins Log
+            if ($lang -eq 'de' -and (Test-Path (Join-Path $dir 'ui-test.log'))) { Get-Content (Join-Path $dir 'ui-test.log') | Where-Object { $_ -match '(HTTP |ACCOUNT |RUNNER )' } }
             Write-Host '::endgroup::'
           }
           if ($failed.Count -gt 0) { "UI_FAILED=$($failed -join ' ')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }

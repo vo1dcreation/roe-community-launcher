@@ -22,7 +22,8 @@ internal sealed record UiTestHost(
     Func<Task> OpenMail,
     Action<string> ShowSettingsTab,
     Action<string?> Panel,
-    Func<string> MyName);
+    Func<string> MyName,
+    Func<string, Task> LoadPage);
 
 /// <summary>
 /// Läuft nur im UI-Testmodus (<see cref="UiTestMode"/>): geht alle Seiten in zwei Fenstergrößen durch, macht je Seite einen Screenshot
@@ -70,9 +71,9 @@ internal sealed class UiTestRunner
             new("news", "Neuigkeiten", () => Do(() => _host.ShowPage("news"))),
             new("streams", "Streams", () => Do(() => _host.ShowPage("streams"))),
             new("live", "Matches (live)", () => Do(() => _host.ShowPage("live"))),
-            new("leaderboard", "Rangliste", () => Do(() => _host.ShowPage("leaderboard"))),
+            new("leaderboard", "Rangliste", async () => { _host.ShowPage("leaderboard"); await _host.LoadPage("leaderboard"); }),
             new("tournaments", "Turniere", () => Do(() => _host.ShowPage("tournaments"))),
-            new("roadmap", "Roadmap", () => Do(() => _host.ShowPage("roadmap"))),
+            new("roadmap", "Roadmap", async () => { _host.ShowPage("roadmap"); await _host.LoadPage("roadmap"); }),
             new("lounge", "Lounge", () => Do(() => _host.ShowPage("lounge"))),
             new("friends", "Freunde und Chat", () => Do(() => _host.ShowPage("friends"))),
             new("settings-general", "Einstellungen: Allgemein", () => Do(() => _host.ShowSettingsTab("general"))),
@@ -282,6 +283,9 @@ internal sealed class UiTestRunner
     {
         foreach (var d in Walk(_win))
         {
+            // (e) Liste der Seite leer, obwohl die Beispieldaten sie füllen sollen (nur Seiten mit Beispielliste)
+            if (d is ItemsControl { Name: "LbList" or "RmList" } list && list.Items.Count == 0 && _page is "leaderboard" or "roadmap")
+                Add("warning", $"Liste leer [Element {list.Name}]");
             if (d is not TextBlock tb) continue;
             // (a) Textschlüssel statt Text: Übersetzung fehlt oder falscher Schlüssel
             if (IsKey(tb.Text)) Add("error", $"Textschlüssel statt Text sichtbar: \"{Short(tb.Text)}\"{Named(tb)}");
