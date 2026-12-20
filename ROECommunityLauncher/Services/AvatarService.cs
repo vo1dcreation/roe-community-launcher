@@ -34,7 +34,7 @@ public sealed class AvatarService
     private readonly string _supportUrl;
     private bool _fetching;
     private readonly Dictionary<string, DateTime> _discordTriedAt = new();
-    private readonly HashSet<string> _rewardWanted = new();
+    private readonly Dictionary<string, DateTime> _rewardTriedAt = new();
     private DateTime _blockedUntil = DateTime.MinValue;
 
     /// <summary>Neue Daten oder Bilder: Ansichten neu zeichnen.</summary>
@@ -104,14 +104,11 @@ public sealed class AvatarService
             if (e.Id != "" && RewardService.IsReward(e.Id) && RewardService.Image(e.Id) == null)
             {
                 // Bild noch nicht geladen: einmal holen, bis dahin der automatische Avatar
-                if (_rewardWanted.Add(e.Id))
+                if (DateTime.UtcNow - _rewardTriedAt.GetValueOrDefault(e.Id) > TimeSpan.FromMinutes(5))   // Fehlschlag: frühestens nach 5 Minuten erneut
                 {
                     var rid = e.Id;
-                    _ = RewardService.PrepareAsync(_supportUrl, new[] { rid }).ContinueWith(t =>
-                    {
-                        if (t.IsFaulted || RewardService.Image(rid) == null) lock (_rewardWanted) _rewardWanted.Remove(rid);   // beim nächsten Mal erneut versuchen
-                        Changed?.Invoke();
-                    }, TaskScheduler.Default);
+                    _rewardTriedAt[rid] = DateTime.UtcNow;
+                    _ = RewardService.PrepareAsync(_supportUrl, new[] { rid }).ContinueWith(_ => Changed?.Invoke(), TaskScheduler.Default);
                 }
                 return Image(AutoId(name));
             }
