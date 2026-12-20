@@ -33,6 +33,10 @@ jobs:
           dotnet test tests/ROECommunityLauncher.Tests/ROECommunityLauncher.Tests.csproj
           -c Release --logger "trx;LogFileName=tests.trx" --logger "console;verbosity=normal"
 
+      - name: Prüfwerkzeug UiReview bauen
+        # Wird sonst nur im Oberflächen-Check mit API-Schlüssel gebaut; so fallen Kompilierfehler schon hier auf
+        run: dotnet build tests/UiReview/UiReview.csproj -c Release
+
       - name: Testergebnis (trx) aufbewahren
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

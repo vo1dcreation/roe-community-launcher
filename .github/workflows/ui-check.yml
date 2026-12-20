@@ -4,9 +4,6 @@
 name: Oberflächen-Check
 
 on:
-  # VORÜBERGEHEND für die Entwicklung auf dem PR-Branch (vor dem Mergen entfernen): manueller Start geht erst, wenn die Datei auf main liegt
-  push:
-    branches: [tests/ui-und-funktionstests]
   workflow_dispatch:
     inputs:
       languages:
@@ -71,8 +68,6 @@ jobs:
             }
             else { Write-Host "Sprache ${lang}: ok" }
             if (Test-Path (Join-Path $dir 'ui-test.log')) { Get-Content (Join-Path $dir 'ui-test.log') -Tail 40 }
-            # VORÜBERGEHEND (Entwicklung, vor dem Mergen entfernen): alle Anfragen und Konto-Zugriffe der Sprache de ins Log
-            if ($lang -eq 'de' -and (Test-Path (Join-Path $dir 'ui-test.log'))) { Get-Content (Join-Path $dir 'ui-test.log') | Where-Object { $_ -match '(HTTP |ACCOUNT |RUNNER )' } }
             Write-Host '::endgroup::'
           }
           if ($failed.Count -gt 0) { "UI_FAILED=$($failed -join ' ')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
@@ -93,29 +88,6 @@ jobs:
             Write-Host '::endgroup::'
           }
           $md -join "`n" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
-
-      # VORÜBERGEHEND (Entwicklung, vor dem Mergen entfernen): kleine Vorschaubilder als Base64 ins Log,
-      # weil die Claude-Sitzung Artefakte nicht herunterladen kann.
-      - name: Vorschaubilder ins Log (vorübergehend)
-        if: github.event_name == 'push'
-        shell: powershell
-        run: |
-          Add-Type -AssemblyName System.Drawing
-          $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
-          $ep = New-Object System.Drawing.Imaging.EncoderParameters 1
-          $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 70L
-          foreach ($f in Get-ChildItem ui-results -Recurse -Filter *.png | Where-Object { $_.FullName -match '\\(de|ar)\\1440x9' -or $_.FullName -match '\\de\\1440x860\\(play|settings-general)' }) {
-            $img = [System.Drawing.Image]::FromFile($f.FullName)
-            $bmp = New-Object System.Drawing.Bitmap 960, ([int]($img.Height * 960 / $img.Width))
-            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'; $g.DrawImage($img, 0, 0, $bmp.Width, $bmp.Height)
-            $ms = New-Object System.IO.MemoryStream; $bmp.Save($ms, $enc, $ep)
-            $rel = $f.FullName.Substring((Resolve-Path ui-results).Path.Length + 1)
-            Write-Host "PREVIEW-BEGIN $rel"
-            $b = [Convert]::ToBase64String($ms.ToArray())
-            for ($i = 0; $i -lt $b.Length; $i += 4000) { Write-Host $b.Substring($i, [Math]::Min(4000, $b.Length - $i)) }
-            Write-Host "PREVIEW-END"
-            $g.Dispose(); $bmp.Dispose(); $img.Dispose(); $ms.Dispose()
-          }
 
       - name: Claude-Prüfung
         id: review
