@@ -114,7 +114,7 @@ public partial class MainWindow
         {
             var me = await ProfileService.MeAsync(_cfg.SupportUrl!, who);
             if (me.Profile == null) { MailPill.Visibility = Visibility.Collapsed; return; }
-            if (RmWho?.Name != who.Name) return;   // inzwischen gewechselt
+            if (RmWho?.Server != who.Server || RmWho?.Name != who.Name) return;   // inzwischen gewechselt
             _myProfile = me.Profile; _myProfileKey = key; n = me.Unread;
             _myOwned = me.Owned;
             _ = NotifyNewRewardsAsync(me.Owned);
@@ -124,13 +124,13 @@ public partial class MainWindow
             var u = await ProfileService.UnreadAsync(_cfg.SupportUrl!, who);
             n = u.Unread;
             // Neue Belohnung, während der Launcher läuft: gleich Bescheid geben
-            if (u.Owned != null && RmWho?.Name == who.Name)
+            if (u.Owned != null && RmWho?.Server == who.Server && RmWho?.Name == who.Name)
             {
                 _myOwned = u.Owned;
                 _ = NotifyNewRewardsAsync(u.Owned);
             }
         }
-        if (n < 0 || RmWho?.Name != who.Name) return;
+        if (n < 0 || RmWho?.Server != who.Server || RmWho?.Name != who.Name) return;
         MailPill.Visibility = Visibility.Visible;
         var before = _mailUnread;
         _mailUnread = n;

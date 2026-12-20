@@ -123,7 +123,9 @@ public partial class MainWindow
         var ctx = _social;
         if (ctx == null || ctx.Token == "" || !_feat.Chat) return;
         var seed = await RunSolver(Random.Shared.Next(10_000, int.MaxValue / 2));
-        var r = await SocialClient.SayAsync(ctx.Ip, ctx.Folder, ctx.Token, name, $"♠ Solitaire challenge #{seed}: open the Lounge in the RoE Community Launcher and play the same cards!");
+        SocialClient.Result r;
+        try { r = await SocialClient.SayAsync(ctx.Ip, ctx.Folder, ctx.Token, name, $"♠ Solitaire challenge #{seed}: open the Lounge in the RoE Community Launcher and play the same cards!"); }
+        catch (Exception ex) { FriendsStatus.Text = SpAddStatus.Text = ex.Message; return; }
         if (!r.Ok) { FriendsStatus.Text = SpAddStatus.Text = r.Message; return; }
         await StartChallengeAsync(name, seed);
     }
@@ -150,8 +152,13 @@ public partial class MainWindow
     {
         var g = _board?.Game; var ctx = _social;
         if (g == null || _lg == null || ctx == null || _lg.ChallengeWith == "") return;
-        var r = await SocialClient.SayAsync(ctx.Ip, ctx.Folder, ctx.Token, _lg.ChallengeWith,
-            $"♠ Solitaire challenge #{g.Seed} solved in {Clock(g.ElapsedMs)} ({g.Moves} moves)");
+        SocialClient.Result r;
+        try
+        {
+            r = await SocialClient.SayAsync(ctx.Ip, ctx.Folder, ctx.Token, _lg.ChallengeWith,
+                $"♠ Solitaire challenge #{g.Seed} solved in {Clock(g.ElapsedMs)} ({g.Moves} moves)");
+        }
+        catch (Exception ex) { FriendsStatus.Text = SpAddStatus.Text = ex.Message; return; }
         if (r.Ok) { LgWinSend.Visibility = Visibility.Collapsed; OpenChannel(_lg.ChallengeWith); _lg.ChallengeWith = ""; SaveLounge(); }
     }
 }

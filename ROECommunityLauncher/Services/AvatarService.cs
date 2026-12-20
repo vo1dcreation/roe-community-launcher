@@ -33,6 +33,7 @@ public sealed class AvatarService
     private readonly HashSet<string> _pending = new(StringComparer.OrdinalIgnoreCase);
     private readonly string _supportUrl;
     private bool _fetching;
+    private readonly Dictionary<string, DateTime> _discordTriedAt = new();
     private readonly HashSet<string> _rewardWanted = new();
     private DateTime _blockedUntil = DateTime.MinValue;
 
@@ -94,13 +95,24 @@ public sealed class AvatarService
             if (DateTime.UtcNow - e.At > TimeSpan.FromMinutes(10)) Want(server, name);
             if (e.Discord != "")
             {
-                if (_discordImages.TryGetValue(e.Discord, out var di)) { if (di != null) return di; }
+                if (_discordImages.TryGetValue(e.Discord, out var di)) {
+                    if (di != null) return di;
+                    if (DateTime.UtcNow - _discordTriedAt.GetValueOrDefault(e.Discord) > TimeSpan.FromMinutes(5)) _ = LoadDiscordAsync(e.Discord);   // fehlgeschlagen: nach 5 Minuten erneut
+                }
                 else _ = LoadDiscordAsync(e.Discord);
             }
             if (e.Id != "" && RewardService.IsReward(e.Id) && RewardService.Image(e.Id) == null)
             {
                 // Bild noch nicht geladen: einmal holen, bis dahin der automatische Avatar
-                if (_rewardWanted.Add(e.Id)) _ = RewardService.PrepareAsync(_supportUrl, new[] { e.Id }).ContinueWith(_ => Changed?.Invoke(), TaskScheduler.Default);
+                if (_rewardWanted.Add(e.Id))
+                {
+                    var rid = e.Id;
+                    _ = RewardService.PrepareAsync(_supportUrl, new[] { rid }).ContinueWith(t =>
+                    {
+                        if (t.IsFaulted || RewardService.Image(rid) == null) lock (_rewardWanted) _rewardWanted.Remove(rid);   // beim nächsten Mal erneut versuchen
+                        Changed?.Invoke();
+                    }, TaskScheduler.Default);
+                }
                 return Image(AutoId(name));
             }
             if (e.Id != "") return Image(e.Id);
@@ -130,7 +142,7 @@ public sealed class AvatarService
                 var names = _pending.Take(100).ToList();
                 foreach (var n in names) _pending.Remove(n);
                 var json = await PostAsync(new { action = "get", server, names });
-                if (json == null) { _blockedUntil = DateTime.UtcNow.AddMinutes(2); break; }
+                if (json == null || !(json.Value.TryGetProperty("ok", out var okv) && okv.ValueKind == JsonValueKind.True)) { _blockedUntil = DateTime.UtcNow.AddMinutes(2); break; }
                 var now = DateTime.UtcNow;
                 foreach (var n in names) _known[Key(server, n)] = new Entry { At = now };   // ohne Eintrag: automatisch
                 if (json.Value.TryGetProperty("discord", out var dv)) DiscordAvailable = dv.ValueKind == JsonValueKind.True;
@@ -153,6 +165,7 @@ public sealed class AvatarService
     private async Task LoadDiscordAsync(string url)
     {
         _discordImages[url] = null;   // läuft bzw. fehlgeschlagen: bis dahin das eingebaute Bild
+        _discordTriedAt[url] = DateTime.UtcNow;
         try
         {
             ActivityLog.Net("HTTPS cdn.discordapp.com · Discord avatar");
