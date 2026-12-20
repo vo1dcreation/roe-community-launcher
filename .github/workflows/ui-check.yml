@@ -4,6 +4,9 @@
 name: Oberflächen-Check
 
 on:
+  # VORÜBERGEHEND für die Entwicklung auf dem PR-Branch (vor dem Mergen entfernen): manueller Start geht erst, wenn die Datei auf main liegt
+  push:
+    branches: [tests/ui-und-funktionstests]
   workflow_dispatch:
     inputs:
       languages:
@@ -43,7 +46,7 @@ jobs:
       - name: Launcher pro Sprache starten
         shell: pwsh
         env:
-          LANGUAGES: ${{ inputs.languages }}
+          LANGUAGES: ${{ inputs.languages || 'en de zh ru ar' }}
         run: |
           $exe = (Resolve-Path 'publish/ROECommunityLauncher/ROECommunityLauncher.exe').Path
           $fixtures = (Resolve-Path 'tests/ui-fixtures').Path
