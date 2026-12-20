@@ -88,10 +88,13 @@ public partial class MainWindow : Window
         Closed += (_, _) => { Loc.Changed -= OnLanguageChanged; SaveLounge(); };
         Closing += (_, e) =>
         {
+            // Alt+F4 und Taskleiste: bei „im Infobereich weiterlaufen“ nur ausblenden, beenden nur ausdrücklich (Menü „Beenden“)
+            if (!_exiting && _tray != null) { e.Cancel = true; CloseOrHide(); return; }
             // Während eines Spiels nur nach Rückfrage schließen (die Sprachchat-DLL wäre sonst bis zum nächsten Start getauscht)
             if (_busy && Dlg.Show(this, Loc.T("dlg_close_running"), "RoE Community Launcher", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
-                e.Cancel = true;
+            { e.Cancel = true; _exiting = false; }
         };
+        Application.Current.SessionEnding += (_, _) => _exiting = true;
         ShowPage("play");
         RefreshAll();
         InitEventsAndSteam();
@@ -122,7 +125,7 @@ public partial class MainWindow : Window
                     catch (Exception ex) { Services.Log.Write("update check: " + ex.Message); }
             };
             _newsTimer.Start();
-            if (!_u.SetupDone && !HasGame) OpenSetup();
+            if (!_u.SetupDone && !HasGame) WhenShown(OpenSetup);   // beim Start mit Windows erst, wenn das Fenster zu sehen ist
             await LoadNewsAsync();
             if (Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg))
             {
@@ -131,7 +134,11 @@ public partial class MainWindow : Window
             }
             var afterUpdate = Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg);
             _ = Task.Run(() => UpdateInstaller.Cleanup(afterUpdate));
-            if (_u.CheckUpdates) await CheckUpdatesAsync(false);
+            if (_u.CheckUpdates)
+            {
+                if (IsVisible) await CheckUpdatesAsync(false);
+                else WhenShown(async () => await CheckUpdatesAsync(false));
+            }
             if (Environment.GetCommandLineArgs().Contains(SteamArg)) StartSteamCountdown(closeAfterGame: true);
         });
     }
@@ -356,8 +363,7 @@ public partial class MainWindow : Window
         if (Dlg.Show(this, Loc.T("dlg_remove_server", sv.Label), Loc.T("dlg_server"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
             return;
         var key = RoePaths.ServerFolderName(sv.Address);
-        _s.Servers = _s.Servers.Where(x => RoePaths.ServerFolderName(x.Address) != key).ToList();
-        _s.Save();
+        ChangeSettings(s => s.Servers = s.Servers.Where(x => RoePaths.ServerFolderName(x.Address) != key).ToList());
         if (RoePaths.ServerFolderName(_u.LastServer) == key) { _u.LastServer = ""; SettingsService.Save(_u); }
         AddLog(Loc.T("log_server_removed", sv.Address));
         ServerBox.SelectedItem = null;
@@ -365,13 +371,17 @@ public partial class MainWindow : Window
     }
 
     // ---------- Server & Konten ----------
+    private string _socialServerKey = "";
+
     private void ServerBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (SelectedServer == null) return;
         RememberServer();
         LoadAccounts();
         _ = RefreshServerAsync();
-        ResetSocial();
+        // Nur bei einem anderen Server zurücksetzen (nicht nach Spiel oder Sprachwechsel, wenn die Liste neu geladen wird)
+        var serverKey = RoePaths.ServerFolderName(SelectedServer.Address);
+        if (serverKey != _socialServerKey) { _socialServerKey = serverKey; ResetSocial(); }
         _ = UpdatePresenceAsync();
         OnProfileIdentityChanged();
         if (IsInitialized && _ticketAt != DateTime.MinValue) _ = CheckTicketsAsync(true);
@@ -484,7 +494,11 @@ public partial class MainWindow : Window
             _serverIp = ips[0]; _serverAddress = sv.Address;
             if (c.Info == null) { ServerStatus.Text = Loc.T("stat_noreply"); ClearStats(Loc.T("stat_nodata")); return; }
             if (c.TooOld != "") { ServerStatus.Text = c.TooOld; return; }
-            if (c.Name != "" && _s.SetServerName(sv.Address, c.Name)) { _s.Save(); StatServerName.Text = $"{c.Name} ({sv.Address})"; }
+            if (c.Name != "")
+            {
+                var fresh = RoeSettings.Load();
+                if (fresh.SetServerName(sv.Address, c.Name)) { fresh.Save(); _s = fresh; StatServerName.Text = $"{c.Name} ({sv.Address})"; }
+            }
             ServerStatus.Text = Loc.T("stat_reachable") + (c.Notice != null ? "\n" + c.Notice : "");
             ShowStats(c.Info, c.Regions);
             _ = UpdatePingAsync();
@@ -594,8 +608,7 @@ public partial class MainWindow : Window
         {
             if (Dlg.Show(this, ex.Message + "\n\n" + Loc.T("dlg_add_anyway"), Loc.T("dlg_server"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
         }
-        _s.AddUse(address);
-        _s.Save();
+        ChangeSettings(s => s.AddUse(address));
         LoadServers(address);
     }
 
@@ -640,11 +653,20 @@ public partial class MainWindow : Window
     }
 
     // ---------- Optionen ----------
+    /// <summary>Beim Spielstart lädt und speichert PlayService eigene Einstellungen: darum frisch laden, ändern, speichern, übernehmen.</summary>
+    private void ChangeSettings(Action<RoeSettings> change)
+    {
+        var fresh = RoeSettings.Load();
+        change(fresh);
+        fresh.Save();
+        _s = fresh;
+    }
+
     private void Voice_Changed(object sender, RoutedEventArgs e)
     {
         if (_updating) return;
-        _s.Voice = VoiceBox.IsChecked == true;
-        _s.Save();
+        var voice = VoiceBox.IsChecked == true;
+        ChangeSettings(s => s.Voice = voice);
     }
 
     private void Dx12_Changed(object sender, RoutedEventArgs e)
@@ -655,8 +677,8 @@ public partial class MainWindow : Window
         if (_gameBase != "")
         {
             var dx12 = Dx12Box.IsChecked == true;
-            _s.Client = dx12 ? Path.Combine(_gameBase, "XVersion") : _gameBase;
-            _s.Save();
+            var client = dx12 ? Path.Combine(_gameBase, "XVersion") : _gameBase;
+            ChangeSettings(s => s.Client = client);
             ActivityLog.Sys("DirectX 12 " + (dx12 ? "on" : "off"));
         }
         PlayButton.IsEnabled = HasGame && !_busy;
@@ -669,7 +691,7 @@ public partial class MainWindow : Window
         {
             var path = _steam.Path;
             await Task.Run(() => GameFiles.ValidateClient(path));
-            _s.Client = path; _s.Save();
+            ChangeSettings(s => s.Client = path);
             _u.SetupDone = true; SettingsService.Save(_u);
             RefreshAll();
         }
@@ -842,6 +864,7 @@ public partial class MainWindow : Window
             UpdateText.Text = UpdateState.Text = Loc.T("upd_restart");
             AddLog(Loc.T("upd_restart"));
             UpdateInstaller.StartApply(staging);   // neue Version tauscht die Dateien aus, sobald diese beendet ist
+            _exiting = true;
             Application.Current.Shutdown();
         }
         catch (Exception ex)
@@ -884,6 +907,8 @@ public partial class MainWindow : Window
             _u.CommunityOnline = community;
             ReportService.CommunityOff = !community;
             AddLog(Loc.T(community ? "set_community_on" : "set_community_off"));
+            ApplyStreamsEnabled();
+            ApplyRoadmapEnabled();
         }
         SettingsService.Save(_u);
         UpdateFriendsBadge();
@@ -1150,7 +1175,7 @@ public partial class MainWindow : Window
         try
         {
             await Task.Run(() => GameFiles.ValidateClient(root));
-            _s.Client = root; _s.Save();
+            ChangeSettings(s => s.Client = root);
             _u.SetupDone = true; SettingsService.Save(_u);
             RefreshAll();
             LoadSettingsPage();
@@ -1161,10 +1186,13 @@ public partial class MainWindow : Window
     private void Firewall_Changed(object sender, RoutedEventArgs e)
     {
         if (_updating) return;
-        _s.Firewall = FirewallBox.IsChecked == true;
-        if (_s.Firewall == true && _s.Client != "")
-            foreach (var f in new[] { _s.Client, System.IO.Path.Combine(_s.Client, "XVersion") }) FirewallState.ClearFailed(f);
-        _s.Save();
+        var on = FirewallBox.IsChecked == true;
+        ChangeSettings(s => s.Firewall = on);
+        if (on && _s.Client != "")
+        {
+            var fwBase = GameFiles.SplitFolder(_s.Client).Base;
+            foreach (var f in new[] { fwBase, System.IO.Path.Combine(fwBase, "XVersion") }) FirewallState.ClearFailed(f);
+        }
     }
 
     private void FileCheck_Changed(object sender, RoutedEventArgs e)
@@ -1231,6 +1259,10 @@ public partial class MainWindow : Window
     {
         var wa = SystemParameters.WorkArea;
         Width = Math.Max(1100, Math.Min(Width, wa.Width - 24));
-        Height = Math.Max(700, Math.Min(Height, wa.Height - 24));
+        Height = Math.Min(Math.Max(700, Math.Min(Height, wa.Height - 24)), wa.Height);
+        // Mitte des Arbeitsbereichs (nicht des ganzen Bildschirms), Fenster ganz darin halten
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = Math.Max(wa.Left, Math.Min(wa.Left + (wa.Width - Width) / 2, wa.Right - Width));
+        Top = Math.Max(wa.Top, Math.Min(wa.Top + (wa.Height - Height) / 2, wa.Bottom - Height));
     }
 }

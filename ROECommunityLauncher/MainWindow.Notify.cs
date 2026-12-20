@@ -19,6 +19,9 @@ public partial class MainWindow
     /// <summary>Fenster nicht zu sehen (minimiert oder im Infobereich).</summary>
     private bool Away => WindowState == WindowState.Minimized || !IsVisible;
 
+    /// <summary>Ausdrücklich beenden (Menü „Beenden“, Update, Steam-Übergabe): dann nicht in den Infobereich ausblenden.</summary>
+    private bool _exiting, _closed;
+
     private bool NotifyAny => _u.NotifyOnline || _u.NotifyGame || _u.NotifyMatch || _u.NotifyRequest || _u.NotifyMention;
 
     private void InitNotify()
@@ -30,7 +33,17 @@ public partial class MainWindow
         _presenceTimer.Tick += async (_, _) => { if (_discord != null && _u.DiscordStatus) await _discord.RetryAsync(); };
         _presenceTimer.Start();
         OnReady(() => _ = UpdatePresenceAsync());
-        Closed += (_, _) => { _tray?.Dispose(); _discord?.Dispose(); };
+        Closed += (_, _) =>
+        {
+            _closed = true;
+            foreach (var t in new[] { _presenceTimer, _statsTimer, _newsTimer, _streamTimer, _awayTimer, _eventTimer, _steamTimer, _chatTimer, _socialTimer,
+                                      _liveTimer, _lgTimer, _solWhoTimer, _mailTimer, _ticketTimer, _tourTimer, _tourTick })
+                t.Stop();
+            _tray?.Dispose();
+            _discord?.Dispose(); _discord = null;
+            Toast.CloseAll();
+            Application.Current.Shutdown();
+        };
         // Aus dem Infobereich zurück: gleich aktualisieren
         IsVisibleChanged += async (_, _) =>
         {
@@ -114,6 +127,7 @@ public partial class MainWindow
     private void ExitLauncher()
     {
         BringToFront();   // falls eine Rückfrage kommt (Spiel läuft), muss das Fenster zu sehen sein
+        _exiting = true;
         Close();
     }
 

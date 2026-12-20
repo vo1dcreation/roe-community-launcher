@@ -18,10 +18,27 @@ public partial class MainWindow
     {
         var url = StreamService.FeedUrl(_cfg.SupportUrl);
         StreamsNav.Visibility = url != null ? Visibility.Visible : Visibility.Collapsed;
-        if (url == null) return;
         _streamTimer.Tick += async (_, _) => await RefreshStreamsAsync();
+        if (url == null) return;
         _streamTimer.Start();
         OnReady(async () => await RefreshStreamsAsync());
+    }
+
+    /// <summary>Community-Funktionen zur Laufzeit ein- oder ausgeschaltet: Menüpunkt, Zeitgeber, Leiste und Zähler nachziehen.</summary>
+    private void ApplyStreamsEnabled()
+    {
+        var on = StreamService.FeedUrl(_cfg.SupportUrl) != null;
+        StreamsNav.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        if (on)
+        {
+            if (!_streamTimer.IsEnabled) { _streamTimer.Start(); _ = RefreshStreamsAsync(force: true); }
+            return;
+        }
+        _streamTimer.Stop();
+        _streams = new();
+        _streamsAt = null;
+        RenderStreams();
+        if (_page == "streams") ShowPage("play");
     }
 
     private async Task RefreshStreamsAsync(bool force = false)
@@ -33,6 +50,7 @@ public partial class MainWindow
         try
         {
             var list = await StreamService.FetchAsync(url);
+            if (StreamService.FeedUrl(_cfg.SupportUrl) == null) return;   // währenddessen ausgeschaltet
             if (list == null) { RenderStreams(); return; }
             _streams = list;
             _streamsAt = DateTime.Now;
