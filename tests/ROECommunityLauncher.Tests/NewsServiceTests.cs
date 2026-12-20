@@ -106,7 +106,7 @@ public class NewsServiceTests
     public void Parse_TooLarge_Throws()
     {
         var json = "{\"items\":[],\"pad\":\"" + new string('x', 256 * 1024) + "\"}";
-        Assert.Throws<InvalidDataException>(() => NewsService.Parse(json, Base, null));
+        Assert.Throws<System.IO.InvalidDataException>(() => NewsService.Parse(json, Base, null));
     }
 
     [Fact]
