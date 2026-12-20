@@ -518,8 +518,8 @@ public partial class MainWindow : Window
     /// <summary>Alle 15 s die Zahlen des gewählten Servers aktualisieren (nicht während eines Beitritts).</summary>
     private async Task StatsTickAsync(bool force = false)
     {
-        // Server beim Start nicht erreicht (_serverIp noch leer): nicht überspringen, sondern erneut verbinden
-        if (_serverIp == null && !HoldPolling && !Away && PlayPage.Visibility == Visibility.Visible && SelectedServer != null) { await RefreshServerAsync(); return; }
+        // Server nicht erreicht (_serverIp leer) oder Auswahl wechselte ohne Erfolg: nicht überspringen, sondern erneut verbinden
+        if ((_serverIp == null || SelectedServer?.Address != _serverAddress) && !HoldPolling && !Away && PlayPage.Visibility == Visibility.Visible && SelectedServer != null) { await RefreshServerAsync(); return; }
         if ((_busy && !(force && _gameRunning) && !LookingDuringGame) || Away || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
         try
         {

@@ -373,7 +373,7 @@ exit 0
             };
             if (!admin) { psi.Verb = "runas"; psi.ErrorDialogParentHandle = OwnerWindow; }
             using var p = Process.Start(psi) ?? throw new InvalidOperationException("start failed");
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(180));
             try { await p.WaitForExitAsync(cts.Token); }
             catch (OperationCanceledException)
             {
