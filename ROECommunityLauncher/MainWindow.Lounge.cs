@@ -130,6 +130,7 @@ public partial class MainWindow
         }
         if (mode == "daily" || fresh) { if (mode == "daily" || _lg.ChallengeSeed != g.Seed) { _lg.ChallengeWith = ""; _lg.ChallengeSeed = 0; } }
         _board.SetGame(g);
+        _lgCountedGame = g.Moves > 0 ? g : null;
         RenderLoungeModes();
         SaveLounge();
         UpdateLounge();
@@ -148,10 +149,21 @@ public partial class MainWindow
         return tcs.Task;
     }
 
+    /// <summary>Das Spiel, das schon als „gespielt“ gezählt wurde (Undo setzt Moves zurück, darf nicht erneut zählen).</summary>
+    private Klondike? _lgCountedGame;
+
+    /// <summary>Kartenfarben-Namen (Barrierefreiheit) nach Sprachwechsel aktualisieren.</summary>
+    private void RefreshSuitNames()
+    {
+        if (_board == null) return;
+        _board.SuitNames = new[] { Loc.T("lg_spades"), Loc.T("lg_hearts"), Loc.T("lg_diamonds"), Loc.T("lg_clubs") };
+        _board.Render();
+    }
+
     private void OnBoardMoved()
     {
         var g = _board?.Game; if (g == null || _lg == null) return;
-        if (g.Moves == 1) _lg.Played++;
+        if (g.Moves == 1 && !ReferenceEquals(_lgCountedGame, g)) { _lg.Played++; _lgCountedGame = g; }
         if (g.Won) OnLoungeWon(g);
         SaveLounge();
         UpdateLounge();
