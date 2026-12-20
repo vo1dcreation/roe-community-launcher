@@ -1137,6 +1137,7 @@ internal static class Strings
         ["tc_matches"] = "{0} Matches",
         ["tc_entries"] = "{0} von {1}",
         ["tc_entries_open"] = "{0} angemeldet",
+        ["play_wait_names"] = "Der Launcher gleicht gerade Kontonamen ab. Bitte klicke gleich noch einmal auf Spielen.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2271,6 +2272,7 @@ internal static class Strings
         ["tc_matches"] = "{0} matches",
         ["tc_entries"] = "{0} of {1}",
         ["tc_entries_open"] = "{0} signed up",
+        ["play_wait_names"] = "The launcher is still syncing account names. Please click Play again in a moment.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3405,6 +3407,7 @@ internal static class Strings
         ["tc_matches"] = "{0} 场比赛",
         ["tc_entries"] = "{0} / {1}",
         ["tc_entries_open"] = "已报名 {0}",
+        ["play_wait_names"] = "启动器正在同步账号名称。请稍后再次点击“开始游戏”。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4539,6 +4542,7 @@ internal static class Strings
         ["tc_matches"] = "матчей: {0}",
         ["tc_entries"] = "{0} из {1}",
         ["tc_entries_open"] = "зарегистрировано: {0}",
+        ["play_wait_names"] = "Лаунчер ещё синхронизирует имена аккаунтов. Нажмите «Играть» ещё раз через пару секунд.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5673,6 +5677,7 @@ internal static class Strings
         ["tc_matches"] = "{0} مباريات",
         ["tc_entries"] = "{0} من {1}",
         ["tc_entries_open"] = "{0} مسجّل",
+        ["play_wait_names"] = "لا يزال المشغّل يزامن أسماء الحسابات. يرجى النقر على «العب» مرة أخرى بعد لحظة.",
     };
 
 }

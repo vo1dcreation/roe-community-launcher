@@ -7908,5 +7908,12 @@
   "zh": "已报名 {0}",
   "ru": "зарегистрировано: {0}",
   "ar": "{0} مسجّل"
+ },
+ "play_wait_names": {
+  "de": "Der Launcher gleicht gerade Kontonamen ab. Bitte klicke gleich noch einmal auf Spielen.",
+  "en": "The launcher is still syncing account names. Please click Play again in a moment.",
+  "zh": "启动器正在同步账号名称。请稍后再次点击“开始游戏”。",
+  "ru": "Лаунчер ещё синхронизирует имена аккаунтов. Нажмите «Играть» ещё раз через пару секунд.",
+  "ar": "لا يزال المشغّل يزامن أسماء الحسابات. يرجى النقر على «العب» مرة أخرى بعد لحظة."
  }
 }

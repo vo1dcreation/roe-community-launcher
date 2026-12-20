@@ -535,7 +535,13 @@ public partial class MainWindow : Window
     private async Task StatsTickAsync(bool force = false)
     {
         // Server nicht erreicht (_serverIp leer) oder Auswahl wechselte ohne Erfolg: nicht überspringen, sondern erneut verbinden
-        if ((_serverIp == null || SelectedServer?.Address != _serverAddress) && !HoldPolling && !Away && PlayPage.Visibility == Visibility.Visible && SelectedServer != null) { await RefreshServerAsync(); return; }
+        if ((_serverIp == null || SelectedServer?.Address != _serverAddress) && !HoldPolling && !Away && PlayPage.Visibility == Visibility.Visible && SelectedServer != null)
+        {
+            // höchstens jede Minute neu verbinden, sonst flackert die Anzeige alle 15 s
+            if (!force && DateTime.UtcNow < _serverRetryAt) return;
+            _serverRetryAt = DateTime.UtcNow.AddMinutes(1);
+            await RefreshServerAsync(); return;
+        }
         if ((_busy && !(force && _gameRunning) && !LookingDuringGame) || Away || PlayPage.Visibility != Visibility.Visible || _serverIp == null || SelectedServer?.Address != _serverAddress) return;
         try
         {
@@ -687,7 +693,7 @@ public partial class MainWindow : Window
             ChangeSettings(s => s.Client = client);
             ActivityLog.Sys("DirectX 12 " + (dx12 ? "on" : "off"));
         }
-        PlayButton.IsEnabled = HasGame && !_busy;
+        PlayButton.IsEnabled = HasGame && !_busy && !_installing;
     }
 
     private async void Adopt_Click(object sender, RoutedEventArgs e)
@@ -718,11 +724,21 @@ public partial class MainWindow : Window
     private async void Play_Click(object sender, RoutedEventArgs e) => await PlayAsync();
 
     /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
+    private bool _playStarting;
+    private DateTime _serverRetryAt = DateTime.MinValue;
+
     private async Task<bool> PlayAsync()
     {
+        if (_busy || _installing || _playStarting) return false;
+        if (_namesBusy)
+        {
+            // Namensabgleich schreibt die Konten: erst abwarten (Knopf solange gesperrt, damit kein zweiter Start wartet)
+            _playStarting = true; PlayButton.IsEnabled = false;
+            try { for (var i = 0; i < 150 && _namesBusy; i++) await Task.Delay(100); }
+            finally { _playStarting = false; PlayButton.IsEnabled = HasGame && !_busy && !_installing; }
+            if (_namesBusy) { ReadyText.Text = Loc.T("play_wait_names"); return false; }
+        }
         if (_busy || _installing) return false;
-        for (var i = 0; i < 150 && _namesBusy; i++) await Task.Delay(100);   // Namensabgleich schreibt die Konten: erst abwarten
-        if (_busy || _namesBusy || _installing) return false;
         var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
         if (folder == null) { Dlg.Show(this, problem, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); return false; }
         var sv = SelectedServer;
