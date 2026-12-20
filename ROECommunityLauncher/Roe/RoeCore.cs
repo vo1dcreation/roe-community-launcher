@@ -129,7 +129,7 @@ public sealed class RoeSettings
         {
             if (!File.Exists(RoePaths.SettingsFile)) return s;
             var root = JsonNode.Parse(File.ReadAllText(RoePaths.SettingsFile)) as JsonObject;
-            if (root == null) return s;
+            if (root == null) { SafeIo.KeepBad(RoePaths.SettingsFile); return s; }
             s.Client = root["client"]?.GetValue<string>() ?? "";
             s.Firewall = Bool(root["firewall"]);
             s.Voice = Bool(root["voice"]);
@@ -149,7 +149,7 @@ public sealed class RoeSettings
             }
             s.Servers = s.Servers.OrderByDescending(x => x.LastUsed).ToList();
         }
-        catch (Exception ex) { Services.Log.Write("roe-join.json: " + ex.Message); }
+        catch (Exception ex) { Services.Log.Write("roe-join.json: " + ex.Message); SafeIo.KeepBad(RoePaths.SettingsFile); }
         return s;
     }
 
@@ -230,6 +230,25 @@ public sealed class RoeAccount
     public long LastUsed { get; set; }
 }
 
+public static class SafeIo
+{
+    /// <summary>Unlesbare Datei als "&lt;Name&gt;.bad-yyyyMMddHHmmss" sichern (einmal je Inhalt), damit ein späteres Speichern nicht die einzige Kopie zerstört.</summary>
+    public static void KeepBad(string path)
+    {
+        try
+        {
+            if (!File.Exists(path)) return;
+            var dir = Path.GetDirectoryName(path)!;
+            var name = Path.GetFileName(path);
+            var bytes = File.ReadAllBytes(path);
+            foreach (var f in Directory.GetFiles(dir, name + ".bad-*"))
+                if (new FileInfo(f).Length == bytes.Length && File.ReadAllBytes(f).AsSpan().SequenceEqual(bytes)) return;
+            File.Copy(path, Path.Combine(dir, $"{name}.bad-{DateTime.Now:yyyyMMddHHmmss}"), true);
+        }
+        catch (Exception ex) { Services.Log.Write("Sicherung " + path + ": " + ex.Message); }
+    }
+}
+
 public static class AccountStore
 {
     public static List<RoeAccount> Read(string folder)
@@ -253,7 +272,7 @@ public static class AccountStore
                     }
             }
         }
-        catch (Exception ex) { Services.Log.Write("accounts.json: " + ex.Message); }
+        catch (Exception ex) { Services.Log.Write("accounts.json: " + ex.Message); SafeIo.KeepBad(path); }
         return list.OrderByDescending(a => a.LastUsed).ToList();
     }
 
@@ -262,8 +281,10 @@ public static class AccountStore
         Directory.CreateDirectory(folder);
         ActivityLog.Disk($"write {Path.Combine(folder, "accounts.json")} ({accounts.Count} entries)");
         var rows = accounts.Select(a => new { name = a.Name, token = a.Token, last_used = a.LastUsed });
-        File.WriteAllText(Path.Combine(folder, "accounts.json"),
-            JsonSerializer.Serialize(new { accounts = rows }, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+        var file = Path.Combine(folder, "accounts.json");
+        var tmp = file + ".tmp";
+        File.WriteAllText(tmp, JsonSerializer.Serialize(new { accounts = rows }, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+        File.Move(tmp, file, true);
     }
 
     public static string? ReadPin(string folder)

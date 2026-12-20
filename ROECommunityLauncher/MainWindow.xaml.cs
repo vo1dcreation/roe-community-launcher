@@ -693,6 +693,8 @@ public partial class MainWindow : Window
     private async Task<bool> PlayAsync()
     {
         if (_busy) return false;
+        for (var i = 0; i < 150 && _namesBusy; i++) await Task.Delay(100);   // Namensabgleich schreibt die Konten: erst abwarten
+        if (_busy || _namesBusy) return false;
         var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
         if (folder == null) { Dlg.Show(this, problem, Loc.T("dlg_gamefolder"), MessageBoxButton.OK, MessageBoxImage.Warning); return false; }
         var sv = SelectedServer;

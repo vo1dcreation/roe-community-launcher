@@ -1,4 +1,5 @@
 using System.Windows;
+using ROECommunityLauncher.Models;
 using ROECommunityLauncher.Roe;
 using ROECommunityLauncher.Services;
 
@@ -33,6 +34,7 @@ public partial class MainWindow
         _namesBusy = true; _namesAt = DateTime.UtcNow;
         try
         {
+            await SendPendingRenamesAsync();   // frühere Umbenennungen erneut senden
             var folder = RoePaths.AccountFolder(sv.Address);
             var accounts = AccountStore.Read(folder);
             if (!accounts.Any(a => a.Token != "")) return;
@@ -47,20 +49,57 @@ public partial class MainWindow
                 renamed.Add((a.Name, name, a.Token));
                 a.Name = name;
             }
-            if (renamed.Count == 0 || SelectedServer != sv) return;
-            AccountStore.Save(folder, accounts);
-            foreach (var (old, @new, token) in renamed)
+            if (renamed.Count > 0 && SelectedServer == sv)
             {
-                AddLog(Loc.T("acct_renamed", old, @new));
-                Log.Write($"account renamed: {old} -> {@new}");
-                var r = await ProfileService.RenameAsync(_cfg.SupportUrl, AvatarService.ServerKey(sv.Address), old, @new, AvatarService.Fingerprint(sv.Address, token));
-                if (r != "") Log.Write($"rename on support site: {r}");
+                // Konten neu lesen (z. B. neu angelegtes Konto während der Abfrage) und nur Namen per Token übernehmen
+                var fresh = AccountStore.Read(folder);
+                var applied = new List<(string Old, string New, string Token)>();
+                foreach (var r in renamed)
+                {
+                    var f = fresh.FirstOrDefault(x => x.Token == r.Token);
+                    if (f == null || f.Name == r.New) continue;
+                    f.Name = r.New;
+                    applied.Add(r);
+                }
+                if (applied.Count > 0)
+                {
+                    AccountStore.Save(folder, fresh);
+                    foreach (var (old, @new, _) in applied)
+                    {
+                        AddLog(Loc.T("acct_renamed", old, @new));
+                        Log.Write($"account renamed: {old} -> {@new}");
+                        _u.PendingRenames.Add(new PendingRename { Server = AvatarService.ServerKey(sv.Address), Old = old, New = @new });
+                    }
+                    SettingsService.Save(_u);
+                    await SendPendingRenamesAsync();
+                    // Alles, was am alten Namen hing, neu laden
+                    _myProfile = null; _myProfileKey = "";
+                    LoadAccounts();
+                }
             }
-            // Alles, was am alten Namen hing, neu laden
-            _myProfile = null; _myProfileKey = "";
-            LoadAccounts();
         }
         catch (Exception ex) { Log.Write("names: " + ex.Message); }
         finally { _namesBusy = false; }
+    }
+
+    /// <summary>Gemerkte Umbenennungen an die Support-Seite senden. Endgültige Antworten (ok, owner, taken, input) beenden den Eintrag, Netzfehler/Limit nicht.</summary>
+    private async Task SendPendingRenamesAsync()
+    {
+        foreach (var p in _u.PendingRenames.ToList())
+        {
+            // Konto über den Namen finden; wurde es danach nochmal umbenannt, der Kette folgen
+            var name = p.New;
+            foreach (var q in _u.PendingRenames.SkipWhile(x => x != p).Skip(1).Where(x => x.Server == p.Server))
+                if (q.Old == name) name = q.New;
+            var token = AccountStore.Read(RoePaths.AccountFolder(p.Server)).FirstOrDefault(a => a.Token != "" && a.Name == name)?.Token;
+            if (token != null)
+            {
+                var r = await ProfileService.RenameAsync(_cfg.SupportUrl, p.Server, p.Old, p.New, AvatarService.Fingerprint(p.Server, token));
+                if (r != "") Log.Write($"rename on support site: {r}");
+                if (r != "" && r != "owner" && r != "taken" && r != "input") return;   // später erneut (offline, Limit, ...)
+            }
+            _u.PendingRenames.Remove(p);   // erledigt oder Konto nicht mehr vorhanden
+            SettingsService.Save(_u);
+        }
     }
 }

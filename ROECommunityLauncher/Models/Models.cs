@@ -41,6 +41,8 @@ public sealed class UserSettings
     public bool ChatStore { get; set; } = true;
     /// <summary>Eigene Meldungen (Ticketnummer und Zugangscode), damit der Launcher Antworten anzeigen kann.</summary>
     public List<TicketRef> Tickets { get; set; } = new();
+    /// <summary>Im Spiel erfolgte Umbenennungen, die die Support-Seite noch nicht bestätigt hat (werden erneut gesendet).</summary>
+    public List<PendingRename> PendingRenames { get; set; } = new();
     /// <summary>Hinweise unten rechts: Freund kommt online, startet das Spiel, ist im Match, Anfrage, Erwähnung im World-Chat.</summary>
     public bool NotifyOnline { get; set; } = true;
     public bool NotifyGame { get; set; } = true;
@@ -75,6 +77,13 @@ public sealed class UserSettings
     public bool TrayHintShown { get; set; }
     /// <summary>Discord-Status („Spielt Ring of Elysium …“), nur mit App-ID in launcher.json.</summary>
     public bool DiscordStatus { get; set; } = true;
+}
+
+public sealed class PendingRename
+{
+    public string Server { get; set; } = "";
+    public string Old { get; set; } = "";
+    public string New { get; set; } = "";
 }
 
 public sealed class TicketRef
