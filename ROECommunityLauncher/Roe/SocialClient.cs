@@ -50,6 +50,7 @@ public static class SocialClient
         lock (FeatureCache)
             if (FeatureCache.TryGetValue(folder, out var c) && DateTime.UtcNow - c.At < TimeSpan.FromMinutes(5)) return c.F;
         var reply = await AccountClient.InvokeAsync(ip, folder, "VERSION");
+        if (reply == null || !reply.StartsWith("OK", StringComparison.Ordinal)) throw new InvalidOperationException(Problem(reply));   // nicht zwischenspeichern: nächster Takt fragt neu
         var f = new Features(Field(reply, "friends") >= 1, Field(reply, "chat") >= 1);
         lock (FeatureCache) FeatureCache[folder] = (DateTime.UtcNow, f);
         return f;
