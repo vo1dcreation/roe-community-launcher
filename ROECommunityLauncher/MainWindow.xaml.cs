@@ -731,8 +731,8 @@ public partial class MainWindow : Window
 
         if (_s.Firewall == null)
         {
-            _s.Firewall = Dlg.Show(this, Loc.T("dlg_fw_ask"), Loc.T("dlg_firewall"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-            _s.Save();
+            var fw = Dlg.Show(this, Loc.T("dlg_fw_ask"), Loc.T("dlg_firewall"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            ChangeSettings(s => s.Firewall = fw);
         }
 
         var ok = false;
