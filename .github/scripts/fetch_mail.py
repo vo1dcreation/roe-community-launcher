@@ -49,7 +49,7 @@ def main():
         print("Postfach-Zugang fehlt, nichts zu tun.")
         return
     host = os.environ.get("MAIL_HOST") or "imap.strato.de"
-    url = (os.environ.get("SUPPORT_URL") or "https://www.void-creation.de/roe-support").rstrip("/") + "/api/mail-ingest.php"
+    url = (os.environ.get("SUPPORT_URL") or "https://roelauncher.com").rstrip("/") + "/api/mail-ingest.php"
 
     with imaplib.IMAP4_SSL(host, 993, timeout=30) as box:
         box.login(user, password)

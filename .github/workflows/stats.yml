@@ -4,7 +4,7 @@
 #
 # Einrichten (einmalig, GitHub → Settings → Secrets and variables → Actions):
 #   Secret   SUPPORT_INGEST_KEY = derselbe lange Zufallswert wie ingest_key in config.php der Support-Seite
-#   Variable SUPPORT_INGEST_URL = https://www.void-creation.de/roe-support/api/ingest.php (nur nötig, wenn abweichend)
+#   Variable SUPPORT_INGEST_URL = https://roelauncher.com/api/ingest.php (nur nötig, wenn abweichend)
 # Ohne Secret wird der Lauf einfach übersprungen. Es werden keine Spielerdaten übertragen, nur die Zahlen je Region.
 name: Statistik an Support-Seite
 
@@ -114,7 +114,7 @@ jobs:
               print("Downloads fehlgeschlagen:", ex)
 
           # 3) Senden
-          url = os.environ.get("INGEST_URL") or "https://www.void-creation.de/roe-support/api/ingest.php"
+          url = os.environ.get("INGEST_URL") or "https://roelauncher.com/api/ingest.php"
           key = os.environ["INGEST_KEY"]
           req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
               "Content-Type": "application/json", "Authorization": f"Bearer {key}", "X-Ingest-Key": key,

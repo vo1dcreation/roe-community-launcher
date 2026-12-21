@@ -3,7 +3,7 @@
 # geplanten Lauf; bis dahin zeigt der Launcher die Originalsprache.
 #
 # Einrichten: Secret SUPPORT_INGEST_KEY (wie für die Statistik), optional Variable SUPPORT_URL
-# (Standard https://www.void-creation.de/roe-support). Die Support-Seite braucht einen Fine-grained Token nur für
+# (Standard https://roelauncher.com). Die Support-Seite braucht einen Fine-grained Token nur für
 # dieses Repository mit „Actions: Read and write“ (damit kann sie diesen Workflow starten, aber keinen Code ändern).
 name: News veröffentlichen
 
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      SUPPORT_URL: ${{ vars.SUPPORT_URL || 'https://www.void-creation.de/roe-support' }}
+      SUPPORT_URL: ${{ vars.SUPPORT_URL || 'https://roelauncher.com' }}
       SUPPORT_KEY: ${{ secrets.SUPPORT_INGEST_KEY }}
       ACTION: ${{ inputs.action }}
       ID: ${{ inputs.id }}
@@ -78,7 +78,7 @@ jobs:
       - name: Feed an die Support-Seite (Anzeige im Backend)
         if: steps.push.outcome == 'success'
         env:
-          SUPPORT_URL: ${{ vars.SUPPORT_URL || 'https://www.void-creation.de/roe-support' }}
+          SUPPORT_URL: ${{ vars.SUPPORT_URL || 'https://roelauncher.com' }}
         run: python3 -I .github/scripts/send_feed.py
 
       - name: Rückmeldung an die Support-Seite
