@@ -154,7 +154,7 @@ public static class ReportService
         if ((int)resp.StatusCode == 429 || err == "limit") throw new InvalidOperationException(Loc.T("rep_err_limit"));
         if (err is "description" or "consent") throw new InvalidOperationException(Loc.T(err == "consent" ? "rep_err_consent" : "rep_err_desc"));
         if (!resp.IsSuccessStatusCode || !Regex.IsMatch(ticket, "^RoE-[A-Z0-9]{6}$") || !Regex.IsMatch(code, "^[A-Z0-9]{8}$"))
-            throw new InvalidOperationException(err != "" ? err : $"HTTP {(int)resp.StatusCode}");
+            throw new InvalidOperationException(err is not ("" or "server") ? err : $"HTTP {(int)resp.StatusCode}");
         // Statusseite nur auf der konfigurierten Support-Adresse öffnen
         if (!status.StartsWith(supportUrl.TrimEnd('/') + "/", StringComparison.OrdinalIgnoreCase)) status = supportUrl.TrimEnd('/') + "/status.php";
         ActivityLog.Net($"problem report received: {ticket}");

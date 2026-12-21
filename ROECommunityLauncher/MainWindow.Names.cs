@@ -86,7 +86,7 @@ public partial class MainWindow
 
     private bool _renamesSending;
 
-    /// <summary>Gemerkte Umbenennungen an die Support-Seite senden. Jede Antwort außer Netzfehler („offline“) und Limit beendet den Eintrag.</summary>
+    /// <summary>Gemerkte Umbenennungen an die Support-Seite senden. Nur Erfolg und die endgültigen Antworten „owner“, „taken“, „input“ beenden den Eintrag.</summary>
     private async Task SendPendingRenamesAsync()
     {
         if (_renamesSending) return;
@@ -104,8 +104,8 @@ public partial class MainWindow
                 {
                     var r = await ProfileService.RenameAsync(_cfg.SupportUrl, p.Server, p.Old, p.New, AvatarService.Fingerprint(p.Server, token));
                     if (r != "") Log.Write($"rename on support site: {r}");
-                    if (r is "offline" or "limit") return;   // später erneut
-                    if (r == "") { _myProfile = null; _myProfileKey = ""; }   // Profil unter dem neuen Namen neu laden
+                    if (r is not ("" or "owner" or "taken" or "input")) return;   // später erneut
+                    if (r == "") { _myProfile = null; _myProfileKey = ""; await RefreshMailCountAsync(false); }   // Profil unter dem neuen Namen neu laden
                 }
                 _u.PendingRenames.Remove(p);   // erledigt oder Konto nicht mehr vorhanden
                 SettingsService.Save(_u);

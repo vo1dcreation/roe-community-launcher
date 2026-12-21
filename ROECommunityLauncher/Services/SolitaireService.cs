@@ -27,7 +27,9 @@ public static class SolitaireService
     private static async Task<JsonElement?> PostAsync(string supportUrl, string what, Dictionary<string, object?> body)
     {
         if (!ReportService.Community(supportUrl)) return null;
-        if (what is "board" or "status" or "away" or "friends" && SupportGate.Closed) return null;
+        // Abmelden (playing/away = false) und die vom Spieler geöffnete Bestenliste gehen immer raus
+        var background = what == "friends" || (what == "status" && body["playing"] is true) || (what == "away" && body["away"] is true);
+        if (background && SupportGate.Closed) return null;
         var url = supportUrl.TrimEnd('/') + "/api/solitaire.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · solitaire {what}");
         try

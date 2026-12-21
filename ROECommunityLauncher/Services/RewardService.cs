@@ -51,7 +51,7 @@ public static class RewardService
     {
         if (supportUrl == null || !ReportService.Community(supportUrl)) return Task.CompletedTask;
         _base = supportUrl.TrimEnd('/');
-        if (DateTime.UtcNow - _loaded < TimeSpan.FromMinutes(30) || SupportGate.Closed) return Task.CompletedTask;
+        if (DateTime.UtcNow - _loaded < TimeSpan.FromMinutes(30)) return Task.CompletedTask;
         return _loading ??= LoadCoreAsync();
     }
 
@@ -144,7 +144,6 @@ public static class RewardService
     private static Task Download(Reward r)
     {
         if (Downloads.TryGetValue(r.Id, out var t)) return t;
-        if (SupportGate.Closed) return Task.CompletedTask;
         return Downloads[r.Id] = DownloadCoreAsync(r);
     }
 
