@@ -60,7 +60,7 @@ public partial class MainWindow
 
     private async Task CheckTicketsAsync(bool force = false)
     {
-        if (_ticketBusy || !ReportService.Configured(_cfg.SupportUrl)) return;
+        if (_ticketBusy || !ReportService.Community(_cfg.SupportUrl)) return;
         // Alte Einträge entfernen
         // (nur mit Code: Konto-Tickets kämen sonst bei jeder Abfrage ohne „gesehen“ zurück und würden erneut gemeldet)
         if (_u.Tickets.RemoveAll(t => t.Code != "" && DateTime.UtcNow - t.Created > TimeSpan.FromDays(60)) > 0) SettingsService.Save(_u);

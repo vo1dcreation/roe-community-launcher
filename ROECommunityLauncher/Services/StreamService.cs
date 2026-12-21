@@ -49,13 +49,14 @@ public static class StreamService
         ReportService.Community(supportUrl) ? supportUrl!.TrimEnd('/') + "/api/streams.php" : null;
 
     /// <summary>Liste holen. null bei Fehler (dann bleibt die bisherige Anzeige).</summary>
-    public static async Task<List<LiveStream>?> FetchAsync(string feedUrl)
+    public static async Task<List<LiveStream>?> FetchAsync(string feedUrl, bool user = false)
     {
+        if (!user && SupportGate.Closed) return null;
         try
         {
             var feed = new Uri(feedUrl);
             ActivityLog.Net($"HTTPS {feed.Host} · Twitch live streams");
-            using var resp = await Http.GetAsync(feed, HttpCompletionOption.ResponseHeadersRead);
+            using var resp = await SupportGate.TrackAsync(() => Http.GetAsync(feed, HttpCompletionOption.ResponseHeadersRead));
             if (!resp.IsSuccessStatusCode) return null;
             if (resp.Content.Headers.ContentLength > MaxFeedBytes) return null;
             var bytes = await resp.Content.ReadAsByteArrayAsync();
@@ -86,7 +87,7 @@ public static class StreamService
                     Login = login,
                     Name = Str("name", 40) is { Length: > 0 } n ? n : login,
                     Title = Str("title", 140),
-                    Viewers = s.TryGetProperty("viewers", out var v) && v.TryGetInt32(out var vi) ? Math.Max(0, vi) : 0,
+                    Viewers = s.TryGetProperty("viewers", out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var vi) ? Math.Max(0, vi) : 0,
                     Lang = Regex.IsMatch(Str("lang", 5), "^[a-z]{2}(-[a-z]{2})?$") ? Str("lang", 5) : "",
                     Started = started,
                     ThumbUrl = thumbUrl
@@ -102,9 +103,10 @@ public static class StreamService
     {
         if (url == "") return null;
         if (ThumbCache.TryGetValue(url, out var cached)) return cached;
+        if (SupportGate.Closed) return null;
         try
         {
-            var data = await Http.GetByteArrayAsync(url);
+            var data = await SupportGate.TrackAsync(() => Http.GetByteArrayAsync(url));
             if (data.Length > MaxThumbBytes || data.Length < 4 || data[0] != 0xFF || data[1] != 0xD8 || data[2] != 0xFF) return null;
             var img = new BitmapImage();
             img.BeginInit();

@@ -672,7 +672,7 @@ public partial class MainWindow
             save.IsEnabled = false; status.Text = "";
             var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, draft);
             save.IsEnabled = true;
-            if (err != "") { status.Text = err.StartsWith("link_") ? Loc.T("pfe_err_link", err[5..]) : err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); return; }
+            if (err != "") { status.Text = err.StartsWith("link_") ? Loc.T("pfe_err_link", err[5..]) : err == "limit" ? Loc.T("mbx_err_limit") : Loc.T(err is "banner" or "owner" ? "prf_err_" + err : "prf_offline"); return; }
             CloseProfileEditor();
             AddLog(Loc.T("pfe_saved"));
             await OpenProfileAsync(who.Name);
@@ -780,7 +780,7 @@ public partial class MainWindow
             src.Banner = id;
             RenderProfileHead(_pfName, src);
             var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, src);
-            if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); }
+            if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T(err is "banner" or "owner" ? "prf_err_" + err : "prf_offline"); }
             else status.Text = "";
         }, 3);
         picker.MaxHeight = 540;

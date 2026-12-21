@@ -6397,6 +6397,20 @@
   "ru": "Сайт поддержки сейчас недоступен. Попробуй ещё раз чуть позже.",
   "ar": "تعذّر الوصول إلى موقع الدعم الآن. حاول مرة أخرى بعد قليل."
  },
+ "prf_err_banner": {
+  "de": "Dieses Titelbild ist für dich nicht freigeschaltet. Wähle ein anderes.",
+  "en": "This banner is not unlocked for you. Please choose another one.",
+  "zh": "你尚未解锁此横幅，请选择其他横幅。",
+  "ru": "Этот баннер тебе не открыт. Выбери другой.",
+  "ar": "هذه الصورة غير متاحة لك. اختر صورة أخرى."
+ },
+ "prf_err_owner": {
+  "de": "Dieser Spielername ist mit einem anderen Geräteschlüssel verknüpft. Die Änderung wurde nicht gespeichert.",
+  "en": "This player name is linked to a different device key. The change was not saved.",
+  "zh": "此玩家名称已关联到其他设备密钥，更改未保存。",
+  "ru": "Это имя игрока привязано к другому ключу устройства. Изменение не сохранено.",
+  "ar": "اسم اللاعب هذا مرتبط بمفتاح جهاز آخر. لم يتم حفظ التغيير."
+ },
  "prf_no_launcher": {
   "de": "{0} hat noch kein Profil. Es entsteht automatisch, sobald {0} den Community Launcher ab Version 0.28 mit eingeschalteten Community-Funktionen startet. Bis dahin können keine Nachrichten zugestellt werden.",
   "en": "{0} has no profile yet. It is created automatically once {0} starts the Community Launcher 0.28 or newer with community features turned on. Until then, messages cannot be delivered.",

@@ -96,13 +96,15 @@ public static class ReportService
         var refs = tickets.Where(t => t.Code != "").Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
         var result = new List<TicketView>();
         if (refs.Count == 0 && account == null) return result;
+        // Werfen statt leerer Liste: die angezeigten Tickets bleiben stehen
+        if (close == null && SupportGate.Closed) throw new InvalidOperationException("support site paused");
         var url = supportUrl.TrimEnd('/') + "/api/my-tickets.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · my tickets ({(account != null ? "account, " : "")}{refs.Count} saved{(close != null ? ", close " + close : "")})");
         var body = new Dictionary<string, object> { ["tickets"] = refs };
         if (close != null) body["close"] = close;   // „Problem gelöst“: Ticket schließen (nur ein eigenes)
         if (account != null) { body["server"] = account.Server; body["name"] = account.Name; body["owner"] = account.Owner; }
         using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-        using var resp = await Http.PostAsync(url, content);
+        using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
         if (!resp.IsSuccessStatusCode) throw new InvalidOperationException($"HTTP {(int)resp.StatusCode}");
         var text = await resp.Content.ReadAsStringAsync();
         if (text.Length > 512 * 1024) throw new InvalidOperationException("response too large");
@@ -135,7 +137,7 @@ public static class ReportService
         };
         // Als fertiger Text mit Content-Length senden: Manche Webhoster (z. B. Strato) lehnen gestückelte Übertragung ab (HTTP 411).
         using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-        using var resp = await Http.PostAsync(url, content);
+        using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
         var text = await resp.Content.ReadAsStringAsync();
         if (text.Length > 8192) text = text[..8192];
         string err = "", ticket = "", code = "", status = "";
@@ -150,6 +152,7 @@ public static class ReportService
         }
         catch (JsonException) { }
         if ((int)resp.StatusCode == 429 || err == "limit") throw new InvalidOperationException(Loc.T("rep_err_limit"));
+        if (err is "description" or "consent") throw new InvalidOperationException(Loc.T(err == "consent" ? "rep_err_consent" : "rep_err_desc"));
         if (!resp.IsSuccessStatusCode || !Regex.IsMatch(ticket, "^RoE-[A-Z0-9]{6}$") || !Regex.IsMatch(code, "^[A-Z0-9]{8}$"))
             throw new InvalidOperationException(err != "" ? err : $"HTTP {(int)resp.StatusCode}");
         // Statusseite nur auf der konfigurierten Support-Adresse öffnen

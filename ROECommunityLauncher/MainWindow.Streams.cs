@@ -45,11 +45,11 @@ public partial class MainWindow
     {
         var url = StreamService.FeedUrl(_cfg.SupportUrl);
         if (url == null || _streamsLoading) return;
-        if (!force && WindowState == WindowState.Minimized) return;   // minimiert: nichts abfragen
+        if (!force && (WindowState == WindowState.Minimized || !IsVisible)) return;   // minimiert oder im Infobereich: nichts abfragen
         _streamsLoading = true;
         try
         {
-            var list = await StreamService.FetchAsync(url);
+            var list = await StreamService.FetchAsync(url, user: force);
             if (StreamService.FeedUrl(_cfg.SupportUrl) == null) return;   // währenddessen ausgeschaltet
             if (list == null) { RenderStreams(); return; }
             _streams = list;

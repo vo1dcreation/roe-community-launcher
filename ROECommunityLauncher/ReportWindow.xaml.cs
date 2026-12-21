@@ -95,7 +95,7 @@ public partial class ReportWindow : Window
     {
         var desc = DescBox.Text.Trim();
         var contact = ContactBox.Text.Trim();
-        if (desc.Length < 10) { State(Loc.T("rep_err_desc")); return null; }
+        if (new System.Globalization.StringInfo(string.Concat(desc.Where(c => !char.IsControl(c)))).LengthInTextElements < 10) { State(Loc.T("rep_err_desc")); return null; }
         var notify = NotifyBox.IsChecked == true;
         if (notify && !Regex.IsMatch(contact, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) { State(Loc.T("rep_err_contact")); return null; }
 

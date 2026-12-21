@@ -51,7 +51,7 @@ public static class RewardService
     {
         if (supportUrl == null || !ReportService.Community(supportUrl)) return Task.CompletedTask;
         _base = supportUrl.TrimEnd('/');
-        if (DateTime.UtcNow - _loaded < TimeSpan.FromMinutes(30)) return Task.CompletedTask;
+        if (DateTime.UtcNow - _loaded < TimeSpan.FromMinutes(30) || SupportGate.Closed) return Task.CompletedTask;
         return _loading ??= LoadCoreAsync();
     }
 
@@ -61,7 +61,7 @@ public static class RewardService
         {
             var url = _base + "/api/rewards.php";
             ActivityLog.Net($"HTTPS {new Uri(url).Host} · rewards");
-            var text = await Http.GetStringAsync(url);
+            var text = await SupportGate.TrackAsync(() => Http.GetStringAsync(url));
             if (text.Length > 256 * 1024) return;
             using var doc = JsonDocument.Parse(text);
             if (!doc.RootElement.TryGetProperty("rewards", out var arr) || arr.ValueKind != JsonValueKind.Array) return;
@@ -72,7 +72,7 @@ public static class RewardService
                 var kind = Str(r, "kind");
                 var image = Str(r, "image");
                 if (!IdRx.IsMatch(id) || kind is not ("badge" or "banner" or "avatar") || !PathRx.IsMatch(image)) continue;
-                list[id] = new Reward(id, kind, r.TryGetProperty("order", out var o) && o.TryGetInt32(out var n) ? n : 100,
+                list[id] = new Reward(id, kind, r.TryGetProperty("order", out var o) && o.ValueKind == JsonValueKind.Number && o.TryGetInt32(out var n) ? n : 100,
                     Local(r, "title", 60), Local(r, "hint", 200), image, Regex.Replace(Str(r, "v"), "[^0-9]", ""));
             }
             _catalog = list;
@@ -144,6 +144,7 @@ public static class RewardService
     private static Task Download(Reward r)
     {
         if (Downloads.TryGetValue(r.Id, out var t)) return t;
+        if (SupportGate.Closed) return Task.CompletedTask;
         return Downloads[r.Id] = DownloadCoreAsync(r);
     }
 
@@ -153,7 +154,7 @@ public static class RewardService
         {
             var url = $"{_base}/{r.Image}?v={r.Version}";
             ActivityLog.Net($"HTTPS {new Uri(url).Host} · reward image");
-            using var resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+            using var resp = await SupportGate.TrackAsync(() => Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead));
             if (!resp.IsSuccessStatusCode || resp.Content.Headers.ContentLength > 1024 * 1024) return;
             var bytes = await resp.Content.ReadAsByteArrayAsync();
             if (bytes.Length > 1024 * 1024) return;

@@ -27,12 +27,13 @@ public static class SolitaireService
     private static async Task<JsonElement?> PostAsync(string supportUrl, string what, Dictionary<string, object?> body)
     {
         if (!ReportService.Community(supportUrl)) return null;
+        if (what is "board" or "status" or "away" or "friends" && SupportGate.Closed) return null;
         var url = supportUrl.TrimEnd('/') + "/api/solitaire.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · solitaire {what}");
         try
         {
             using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-            using var resp = await Http.PostAsync(url, content);
+            using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
             var text = await resp.Content.ReadAsStringAsync();
             if (text.Length > 256 * 1024) return null;
             using var doc = JsonDocument.Parse(text);

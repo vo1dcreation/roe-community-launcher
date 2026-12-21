@@ -187,13 +187,14 @@ public static class ProfileService
     private static async Task<JsonElement?> PostAsync(string supportUrl, string action, Dictionary<string, object?> body)
     {
         if (!ReportService.Community(supportUrl)) return null;
+        if (action is "me" or "unread" or "rename" && SupportGate.Closed) return null;
         var url = supportUrl.TrimEnd('/') + "/api/profile.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · profile {action}");
         body["action"] = action;
         try
         {
             using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-            using var resp = await Http.PostAsync(url, content);
+            using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
             var text = await resp.Content.ReadAsStringAsync();
             if (text.Length > 512 * 1024) return null;
             JsonElement? result = null;
