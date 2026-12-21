@@ -201,7 +201,14 @@ public static class VoiceService
             try { good = Hashing.Same(Hashing.Sha256File(OriginalPath(client)), previous.original); } catch { }
             if (CopyChecked(ours, target, expected) != "") { log(Loc.T("v_off", Loc.T("v_reason_copy"))); return false; }
             try { WriteRecord(folder, new VoiceRecord { folder = client, original = previous.original, installed = expected }); }
-            catch (Exception ex) { Services.Log.Write("voice: " + ex.Message); }
+            catch (Exception ex)
+            {
+                // Ohne Eintrag erkennt das Zurückspielen unsere DLL später nicht: gleich das Original zurück
+                Services.Log.Write("voice: " + ex.Message);
+                if (good) CopyChecked(OriginalPath(client), target, previous.original);
+                log(Loc.T("v_off", Loc.T("v_reason_backup")));
+                return false;
+            }
             log(good ? Loc.T("v_on") : Loc.T("v_on_nobackup", VerifyHint));
             return true;
         }

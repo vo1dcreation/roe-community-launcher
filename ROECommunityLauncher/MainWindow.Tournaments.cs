@@ -223,6 +223,7 @@ public partial class MainWindow
             if (ok) AddLog(Loc.T("tc_done_ok", t.Name));
             else Dlg.Show(this, Loc.T(error switch { "closed" => "tc_err_closed", "out" => "tc_st_out", "denied" => "tc_err_denied", _ => "tc_err" }),
                           Loc.T("tc_nt_title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            for (var i = 0; _tourBusy && i < 50; i++) await Task.Delay(200);   // laufende Abfrage kennt den Check-in noch nicht
             await RefreshTournamentsAsync(force: true);
         }
         finally

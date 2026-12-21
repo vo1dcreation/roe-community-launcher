@@ -280,6 +280,7 @@ public partial class MainWindow : Window
         _transBuilt = false;
         if (TransPage.Visibility == Visibility.Visible) BuildTransparencyPage();
         if (SettingsPage.Visibility == Visibility.Visible) LoadSettingsPage();
+        if (MailPage.Visibility == Visibility.Visible) _ = LoadMailAsync();
         _ = RefreshServerAsync();
     }
 
@@ -812,6 +813,7 @@ public partial class MainWindow : Window
             StatusText.Text = status;
             LoadAccounts();
             _ = RefreshNamesAsync();   // im Spiel umbenannt? (Protokoll 1.1)
+            _ = RefreshMailCountAsync(false);   // Post und Belohnungen aus der Zeit im Spiel
             if (ok) { _u.PlayCount++; SettingsService.Save(_u); _ = Dispatcher.BeginInvoke(ShowStarHintOnce, System.Windows.Threading.DispatcherPriority.ApplicationIdle); }
         }
         return ok;

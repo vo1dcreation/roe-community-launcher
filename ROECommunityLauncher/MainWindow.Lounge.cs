@@ -266,9 +266,9 @@ public partial class MainWindow
         SolitaireStore.Save(_lg);
     }
 
-    private void LgUndo_Click(object sender, RoutedEventArgs e) { _board?.Game?.Undo(); _board?.Render(); SaveLounge(); UpdateLounge(); }
+    private void LgUndo_Click(object sender, RoutedEventArgs e) { if (_lgPreparing) return; _board?.Game?.Undo(); _board?.Render(); SaveLounge(); UpdateLounge(); }
     private void LgHint_Click(object sender, RoutedEventArgs e) => _board?.ShowHint();
-    private void LgAuto_Click(object sender, RoutedEventArgs e) { if (_board?.Game is { } g) { g.AutoFinish(); _board.Render(); OnBoardMoved(); } }
+    private void LgAuto_Click(object sender, RoutedEventArgs e) { if (!_lgPreparing && _board?.Game is { } g) { g.AutoFinish(); _board.Render(); OnBoardMoved(); } }
     private async void LgNew_Click(object sender, RoutedEventArgs e)
     {
         // Tages-Challenge: „Neu“ beginnt dieselben Karten von vorn; freies Spiel: neue Mischung

@@ -18,6 +18,7 @@ public partial class MainWindow
     private int _lbTotal;
     private bool _lbLoading, _lbRerun;
     private int _lbGen;        // neue Auswahl oder Server: Ergebnisse laufender Abrufe verwerfen
+    private DateTime _lbAt = DateTime.MinValue;   // Stand der ersten Seite
     private LbRow? _lbFound;   // Treffer der Suche außerhalb der geladenen Zeilen
 
     private void InitLeaderboard()
@@ -53,10 +54,12 @@ public partial class MainWindow
     private async void LeaderboardNav_Click(object sender, RoutedEventArgs e)
     {
         ShowPage("leaderboard");
-        // Beim erneuten Anzeigen nichts nachladen (sonst kämen jedes Mal 100 Zeilen dazu), nur eigene Platzierung und Freunde auffrischen
-        if (_lbRows.Count == 0) { await LoadLeaderboardAsync(true); return; }
+        // Beim erneuten Anzeigen nichts anhängen (sonst kämen jedes Mal 100 Zeilen dazu): nach 5 Minuten neu laden, sonst nur
+        // eigene Platzierung und Freunde auffrischen
+        if (_lbRows.Count == 0 || DateTime.UtcNow - _lbAt > TimeSpan.FromMinutes(5)) { await LoadLeaderboardAsync(true); return; }
+        var gen = _lbGen;
         await UpdateMyPlacementAsync();
-        RenderLeaderboard();
+        if (gen == _lbGen) RenderLeaderboard();
     }
 
     private async void LbRefresh_Click(object sender, RoutedEventArgs e) => await LoadLeaderboardAsync(true);
@@ -91,6 +94,7 @@ public partial class MainWindow
             if (page == null) { if (_lbRows.Count == 0) ShowLbMessage(Loc.T("lb_offline")); return; }
             foreach (var r in page.Rows) if (_lbRows.All(x => x.Rank != r.Rank || x.Name != r.Name)) _lbRows.Add(r);
             _lbTotal = page.Total;
+            if (reset) _lbAt = DateTime.UtcNow;
             LbUpdated.Text = page.Updated is { } u ? Loc.T("lb_updated", u.ToLocalTime().ToString("t")) : "";
             LbIntro.Text = SeasonText(page);
             await UpdateMyPlacementAsync();

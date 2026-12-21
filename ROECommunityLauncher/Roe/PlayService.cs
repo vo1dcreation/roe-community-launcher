@@ -185,6 +185,8 @@ public sealed class PlayService
     }
 
     // ---------- Firewall-Schritt eines Beitritts ----------
+    private static bool _queryFailureAsked;
+
     // Ergebnis: Sollen die Adressen des Servers gespeichert werden? (macht der Aufrufer mit frisch geladenen Einstellungen)
     private async Task<bool> UpdateFirewallAsync(string client, RoeSettings settings, string server, List<string> serverIps, List<string>? listed, bool firewallOn)
     {
@@ -208,8 +210,15 @@ public sealed class PlayService
         }
         catch (InvalidDataException ex)
         {
-            // Abfrage fehlgeschlagen: nichts ändern, nicht als „keine Regeln“ merken und den Beitritt nicht blockieren.
+            // Abfrage fehlgeschlagen: nichts ändern und nicht als „keine Regeln“ merken. Mit eingeschalteter Firewall-Option
+            // einmal je Programmstart nachfragen, danach nur noch melden.
             _log(ex.Message);
+            if (firewallOn && !_queryFailureAsked)
+            {
+                if (!await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), ex.Message + "\n\n" + Loc.T("prompt_start_anyway"), "", ""))
+                    throw new OperationCanceledException();
+                _queryFailureAsked = true;
+            }
             return !firewallOn;
         }
         var folder = FirewallService.FolderRules(client, programs, q);
