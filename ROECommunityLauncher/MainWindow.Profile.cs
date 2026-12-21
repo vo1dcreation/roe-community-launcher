@@ -214,9 +214,16 @@ public partial class MainWindow
         RenderProfileBody(null);
         _ = LoadProfileStatsAsync(name, load);
         var server = AvatarService.ServerKey(AvServer);
-        var p = await ProfileService.GetAsync(_cfg.SupportUrl!, server, name);
+        var (p, error) = await ProfileService.GetWithErrorAsync(_cfg.SupportUrl!, server, name);
         if (load != _pfLoad) return;
-        if (p == null) { PfNote.Text = Loc.T("prf_offline"); PfNote.Visibility = Visibility.Visible; return; }
+        if (p == null && error != "limit" && IsMe(name))
+        {
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            if (load != _pfLoad || _page != "profile" || !IsMe(name) || AvatarService.ServerKey(AvServer) != server) return;
+            (p, error) = await ProfileService.GetWithErrorAsync(_cfg.SupportUrl!, server, name);
+            if (load != _pfLoad) return;
+        }
+        if (p == null) { PfNote.Text = Loc.T(error == "limit" ? "mbx_err_limit" : "prf_offline"); PfNote.Visibility = Visibility.Visible; return; }
         if (p.Name != "") _pfName = p.Name;
         // Abzeichen und exklusives Titelbild von der Support-Seite holen (beim ersten Mal)
         await RewardService.PrepareAsync(_cfg.SupportUrl, p.Badges.Select(b => b.Id).Append(p.Banner));
