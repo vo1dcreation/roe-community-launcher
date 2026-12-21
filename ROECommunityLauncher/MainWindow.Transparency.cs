@@ -9,7 +9,8 @@ namespace ROECommunityLauncher;
 /// <summary>Seite „Transparenz“: was der Launcher tut, live aus dem laufenden Programm.</summary>
 public partial class MainWindow
 {
-    private bool _transBuilt, _activityHooked;
+    private bool _transBuilt, _activityHooked, _diagRunning;
+    private string _transSig = "";   // Werte, die auf der Seite stehen: ändern sie sich, wird neu gebaut
     private TextBox? _activityBox, _diagBox;
     private TextBlock? _exeHash, _dllHash;
     private Button? _diagButton;
@@ -71,7 +72,7 @@ public partial class MainWindow
             ("M92.5 1.8 L61.5 1.6 L55.5 11.8 L65 12.4 L54.6 31.4 L65.5 51.2 Z", "#34A9DF"),
         })
             c.Children.Add(new System.Windows.Shapes.Path { Data = Geometry.Parse(d), Fill = (Brush)new BrushConverter().ConvertFromString(col)! });
-        return new Viewbox { Width = size, Height = size * 93 / 99, Child = c };
+        return new Viewbox { Width = size, Height = size * 93 / 99, Child = c, FlowDirection = FlowDirection.LeftToRight };   // Logo nie spiegeln (Arabisch)
     }
 
     /// <summary>Aufklappbarer Abschnitt: Kopfzeile mit Titel und Kurzbeschreibung, Inhalt erst auf Klick.</summary>
@@ -104,8 +105,10 @@ public partial class MainWindow
 
     private void BuildTransparencyPage()
     {
-        if (_transBuilt) return;
+        var sig = $"{SelectedServer?.Address}|{_cfg.SourceUrl}|{_cfg.DownloadEnabled}|{_cfg.ManifestUrl}|{_cfg.UpdateRepo}|{_u.CheckUpdates}|{_cfg.NewsUrl}|{_cfg.SupportUrl}|{ReportService.CommunityOff}|{_u.ChatStore}|{_s.Client}";
+        if (_transBuilt && (sig == _transSig || _diagRunning)) return;   // laufende Diagnose nicht wegwerfen
         _transBuilt = true;
+        _transSig = sig;
         TransHost.Children.Clear();
         var version = UpdateService.Current.ToString(3);
         var sourceOk = Uri.TryCreate(_cfg.SourceUrl, UriKind.Absolute, out var su) && su.Scheme == Uri.UriSchemeHttps;
@@ -252,8 +255,9 @@ public partial class MainWindow
     {
         BuildTransparencyPage();
         var sv = SelectedServer;
-        if (sv == null || _diagBox == null || _diagButton == null) return;
+        if (_diagRunning || sv == null || _diagBox == null || _diagButton == null) return;
         var box = _diagBox; var button = _diagButton;
+        _diagRunning = true;
         box.Clear();
         button.IsEnabled = false;
         try
@@ -261,6 +265,6 @@ public partial class MainWindow
             await ServerDiagnostics.RunAsync(sv.Address, line => Dispatcher.BeginInvoke(() => { box.AppendText(line + "\n"); box.ScrollToEnd(); }));
         }
         catch (Exception ex) { box.AppendText("✘ " + ex.Message + "\n"); }
-        finally { button.IsEnabled = true; }
+        finally { button.IsEnabled = true; _diagRunning = false; }
     }
 }

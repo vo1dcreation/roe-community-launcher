@@ -195,7 +195,7 @@ public partial class MainWindow
     /// </summary>
     private void SteamPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (_busy || _steamTimer.IsEnabled) return;
+        if (_busy || _installing || _steamTimer.IsEnabled) return;
         var (state, current) = SteamSetup();
         if (state == SteamLaunchSetup.NoSteam)
         {
@@ -226,6 +226,7 @@ public partial class MainWindow
         catch (Exception ex)
         {
             Services.Log.Write("steam start: " + ex.Message);
+            ((App)Application.Current).ReacquireSingleInstance();   // wir laufen weiter: Sperre zurückholen
             Dlg.Show(this, ex.Message, Loc.T("steam_h"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }

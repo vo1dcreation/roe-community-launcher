@@ -100,12 +100,16 @@ public sealed class PlayService
         _log(Loc.T("pf_contact", serverIp));
         var folder = RoePaths.AccountFolder(o.Server);
         var contact = await AccountClient.ConnectAsync(serverIp, folder, serverIps, true);
+        // Nach jedem Warten vor dem Ändern neu laden, damit gleichzeitige Änderungen nicht überschrieben werden
+        settings = RoeSettings.Load();
         if (contact.Info != null && contact.Info.StartsWith("OK ") && settings.SetServerName(o.Server, contact.Name)) settings.Save();
         if (contact.TooOld != "") throw new InvalidOperationException(contact.TooOld);
         if (contact.Notice != null) _log(contact.Notice);
         if (contact.Regions.Count > 0) _regions(contact.Regions);
 
-        await UpdateFirewallAsync(client, settings, o.Server, serverIps, contact.Listed, settings.Firewall == true);
+        var rememberAddresses = await UpdateFirewallAsync(client, settings, o.Server, serverIps, contact.Listed, settings.Firewall == true);
+        settings = RoeSettings.Load();
+        if (rememberAddresses) settings.SetAddresses(o.Server, contact.Listed, serverIps.Where(i => !i.StartsWith("127.")).ToList());
         settings.Save();
 
         var accounts = AccountStore.Read(folder);
@@ -126,7 +130,6 @@ public sealed class PlayService
         }
         var uid = login.Uid ?? "1";
         _log(Loc.T("pf_logged", login.Name));
-        settings.Save();
 
         if (service)
         {
@@ -142,7 +145,8 @@ public sealed class PlayService
         bool voiceOn = false;
         if (o.UseVoice) voiceOn = await Task.Run(() => VoiceService.Install(client, VoiceService.BundledDll, _log));
         // Chat im Spiel mit Enter: nur, wenn der Server es für dieses Konto erlaubt (GMCHAT)
-        var chatToken = (entry ?? accounts.FirstOrDefault(a => a.Name == login.Name))?.Token ?? "";
+        // Bei einem reinen Namens-Konto legt LoginAsync ein neues an; entry hat dann noch den leeren Schlüssel
+        var chatToken = (entry is { Token: not "" } ? entry : accounts.FirstOrDefault(a => a.Name == login.Name))?.Token ?? "";
         var chatAllowed = service && await AccountClient.GameChatAsync(serverIp, folder, chatToken);
         bool chatMarker = chatAllowed && await Task.Run(() => ChatMarker.Add(client, _log));
         // Ohne Freigabe darf die Datei nicht liegen, auch keine fremde oder von Hand angelegte: Sie schaltet im Client von
@@ -181,14 +185,14 @@ public sealed class PlayService
     }
 
     // ---------- Firewall-Schritt eines Beitritts ----------
-    private async Task UpdateFirewallAsync(string client, RoeSettings settings, string server, List<string> serverIps, List<string>? listed, bool firewallOn)
+    // Ergebnis: Sollen die Adressen des Servers gespeichert werden? (macht der Aufrufer mit frisch geladenen Einstellungen)
+    private async Task<bool> UpdateFirewallAsync(string client, RoeSettings settings, string server, List<string> serverIps, List<string>? listed, bool firewallOn)
     {
         var remoteIps = serverIps.Where(i => !i.StartsWith("127.")).ToList();
         // Firewall-Funktion aus und bekanntermaßen keine Regeln mehr vorhanden: gar nicht erst abfragen (kein PowerShell bei jedem Beitritt).
         if (!firewallOn && FirewallState.Read(client) == FirewallState.Clean)
         {
-            settings.SetAddresses(server, listed, remoteIps);
-            return;
+            return true;
         }
         var programs = await Task.Run(() => FirewallService.GamePrograms(client));
         var group = $"ROE2022-join-{RoePaths.GroupId(client)}";
@@ -200,14 +204,21 @@ public sealed class PlayService
             _log(ex.Message);
             if (firewallOn && !await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), ex.Message + "\n\n" + Loc.T("prompt_start_anyway"), "", ""))
                 throw new OperationCanceledException();
-            if (!firewallOn) settings.SetAddresses(server, listed, remoteIps);
-            return;
+            return !firewallOn;
+        }
+        catch (InvalidDataException ex)
+        {
+            // Abfrage fehlgeschlagen: nichts ändern, nicht als „keine Regeln“ merken und den Beitritt nicht blockieren.
+            _log(ex.Message);
+            return !firewallOn;
         }
         var folder = FirewallService.FolderRules(client, programs, q);
         bool localOnly = remoteIps.Count == 0;
-        bool running = FirewallService.RunningGame(programs).Count > 0;
+        var games = FirewallService.RunningGame(programs);
+        bool running = games.Count > 0;
+        games.ForEach(p => p.Dispose());
         bool addressesDone = true;
-        var plan = new FwPlan { Programs = programs };
+        var plan = new FwPlan();
 
         if (!firewallOn)
         {
@@ -226,7 +237,7 @@ public sealed class PlayService
                 plan.NeedsCheck = true; plan.RulesOn = false;
             }
             else if (folder.Fixed.Count > 0) { plan.NeedsCheck = true; plan.RulesOn = false; }
-            else FirewallState.Write(client, FirewallState.Clean);
+            else if (!q.Problems.Contains("svc")) FirewallState.Write(client, FirewallState.Clean);   // Dienst aus: Regeln sind nicht lesbar
         }
         else
         {
@@ -287,17 +298,15 @@ public sealed class PlayService
             }
         }
 
-        if (addressesDone) settings.SetAddresses(server, listed, remoteIps);
-
         if (plan.NeedsCheck)
         {
             FwCheck check;
             try { check = await FirewallService.CheckAsync(client, programs, plan.Wanted ?? Array.Empty<string>(), plan.RulesOn); }
-            catch (TimeoutException ex)
+            catch (Exception ex) when (ex is TimeoutException or InvalidDataException)
             {
-                // Nur lesende Nachprüfung: hängt sie, den Beitritt nicht blockieren, sondern melden.
+                // Nur lesende Nachprüfung: hängt sie oder schlägt sie fehl, den Beitritt nicht blockieren, sondern melden.
                 _log(ex.Message);
-                return;
+                return addressesDone;
             }
             if (check.Problems.Count > 0)
             {
@@ -313,16 +322,18 @@ public sealed class PlayService
                     text = Loc.T("fw_failed_head") + "\n\n" + string.Join("\n", check.Problems.Take(3).Select(p => "• " + p)) + "\n\n" + Loc.T("fw_failed_choice");
                     if (await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), text, Loc.T("fw_btn_off"), Loc.T("fw_btn_later")))
                     {
-                        settings.Firewall = false;
-                        settings.Save();
+                        var fresh = RoeSettings.Load();
+                        fresh.Firewall = false;
+                        fresh.Save();
                         _log(Loc.T("fw_log_turned_off"));
                     }
-                    return;
+                    return addressesDone;
                 }
                 if (!await _prompt.ConfirmAsync(Loc.T("dlg_firewall"), text, "", "")) throw new OperationCanceledException();
             }
             else if (plan.Step != null) FirewallState.ClearFailed(client);
         }
+        return addressesDone;
     }
 }
 

@@ -6,7 +6,6 @@ public static class AppPaths
 {
     public static string ConfigDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ROECommunityStarter");
     public static string SettingsFile => Path.Combine(ConfigDir, "settings.json");
-    public static string ServerCacheFile => Path.Combine(ConfigDir, "servers.cache.json");
     public static string LogFile => Path.Combine(ConfigDir, "launcher.log");
     public static string Bundled(string name) => Path.Combine(AppContext.BaseDirectory, "Config", name);
     public static string DefaultInstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Ring of Elysium");

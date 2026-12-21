@@ -13,7 +13,8 @@ public partial class MainWindow
     private string _rmView = "ideas", _rmType = "all", _rmOrder = "top";
     private List<RmItem> _rmItems = new();
     private RmItem? _rmCurrent;
-    private bool _rmLoading, _rmReady;
+    private bool _rmReady;
+    private int _rmListReq, _rmOpenReq;   // nur die Antwort auf die neueste Anfrage zählt
 
     private void InitRoadmap()
     {
@@ -54,26 +55,23 @@ public partial class MainWindow
 
     private async Task LoadRoadmapAsync(int? select = null)
     {
-        if (_rmLoading || !RoadmapService.Enabled(_cfg.SupportUrl)) return;
-        _rmLoading = true;
-        try
+        if (!RoadmapService.Enabled(_cfg.SupportUrl)) return;
+        var req = ++_rmListReq;
+        var res = await RoadmapService.ListAsync(_cfg.SupportUrl, _rmView, _rmType, _rmOrder, RmWho);
+        if (req != _rmListReq) return;   // inzwischen neu angefragt (Reiter, Art, Reihenfolge)
+        if (res == null)
         {
-            var res = await RoadmapService.ListAsync(_cfg.SupportUrl, _rmView, _rmType, _rmOrder, RmWho);
-            if (res == null)
-            {
-                RmList.ItemsSource = null; RmEmpty.Text = Loc.T("rm_err_offline"); RmEmpty.Visibility = Visibility.Visible;
-                return;
-            }
-            _rmItems = res.Value.Items;
-            SetRmTabTexts(res.Value.Counts);
-            RmList.ItemsSource = _rmItems;
-            RmEmpty.Text = Loc.T(_rmView == "ideas" ? "rm_empty_ideas" : _rmView == "roadmap" ? "rm_empty_roadmap" : "rm_empty_done");
-            RmEmpty.Visibility = _rmItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            RmOrderPanel.Visibility = _rmView == "ideas" ? Visibility.Visible : Visibility.Collapsed;
-            if (select is { } id) await OpenRmItemAsync(id);
-            else if (_rmCurrent != null && RmCompose.Visibility != Visibility.Visible && _rmItems.All(i => i.Id != _rmCurrent.Id)) ShowRmPanel("pick");
+            RmList.ItemsSource = null; RmEmpty.Text = Loc.T("rm_err_offline"); RmEmpty.Visibility = Visibility.Visible;
+            return;
         }
-        finally { _rmLoading = false; }
+        _rmItems = res.Value.Items;
+        SetRmTabTexts(res.Value.Counts);
+        RmList.ItemsSource = _rmItems;
+        RmEmpty.Text = Loc.T(_rmView == "ideas" ? "rm_empty_ideas" : _rmView == "roadmap" ? "rm_empty_roadmap" : "rm_empty_done");
+        RmEmpty.Visibility = _rmItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        RmOrderPanel.Visibility = _rmView == "ideas" ? Visibility.Visible : Visibility.Collapsed;
+        if (select is { } id) await OpenRmItemAsync(id);
+        else if (_rmCurrent != null && RmCompose.Visibility != Visibility.Visible && _rmItems.All(i => i.Id != _rmCurrent.Id)) ShowRmPanel("pick");
     }
 
     private async void RmView_Checked(object sender, RoutedEventArgs e)
@@ -109,12 +107,13 @@ public partial class MainWindow
 
     private async Task OpenRmItemAsync(int id)
     {
+        var req = ++_rmOpenReq;
         var res = await RoadmapService.GetAsync(_cfg.SupportUrl, id, RmWho);
+        if (req != _rmOpenReq) return;   // inzwischen ein anderer Eintrag angeklickt
         if (res == null) { ShowRmPanel("pick"); RmPick.Text = Loc.T("rm_err_gone"); return; }
         var (item, comments) = res.Value;
         _rmCurrent = item;
         ShowRmPanel("detail");
-        _rmCurrent = item;
         RmStatusText.Text = item.StatusText.ToUpperInvariant(); RmStatusChip.Background = item.StatusBrush;
         RmTypeText.Text = item.TypeText.ToUpperInvariant(); RmTypeChip.Background = item.TypeBrush;
         RmTitle.Text = item.Title;
@@ -144,18 +143,17 @@ public partial class MainWindow
     {
         var who = RmWho;
         if (_rmCurrent == null || who == null || sender is not Button { Tag: string t } || !int.TryParse(t, out var dir)) return;
-        var value = _rmCurrent.MyVote == dir ? 0 : dir;   // zweiter Klick nimmt die Stimme zurück
+        var item = _rmCurrent;   // während des Wartens kann ein anderer Eintrag (oder keiner) offen sein
+        var value = item.MyVote == dir ? 0 : dir;   // zweiter Klick nimmt die Stimme zurück
         RmUp.IsEnabled = RmDown.IsEnabled = false;
         try
         {
-            var err = await RoadmapService.VoteAsync(_cfg.SupportUrl, who, _rmCurrent.Id, value);
-            if (err != "") { RmHint.Text = err; RmHint.Visibility = Visibility.Visible; return; }
-            _rmCurrent.Score += value - _rmCurrent.MyVote;
-            _rmCurrent.MyVote = value;
-            UpdateRmVote();
-            var id = _rmCurrent.Id;
+            var err = await RoadmapService.VoteAsync(_cfg.SupportUrl, who, item.Id, value);
+            if (err != "") { if (_rmCurrent == item) { RmHint.Text = err; RmHint.Visibility = Visibility.Visible; } return; }
+            item.Score += value - item.MyVote;
+            item.MyVote = value;
+            if (_rmCurrent == item) UpdateRmVote();
             await LoadRoadmapAsync();
-            _rmCurrent ??= _rmItems.FirstOrDefault(i => i.Id == id);
         }
         finally { RmUp.IsEnabled = RmDown.IsEnabled = true; }
     }
@@ -165,13 +163,14 @@ public partial class MainWindow
         var who = RmWho;
         var text = RmCommentBox.Text.Trim();
         if (_rmCurrent == null || who == null || text.Length < 2) return;
+        var item = _rmCurrent;   // während des Wartens kann ein anderer Eintrag (oder keiner) offen sein
+        var open = _rmOpenReq;
         RmCommentButton.IsEnabled = false;
         try
         {
-            var err = await RoadmapService.CommentAsync(_cfg.SupportUrl, who, _rmCurrent.Id, text);
-            if (err != "") { RmHint.Text = err; RmHint.Visibility = Visibility.Visible; return; }
-            var id = _rmCurrent.Id;
-            await OpenRmItemAsync(id);
+            var err = await RoadmapService.CommentAsync(_cfg.SupportUrl, who, item.Id, text);
+            if (err != "") { if (_rmCurrent == item) { RmHint.Text = err; RmHint.Visibility = Visibility.Visible; } return; }
+            if (_rmCurrent == item && open == _rmOpenReq) await OpenRmItemAsync(item.Id);
             await LoadRoadmapAsync();
         }
         finally { RmCommentButton.IsEnabled = true; }

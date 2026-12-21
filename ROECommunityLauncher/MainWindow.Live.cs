@@ -67,6 +67,7 @@ public partial class MainWindow
         {
             _liveAt = DateTime.UtcNow;
             var state = await LeaderboardService.MatchesAsync(b);
+            if (LeaderboardService.Base(SelectedServer?.Address) != b) { _liveAt = DateTime.MinValue; return; }   // inzwischen anderer Server
             _liveAvailable = state != null;
             UpdateLiveNav();
             if (state == null)

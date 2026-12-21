@@ -26,7 +26,8 @@ public partial class MainWindow
     private List<TournamentService.Listed> _listed = new();
     private DateTime _listedAt = DateTime.MinValue;
     private bool _tourBusy;
-    private bool _tourRerun, _tourRerunList;
+    private bool _tourRerun, _tourRerunList, _tourRerunForce;
+    private bool _tourCheckingIn;
     private string _tourKey = "";
     private string _tourBannerName = "";
 
@@ -60,14 +61,14 @@ public partial class MainWindow
 
     private string? TourHost => TournamentService.Host(SelectedServer?.Address);
 
-    private async Task RefreshTournamentsAsync(bool forceList = false)
+    private async Task RefreshTournamentsAsync(bool forceList = false, bool force = false)
     {
-        if (_gameRunning) return;
+        if (_gameRunning && !force) return;   // force: einmal nach dem Check-in, auch im Spiel
         var host = TourHost;
         var acc = TourAccount();
         var key = (host ?? "") + "|" + (acc is { } a ? a.Token[..8] : "");
         if (key != _tourKey) { _tours.Clear(); _listed.Clear(); _listedAt = DateTime.MinValue; _tourKey = key; RenderTournaments(); }
-        if (_tourBusy) { _tourRerun = true; _tourRerunList |= forceList; return; }   // läuft noch (evtl. altes Konto): danach neu
+        if (_tourBusy) { _tourRerun = true; _tourRerunList |= forceList; _tourRerunForce |= force; return; }   // läuft noch (evtl. altes Konto): danach neu
         if (host == null) return;
         _tourBusy = true;
         try
@@ -92,13 +93,13 @@ public partial class MainWindow
             }
             else { _tours.Clear(); _tourTimer.Interval = TimeSpan.FromMinutes(5); }
             RenderTournaments();
-            NotifyTournaments();
+            if (!_gameRunning) NotifyTournaments();   // im Spiel erinnert der Server selbst
         }
         catch (Exception ex) { Log.Write("tournaments: " + ex.Message); }
         finally
         {
             _tourBusy = false;
-            if (_tourRerun) { var fl = _tourRerunList; _tourRerun = false; _tourRerunList = false; _ = RefreshTournamentsAsync(fl); }
+            if (_tourRerun) { var fl = _tourRerunList; var fo = _tourRerunForce; _tourRerun = false; _tourRerunList = false; _tourRerunForce = false; _ = RefreshTournamentsAsync(fl, fo); }
         }
         if (_page == "tournaments") RenderTournamentsPage();
     }
@@ -147,7 +148,7 @@ public partial class MainWindow
         DockPanel.SetDock(buttons, Dock.Right);
         if (needsCheckIn && t.CanCheckIn && !running)
         {
-            var b = new Button { Content = Loc.T("tc_checkin"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(16, 7, 16, 7), FontSize = 11, Margin = new Thickness(12, 0, 0, 0) };
+            var b = new Button { Content = Loc.T("tc_checkin"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(16, 7, 16, 7), FontSize = 11, Margin = new Thickness(12, 0, 0, 0), IsEnabled = !_tourCheckingIn };
             b.Click += async (_, _) => { b.IsEnabled = false; await CheckInAsync(t); };
             buttons.Children.Add(b);
         }
@@ -214,12 +215,22 @@ public partial class MainWindow
 
     private async Task CheckInAsync(TournamentService.Signup t)
     {
-        if (TourAccount() is not { } a) return;
-        var (ok, error) = await TournamentService.CheckInAsync(a.Host, a.Token, t.EntryId);
-        if (ok) AddLog(Loc.T("tc_done_ok", t.Name));
-        else Dlg.Show(this, Loc.T(error switch { "closed" => "tc_err_closed", "out" => "tc_st_out", "denied" => "tc_err_denied", _ => "tc_err" }),
-                      Loc.T("tc_nt_title"), MessageBoxButton.OK, MessageBoxImage.Warning);
-        await RefreshTournamentsAsync();
+        if (_tourCheckingIn || TourAccount() is not { } a) return;
+        _tourCheckingIn = true;   // die Knöpfe werden alle 30 s neu gebaut und bleiben bis zur Antwort gesperrt
+        try
+        {
+            var (ok, error) = await TournamentService.CheckInAsync(a.Host, a.Token, t.EntryId);
+            if (ok) AddLog(Loc.T("tc_done_ok", t.Name));
+            else Dlg.Show(this, Loc.T(error switch { "closed" => "tc_err_closed", "out" => "tc_st_out", "denied" => "tc_err_denied", _ => "tc_err" }),
+                          Loc.T("tc_nt_title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            await RefreshTournamentsAsync(force: true);
+        }
+        finally
+        {
+            _tourCheckingIn = false;
+            RenderTournaments();
+            if (_page == "tournaments") RenderTournamentsPage();
+        }
     }
 
     /// <summary>Turnierseite eingeloggt öffnen (Einmal-Link, 60 s), dort meldet man sich an. Ohne Konto: die öffentliche Seite.</summary>
@@ -398,7 +409,7 @@ public partial class MainWindow
         var buttons = new WrapPanel { Margin = new Thickness(0, 14, 0, 0) };
         if (needsCheckIn && s!.CanCheckIn)
         {
-            var b = new Button { Content = Loc.T("tc_checkin"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
+            var b = new Button { Content = Loc.T("tc_checkin"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 11, Margin = new Thickness(0, 0, 8, 6), IsEnabled = !_tourCheckingIn };
             b.Click += async (_, _) => { b.IsEnabled = false; await CheckInAsync(s); };
             buttons.Children.Add(b);
         }

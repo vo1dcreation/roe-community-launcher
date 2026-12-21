@@ -249,7 +249,7 @@ public static class UpdateInstaller
     /// Beim Start: Reste eines Updates entfernen. Gelöscht werden nur *.old-Dateien, die ein Update selbst umbenannt hat,
     /// nie beliebige *.old-Dateien im Ordner (der Launcher kann z. B. direkt im Ordner „Downloads“ liegen).
     /// </summary>
-    public static void Cleanup(bool afterUpdate = false)
+    public static void Cleanup()
     {
         try
         {
@@ -352,6 +352,14 @@ public static class UpdateInstaller
                 "ROECommunityLauncher.exe", "ROECommunityLauncher.dll",
                 "ROECommunityLauncher.deps.json", "ROECommunityLauncher.runtimeconfig.json"
             };
+            // Nur bekannte Namen löschen: was die Laufzeit in runtime\ ebenfalls enthält, und Dateien des Launchers
+            var runtimeFiles = new HashSet<string>(
+                Directory.EnumerateFiles(runtimeDir, "*", SearchOption.AllDirectories).Select(x => Path.GetFileName(x)),
+                StringComparer.OrdinalIgnoreCase);
+            bool Known(string name) => runtimeFiles.Contains(name)
+                || name.StartsWith("ROECommunityLauncher.", StringComparison.OrdinalIgnoreCase)
+                || name.StartsWith("mscordaccore_", StringComparison.OrdinalIgnoreCase);   // Name enthält die Laufzeitversion
+
             int removed = 0;
             void Remove(string f) { try { File.Delete(f); removed++; } catch { try { File.Move(f, f + ".old", true); } catch { } } }
 
@@ -359,17 +367,17 @@ public static class UpdateInstaller
             {
                 var name = Path.GetFileName(f);
                 if (keep.Contains(name)) continue;
-                if (name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase)
+                if (((name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase)) && Known(name))
                     || name.Equals("createdump.exe", StringComparison.OrdinalIgnoreCase))
                     Remove(f);
             }
-            // Sprachordner der alten Laufzeit (cs, de, zh-Hans …): nur Ordner, die ausschließlich *.resources.dll enthalten
+            // Sprachordner der alten Laufzeit (cs, de, zh-Hans …): nur Ordner, die ausschließlich bekannte *.resources.dll enthalten
             foreach (var d in Directory.EnumerateDirectories(AppDir))
             {
                 var dn = Path.GetFileName(d);
                 if (new[] { "Config", "tools", "runtime" }.Any(k => dn.Equals(k, StringComparison.OrdinalIgnoreCase))) continue;
                 var files = Directory.GetFiles(d, "*", SearchOption.AllDirectories);
-                if (files.Length == 0 || !files.All(x => x.EndsWith(".resources.dll", StringComparison.OrdinalIgnoreCase))) continue;
+                if (files.Length == 0 || !files.All(x => x.EndsWith(".resources.dll", StringComparison.OrdinalIgnoreCase) && Known(Path.GetFileName(x)))) continue;
                 foreach (var f in files) Remove(f);
                 try { Directory.Delete(d, true); } catch { }
             }

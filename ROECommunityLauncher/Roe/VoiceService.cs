@@ -45,9 +45,11 @@ public static class VoiceService
     internal static bool GameRunning(string client)
     {
         var exe = Path.Combine(client, RoePaths.ClientExe);
+        var running = false;
         foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(RoePaths.ClientExe)))
-            try { if (string.Equals(p.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase)) return true; } catch { }
-        return false;
+            using (p)
+                try { running |= string.Equals(p.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase); } catch { }
+        return running;
     }
 
     /// <summary>Kopiert über eine Temp-Datei; "" wenn das Ziel danach den Hash hat, sonst der Fehler.</summary>
@@ -77,7 +79,7 @@ public static class VoiceService
     public static string DllProblem(string dll, string? client)
     {
         if (!File.Exists(dll)) return Loc.T("v_reason_missing");
-        if (RoePaths.IsClient(Path.GetDirectoryName(dll))) return $"{dll} liegt in einem Spielordner; es muss unsere DLL sein";
+        if (RoePaths.IsClient(Path.GetDirectoryName(dll))) return Loc.T("v_reason_invalid");
         byte[] bytes;
         try { bytes = File.ReadAllBytes(dll); } catch { return Loc.T("v_reason_invalid"); }
         if (!IsDll64(bytes)) return Loc.T("v_reason_invalid");
@@ -173,12 +175,33 @@ public static class VoiceService
             return true;
         }
 
-        var cur = Hashing.Sha256File(target);
+        string cur;
+        try { cur = Hashing.Sha256File(target); }
+        catch (Exception ex)
+        {
+            // Gesperrte DLL darf den Beitritt nicht abbrechen
+            Services.Log.Write("voice: " + ex.Message);
+            log(Loc.T("v_off", Loc.T("v_reason_copy")));
+            return false;
+        }
         if (Hashing.Same(cur, expected))
         {
             var record = ReadRecord(folder);
             bool good = false;
             try { good = record != null && Hashing.Same(record.installed, expected) && Hashing.Same(Hashing.Sha256File(OriginalPath(client)), record.original); } catch { }
+            log(good ? Loc.T("v_on") : Loc.T("v_on_nobackup", VerifyHint));
+            return true;
+        }
+
+        // Liegt noch unsere frühere DLL im Spiel (Wiederherstellen scheiterte), darf sie die Sicherung des Originals nicht ersetzen
+        var previous = ReadRecord(folder);
+        if (previous != null && Hashing.Same(cur, previous.installed))
+        {
+            bool good = false;
+            try { good = Hashing.Same(Hashing.Sha256File(OriginalPath(client)), previous.original); } catch { }
+            if (CopyChecked(ours, target, expected) != "") { log(Loc.T("v_off", Loc.T("v_reason_copy"))); return false; }
+            try { WriteRecord(folder, new VoiceRecord { folder = client, original = previous.original, installed = expected }); }
+            catch (Exception ex) { Services.Log.Write("voice: " + ex.Message); }
             log(good ? Loc.T("v_on") : Loc.T("v_on_nobackup", VerifyHint));
             return true;
         }

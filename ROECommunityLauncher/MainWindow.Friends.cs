@@ -37,7 +37,7 @@ public partial class MainWindow
     private string _myName = "";
     private string _spTab = "list";
     private DateTime _friendsAt = DateTime.MinValue;
-    private readonly Dictionary<string, string> _ipCache = new();
+    private readonly Dictionary<string, (string Ip, DateTime At)> _ipCache = new();   // 5 Minuten, danach neu auflösen
 
     private bool PageOpen => FriendsPage.Visibility == Visibility.Visible;
     private bool PanelOpen => SocialPanel.Visibility == Visibility.Visible;
@@ -74,6 +74,8 @@ public partial class MainWindow
         _socialTimer.Start();
         StateChanged += async (_, _) => { if (WindowState != WindowState.Minimized) await PollSocialAsync(FriendsVisible); };
         Loc.Changed += RenderAllSocial;
+        Loc.Changed += UpdatePillChevron;
+        UpdatePillChevron();
         // Zurück im Launcher: das sichtbare Gespräch ist jetzt gelesen
         Activated += (_, _) => { if (!IsInitialized) return; MarkChannelRead(); RenderChannels(); UpdateFriendsBadge(); };
         OnReady(async () => await PollSocialAsync(false, forceFriends: true));
@@ -108,10 +110,14 @@ public partial class MainWindow
     private void SetPanel(bool open)
     {
         SocialPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        SocialPillChevron.Text = open ? "" : "";
+        UpdatePillChevron();   // für rechts nach links gespiegelt
         OnSocialViewChanged();
         if (open) (_spTab == "chat" ? (Control)SpChatInput : _spTab == "add" ? SpAddBox : SpSearch).Focus();
     }
+
+    /// <summary>Pfeil am Knopf: in Arabisch (rechts nach links) gespiegelt, wie beim Blättern der News.</summary>
+    private void UpdatePillChevron() =>
+        SocialPillChevron.Text = PanelOpen != (Loc.I.Flow == FlowDirection.RightToLeft) ? "\uf054" : "\uf053";
 
     private void SpTab_Click(object sender, RoutedEventArgs e)
     {
@@ -159,12 +165,13 @@ public partial class MainWindow
         var sv = SelectedServer; var acc = SelectedAccount?.Account;
         if (sv == null) return null;
         var host = PlayService.ServerHost(sv.Address);
-        if (!_ipCache.TryGetValue(host, out var ip))
+        if (!_ipCache.TryGetValue(host, out var cached) || DateTime.UtcNow - cached.At > TimeSpan.FromMinutes(5))
         {
             var ips = await PlayService.ResolveIpsAsync(host);
-            ip = ips[0];
-            _ipCache[host] = ip;
+            cached = (ips[0], DateTime.UtcNow);
+            _ipCache[host] = cached;
         }
+        var ip = cached.Ip;
         var folder = RoePaths.AccountFolder(sv.Address);
         _feat = await SocialClient.FeaturesAsync(ip, folder);
         FriendsNav.Visibility = _feat.Friends || _feat.Chat ? Visibility.Visible : Visibility.Collapsed;
@@ -526,19 +533,21 @@ public partial class MainWindow
         return mi;
     }
 
-    private async Task FriendActionAsync(string action, string name)
+    private async Task<bool> FriendActionAsync(string action, string name)
     {
         var ctx = _social;
-        if (ctx == null || ctx.Token == "") return;
+        if (ctx == null || ctx.Token == "") return false;
         FriendsStatus.Text = SpAddStatus.Text = "";
         try
         {
             var r = await SocialClient.FriendAsync(ctx.Ip, ctx.Folder, ctx.Token, action, name);
+            if (ctx.Key != CurrentSocialKey()) return false;   // inzwischen anderes Konto: Ergebnis verwerfen
             if (r.Ok && r.List != null) { _friends = r.List; _friendsAt = DateTime.UtcNow; RenderFriends(); UpdateFriendsBadge(); }
             FriendsStatus.Text = SpAddStatus.Text = r.Ok ? Loc.T("fr_done_" + action, name) : r.Message;
             if (r.Ok) AddLog(Loc.T("fr_done_" + action, name));
+            return r.Ok;
         }
-        catch (Exception ex) { FriendsStatus.Text = SpAddStatus.Text = ex.Message; }
+        catch (Exception ex) { FriendsStatus.Text = SpAddStatus.Text = ex.Message; return false; }
     }
 
     private async void FriendAdd_Click(object sender, RoutedEventArgs e)
@@ -739,13 +748,16 @@ public partial class MainWindow
         OpenReport(preset);
     }
 
+    private bool _chatSending;
+
     private async void ChatSend_Click(object sender, RoutedEventArgs e)
     {
         var input = (sender as FrameworkElement)?.Tag as string == "panel" ? SpChatInput : ChatInput;
         var hints = new[] { ChatHint, SpChatHint };
         var ctx = _social;
         var text = input.Text.Trim();
-        if (ctx == null || ctx.Token == "" || text == "" || !_feat.Chat) return;
+        if (ctx == null || ctx.Token == "" || text == "" || !_feat.Chat || _chatSending) return;
+        _chatSending = true;   // zweimal Enter: nicht doppelt senden
         if (sender is Button sb) sb.IsEnabled = false;
         try
         {
@@ -759,7 +771,7 @@ public partial class MainWindow
             else foreach (var h in hints) { h.Text = r.Message; h.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)); }
         }
         catch (Exception ex) { foreach (var h in hints) { h.Text = ex.Message; h.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)); } }
-        finally { if (sender is Button b2) b2.IsEnabled = true; input.Focus(); }
+        finally { _chatSending = false; if (sender is Button b2) b2.IsEnabled = true; input.Focus(); }
     }
 
     private void ChatInput_KeyDown(object sender, KeyEventArgs e)

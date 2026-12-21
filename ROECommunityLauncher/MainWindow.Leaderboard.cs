@@ -16,13 +16,25 @@ public partial class MainWindow
     private string _lbRegion = "", _lbTeam = "solo", _lbView = "tpp", _lbSort = "rating", _lbSeason = "current";
     private readonly List<LbRow> _lbRows = new();
     private int _lbTotal;
-    private bool _lbLoading;
+    private bool _lbLoading, _lbRerun;
+    private int _lbGen;        // neue Auswahl oder Server: Ergebnisse laufender Abrufe verwerfen
     private LbRow? _lbFound;   // Treffer der Suche außerhalb der geladenen Zeilen
 
     private void InitLeaderboard()
     {
         ServerBox.SelectionChanged += (_, _) => UpdateLeaderboardNav();
         OnReady(UpdateLeaderboardNav);
+        Loc.Changed += OnLbLanguageChanged;
+        Closed += (_, _) => Loc.Changed -= OnLbLanguageChanged;
+    }
+
+    /// <summary>Filter-Knöpfe in der neuen Sprache; die Zeilen (mit ihren Texten) beim nächsten Anzeigen neu laden.</summary>
+    private void OnLbLanguageChanged()
+    {
+        if (_lbInfo is not { Regions.Count: > 0 }) return;
+        BuildLbFilters();
+        _lbGen++; _lbRows.Clear(); _lbTotal = 0; _lbFound = null;
+        if (LeaderboardPage.Visibility == Visibility.Visible) _ = LoadLeaderboardAsync(true);
     }
 
     private void UpdateLeaderboardNav()
@@ -30,7 +42,7 @@ public partial class MainWindow
         var b = LeaderboardService.Base(SelectedServer?.Address);
         LeaderboardNav.Visibility = b != null ? Visibility.Visible : Visibility.Collapsed;
         if (b == _lbBase) return;
-        _lbBase = b; _lbInfo = null; _lbRows.Clear(); _lbTotal = 0; _lbFound = null;
+        _lbGen++; _lbBase = b; _lbInfo = null; _lbRows.Clear(); _lbTotal = 0; _lbFound = null;
         if (LeaderboardPage.Visibility == Visibility.Visible)
         {
             if (b == null) ShowPage("play");
@@ -41,7 +53,10 @@ public partial class MainWindow
     private async void LeaderboardNav_Click(object sender, RoutedEventArgs e)
     {
         ShowPage("leaderboard");
-        await LoadLeaderboardAsync(_lbRows.Count == 0);
+        // Beim erneuten Anzeigen nichts nachladen (sonst kämen jedes Mal 100 Zeilen dazu), nur eigene Platzierung und Freunde auffrischen
+        if (_lbRows.Count == 0) { await LoadLeaderboardAsync(true); return; }
+        await UpdateMyPlacementAsync();
+        RenderLeaderboard();
     }
 
     private async void LbRefresh_Click(object sender, RoutedEventArgs e) => await LoadLeaderboardAsync(true);
@@ -51,14 +66,19 @@ public partial class MainWindow
     /// <summary>Lädt (falls nötig) die Auswahl des Servers und die erste Seite.</summary>
     private async Task LoadLeaderboardAsync(bool reset)
     {
-        if (_lbBase == null || _lbLoading) return;
+        if (reset) _lbGen++;
+        if (_lbBase == null) return;
+        if (_lbLoading) { _lbRerun |= reset; return; }   // läuft noch: neue Auswahl danach laden
         _lbLoading = true;
+        var gen = _lbGen;
         LbRefreshButton.IsEnabled = false;
         try
         {
             if (_lbInfo == null || _lbInfo.Regions.Count == 0)
             {
-                _lbInfo = await LeaderboardService.InfoAsync(_lbBase);
+                var info = await LeaderboardService.InfoAsync(_lbBase);
+                if (gen != _lbGen) return;
+                _lbInfo = info;
                 if (_lbInfo == null) { ShowLbMessage(Loc.T("lb_offline")); return; }
                 if (_lbInfo.Regions.Count == 0) { ShowLbMessage(Loc.T("lb_none")); return; }
                 if (_lbInfo.Regions.All(r => r.Id != _lbRegion)) _lbRegion = _lbInfo.Regions[0].Id;
@@ -67,15 +87,21 @@ public partial class MainWindow
             }
             if (reset) { _lbRows.Clear(); _lbTotal = 0; _lbFound = null; }
             var page = await LeaderboardService.PageAsync(_lbBase, _lbRegion, _lbTeam, _lbView, _lbSort, _lbSeason, _lbRows.Count);
+            if (gen != _lbGen) return;
             if (page == null) { if (_lbRows.Count == 0) ShowLbMessage(Loc.T("lb_offline")); return; }
             foreach (var r in page.Rows) if (_lbRows.All(x => x.Rank != r.Rank || x.Name != r.Name)) _lbRows.Add(r);
             _lbTotal = page.Total;
             LbUpdated.Text = page.Updated is { } u ? Loc.T("lb_updated", u.ToLocalTime().ToString("t")) : "";
             LbIntro.Text = SeasonText(page);
             await UpdateMyPlacementAsync();
+            if (gen != _lbGen) return;
             RenderLeaderboard();
         }
-        finally { _lbLoading = false; LbRefreshButton.IsEnabled = true; }
+        finally
+        {
+            _lbLoading = false; LbRefreshButton.IsEnabled = true;
+            if (_lbRerun) { _lbRerun = false; _ = LoadLeaderboardAsync(true); }
+        }
 
         static void Pick(ref string current, List<string> offered) { if (offered.Count > 0 && !offered.Contains(current)) current = offered[0]; }
     }

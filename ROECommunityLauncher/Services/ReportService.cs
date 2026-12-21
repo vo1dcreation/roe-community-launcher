@@ -93,7 +93,7 @@ public static class ReportService
     /// </summary>
     public static async Task<List<TicketView>> MyTicketsAsync(string supportUrl, TicketAccount? account, IEnumerable<Models.TicketRef> tickets, string? close = null)
     {
-        var refs = tickets.Where(t => t.Code != "").Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
+        var refs = tickets.Where(t => t.Code != "").OrderByDescending(t => t.Created).Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
         var result = new List<TicketView>();
         if (refs.Count == 0 && account == null) return result;
         // Werfen statt leerer Liste: die angezeigten Tickets bleiben stehen

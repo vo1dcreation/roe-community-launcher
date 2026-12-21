@@ -51,7 +51,7 @@ public sealed class TrayFlyout : Window
         // Kopf: Symbol, Name, Version
         var head = new DockPanel { Margin = new Thickness(16, 14, 16, 12) };
         // PNG statt .ico: aus der .ico nähme WPF das kleinste Bild und zöge es hoch (pixelig)
-        var icon = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0) };
+        var icon = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0), FlowDirection = FlowDirection.LeftToRight };   // Logo nie spiegeln (Arabisch)
         RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
         try { icon.Source = new BitmapImage(new Uri("pack://application:,,,/Assets/app-128.png")); } catch { }
         head.Children.Add(icon);

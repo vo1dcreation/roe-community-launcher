@@ -82,6 +82,7 @@ public partial class MainWindow
     {
         if (!IsInitialized) return;
         _myProfile = null; _myProfileKey = ""; _mailUnread = -1; _mailItems.Clear(); _mailPeer = null; _mailBlocks.Clear();
+        MailTo.Text = ""; MailBody.Text = ""; MailStatus.Text = "";   // Entwurf gehört zum vorigen Konto
         if (MailPage.Visibility == Visibility.Visible || (ProfilePage.Visibility == Visibility.Visible && _pfName != "" && !IsMe(_pfName))) ShowPage("play");
         _ = RefreshMailCountAsync(false);
     }
@@ -332,7 +333,7 @@ public partial class MainWindow
 
     private static CultureInfo UiCulture
     {
-        get { try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-SA", var l => l }); } catch { return CultureInfo.CurrentCulture; } }
+        get { try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l }); } catch { return CultureInfo.CurrentCulture; } }
     }
 
     private static string LinkLabel(string kind, string handle) => kind switch
@@ -456,7 +457,7 @@ public partial class MainWindow
     private async void PfFriend_Click(object sender, RoutedEventArgs e)
     {
         PfFriendButton.IsEnabled = false;
-        try { await FriendActionAsync("add", _pfName); PfFriendText.Text = Loc.T("prf_request_sent"); }
+        try { if (await FriendActionAsync("add", _pfName)) PfFriendText.Text = Loc.T("prf_request_sent"); }
         finally { PfFriendButton.IsEnabled = true; }
     }
 
@@ -843,8 +844,11 @@ public partial class MainWindow
     {
         if (RmWho is not { } who) return;
         var items = await ProfileService.InboxAsync(_cfg.SupportUrl!, who);
+        if (RmWho != who) return;   // inzwischen anderes Konto
         if (items == null) { MailEmpty.Text = Loc.T("prf_offline"); MailEmpty.Visibility = Visibility.Visible; return; }
-        _mailBlocks = await ProfileService.BlocksAsync(_cfg.SupportUrl!, who);
+        var blocks = await ProfileService.BlocksAsync(_cfg.SupportUrl!, who);
+        if (RmWho != who) return;
+        _mailBlocks = blocks;
         // „Nur Freunde“: empfangene Nachrichten anderer ausblenden (der Server kennt die Freundesliste nicht)
         var hidden = 0;
         if (_myProfile?.Mail == "friends" && _friends != null)
@@ -855,6 +859,7 @@ public partial class MainWindow
         _mailItems = items;
         MailSub.Text = hidden > 0 ? Loc.T("mbx_intro") + "  " + Loc.T("mbx_hidden", hidden) : Loc.T("mbx_intro");
         await MarkThreadReadAsync();
+        if (RmWho != who) return;
         RenderMailList();
         RenderMailReader();
     }
@@ -937,7 +942,7 @@ public partial class MainWindow
         foreach (var m in _mailItems.Where(m => !m.Out && !m.Read && SamePeer(m.From, _mailPeer)).ToList())
         {
             var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "read", m.Id);
-            if (n < 0) break;
+            if (n < 0 || RmWho != who) break;
             var i = _mailItems.FindIndex(x => x.Id == m.Id && !x.Out);
             if (i >= 0) _mailItems[i] = m with { Read = true };
             _mailUnread = n; SetMailBadge(n);

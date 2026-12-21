@@ -69,6 +69,8 @@ public partial class MainWindow
     private async Task SubmitPendingAsync(bool showInOverlay)
     {
         if (_lg == null || _lg.Pending == "" || !SolOnline || SolWho is not { } who) return;
+        // Nur mit dem Konto einreichen, das gelöst hat (ältere Einträge ohne Angabe wie bisher)
+        if (_lg.PendingName != "" && (!_lg.PendingName.Equals(who.Name, StringComparison.OrdinalIgnoreCase) || _lg.PendingServer != who.Server)) return;
         var p = _lg.Pending.Split('|');
         if (p.Length < 5 || !int.TryParse(p[1], out var seed) || !long.TryParse(p[2], out var ms) || !int.TryParse(p[3], out var score)) { _lg.Pending = ""; return; }
         var res = await SolitaireService.SubmitAsync(_cfg.SupportUrl!, who, p[0], seed, ms, score, p[4]);
@@ -138,6 +140,11 @@ public partial class MainWindow
         ShowPage("lounge");
         if (_lg == null || _board == null) return Task.CompletedTask;
         SaveLounge();
+        // Noch laufende Mischung (z. B. Tages-Challenge beim ersten Öffnen) verwerfen, sie darf diese nicht überschreiben
+        _lgDeal++;
+        _lgPreparing = false;
+        LgPreparing.Visibility = Visibility.Collapsed;
+        _board.Visibility = Visibility.Visible;
         _lg.Mode = "free";
         _lg.ChallengeWith = with;
         _lg.ChallengeSeed = seed;

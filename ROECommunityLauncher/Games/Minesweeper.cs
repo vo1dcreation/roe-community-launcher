@@ -17,8 +17,6 @@ public sealed class Minesweeper
     public bool Lost { get; private set; }
     public bool Won { get; private set; }
     public bool Over => Lost || Won;
-    /// <summary>Feld, auf dem die Mine ausgelöst wurde (-1, -1 = keins).</summary>
-    public (int X, int Y) Hit { get; private set; } = (-1, -1);
 
     private readonly bool[,] _mine;
     private readonly byte[,] _near;
@@ -101,7 +99,7 @@ public sealed class Minesweeper
     private void Reveal(int x, int y)
     {
         if (_state[x, y] != Cell.Covered) return;
-        if (_mine[x, y]) { _state[x, y] = Cell.Open; Lost = true; Hit = (x, y); return; }
+        if (_mine[x, y]) { _state[x, y] = Cell.Open; Lost = true; return; }
         var stack = new Stack<(int, int)>();
         stack.Push((x, y));
         while (stack.Count > 0)

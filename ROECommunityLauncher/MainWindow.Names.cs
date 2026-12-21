@@ -48,7 +48,7 @@ public partial class MainWindow
                 renamed.Add((a.Name, name, a.Token));
                 a.Name = name;
             }
-            if (renamed.Count > 0 && SelectedServer == sv)
+            if (renamed.Count > 0 && SelectedServer?.Address == sv.Address)
             {
                 // Konten neu lesen (z. B. neu angelegtes Konto während der Abfrage) und nur Namen per Token übernehmen
                 var fresh = AccountStore.Read(folder);

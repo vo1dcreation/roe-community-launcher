@@ -134,12 +134,6 @@ public static class ProfileService
         return FlagCache[code] = img;
     }
 
-    private static CultureInfo UiCulture()
-    {
-        try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-SA", var l => l }); }
-        catch { return CultureInfo.InvariantCulture; }
-    }
-
     /// <summary>Ländername in der Sprache des Launchers (CLDR-Tabelle, unabhängig von der Windows-Sprache).</summary>
     public static string CountryName(string code)
     {
@@ -303,7 +297,6 @@ public static class ProfileService
 
     public static async Task<bool> EraseAsync(string supportUrl, RmIdentity who) => Ok(await PostAsync(supportUrl, "erase", Who(who)));
 
-    /// <summary>Ungelesene Nachrichten. -1 = unbekannt.</summary>
     /// <summary>Ungelesene Nachrichten (-1 = unbekannt) und freigeschaltete Belohnungen (null = unbekannt).</summary>
     public static async Task<(int Unread, List<string>? Owned)> UnreadAsync(string supportUrl, RmIdentity who)
     {

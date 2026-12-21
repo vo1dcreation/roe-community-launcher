@@ -48,7 +48,7 @@ public sealed class StepResult
 }
 
 public sealed class FwCheck { public List<string> Problems = new(); public List<FwRule> Blocking = new(); }
-public sealed class FwPlan { public List<string> Programs = new(); public string[]? Wanted; public bool RulesOn; public StepResult? Step; public bool NeedsCheck; }
+public sealed class FwPlan { public string[]? Wanted; public bool RulesOn; public StepResult? Step; public bool NeedsCheck; }
 
 public static class FirewallService
 {
@@ -72,7 +72,9 @@ public static class FirewallService
         foreach (var name in set.Select(p => Path.GetFileNameWithoutExtension(p)).Distinct(StringComparer.OrdinalIgnoreCase))
             foreach (var p in Process.GetProcessesByName(name))
             {
-                try { if (set.Any(x => string.Equals(x, p.MainModule?.FileName, StringComparison.OrdinalIgnoreCase))) found.Add(p); } catch { }
+                var match = false;
+                try { match = set.Any(x => string.Equals(x, p.MainModule?.FileName, StringComparison.OrdinalIgnoreCase)); } catch { }
+                if (match) found.Add(p); else p.Dispose();
             }
         return found;
     }
@@ -80,6 +82,7 @@ public static class FirewallService
     public static void AssertGameClosed(IEnumerable<string> programs)
     {
         var running = RunningGame(programs);
+        running.ForEach(p => p.Dispose());
         if (running.Count > 0)
             throw new InvalidOperationException(Loc.T("fw_game_running"));
     }
@@ -135,15 +138,18 @@ public static class FirewallService
 $ErrorActionPreference='SilentlyContinue'
 $group={PsQuote(group)}
 $programs={progs}
-$roe=@(Get-NetFirewallRule -Group 'ROE2022-*' | ForEach-Object {{ [pscustomobject]@{{ Name=$_.Name; Group=$_.Group; DisplayName=""$($_.DisplayName)""; Description=""$($_.Description)""; Enabled=""$($_.Enabled)""; Direction=""$($_.Direction)""; Program=""$((($_ | Get-NetFirewallApplicationFilter).Program))"" }} }})
+if(-not (Get-Command Get-NetFirewallRule)){{ exit 1 }}
+$qe=@()
+$roe=@(Get-NetFirewallRule -Group 'ROE2022-*' -ErrorVariable +qe | ForEach-Object {{ [pscustomobject]@{{ Name=$_.Name; Group=$_.Group; DisplayName=""$($_.DisplayName)""; Description=""$($_.Description)""; Enabled=""$($_.Enabled)""; Direction=""$($_.Direction)""; Program=""$((($_ | Get-NetFirewallApplicationFilter).Program))"" }} }})
 $foreign=@()
-$filters=@(Get-NetFirewallApplicationFilter -PolicyStore ActiveStore | Where-Object {{ $p=[Environment]::ExpandEnvironmentVariables(""$($_.Program)""); $programs | Where-Object {{ $_ -ieq $p }} }})
+$filters=@(Get-NetFirewallApplicationFilter -PolicyStore ActiveStore -ErrorVariable +qe | Where-Object {{ $p=[Environment]::ExpandEnvironmentVariables(""$($_.Program)""); $programs | Where-Object {{ $_ -ieq $p }} }})
 foreach($f in $filters){{ foreach($r in @($f | Get-NetFirewallRule)){{
   if(""$($r.Action)"" -ne 'Block' -or ""$($r.Enabled)"" -ne 'True' -or ""$($r.Group)"" -like 'ROE2022-*'){{ continue }}
   $foreign += [pscustomobject]@{{ Name=$r.Name; DisplayName=""$($r.DisplayName)""; Program=[Environment]::ExpandEnvironmentVariables(""$($f.Program)""); Direction=""$($r.Direction)""; Local=(""$($r.PolicyStoreSourceType)"" -eq 'Local') }} }} }}
-$active=@(Get-NetFirewallRule -Group $group -PolicyStore ActiveStore | ForEach-Object {{ [pscustomobject]@{{ Name=$_.Name; Enabled=""$($_.Enabled)""; Description=""$($_.Description)""; Program=[Environment]::ExpandEnvironmentVariables(""$((($_ | Get-NetFirewallApplicationFilter).Program))"") }} }})
-$problems=@()
+$active=@(Get-NetFirewallRule -Group $group -PolicyStore ActiveStore -ErrorVariable +qe | ForEach-Object {{ [pscustomobject]@{{ Name=$_.Name; Enabled=""$($_.Enabled)""; Description=""$($_.Description)""; Program=[Environment]::ExpandEnvironmentVariables(""$((($_ | Get-NetFirewallApplicationFilter).Program))"") }} }})
 $svc=Get-Service -Name mpssvc
+if($svc -and $svc.Status -eq 'Running' -and @($qe | Where-Object {{ $_.CategoryInfo.Category -ne 'ObjectNotFound' }}).Count -gt 0){{ exit 1 }}
+$problems=@()
 if(-not $svc -or $svc.Status -ne 'Running'){{ $problems += 'svc' }}
 foreach($pr in @(Get-NetFirewallProfile -PolicyStore ActiveStore)){{
   if(""$($pr.Enabled)"" -eq 'False'){{ $problems += ""off:$($pr.Name)"" }}
@@ -151,10 +157,15 @@ foreach($pr in @(Get-NetFirewallProfile -PolicyStore ActiveStore)){{
 $others=@(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallProduct | ForEach-Object {{ ""$($_.displayName)"" }} | Where-Object {{ $_ -and $_ -notmatch 'Windows' }} | Sort-Object -Unique)
 [pscustomobject]@{{ roe=$roe; foreign=$foreign; active=$active; problems=$problems; others=$others }} | ConvertTo-Json -Depth 5 -Compress
 ";
-        var (_, output) = await RunPowerShellAsync(script);
+        var (code, output) = await RunPowerShellAsync(script);
         var q = new FwQuery();
         var start = output.IndexOf('{');
-        if (start < 0) return q;
+        // Fehlgeschlagene Abfrage ist nicht „keine Regeln“
+        if (code != 0 || start < 0)
+        {
+            Services.Log.Write($"firewall: query failed (exit {code})");
+            throw new InvalidDataException(Loc.T("fw_query_failed"));
+        }
         using var doc = JsonDocument.Parse(output[start..]);
         var root = doc.RootElement;
         FwRule R(JsonElement e) => new()
@@ -313,7 +324,9 @@ $others=@(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallPro
     // ---------- Administrator-Schritt ----------
     // Sicherheit: Der erhöhte Prozess führt keine Datei aus, die ein anderes Programm des Benutzers verändern könnte.
     // Skript und Plan werden als Befehlszeile (-EncodedCommand) übergeben; der Plan ist komprimiert (GZip, Base64).
-    private const string StepScript = @"$ErrorActionPreference='Stop'
+    // Erste Anweisung: Module nur aus dem Windows-Ordner laden, nicht aus dem (beschreibbaren) PSModulePath des Benutzers.
+    private const string StepScript = @"$env:PSModulePath=""$PSHOME\Modules""
+$ErrorActionPreference='Stop'
 try { $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $admin = $false }
 if (-not $admin) { exit 3 }
 try {
@@ -428,9 +441,6 @@ exit 0
         if (noLocal.Count > 0) lines.Add(Loc.T("fw_q_nolocal", string.Join(", ", noLocal)));
         return lines;
     }
-
-    /// <summary>Ist die Firewall nur ausgeschaltet (kein Fehler des Launchers)? Dann ist das ein Hinweis, keine Warnung.</summary>
-    public static bool OnlyDisabled(IEnumerable<string> codes) => codes.All(c => c.StartsWith("off:"));
 
     // ---------- Prüfung nach dem Schritt ----------
     public static async Task<FwCheck> CheckAsync(string client, List<string> programs, string[] wanted, bool rulesOn)

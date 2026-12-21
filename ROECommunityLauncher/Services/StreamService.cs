@@ -64,7 +64,7 @@ public static class StreamService
             using var doc = JsonDocument.Parse(bytes);
             var root = doc.RootElement;
             if (!root.TryGetProperty("streams", out var arr) || arr.ValueKind != JsonValueKind.Array) return new();
-            // Bilder nur aus dem Ordner der Support-Seite (…/roe-support/cache/twitch/…)
+            // Bilder nur aus dem Ordner der Support-Seite (die Seite liegt im Stamm von roelauncher.com: …/cache/twitch/…)
             var siteRoot = new Uri(feed, "../");
             var list = new List<LiveStream>();
             foreach (var s in arr.EnumerateArray().Take(100))

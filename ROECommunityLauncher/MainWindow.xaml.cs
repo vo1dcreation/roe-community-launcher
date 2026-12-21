@@ -19,7 +19,7 @@ public sealed record ModeChip(string Mode, string Count, string Extra, Visibilit
 /// <summary>Anzeige einer Region im Serverstatus.</summary>
 public sealed record RegionVm(string Title, string State, Brush Accent, double Dim, string Online, string OnlineLabel,
     string Queue, string QueueLabel, string Matches, string MatchesLabel,
-    string ModesLabel, List<ModeChip> Modes, string NoModes, Visibility ModesVisibility, Visibility NoModesVisibility)
+    List<ModeChip> Modes, Visibility ModesVisibility)
 {
     /// <summary>Kürzel (eu, as, na) zum Zuordnen der Live-Daten.</summary>
     public string Key { get; init; } = "";
@@ -132,8 +132,7 @@ public partial class MainWindow : Window
                 AddLog(Loc.T("upd_done", UpdateService.Current.ToString(3)));
                 Dlg.Show(this, Loc.T("upd_done", UpdateService.Current.ToString(3)), Loc.T("upd_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
             }
-            var afterUpdate = Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg);
-            _ = Task.Run(() => UpdateInstaller.Cleanup(afterUpdate));
+            _ = Task.Run(() => UpdateInstaller.Cleanup());
             if (_u.CheckUpdates)
             {
                 if (IsVisible) await CheckUpdatesAsync(false);
@@ -373,7 +372,21 @@ public partial class MainWindow : Window
     }
 
     // ---------- Server & Konten ----------
-    private string _socialServerKey = "";
+    private string? _identityKey;   // Server + Konto, für die Chat, Postfach und Tickets gerade geladen sind
+    private bool _loadingAccounts;
+
+    /// <summary>Nur bei wirklich anderem Server oder Konto zurücksetzen (nicht, wenn die Listen nach Spiel oder Sprachwechsel neu geladen werden).</summary>
+    private void ApplyIdentity()
+    {
+        var acc = SelectedAccount?.Account;
+        var key = (SelectedServer is { } sv ? RoePaths.ServerFolderName(sv.Address) : "") + "|" + acc?.Name + "|" + acc?.Token;
+        if (!IsInitialized || key == _identityKey) return;
+        var first = _identityKey == null;
+        _identityKey = key;
+        ResetSocial();
+        OnProfileIdentityChanged();
+        ResetTickets(recheck: !first);   // beim Start fragt InitTickets selbst (verzögert)
+    }
 
     private void ServerBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -381,11 +394,8 @@ public partial class MainWindow : Window
         RememberServer();
         LoadAccounts();
         _ = RefreshServerAsync();
-        // Nur bei einem anderen Server zurücksetzen (nicht nach Spiel oder Sprachwechsel, wenn die Liste neu geladen wird)
-        var serverKey = RoePaths.ServerFolderName(SelectedServer.Address);
-        if (serverKey != _socialServerKey) { _socialServerKey = serverKey; ResetSocial(); }
+        ApplyIdentity();   // falls die Kontoauswahl kein Ereignis ausgelöst hat
         _ = UpdatePresenceAsync();
-        OnProfileIdentityChanged();
         if (IsInitialized && _ticketAt != DateTime.MinValue) _ = CheckTicketsAsync(true);
         if (IsInitialized) _ = RefreshTournamentsAsync();
     }
@@ -404,13 +414,20 @@ public partial class MainWindow : Window
         }
         var items = accounts.Select(a => new AccountItem(a, a.Token == "" ? Loc.T("acct_nokey", a.Name) : a.Name)).ToList();
         items.Add(new AccountItem(null, Loc.T("acct_new")));
-        AccountBox.ItemsSource = items;
-        // Gleiches Konto auch nach einer Umbenennung wiederfinden (der Token bleibt gleich)
-        AccountBox.SelectedItem = items.FirstOrDefault(i => keep != null && i.Account != null && i.Account.Token == keep.Token && (keep.Token != "" || i.Account.Name == keep.Name)) ?? items[0];
+        _loadingAccounts = true;   // beim Austauschen der Liste ist kurz nichts ausgewählt
+        try
+        {
+            AccountBox.ItemsSource = items;
+            // Gleiches Konto auch nach einer Umbenennung wiederfinden (der Token bleibt gleich)
+            AccountBox.SelectedItem = items.FirstOrDefault(i => keep != null && i.Account != null && i.Account.Token == keep.Token && (keep.Token != "" || i.Account.Name == keep.Name)) ?? items[0];
+        }
+        finally { _loadingAccounts = false; }
     }
 
     private void AccountBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (_loadingAccounts && AccountBox.SelectedItem == null) return;   // nur Zwischenstand beim Neuladen
+        _roleToken++;   // laufende Rollenabfrage des vorigen Kontos verwerfen
         AdminButton.Visibility = Visibility.Collapsed;
         ReplaysButton.Visibility = Visibility.Collapsed;
         // Turniere: für jeden Server mit Domain (die Liste ist öffentlich; Einchecken braucht ein Konto)
@@ -419,8 +436,7 @@ public partial class MainWindow : Window
         AccountHint.Text = item?.Account == null ? Loc.T("acct_new_hint") : "";
         AccountHint.Visibility = AccountHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
         if (item?.Account is { Token: not "" }) _ = RefreshRoleAsync(item.Account);
-        if (IsInitialized && _social?.Key != (SelectedServer?.Address + "|" + item?.Account?.Name)) ResetSocial();
-        OnProfileIdentityChanged();
+        ApplyIdentity();
         if (IsInitialized) _ = RefreshTournamentsAsync();
     }
 
@@ -458,11 +474,8 @@ public partial class MainWindow : Window
             r.Down ? "–" : r.Online.ToString("N0"), Loc.T("stat_online"),
             r.Down ? "–" : r.Searching.ToString("N0"), Loc.T("stat_queue"),
             r.Down ? "–" : r.Matches.ToString("N0"), Loc.T("stat_matches"),
-            Loc.T("stat_modes"),
             r.ModeList.Select(m => new ModeChip(m.Mode, m.Count.ToString("N0"), "", Visibility.Collapsed)).ToList(),
-            Loc.T("stat_nosearch"),
-            r.Down || r.ModeList.Count == 0 ? Visibility.Collapsed : Visibility.Visible,
-            !r.Down && r.ModeList.Count == 0 ? Visibility.Visible : Visibility.Collapsed) { Key = RegionKey(r.Title) })).ToList();
+            r.Down || r.ModeList.Count == 0 ? Visibility.Collapsed : Visibility.Visible) { Key = RegionKey(r.Title) })).ToList();
 
         // Warteschlangen des ganzen Servers (aus INFO): Modus, Suchende, maximale Wartezeit
         var queues = AccountClient.InfoQueues(info);
@@ -638,10 +651,13 @@ public partial class MainWindow : Window
     /// <summary>„Turniere“: eigene Seite mit den Turnieren des Servers (Anmelden/Einchecken über ROE-OS).</summary>
     private void TournamentsNav_Click(object sender, RoutedEventArgs e) => ShowPage("tournaments");
 
+    private bool _adminBusy;
+
     private async Task OpenAdminPageAsync(string? fragment)
     {
         var sv = SelectedServer; var acc = SelectedAccount?.Account;
-        if (sv == null || acc == null) return;
+        if (sv == null || acc == null || _adminBusy) return;
+        _adminBusy = true;   // Doppelklick: nicht zwei Rückfragen übereinander
         try
         {
             var host = PlayService.ServerHost(sv.Address);
@@ -662,6 +678,7 @@ public partial class MainWindow : Window
             Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true });
         }
         catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("dlg_admin"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+        finally { _adminBusy = false; }
     }
 
     // ---------- Optionen ----------
@@ -723,10 +740,10 @@ public partial class MainWindow : Window
 
     private async void Play_Click(object sender, RoutedEventArgs e) => await PlayAsync();
 
-    /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
     private bool _playStarting;
     private DateTime _serverRetryAt = DateTime.MinValue;
 
+    /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
     private async Task<bool> PlayAsync()
     {
         if (_busy || _installing || _playStarting) return false;

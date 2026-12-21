@@ -118,8 +118,10 @@ public static class DownloadService
         try
         {
             var drive = new DriveInfo(Path.GetPathRoot(root)!);
-            if (drive.AvailableFreeSpace < (long)(m.TotalSize * 1.05))
-                throw new IOException(Loc.T("dl_err_space", drive.Name, m.TotalSize / 1024.0 / 1024 / 1024));
+            // Schon vorhandene Dateien brauchen keinen weiteren Platz (den Inhalt prüft die Schleife unten)
+            long needed = m.TotalSize - m.Files.Where(f => new FileInfo(SafeCombine(root, f.Path)) is { Exists: true } x && x.Length == f.Size).Sum(f => f.Size);
+            if (drive.AvailableFreeSpace < (long)(needed * 1.05))
+                throw new IOException(Loc.T("dl_err_space", drive.Name, needed / 1024.0 / 1024 / 1024));
         }
         catch (IOException) { throw; }
         catch (Exception ex) { Log.Write("Speicherplatzprüfung: " + ex.Message); }
@@ -141,8 +143,10 @@ public static class DownloadService
             }
 
             var url = ResolveUrl(m, f);
+            var doneBefore = t.Done;
             for (int attempt = 1; ; attempt++)
             {
+                t.Done = doneBefore;   // jeder Versuch zählt den Teil-Download neu
                 try { await DownloadFileAsync(f, url, dest, t, ct); break; }
                 catch (Exception ex) when (ex is HttpRequestException or IOException && attempt < 3)
                 {
@@ -189,8 +193,14 @@ public static class DownloadService
             await using var fs = new FileStream(part, existing > 0 ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None, 81920, true);
             var buf = new byte[81920];
             int n;
-            while ((n = await net.ReadAsync(buf, ct)) > 0)
+            using var stall = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            while (true)
             {
+                // Pro Lesevorgang höchstens 60 s ohne Daten (wie beim Update); IOException = neuer Versuch
+                stall.CancelAfter(TimeSpan.FromSeconds(60));
+                try { n = await net.ReadAsync(buf, stall.Token); }
+                catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException(Loc.T("upd_err_stall")); }
+                if (n <= 0) break;
                 await fs.WriteAsync(buf.AsMemory(0, n), ct);
                 t.Done += n; t.Session += n; t.Report();
             }
