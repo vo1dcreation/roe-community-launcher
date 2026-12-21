@@ -28,7 +28,9 @@ public static class SolitaireService
     {
         if (!ReportService.Community(supportUrl)) return null;
         // Abmelden (playing/away = false) und die vom Spieler geöffnete Bestenliste gehen immer raus
-        var background = what == "friends" || (what == "status" && body["playing"] is true) || (what == "away" && body["away"] is true);
+        var background = what == "friends" || (what == "status" && body.GetValueOrDefault("playing") is true) || (what == "away" && body.GetValueOrDefault("away") is true)
+            || (what == "board" && body.GetValueOrDefault("timer") is true);
+        body.Remove("timer");
         if (background && SupportGate.Closed) return null;
         var url = supportUrl.TrimEnd('/') + "/api/solitaire.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · solitaire {what}");
@@ -64,9 +66,9 @@ public static class SolitaireService
         return Ok(j) && j!.Value.TryGetProperty("seed", out var s) && s.ValueKind == JsonValueKind.Number && s.TryGetInt32(out var n) && n > 0 ? n : null;
     }
 
-    public static async Task<SolBoard?> BoardAsync(string supportUrl, string server, string day, string? myName)
+    public static async Task<SolBoard?> BoardAsync(string supportUrl, string server, string day, string? myName, bool timer = false)
     {
-        var b = Body("board", null); b["server"] = server; b["day"] = day; if (myName != null) b["name"] = myName;
+        var b = Body("board", null); b["server"] = server; b["day"] = day; if (myName != null) b["name"] = myName; if (timer) b["timer"] = true;
         var j = await PostAsync(supportUrl, "board", b);
         if (!Ok(j)) return null;
         var r = j!.Value;

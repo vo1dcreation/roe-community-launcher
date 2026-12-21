@@ -36,12 +36,12 @@ public partial class MainWindow
     private bool DailySolvedToday() { var d = _lg ?? SolitaireStore.Load(); return d.DailyDate == SolitaireStore.Today && d.DailyBestMs > 0; }
 
     // ---------- Bestenliste ----------
-    private async Task RefreshSolBoardAsync()
+    private async Task RefreshSolBoardAsync(bool timer = false)
     {
         _solBoardAt = DateTime.UtcNow;
         if (_lg == null || !SolOnline || SelectedServer?.Address is not { Length: > 0 } addr) { LgBoardList.Children.Clear(); LgBoardInfo.Text = Loc.T("lg_board_off"); return; }
         var me = SolWho?.Name;
-        var b = await SolitaireService.BoardAsync(_cfg.SupportUrl!, AvatarService.ServerKey(addr), SolitaireStore.Today, me);
+        var b = await SolitaireService.BoardAsync(_cfg.SupportUrl!, AvatarService.ServerKey(addr), SolitaireStore.Today, me, timer);
         LgBoardList.Children.Clear();
         if (b == null) { LgBoardInfo.Text = Loc.T("lg_board_off"); return; }
         var rows = b.Rows.Take(10).ToList();

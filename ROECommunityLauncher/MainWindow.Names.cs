@@ -93,8 +93,10 @@ public partial class MainWindow
         _renamesSending = true;
         try
         {
+            var blocked = new List<PendingRename>();   // fehlgeschlagen: diese Kette später erneut, andere weiter senden
             foreach (var p in _u.PendingRenames.ToList())
             {
+                if (blocked.Any(b => b.Server == p.Server && b.New == p.Old)) { blocked.Add(p); continue; }
                 // Konto über den Namen finden; wurde es danach nochmal umbenannt, der Kette folgen
                 var name = p.New;
                 foreach (var q in _u.PendingRenames.SkipWhile(x => x != p).Skip(1).Where(x => x.Server == p.Server))
@@ -104,7 +106,7 @@ public partial class MainWindow
                 {
                     var r = await ProfileService.RenameAsync(_cfg.SupportUrl, p.Server, p.Old, p.New, AvatarService.Fingerprint(p.Server, token));
                     if (r != "") Log.Write($"rename on support site: {r}");
-                    if (r is not ("" or "owner" or "taken" or "input")) return;   // später erneut
+                    if (r is not ("" or "owner" or "taken" or "input")) { blocked.Add(p); continue; }   // später erneut
                     if (r == "") { _myProfile = null; _myProfileKey = ""; await RefreshMailCountAsync(false); }   // Profil unter dem neuen Namen neu laden
                 }
                 _u.PendingRenames.Remove(p);   // erledigt oder Konto nicht mehr vorhanden

@@ -209,7 +209,7 @@ public partial class MainWindow
         LgTime.Text = Clock(g.ElapsedMs);
         // „spielt gerade Solitär“ alle 60 s auffrischen (nur wenn erlaubt)
         if (_u.SolitaireStatus && DateTime.UtcNow - _solPresenceAt > TimeSpan.FromSeconds(60)) _ = SendSolPresenceAsync(true);
-        if (DateTime.UtcNow - _solBoardAt > TimeSpan.FromSeconds(60)) _ = RefreshSolBoardAsync();
+        if (DateTime.UtcNow - _solBoardAt > TimeSpan.FromSeconds(60)) _ = RefreshSolBoardAsync(timer: true);
     }
 
     private void UpdateLounge()

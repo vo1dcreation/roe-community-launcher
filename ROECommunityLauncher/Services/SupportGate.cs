@@ -21,14 +21,21 @@ public static class SupportGate
         try
         {
             var result = await send();
-            if (result is HttpResponseMessage { StatusCode: HttpStatusCode.TooManyRequests } { Headers.RetryAfter: null })
-                return result;   // Limit einer einzelnen Aktion, keine Überlastung
-            if (result is HttpResponseMessage r && (r.StatusCode == HttpStatusCode.TooManyRequests || Overloaded(r.StatusCode)))
-                Failure(r.Headers.RetryAfter?.Delta ?? r.Headers.RetryAfter?.Date - DateTimeOffset.UtcNow);
-            else Success();
+            if (result is HttpResponseMessage r)
+            {
+                var limited = r.StatusCode == HttpStatusCode.TooManyRequests;
+                if (limited && r.Headers.RetryAfter == null) return result;   // Limit einer einzelnen Aktion, keine Überlastung
+                if (limited || Overloaded(r.StatusCode))
+                {
+                    Failure(r.Headers.RetryAfter?.Delta ?? r.Headers.RetryAfter?.Date - DateTimeOffset.UtcNow);
+                    return result;
+                }
+            }
+            Success();
             return result;
         }
-        catch (HttpRequestException ex) when (ex.StatusCode is not { } s || Overloaded(s)) { Failure(null); throw; }
+        // GetStringAsync/GetByteArrayAsync werfen ohne Kopfzeilen: 429 und 5xx dort als Überlastung zählen
+        catch (HttpRequestException ex) when (ex.StatusCode is not { } s || s == HttpStatusCode.TooManyRequests || Overloaded(s)) { Failure(null); throw; }
         catch (OperationCanceledException) { Failure(null); throw; }
     }
 
