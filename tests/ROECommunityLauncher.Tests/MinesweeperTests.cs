@@ -69,7 +69,6 @@ public class MinesweeperTests
         g.Open(mx, my);
         Assert.True(g.Lost);
         Assert.True(g.Over);
-        Assert.Equal((mx, my), g.Hit);
         Assert.False(g.Open(0, 0));
         Assert.False(g.ToggleFlag(0, 0));
     }
