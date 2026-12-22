@@ -62,7 +62,7 @@ public partial class MainWindow
     private void InitFriends()
     {
         _avatars = new AvatarService(_cfg.SupportUrl);
-        _avatars.Changed += () => Dispatcher.BeginInvoke(() => { RenderAllSocial(); UpdateFriendsBadge(); });
+        _avatars.Changed += () => Dispatcher.BeginInvoke(() => { RenderAllSocial(); UpdateFriendsBadge(); RefreshAvatarViews(); });
         _chatTimer.Tick += async (_, _) => { if (!Away) await PollSocialAsync(FriendsVisible); };
         _socialTimer.Tick += async (_, _) =>
         {

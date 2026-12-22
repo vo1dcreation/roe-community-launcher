@@ -211,6 +211,7 @@ public partial class MainWindow
         _pfName = name; _pfProfile = null;
         ShowPage("profile");
         ProfilePage.ScrollToTop();
+        _avatars.Recheck(AvServer, name);   // gerade geändertes Bild sofort zeigen, nicht erst nach 10 Minuten
         RenderProfileHead(name, null);
         RenderProfileBody(null);
         _ = LoadProfileStatsAsync(name, load);
@@ -233,6 +234,18 @@ public partial class MainWindow
         if (IsMe(name)) _myProfile = p;
         RenderProfileHead(_pfName, p);
         RenderProfileBody(p);
+    }
+
+    /// <summary>Avatar nachgeladen: offenes Profil und Postfach zeigen das neue Bild (Freunde und Chat zeichnen sich selbst neu).</summary>
+    private void RefreshAvatarViews()
+    {
+        if (ProfilePage.Visibility == Visibility.Visible && _pfName != "")
+            PfAvatar.Fill = new ImageBrush(_avatars.For(AvServer, _pfName)) { Stretch = Stretch.UniformToFill };
+        if (MailPage.Visibility != Visibility.Visible || _mailItems.Count == 0) return;
+        RenderMailList();
+        // Im offenen Gespräch nur das Bild tauschen, damit markierter Text und Position bleiben
+        if (_mailPeer != null && MailFromAvatar.Children.Count > 0 && MailFromAvatar.Children[0] is Rectangle r)
+            r.Fill = new ImageBrush(_avatars.For(AvServer, MailFrom.Text)) { Stretch = Stretch.UniformToFill };
     }
 
     private void RenderProfileHead(string name, PlayerProfile? p)

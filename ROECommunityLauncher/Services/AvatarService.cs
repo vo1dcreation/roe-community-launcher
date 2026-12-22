@@ -118,6 +118,12 @@ public sealed class AvatarService
         return Image(AutoId(name));
     }
 
+    /// <summary>Beim Öffnen eines Profils: schon bekannte Angaben neu abfragen, wenn sie älter als 30 Sekunden sind.</summary>
+    public void Recheck(string server, string name)
+    {
+        if (_known.TryGetValue(Key(server, name), out var e) && DateTime.UtcNow - e.At > TimeSpan.FromSeconds(30)) Want(server, name);
+    }
+
     private string _wantServer = "";
     private void Want(string server, string name)
     {
