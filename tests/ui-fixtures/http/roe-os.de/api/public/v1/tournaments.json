@@ -1,0 +1,54 @@
+{
+  "tournaments": [
+    {
+      "id": 90,
+      "name": "Back From Ashes Duo Cup",
+      "organizer": "Pixel_Piratin",
+      "state": "finished",
+      "start_at": 2064333600,
+      "team_size": 2,
+      "region": "eu",
+      "plan": {
+        "matches": 6
+      },
+      "entries": 16,
+      "max_entries": 30,
+      "signup_open": false,
+      "description": "Info on discord",
+      "page_url": "/t/duo-cup",
+      "winners": [
+        {
+          "name": "big snow club",
+          "tag": "BSC"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Solo Winterabend",
+      "organizer": "Team Nordlicht",
+      "state": "finished",
+      "start_at": 2064247200,
+      "team_size": 1,
+      "region": "na",
+      "plan": {
+        "matches": 3
+      },
+      "entries": 24,
+      "max_entries": 60,
+      "signup_open": false,
+      "description": "",
+      "page_url": "/t/solo",
+      "winners": [
+        {
+          "name": "Hyperion_Vanguard_of_Frozen_Peak",
+          "tag": ""
+        },
+        {
+          "name": "Rival_Fox",
+          "tag": "RF"
+        }
+      ]
+    }
+  ]
+}

@@ -83,7 +83,7 @@ spielen keine Rolle.
 | Spielen: Konto-Rolle („Server-Website“-Knopf) | `account/ROLE.txt` |
 | Spielen: Name/Umbenennung | `account/NAME.txt` |
 | Spielen: Live-Zeile, Seite **Matches** | `http/roe-os.de/api/public/v1/matches.json` |
-| Spielen: Turnier-Leiste, Seite **Turniere** | `http/roe-os.de/api/public/v1/tournaments__scope=listed.json`, `http/roe-os.de/api/launcher/v1/checkins.json` |
+| Spielen: Turnier-Leiste, Seite **Turniere** | `http/roe-os.de/api/public/v1/tournaments__scope=listed.json`, `…/tournaments.json` (beendete), `http/roe-os.de/api/launcher/v1/checkins.json` |
 | **Neuigkeiten** (3 Einträge, davon ein Event mit Countdown) | `http/raw.githubusercontent.com/vo1dcreation/roe-community-launcher/main/news/news.json` und `…/news/images/*.png` |
 | **Streams** (5 Streams, lange/chinesische/russische Titel) | `http/roelauncher.com/api/streams.php.json`, `http/roelauncher.com/cache/twitch/*.jpg` |
 | **Rangliste** (Auswahl, 15 Spieler, lange, arabische und chinesische Namen) | `http/roe-os.de/api/public/v1.json`, `…/v1/leaderboard__sort=rating.json`, `…__sort=kills.json`, `…__sort=survival.json` |

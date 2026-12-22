@@ -203,6 +203,8 @@ wjson(API + "/matches.json", {
     ]})
 
 # ---- Turniere (öffentliche Liste und eigene Anmeldungen)
+# Ohne scope: enthält beendete Turniere (Start in ferner Zukunft, damit die 30-Tage-Grenze die Testdaten nie ausblendet)
+wjson(API + "/tournaments.json", {"tournaments": [{'id': 90, 'name': 'Back From Ashes Duo Cup', 'organizer': 'Pixel_Piratin', 'state': 'finished', 'start_at': 2064333600, 'team_size': 2, 'region': 'eu', 'plan': {'matches': 6}, 'entries': 16, 'max_entries': 30, 'signup_open': False, 'description': 'Info on discord', 'page_url': '/t/duo-cup', 'winners': [{'name': 'big snow club', 'tag': 'BSC'}]}, {'id': 89, 'name': 'Solo Winterabend', 'organizer': 'Team Nordlicht', 'state': 'finished', 'start_at': 2064247200, 'team_size': 1, 'region': 'na', 'plan': {'matches': 3}, 'entries': 24, 'max_entries': 60, 'signup_open': False, 'description': '', 'page_url': '/t/solo', 'winners': [{'name': 'Hyperion_Vanguard_of_Frozen_Peak', 'tag': ''}, {'name': 'Rival_Fox', 'tag': 'RF'}]}]})
 wjson(API + "/tournaments__scope=listed.json", {"tournaments": [
     {"id": 101, "name": "Testabend Squad Cup", "organizer": "Team Nordlicht", "state": "checkin", "start_at": FUT, "team_size": 4, "region": "eu",
      "plan": {"matches": 5}, "entries": 14, "waiting": 2, "max_entries": 16, "signup_open": False,
