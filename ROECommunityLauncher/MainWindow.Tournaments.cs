@@ -25,6 +25,9 @@ public partial class MainWindow
     private List<TournamentService.Signup> _tours = new();
     private List<TournamentService.Listed> _listed = new();
     private DateTime _listedAt = DateTime.MinValue;
+    private List<TournamentService.Listed> _recent = new();
+    private DateTime _recentAt = DateTime.MinValue;
+    private string? _recentHost;
     private bool _tourBusy;
     private bool _tourRerun, _tourRerunList, _tourRerunForce;
     private bool _tourCheckingIn;
@@ -67,7 +70,14 @@ public partial class MainWindow
         var host = TourHost;
         var acc = TourAccount();
         var key = (host ?? "") + "|" + (acc is { } a ? a.Token[..8] : "");
-        if (key != _tourKey) { _tours.Clear(); _listed.Clear(); _listedAt = DateTime.MinValue; _tourKey = key; RenderTournaments(); }
+        if (key != _tourKey)
+        {
+            _tours.Clear(); _listed.Clear(); _listedAt = DateTime.MinValue; _tourKey = key;
+            if (host != _recentHost) { _recent.Clear(); _recentHost = host; }
+            _recentAt = DateTime.MinValue;
+            RenderTournaments();
+            if (_page == "tournaments") _ = RefreshRecentAsync();
+        }
         if (_tourBusy) { _tourRerun = true; _tourRerunList |= forceList; _tourRerunForce |= force; return; }   // läuft noch (evtl. altes Konto): danach neu
         if (host == null) return;
         _tourBusy = true;
@@ -107,10 +117,28 @@ public partial class MainWindow
     private async Task LoadTournamentsPageAsync()
     {
         RenderTournamentsPage();
-        await RefreshTournamentsAsync(true);
+        var upcoming = RefreshTournamentsAsync(true);   // setzt zuerst _tourKey, dann läuft beides nebeneinander
+        await Task.WhenAll(upcoming, RefreshRecentAsync());
     }
 
-    private async void TrRefresh_Click(object sender, RoutedEventArgs e) => await RefreshTournamentsAsync(true);
+    private async void TrRefresh_Click(object sender, RoutedEventArgs e)
+    {
+        var upcoming = RefreshTournamentsAsync(true);
+        await Task.WhenAll(upcoming, RefreshRecentAsync(force: true));
+    }
+
+    /// <summary>Beendete Turniere, nur für die Seite „Turniere“: höchstens alle 60 s, außer über den Aktualisieren-Knopf.</summary>
+    private async Task RefreshRecentAsync(bool force = false)
+    {
+        if (_gameRunning || TourHost is not { } host) return;
+        if (!force && DateTime.UtcNow - _recentAt < TimeSpan.FromSeconds(60)) return;
+        _recentAt = DateTime.UtcNow;
+        var key = _tourKey;
+        var l = await TournamentService.FinishedAsync(host);
+        if (l == null || key != _tourKey || host != TourHost) return;
+        _recent = l;
+        if (_page == "tournaments") RenderTournamentsPage();
+    }
 
     private string IcsFor(long id) => _listed.FirstOrDefault(l => l.Id == id)?.IcsUrl ?? "";
 
@@ -327,6 +355,14 @@ public partial class MainWindow
             foreach (var l in others) wrap.Children.Add(TrCard(l, null, now));
             TrHost.Children.Add(wrap);
         }
+        var recent = _recent.Where(r => !mine.Contains(r.Id) && others.All(o => o.Id != r.Id)).ToList();
+        if (recent.Count > 0)
+        {
+            TrHost.Children.Add(TrSection(Loc.T("tc_recent")));
+            var wrap = new WrapPanel();
+            foreach (var r in recent) wrap.Children.Add(TrCard(r, null, now, done: true));
+            TrHost.Children.Add(wrap);
+        }
         if (TourAccount() == null) TrHost.Children.Add(TrMuted(Loc.T("tc_need_account")));
         TrHost.Children.Add(TrMuted(Loc.T("tc_how")));
     }
@@ -335,19 +371,20 @@ public partial class MainWindow
     private TextBlock TrMuted(string text) => new() { Text = text, FontSize = 12, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 12) };
 
     /// <summary>Karte eines Turniers: öffentliche Daten (l) und, falls angemeldet, der eigene Stand (s).</summary>
-    private Border TrCard(TournamentService.Listed? l, TournamentService.Signup? s, DateTimeOffset now)
+    private Border TrCard(TournamentService.Listed? l, TournamentService.Signup? s, DateTimeOffset now, bool done = false)
     {
         var name = l?.Name ?? s!.Name;
         var start = l?.Start ?? s!.Start;
         var state = l?.State ?? s!.State;
         var id = l?.Id ?? s!.TournamentId;
         var page = l?.PageUrl ?? s!.PageUrl;
-        var running = state == "running" || (start <= now && start != DateTimeOffset.MinValue);
+        var running = !done && (state == "running" || (start <= now && start != DateTimeOffset.MinValue));
         var full = l != null && l.MaxEntries > 0 && l.Entries >= l.MaxEntries;
         var needsCheckIn = s != null && s.Open && !s.CheckedIn && !running;
 
         string chip; Brush chipBrush = (Brush)FindResource("OrangeBrush");
-        if (running) { chip = Loc.T("tc_chip_live"); chipBrush = OkBrush; }
+        if (done) { chip = Loc.T("tc_chip_finished"); chipBrush = (Brush)FindResource("MutedBrush"); }
+        else if (running) { chip = Loc.T("tc_chip_live"); chipBrush = OkBrush; }
         else if (s != null && s.CheckedIn) { chip = Loc.T("tc_chip_done"); chipBrush = OkBrush; }
         else if (needsCheckIn || state == "checkin") chip = Loc.T("tc_chip_checkin");
         else if (s != null) chip = Loc.T(s.EntryState == "waiting" ? "tc_chip_waiting" : "tc_chip_in");
@@ -362,7 +399,7 @@ public partial class MainWindow
         head.Children.Add(chipEl);
         head.Children.Add(new TextBlock { Text = name, FontSize = 17, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
         card.Children.Add(head);
-        if (!running && start > now) card.Children.Add(new TextBlock { Text = Countdown(start - now), Foreground = (Brush)FindResource("OrangeBrush"), FontWeight = FontWeights.Bold, FontSize = 13, Margin = new Thickness(0, 0, 0, 8) });
+        if (!done && !running && start > now) card.Children.Add(new TextBlock { Text = Countdown(start - now), Foreground = (Brush)FindResource("OrangeBrush"), FontWeight = FontWeights.Bold, FontSize = 13, Margin = new Thickness(0, 0, 0, 8) });
 
         var facts = new Grid { Margin = new Thickness(0, 0, 0, 4) };
         facts.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -398,13 +435,26 @@ public partial class MainWindow
                 : needsCheckIn ? Loc.T("tc_st_open", EventTime(closes!.Value), Countdown(closes!.Value - now))
                 : s.Reason == "not_open" && opens != null ? Loc.T("tc_st_not_open", EventTime(opens.Value))
                 : s.Reason == "closed" ? Loc.T("tc_st_closed") : s.Reason == "entry_out" ? Loc.T("tc_st_out") : "";
-        else if (!running && opens != null && opens > now) ciLine = Loc.T("tc_st_not_open", EventTime(opens.Value));
+        else if (!done && !running && opens != null && opens > now) ciLine = Loc.T("tc_st_not_open", EventTime(opens.Value));
         if (ciLine != "") card.Children.Add(new TextBlock { Text = ciLine, FontWeight = FontWeights.Bold, FontSize = 12, TextWrapping = TextWrapping.Wrap,
                                                             Foreground = needsCheckIn ? (Brush)FindResource("OrangeBrush") : Brushes.White, Margin = new Thickness(0, 6, 0, 0) });
         if (l != null && l.Description.Trim() != "")
         {
             var d = l.Description.Trim();
             card.Children.Add(new TextBlock { Text = d.Length > 240 ? d[..237] + "…" : d, FontSize = 12, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) });
+        }
+
+        if (done && l is { Winners.Count: > 0 })
+        {
+            // Arabisch: jeden Namen mit LRM einrahmen, damit „[TAG] Name“ nicht umsortiert wird
+            var rtl = Loc.I.Flow == FlowDirection.RightToLeft;
+            var names = rtl ? string.Join("\u200F · ", l.Winners.Select(w => "\u200E" + w + "\u200E")) : string.Join(" · ", l.Winners);
+            var win = new DockPanel { Margin = new Thickness(0, 8, 0, 0) };
+            var trophy = new TextBlock { Text = "\uf091", Style = (Style)FindResource("Icon"), Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 8, 0) };
+            DockPanel.SetDock(trophy, Dock.Left);
+            win.Children.Add(trophy);
+            win.Children.Add(new TextBlock { Text = Loc.T("tc_winners", names), FontWeight = FontWeights.Bold, FontSize = 12, TextWrapping = TextWrapping.Wrap });
+            card.Children.Add(win);
         }
 
         var buttons = new WrapPanel { Margin = new Thickness(0, 14, 0, 0) };
@@ -414,7 +464,7 @@ public partial class MainWindow
             b.Click += async (_, _) => { b.IsEnabled = false; await CheckInAsync(s); };
             buttons.Children.Add(b);
         }
-        else if (s == null && l != null && l.SignupOpen && !full && !running && TourAccount() != null)
+        else if (!done && s == null && l != null && l.SignupOpen && !full && !running && TourAccount() != null)
         {
             var b = new Button { Content = Loc.T("tc_signup"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
             b.Click += async (_, _) => await OpenTournamentPageAsync(id, page);
@@ -422,9 +472,9 @@ public partial class MainWindow
         }
         var p = new Button { Content = Loc.T(running ? "tc_follow" : "tc_page"), Padding = new Thickness(14, 6, 14, 6), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
         p.Click += async (_, _) => await OpenTournamentPageAsync(id, page);
-        buttons.Children.Add(p);
-        if (!running && IcsFor(id) is { Length: > 0 } ics) { var c = CalendarButton(ics); c.Margin = new Thickness(0, 0, 8, 6); buttons.Children.Add(c); }
-        card.Children.Add(buttons);
+        if (!done || page != "") buttons.Children.Add(p);
+        if (!done && !running && IcsFor(id) is { Length: > 0 } ics) { var c = CalendarButton(ics); c.Margin = new Thickness(0, 0, 8, 6); buttons.Children.Add(c); }
+        if (buttons.Children.Count > 0) card.Children.Add(buttons);
 
         return new Border
         {

@@ -1117,6 +1117,9 @@ internal static class Strings
         ["tc_entries_open"] = "{0} angemeldet",
         ["play_wait_names"] = "Der Launcher gleicht gerade Kontonamen ab. Bitte klicke gleich noch einmal auf Spielen.",
         ["fw_query_failed"] = "Die Windows-Firewall ließ sich nicht auslesen, die Regeln wurden nicht geprüft.",
+        ["tc_recent"] = "Zuletzt beendet",
+        ["tc_chip_finished"] = "BEENDET",
+        ["tc_winners"] = "Sieger: {0}",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2231,6 +2234,9 @@ internal static class Strings
         ["tc_entries_open"] = "{0} signed up",
         ["play_wait_names"] = "The launcher is still syncing account names. Please click Play again in a moment.",
         ["fw_query_failed"] = "The Windows Firewall could not be read, its rules were not checked.",
+        ["tc_recent"] = "Recently finished",
+        ["tc_chip_finished"] = "FINISHED",
+        ["tc_winners"] = "Winners: {0}",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3345,6 +3351,9 @@ internal static class Strings
         ["tc_entries_open"] = "已报名 {0}",
         ["play_wait_names"] = "启动器正在同步账号名称。请稍后再次点击“开始游戏”。",
         ["fw_query_failed"] = "无法读取 Windows 防火墙，未检查其规则。",
+        ["tc_recent"] = "最近结束",
+        ["tc_chip_finished"] = "已结束",
+        ["tc_winners"] = "冠军：{0}",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4459,6 +4468,9 @@ internal static class Strings
         ["tc_entries_open"] = "зарегистрировано: {0}",
         ["play_wait_names"] = "Лаунчер ещё синхронизирует имена аккаунтов. Нажмите «Играть» ещё раз через пару секунд.",
         ["fw_query_failed"] = "Не удалось прочитать брандмауэр Windows, правила не проверены.",
+        ["tc_recent"] = "Недавно завершённые",
+        ["tc_chip_finished"] = "ЗАВЕРШЁН",
+        ["tc_winners"] = "Победители: {0}",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5573,6 +5585,9 @@ internal static class Strings
         ["tc_entries_open"] = "{0} مسجّل",
         ["play_wait_names"] = "لا يزال المشغّل يزامن أسماء الحسابات. يرجى النقر على «العب» مرة أخرى بعد لحظة.",
         ["fw_query_failed"] = "تعذّرت قراءة جدار حماية Windows، ولم يتم التحقق من قواعده.",
+        ["tc_recent"] = "انتهت مؤخرًا",
+        ["tc_chip_finished"] = "انتهت",
+        ["tc_winners"] = "الفائزون: {0}",
     };
 
 }

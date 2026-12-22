@@ -88,7 +88,10 @@ public static class TournamentService
     public sealed record Listed(
         long Id, string Name, string Organizer, string State, DateTimeOffset Start, int TeamSize, string Region, int Matches,
         int Entries, int Waiting, int MaxEntries, bool SignupOpen, DateTimeOffset? CheckinOpens, DateTimeOffset? CheckinCloses,
-        string Description, string PageUrl, string IcsUrl);
+        string Description, string PageUrl, string IcsUrl)
+    {
+        public IReadOnlyList<string> Winners { get; init; } = [];
+    }
 
     /// <summary>Kommende und laufende Turniere des Servers, nach Start sortiert. null: nicht abrufbar.</summary>
     public static async Task<List<Listed>?> ListedAsync(string host)
@@ -104,17 +107,56 @@ public static class TournamentService
                 {
                     var state = Str(t, "state", 16);
                     if (state is not ("open" or "checkin" or "running")) continue;
-                    string Link(string k) { var u = Str(t, k, 400); if (u.StartsWith('/')) u = $"https://{host}{u}"; return SafeLink(u, host) ? u : ""; }
-                    DateTimeOffset? opens = null, closes = null;
-                    if (t.TryGetProperty("checkin", out var ci) && ci.ValueKind == JsonValueKind.Object) { opens = Time(ci, "opens_at"); closes = Time(ci, "closes_at"); }
-                    var matches = t.TryGetProperty("plan", out var plan) && plan.ValueKind == JsonValueKind.Object ? (int)Long(plan, "matches") : 0;
-                    list.Add(new Listed(Long(t, "id"), Str(t, "name", 80), Str(t, "organizer", 40), state, Time(t, "start_at") ?? DateTimeOffset.MinValue,
-                        (int)Long(t, "team_size"), Str(t, "region", 8), matches, (int)Long(t, "entries"), (int)Long(t, "waiting"), (int)Long(t, "max_entries"),
-                        Bool(t, "signup_open"), opens, closes, Str(t, "description", 600), Link("page_url"), Link("ics_url")));
+                    list.Add(ParseListed(t, host));
                 }
             return list.OrderBy(x => x.Start).ToList();
         }
         catch (Exception ex) { Log.Write("tournaments list: " + ex.Message); return null; }
+    }
+
+    /// <summary>Zuletzt beendete Turniere (Start höchstens 30 Tage her), neueste zuerst, höchstens 3. null: nicht abrufbar.</summary>
+    public static async Task<List<Listed>?> FinishedAsync(string host)
+    {
+        try
+        {
+            ActivityLog.Net($"HTTPS {host} · public API tournaments (finished)");
+            var text = await Http.GetStringAsync($"https://{host}/api/public/v1/tournaments");
+            using var doc = JsonDocument.Parse(text);
+            var list = new List<Listed>();
+            if (doc.RootElement.TryGetProperty("tournaments", out var arr) && arr.ValueKind == JsonValueKind.Array)
+                foreach (var t in arr.EnumerateArray())
+                    list.Add(ParseListed(t, host));
+            var since = DateTimeOffset.UtcNow.AddDays(-30);
+            return list.Where(x => !x.State.StartsWith("cancel", StringComparison.Ordinal)
+                                   && (Regex.IsMatch(x.State, "^(finished|done|ended|closed|complete)") || x.Winners.Count > 0)
+                                   && x.Start > since)
+                       .OrderByDescending(x => x.Start).Take(3).ToList();
+        }
+        catch (Exception ex) { Log.Write("tournaments finished: " + ex.Message); return null; }
+    }
+
+    private static Listed ParseListed(JsonElement t, string host)
+    {
+        string Link(string k) { var u = Str(t, k, 400); if (u.StartsWith('/')) u = $"https://{host}{u}"; return SafeLink(u, host) ? u : ""; }
+        DateTimeOffset? opens = null, closes = null;
+        if (t.TryGetProperty("checkin", out var ci) && ci.ValueKind == JsonValueKind.Object) { opens = Time(ci, "opens_at"); closes = Time(ci, "closes_at"); }
+        var matches = t.TryGetProperty("plan", out var plan) && plan.ValueKind == JsonValueKind.Object ? (int)Long(plan, "matches") : 0;
+        var winners = new List<string>();
+        if (t.TryGetProperty("winners", out var won) && won.ValueKind == JsonValueKind.Array)
+            foreach (var w in won.EnumerateArray().Take(8))
+            {
+                var winner = "";
+                if (w.ValueKind == JsonValueKind.String) winner = Clean(w.GetString(), 80);
+                else if (w.ValueKind == JsonValueKind.Object)
+                {
+                    var tag = Str(w, "tag", 12);
+                    winner = string.Join(" ", new[] { tag != "" ? $"[{tag}]" : "", Str(w, "name", 60) }.Where(x => x != ""));
+                }
+                if (winner != "") winners.Add(winner);
+            }
+        return new Listed(Long(t, "id"), Str(t, "name", 80), Str(t, "organizer", 40), Str(t, "state", 16), Time(t, "start_at") ?? DateTimeOffset.MinValue,
+            (int)Long(t, "team_size"), Str(t, "region", 8), matches, (int)Long(t, "entries"), (int)Long(t, "waiting"), (int)Long(t, "max_entries"),
+            Bool(t, "signup_open"), opens, closes, Str(t, "description", 600), Link("page_url"), Link("ics_url")) { Winners = winners };
     }
 
     /// <summary>Einchecken. (true, "") oder (false, Grund): "closed" (nicht offen), "out" (nicht mehr dabei), "denied", "error".</summary>
@@ -155,8 +197,8 @@ public static class TournamentService
     }
 
     private static string Str(JsonElement e, string k, int max) =>
-        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
-            ? new string((v.GetString() ?? "").Where(c => c == '\n' || !char.IsControl(c)).Take(max).ToArray()) : "";
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? Clean(v.GetString(), max) : "";
+    private static string Clean(string? s, int max) => new((s ?? "").Where(c => c == '\n' || !char.IsControl(c)).Take(max).ToArray());
     private static long Long(JsonElement e, string k) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt64(out var n) ? n : 0;
     private static bool Bool(JsonElement e, string k) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
     private static DateTimeOffset? Time(JsonElement e, string k) => Long(e, k) is var s && s > 0 ? DateTimeOffset.FromUnixTimeSeconds(s) : null;
