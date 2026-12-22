@@ -139,7 +139,6 @@ public sealed class LiveState
     public List<LiveRegion> Regions { get; init; } = new();
     public int MatchCount => Regions.Sum(r => r.Matches.Count);
     public int Searching => Regions.Sum(r => r.Searching);
-    public int Filling => Regions.Sum(r => r.Rooms.Count + r.Customs.Count);
 }
 
 /// <summary>

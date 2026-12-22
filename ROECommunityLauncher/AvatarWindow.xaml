@@ -25,7 +25,7 @@
       </StackPanel>
       <StackPanel VerticalAlignment="Center">
        <TextBlock Text="{loc:T av_discord_h}" FontWeight="Bold" FontSize="13"/>
-       <TextBlock x:Name="DiscordText" Text="{loc:T av_discord_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+       <TextBlock Text="{loc:T av_discord_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
       </StackPanel>
      </DockPanel>
     </Border>

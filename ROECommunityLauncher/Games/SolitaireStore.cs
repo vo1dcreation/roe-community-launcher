@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using ROECommunityLauncher.Models;
@@ -23,6 +24,9 @@ public sealed class SolitaireData
     public string SavedFree { get; set; } = "";
     /// <summary>Gelöste Tages-Challenge, die noch nicht eingereicht werden konnte: Tag|Seed|ms|Punkte|Züge.</summary>
     public string Pending { get; set; } = "";
+    /// <summary>Konto und Server zu <see cref="Pending"/> (leer bei älteren Einträgen).</summary>
+    public string PendingName { get; set; } = "";
+    public string PendingServer { get; set; } = "";
     /// <summary>Laufende Herausforderung im freien Spiel: von/an wen und mit welchem Seed.</summary>
     public string ChallengeWith { get; set; } = "";
     public int ChallengeSeed { get; set; }
@@ -58,5 +62,5 @@ public static class SolitaireStore
         catch (Exception ex) { Log.Write("solitaire: " + ex.Message); }
     }
 
-    public static string Today => DateTime.Now.ToString("yyyyMMdd");
+    public static string Today => DateTime.Now.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
 }

@@ -14,15 +14,18 @@ public partial class ReportWindow : Window
     private readonly ReportService.TicketAccount? _account;
     private string? _diagnostics;   // einmal ausgeführt, dann wiederverwendet
     /// <summary>Ticket wurde dem Spielkonto zugeordnet (dann im Launcher unter „Meine Tickets“).</summary>
-    public bool Linked { get; private set; }
+    private bool Linked { get; set; }
     /// <summary>Der Spieler will statt einer neuen Meldung seine Tickets sehen.</summary>
     public bool WantsMyTickets { get; private set; }
+    private bool _sending, _closed;   // beim Senden nicht schließen, sonst gehen Ticketnummer und Code verloren
 
-    private void MyTickets_Click(object sender, RoutedEventArgs e) { WantsMyTickets = true; Close(); }
+    private void MyTickets_Click(object sender, RoutedEventArgs e) { if (_sending) return; WantsMyTickets = true; Close(); }
 
     public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "", ReportService.TicketAccount? account = null, int myTickets = 0)
     {
         InitializeComponent();
+        Closing += (_, e) => { if (_sending) e.Cancel = true; };
+        Closed += (_, _) => _closed = true;
         // Link zu „Meine Tickets“, auch wenn alle erledigt sind (der Knopf in der Seitenleiste zeigt nur offene)
         MyTicketsLink.Visibility = myTickets > 0 ? Visibility.Visible : Visibility.Collapsed;
         MyTicketsLink.Content = Loc.T("tk_mine_btn", myTickets);
@@ -95,7 +98,7 @@ public partial class ReportWindow : Window
     {
         var desc = DescBox.Text.Trim();
         var contact = ContactBox.Text.Trim();
-        if (desc.Length < 10) { State(Loc.T("rep_err_desc")); return null; }
+        if (new System.Globalization.StringInfo(string.Concat(desc.Where(c => !char.IsControl(c)))).LengthInTextElements < 10) { State(Loc.T("rep_err_desc")); return null; }
         var notify = NotifyBox.IsChecked == true;
         if (notify && !Regex.IsMatch(contact, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) { State(Loc.T("rep_err_contact")); return null; }
 
@@ -134,9 +137,11 @@ public partial class ReportWindow : Window
         try
         {
             var r = await BuildAsync();
-            if (r == null) return;
+            if (r == null || _closed) return;   // während der Diagnose abgebrochen: nichts senden
             State(Loc.T("rep_sending"));
+            SetSending(true);
             var res = await ReportService.SendAsync(_supportUrl, r, AccountBox.IsChecked == true ? _account : null);
+            SetSending(false);
             Linked = AccountBox.IsChecked == true && _account != null;
             Sent = res;
             try { Clipboard.SetText($"{res.Ticket}  {res.Code}"); } catch { }
@@ -145,14 +150,20 @@ public partial class ReportWindow : Window
                 Dlg.Show(this, Loc.T("rep_done_linked", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
             else if (Dlg.Show(this, Loc.T("rep_done", res.Ticket, res.Code), Loc.T("rep_done_title"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
                 try { Process.Start(new ProcessStartInfo(res.StatusUrl) { UseShellExecute = true }); } catch { }
-            DialogResult = true;
+            if (!_closed) DialogResult = true;
         }
         catch (Exception ex)
         {
             Services.Log.Write("report: " + ex.Message);
             State(Loc.T("rep_err_send", ex.Message));
         }
-        finally { if (IsLoaded) SetBusy(false); }
+        finally { SetSending(false); if (IsLoaded) SetBusy(false); }
+    }
+
+    private void SetSending(bool sending)
+    {
+        _sending = sending;
+        CancelButton.IsEnabled = !sending;
     }
 
     private void SetBusy(bool busy)

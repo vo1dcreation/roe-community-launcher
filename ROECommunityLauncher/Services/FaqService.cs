@@ -24,7 +24,7 @@ public static class FaqService
         if (_cache != null && _cacheLang == Loc.Lang && DateTime.UtcNow - _at < TimeSpan.FromMinutes(10)) return _cache;
         var url = supportUrl.TrimEnd('/') + "/api/faq.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · FAQ");
-        using var resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+        using var resp = await SupportGate.TrackAsync(() => Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead));
         if (!resp.IsSuccessStatusCode) throw new InvalidOperationException($"HTTP {(int)resp.StatusCode}");
         var text = await resp.Content.ReadAsStringAsync();
         if (text.Length > 512 * 1024) throw new InvalidOperationException("response too large");
@@ -44,7 +44,7 @@ public static class FaqService
                 var question = Pick(q); var answer = Pick(a);
                 if (question == "" || answer == "") continue;
                 var cat = el.TryGetProperty("category", out var c) && c.ValueKind == JsonValueKind.String ? c.GetString() ?? "" : "";
-                var id = el.TryGetProperty("id", out var i) && i.TryGetInt32(out var iv) ? iv : 0;
+                var id = el.TryGetProperty("id", out var i) && i.ValueKind == JsonValueKind.Number && i.TryGetInt32(out var iv) ? iv : 0;
                 list.Add(new Item(id, cat, question.Length > 200 ? question[..200] : question, answer.Length > 4000 ? answer[..4000] : answer));
             }
         _cache = list; _cacheLang = Loc.Lang; _at = DateTime.UtcNow;

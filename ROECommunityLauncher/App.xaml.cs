@@ -127,7 +127,6 @@ public partial class App : Application
         UiTestMode.Log("MainWindow shown");
     }
 
-    /// <summary>Vor der Übergabe an Steam: Sperre freigeben, damit der von Steam gestartete Launcher sofort übernehmen kann.</summary>
     /// <summary>
     /// Start mit Windows: warten, bis Windows fertig ist (Symbol im Infobereich da, Rechner mindestens 40 s an), dann
     /// Ladebildschirm abspielen und das Fenster öffnen. Zu früh angelegt bliebe es sonst schwarz.
@@ -172,9 +171,17 @@ public partial class App : Application
         catch { return false; }
     }
 
+    /// <summary>Vor der Übergabe an Steam: Sperre freigeben, damit der von Steam gestartete Launcher sofort übernehmen kann.</summary>
     public void ReleaseSingleInstance()
     {
         try { if (_owned) { _single?.ReleaseMutex(); _owned = false; } } catch { }
+    }
+
+    /// <summary>Die Übergabe an Steam ist fehlgeschlagen: Sperre wieder nehmen (auf dem UI-Thread, wie beim Start).</summary>
+    public void ReacquireSingleInstance()
+    {
+        try { if (!_owned && _single != null) _owned = _single.WaitOne(0); }
+        catch (AbandonedMutexException) { _owned = true; }
     }
 
     protected override void OnExit(ExitEventArgs e)

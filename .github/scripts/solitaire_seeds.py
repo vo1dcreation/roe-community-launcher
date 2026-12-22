@@ -198,7 +198,7 @@ def main():
     if not key:
         print("SUPPORT_KEY fehlt, keine Tages-Mischungen.")
         return
-    url = (os.environ.get("SUPPORT_URL") or "https://www.void-creation.de/roe-support").rstrip("/") + "/api/solitaire-seeds.php"
+    url = (os.environ.get("SUPPORT_URL") or "https://roelauncher.com").rstrip("/") + "/api/solitaire-seeds.php"
     try:
         days = post(url, key, {"action": "missing"}).get("days", [])
         for day in days:

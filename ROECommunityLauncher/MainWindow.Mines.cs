@@ -96,7 +96,7 @@ public partial class MainWindow
         MsPaused.Visibility = _gameRunning && g is { Started: true, Over: false } ? Visibility.Visible : Visibility.Collapsed;
         if (g == null || !g.Started || g.Over || _gameRunning || LoungePage.Visibility != Visibility.Visible || LgMsView.Visibility != Visibility.Visible
             || WindowState == WindowState.Minimized || !IsVisible) return;
-        g.ElapsedMs += 500;
+        g.ElapsedMs += Math.Min(_lgDelta, 2000);   // gemessene Zeit; nach Standby gedeckelt
         MsTime.Text = Clock(g.ElapsedMs);
     }
 

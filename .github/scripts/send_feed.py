@@ -18,7 +18,7 @@ def main():
     with open(path, encoding="utf-8") as f:
         feed = json.load(f)
     body = json.dumps({"feed": feed}, ensure_ascii=False).encode("utf-8")
-    url = (os.environ.get("SUPPORT_URL") or "https://www.void-creation.de/roe-support").rstrip("/") + "/api/news-export.php"
+    url = (os.environ.get("SUPPORT_URL") or "https://roelauncher.com").rstrip("/") + "/api/news-export.php"
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + key, "X-Ingest-Key": key,
         "User-Agent": "roe-news-feed"})

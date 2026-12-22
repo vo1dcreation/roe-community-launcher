@@ -82,6 +82,7 @@ public partial class MainWindow
     {
         if (!IsInitialized) return;
         _myProfile = null; _myProfileKey = ""; _mailUnread = -1; _mailItems.Clear(); _mailPeer = null; _mailBlocks.Clear();
+        MailTo.Text = ""; MailBody.Text = ""; MailStatus.Text = "";   // Entwurf gehört zum vorigen Konto
         if (MailPage.Visibility == Visibility.Visible || (ProfilePage.Visibility == Visibility.Visible && _pfName != "" && !IsMe(_pfName))) ShowPage("play");
         _ = RefreshMailCountAsync(false);
     }
@@ -210,13 +211,21 @@ public partial class MainWindow
         _pfName = name; _pfProfile = null;
         ShowPage("profile");
         ProfilePage.ScrollToTop();
+        _avatars.Recheck(AvServer, name);   // gerade geändertes Bild sofort zeigen, nicht erst nach 10 Minuten
         RenderProfileHead(name, null);
         RenderProfileBody(null);
         _ = LoadProfileStatsAsync(name, load);
         var server = AvatarService.ServerKey(AvServer);
-        var p = await ProfileService.GetAsync(_cfg.SupportUrl!, server, name);
+        var (p, error) = await ProfileService.GetWithErrorAsync(_cfg.SupportUrl!, server, name);
         if (load != _pfLoad) return;
-        if (p == null) { PfNote.Text = Loc.T("prf_offline"); PfNote.Visibility = Visibility.Visible; return; }
+        if (p == null && error != "limit" && IsMe(name))
+        {
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            if (load != _pfLoad || _page != "profile" || !IsMe(name) || AvatarService.ServerKey(AvServer) != server) return;
+            (p, error) = await ProfileService.GetWithErrorAsync(_cfg.SupportUrl!, server, name);
+            if (load != _pfLoad) return;
+        }
+        if (p == null) { PfNote.Text = Loc.T(error == "limit" ? "mbx_err_limit" : "prf_offline"); PfNote.Visibility = Visibility.Visible; return; }
         if (p.Name != "") _pfName = p.Name;
         // Abzeichen und exklusives Titelbild von der Support-Seite holen (beim ersten Mal)
         await RewardService.PrepareAsync(_cfg.SupportUrl, p.Badges.Select(b => b.Id).Append(p.Banner));
@@ -225,6 +234,18 @@ public partial class MainWindow
         if (IsMe(name)) _myProfile = p;
         RenderProfileHead(_pfName, p);
         RenderProfileBody(p);
+    }
+
+    /// <summary>Avatar nachgeladen: offenes Profil und Postfach zeigen das neue Bild (Freunde und Chat zeichnen sich selbst neu).</summary>
+    private void RefreshAvatarViews()
+    {
+        if (ProfilePage.Visibility == Visibility.Visible && _pfName != "")
+            PfAvatar.Fill = new ImageBrush(_avatars.For(AvServer, _pfName)) { Stretch = Stretch.UniformToFill };
+        if (MailPage.Visibility != Visibility.Visible || _mailItems.Count == 0) return;
+        RenderMailList();
+        // Im offenen Gespräch nur das Bild tauschen, damit markierter Text und Position bleiben
+        if (_mailPeer != null && MailFromAvatar.Children.Count > 0 && MailFromAvatar.Children[0] is Rectangle r)
+            r.Fill = new ImageBrush(_avatars.For(AvServer, MailFrom.Text)) { Stretch = Stretch.UniformToFill };
     }
 
     private void RenderProfileHead(string name, PlayerProfile? p)
@@ -325,7 +346,7 @@ public partial class MainWindow
 
     private static CultureInfo UiCulture
     {
-        get { try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-SA", var l => l }); } catch { return CultureInfo.CurrentCulture; } }
+        get { try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l }); } catch { return CultureInfo.CurrentCulture; } }
     }
 
     private static string LinkLabel(string kind, string handle) => kind switch
@@ -449,7 +470,7 @@ public partial class MainWindow
     private async void PfFriend_Click(object sender, RoutedEventArgs e)
     {
         PfFriendButton.IsEnabled = false;
-        try { await FriendActionAsync("add", _pfName); PfFriendText.Text = Loc.T("prf_request_sent"); }
+        try { if (await FriendActionAsync("add", _pfName)) PfFriendText.Text = Loc.T("prf_request_sent"); }
         finally { PfFriendButton.IsEnabled = true; }
     }
 
@@ -665,7 +686,7 @@ public partial class MainWindow
             save.IsEnabled = false; status.Text = "";
             var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, draft);
             save.IsEnabled = true;
-            if (err != "") { status.Text = err.StartsWith("link_") ? Loc.T("pfe_err_link", err[5..]) : err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); return; }
+            if (err != "") { status.Text = err.StartsWith("link_") ? Loc.T("pfe_err_link", err[5..]) : err == "limit" ? Loc.T("mbx_err_limit") : Loc.T(err is "banner" or "owner" ? "prf_err_" + err : "prf_offline"); return; }
             CloseProfileEditor();
             AddLog(Loc.T("pfe_saved"));
             await OpenProfileAsync(who.Name);
@@ -773,7 +794,7 @@ public partial class MainWindow
             src.Banner = id;
             RenderProfileHead(_pfName, src);
             var err = await ProfileService.SaveAsync(_cfg.SupportUrl!, who, src);
-            if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T("prf_offline"); }
+            if (err != "") { src.Banner = old; RenderProfileHead(_pfName, src); status.Text = err == "limit" ? Loc.T("mbx_err_limit") : Loc.T(err is "banner" or "owner" ? "prf_err_" + err : "prf_offline"); }
             else status.Text = "";
         }, 3);
         picker.MaxHeight = 540;
@@ -836,8 +857,11 @@ public partial class MainWindow
     {
         if (RmWho is not { } who) return;
         var items = await ProfileService.InboxAsync(_cfg.SupportUrl!, who);
+        if (RmWho != who) return;   // inzwischen anderes Konto
         if (items == null) { MailEmpty.Text = Loc.T("prf_offline"); MailEmpty.Visibility = Visibility.Visible; return; }
-        _mailBlocks = await ProfileService.BlocksAsync(_cfg.SupportUrl!, who);
+        var blocks = await ProfileService.BlocksAsync(_cfg.SupportUrl!, who);
+        if (RmWho != who) return;
+        _mailBlocks = blocks;
         // „Nur Freunde“: empfangene Nachrichten anderer ausblenden (der Server kennt die Freundesliste nicht)
         var hidden = 0;
         if (_myProfile?.Mail == "friends" && _friends != null)
@@ -848,6 +872,7 @@ public partial class MainWindow
         _mailItems = items;
         MailSub.Text = hidden > 0 ? Loc.T("mbx_intro") + "  " + Loc.T("mbx_hidden", hidden) : Loc.T("mbx_intro");
         await MarkThreadReadAsync();
+        if (RmWho != who) return;
         RenderMailList();
         RenderMailReader();
     }
@@ -930,7 +955,7 @@ public partial class MainWindow
         foreach (var m in _mailItems.Where(m => !m.Out && !m.Read && SamePeer(m.From, _mailPeer)).ToList())
         {
             var n = await ProfileService.MailActionAsync(_cfg.SupportUrl!, who, "read", m.Id);
-            if (n < 0) break;
+            if (n < 0 || RmWho != who) break;
             var i = _mailItems.FindIndex(x => x.Id == m.Id && !x.Out);
             if (i >= 0) _mailItems[i] = m with { Read = true };
             _mailUnread = n; SetMailBadge(n);

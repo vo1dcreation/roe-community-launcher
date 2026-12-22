@@ -729,7 +729,7 @@
       </Grid>
      </ScrollViewer>
 
-     <!-- ===== TRANSPARENZ ===== -->
+     <!-- ===== STREAMS ===== -->
      <ScrollViewer x:Name="StreamsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,22,30">
        <DockPanel Margin="0,0,14,4">
@@ -867,7 +867,7 @@
       </StackPanel>
      </ScrollViewer>
 
-     <!-- ===== RANGLISTE ===== -->
+     <!-- ===== TURNIERE ===== -->
      <ScrollViewer x:Name="TournamentsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,36,30">
        <DockPanel Margin="0,0,0,4">
@@ -921,7 +921,7 @@
             </StackPanel>
             <Button Grid.Column="1" Style="{StaticResource PlainButton}" Click="LbName_Click" Tag="{Binding Name}" HorizontalAlignment="Left" ToolTip="{Binding Name}">
              <StackPanel Orientation="Horizontal">
-              <TextBlock x:Name="NameText" Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="14" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="14" TextTrimming="CharacterEllipsis"/>
               <TextBlock Text="&#xf4fc;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding FriendVisibility}" ToolTip="{loc:T lb_friend_tip}"/>
              </StackPanel>
             </Button>
@@ -937,8 +937,7 @@
       </StackPanel>
      </ScrollViewer>
 
-     <!-- ===== ROADMAP ===== -->
-     <!-- Lounge: Solitär -->
+     <!-- ===== LOUNGE ===== -->
      <ScrollViewer x:Name="LoungePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
       <Grid Margin="36,0,36,24">
       <!-- Übersicht: Spiele als Kacheln wie bei den News -->

@@ -118,6 +118,12 @@ public sealed class AvatarService
         return Image(AutoId(name));
     }
 
+    /// <summary>Beim Öffnen eines Profils: schon bekannte Angaben neu abfragen, wenn sie älter als 30 Sekunden sind.</summary>
+    public void Recheck(string server, string name)
+    {
+        if (_known.TryGetValue(Key(server, name), out var e) && DateTime.UtcNow - e.At > TimeSpan.FromSeconds(30)) Want(server, name);
+    }
+
     private string _wantServer = "";
     private void Want(string server, string name)
     {
@@ -135,6 +141,7 @@ public sealed class AvatarService
             await Task.Delay(400);
             while (_pending.Count > 0)
             {
+                if (SupportGate.Closed) { _pending.Clear(); break; }   // später beim Zeichnen erneut vorgemerkt
                 var server = _wantServer;
                 var names = _pending.Take(100).ToList();
                 foreach (var n in names) _pending.Remove(n);
@@ -214,7 +221,8 @@ public sealed class AvatarService
         _known.Remove(Key(server, name));
         Want(server, name);
         Changed?.Invoke();
-        return json == null ? Loc.T("av_err") : "";
+        if (json == null) return Loc.T("av_err");
+        return json.Value.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True ? "" : Error(json.Value);
     }
 
     /// <summary>Nach der Discord-Anmeldung: eigenen Eintrag sofort neu holen.</summary>
@@ -237,7 +245,7 @@ public sealed class AvatarService
         try
         {
             using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-            using var resp = await Http.PostAsync(url, content);
+            using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
             var text = await resp.Content.ReadAsStringAsync();
             if (text.Length > 256 * 1024) return null;
             using var doc = JsonDocument.Parse(text);

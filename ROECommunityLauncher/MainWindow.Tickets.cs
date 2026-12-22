@@ -33,6 +33,14 @@ public partial class MainWindow
         Loc.Changed += ShowTicketButton;
     }
 
+    /// <summary>Anderes Konto: Tickets des vorigen nicht weiter zeigen und neu abfragen.</summary>
+    private void ResetTickets(bool recheck)
+    {
+        _ticketList = new(); _ticketNew.Clear();
+        ShowTicketButton();
+        if (recheck) _ = CheckTicketsAsync(true);
+    }
+
     private void OpenReport(string preset)
     {
         var server = SelectedServer?.Address ?? "";
@@ -60,7 +68,7 @@ public partial class MainWindow
 
     private async Task CheckTicketsAsync(bool force = false)
     {
-        if (_ticketBusy || !ReportService.Configured(_cfg.SupportUrl)) return;
+        if (_ticketBusy || !ReportService.Community(_cfg.SupportUrl)) return;
         // Alte Einträge entfernen
         // (nur mit Code: Konto-Tickets kämen sonst bei jeder Abfrage ohne „gesehen“ zurück und würden erneut gemeldet)
         if (_u.Tickets.RemoveAll(t => t.Code != "" && DateTime.UtcNow - t.Created > TimeSpan.FromDays(60)) > 0) SettingsService.Save(_u);
@@ -72,6 +80,7 @@ public partial class MainWindow
         try
         {
             var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, account, ask);
+            if (account != TicketAccount) return;   // inzwischen anderes Konto: Ergebnis verwerfen
             _ticketNew.Clear();
             foreach (var st in list)
             {
@@ -94,7 +103,11 @@ public partial class MainWindow
             if (_ticketNew.Count > 0 && _u.ChatFlash) TaskbarFlash.Start(this);
         }
         catch (Exception ex) { Services.Log.Write("tickets: " + ex.Message); }
-        finally { _ticketBusy = false; }
+        finally
+        {
+            _ticketBusy = false;
+            if (account != TicketAccount) _ = CheckTicketsAsync(true);   // Konto währenddessen gewechselt: gleich nochmal
+        }
     }
 
     private void ShowTicketButton()
@@ -213,10 +226,12 @@ public partial class MainWindow
     {
         try
         {
-            var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, TicketAccount, _u.Tickets.Where(t => t.Code != ""), id);
+            var account = TicketAccount;
+            var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, account, _u.Tickets.Where(t => t.Code != ""), id);
             foreach (var st in list)
                 if (_u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket) is { } r) { r.Status = st.Status; if (st.Answered != "") r.Seen = st.Answered; }
             SettingsService.Save(_u);
+            if (account != TicketAccount) return;   // inzwischen anderes Konto: Liste nicht übernehmen
             _ticketList = list;
             _ticketNew.Remove(id);
             ShowTicketButton();

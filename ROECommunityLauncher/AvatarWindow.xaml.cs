@@ -13,7 +13,7 @@ public partial class AvatarWindow : Window
     private readonly AvatarService _av;
     private readonly string _server, _name, _token;
     private string _current;
-    private bool _busy;
+    private bool _busy, _discordWaiting;
     private readonly HashSet<string> _owned;
 
     public AvatarWindow(Window owner, AvatarService av, string server, string name, string token, IEnumerable<string>? owned = null)
@@ -104,8 +104,9 @@ public partial class AvatarWindow : Window
     {
         var (_, linked) = _av.Choice(_server, _name);
         if (linked) { await SetAsync("discord"); return; }
-        if (_busy) return;
-        _busy = true;
+        if (_busy || _discordWaiting) return;
+        _busy = _discordWaiting = true;
+        var holding = true;
         try
         {
             var (url, err) = await _av.DiscordStartAsync(_server, _name, _token);
@@ -113,15 +114,17 @@ public partial class AvatarWindow : Window
             try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { State(Loc.T("av_err")); return; }
             State(Loc.T("av_discord_wait"));
             // Rückkehr aus dem Browser abwarten: bis zu 3 Minuten alle 4 Sekunden nachsehen
+            _busy = holding = false;   // wer die Anmeldung abbricht, kann trotzdem weiter Avatare wählen
             for (int i = 0; i < 45 && IsVisible; i++)
             {
                 await Task.Delay(4000);
+                if (!IsVisible) return;
                 _av.Refresh(_server, _name);
                 await Task.Delay(800);
                 if (_av.Choice(_server, _name).DiscordLinked) { State(""); _current = _av.Choice(_server, _name).Id; Render(); return; }
             }
         }
-        finally { _busy = false; }
+        finally { if (holding) _busy = false; _discordWaiting = false; }
     }
 
     private async void DiscordUnlink_Click(object sender, RoutedEventArgs e)

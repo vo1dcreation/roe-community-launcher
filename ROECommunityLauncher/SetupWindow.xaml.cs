@@ -105,8 +105,17 @@ public partial class SetupWindow : Window
         if (_gameRoot == null) return;
         // Spielversion prüfen, bevor es weitergeht
         NextButton.IsEnabled = false;
-        try { await Task.Run(() => GameFiles.ValidateClient(_gameRoot)); GoTo(3); }
-        catch (Exception ex) { Dlg.Show(this, ex.Message, Loc.T("su_version_title"), MessageBoxButton.OK, MessageBoxImage.Warning); UpdateButtons(); }
+        var root = _gameRoot;   // die Auswahl kann sich während der Prüfung ändern
+        try
+        {
+            await Task.Run(() => GameFiles.ValidateClient(root));
+            if (root == _gameRoot) GoTo(3); else UpdateButtons();
+        }
+        catch (Exception ex)
+        {
+            if (root == _gameRoot) Dlg.Show(this, ex.Message, Loc.T("su_version_title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            UpdateButtons();
+        }
     }
 
     private void Finish()
@@ -182,7 +191,9 @@ public partial class SetupWindow : Window
 
     private void SteamRescan_Click(object sender, RoutedEventArgs e)
     {
-        var found = SteamLocator.FindInstalls(_cfg.SteamAppId).FirstOrDefault();
+        SteamInstall? found = null;
+        try { found = SteamLocator.FindInstalls(_cfg.SteamAppId).FirstOrDefault(); }
+        catch (Exception ex) { ROECommunityLauncher.Services.Log.Write("Scan: " + ex); }
         if (found != null) { _gameRoot = found.Path; SteamResultText.Text = Loc.T("su_found", found.Path); }
         else SteamResultText.Text = Loc.T("su_notfound");
         UpdateButtons();

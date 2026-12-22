@@ -88,7 +88,7 @@ public static class RoadmapService
         try
         {
             using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-            using var resp = await Http.PostAsync(url, content);
+            using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
             var text = await resp.Content.ReadAsStringAsync();
             if (text.Length > 1024 * 1024) return null;
             using var doc = JsonDocument.Parse(text);
@@ -116,7 +116,7 @@ public static class RoadmapService
     public static async Task<(List<RmItem> Items, Dictionary<string, int> Counts)?> ListAsync(string supportUrl, string view, string type, string order, RmIdentity? who)
     {
         var j = await PostAsync(supportUrl, Body("list", who, new { view, type, order }));
-        if (j is not { } r || !r.TryGetProperty("ok", out var ok) || !ok.GetBoolean()) return null;
+        if (j is not { } r || !r.TryGetProperty("ok", out var ok) || ok.ValueKind != JsonValueKind.True) return null;
         var items = new List<RmItem>();
         if (r.TryGetProperty("items", out var arr) && arr.ValueKind == JsonValueKind.Array)
             foreach (var x in arr.EnumerateArray().Take(200)) { var it = Item(x); if (it.Id > 0 && it.Title != "") items.Add(it); }

@@ -2,6 +2,29 @@
   "version": 1,
   "items": [
     {
+      "id": "game-night-4",
+      "type": "event",
+      "date": "2026-12-22",
+      "start": "2026-12-26 20:00",
+      "end": "2026-12-26 23:59",
+      "image": "images/game-night.jpg",
+      "title": {
+        "de": "Game Night #4",
+        "en": "Game Night #4",
+        "zh": "游戏之夜 #4",
+        "ru": "Игровой вечер #4",
+        "ar": "ليلة الألعاب #4"
+      },
+      "text": {
+        "de": "Am Samstag, 26. Dezember um 20:00 Uhr spielen wir gemeinsam auf ROE-OS. Welche Modi gespielt werden, sagen wir rechtzeitig vor dem Event im Discord.\n\n• Server: ROE-OS (roe-os.de)\n• Klick im Discord-Event auf „Interessiert“, dann bekommst du eine Erinnerung\n• Der Countdown läuft auch hier im Launcher auf der Spielen-Seite\n\nWir freuen uns auf euch!",
+        "en": "On Saturday, 26 December at 8:00 pm (CET) we play together on ROE-OS. Which modes we play will be announced on Discord before the event.\n\n• Server: ROE-OS (roe-os.de)\n• Click \"Interested\" on the Discord event to get a reminder\n• The countdown also runs here in the launcher on the Play page\n\nSee you there!",
+        "zh": "12 月 26 日（周六）中欧时间 20:00，我们一起在 ROE-OS 上游玩。具体游玩的模式会在活动开始前于 Discord 公布。\n\n• 服务器：ROE-OS（roe-os.de）\n• 在 Discord 活动中点击“感兴趣”即可收到提醒\n• 启动器的“开始游戏”页面也会显示倒计时\n\n期待与你相见！",
+        "ru": "В субботу, 26 декабря, в 20:00 (CET) играем вместе на ROE-OS. Какие режимы будем играть, сообщим в Discord перед событием.\n\n• Сервер: ROE-OS (roe-os.de)\n• Нажми «Интересует» в событии Discord, чтобы получить напоминание\n• Обратный отсчёт также идёт здесь, в лаунчере, на странице «Играть»\n\nЖдём вас!",
+        "ar": "يوم السبت 26 ديسمبر الساعة 20:00 بتوقيت وسط أوروبا نلعب معًا على ROE-OS. سنعلن الأطوار التي سنلعبها على Discord قبل الفعالية.\n\n• الخادم: ‏ROE-OS ‏(roe-os.de)\n• اضغط «مهتم» في فعالية Discord لتصلك تذكرة\n• العدّ التنازلي يظهر أيضًا هنا في المشغّل على صفحة اللعب\n\nنراكم هناك!"
+      },
+      "link": "https://discord.gg/ringofelysium?event=1584708354452758678"
+    },
+    {
       "id": "duo-cup-2026-results",
       "type": "event",
       "date": "2026-12-18",
@@ -479,7 +502,7 @@
         "ru": "Что-то не работает? Кнопка «Сообщить о проблеме» отправит ваше сообщение прямо команде поддержки – со всем, что нужно для помощи.\n\n• Новая кнопка «Сообщить о проблеме» на боковой панели, доступна на каждой странице.\n• Выберите тему, кратко опишите проблему и отправьте – при желании с журналом лаунчера и диагностикой подключения.\n• Перед отправкой предпросмотр показывает все данные; имена пользователей и ключи доступа удаляются.\n• Вы получите номер обращения и код, чтобы узнать ответ на странице поддержки – по желанию и по e-mail.\n• Без лаунчера можно воспользоваться формой на странице поддержки.\n\nОбновление доступно в один клик.",
         "ar": "هل هناك ما لا يعمل؟ مع „الإبلاغ عن مشكلة“ يصل بلاغك مباشرة إلى فريق الدعم – مع كل ما نحتاجه للمساعدة.\n\n• زر جديد „الإبلاغ عن مشكلة“ في الشريط الجانبي، متاح في كل صفحة.\n• اختر الموضوع، وصِف المشكلة باختصار، وأرسل – مع سجل المشغّل وتشخيص الاتصال اختياريًا.\n• تعرض المعاينة جميع البيانات قبل الإرسال؛ وتُزال أسماء المستخدمين ومفاتيح الوصول.\n• تحصل على رقم تذكرة ورمز للاطلاع على الرد في صفحة الدعم – وبالبريد الإلكتروني إن رغبت.\n• بدون المشغّل، استخدم النموذج في صفحة الدعم.\n\nالتحديث متاح بنقرة واحدة."
       },
-      "link": "https://www.void-creation.de/roe-support/"
+      "link": "https://roelauncher.com/"
     },
     {
       "id": "playtest-2026-11-28",

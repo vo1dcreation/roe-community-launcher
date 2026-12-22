@@ -25,6 +25,7 @@ public static class RewardService
     private static readonly Regex IdRx = new("^rw_[a-z0-9_]{1,56}$", RegexOptions.Compiled);
     private static readonly Regex PathRx = new("^assets/rewards/[a-z0-9_\\-]{1,80}\\.(png|jpg)$", RegexOptions.Compiled);
     private static Dictionary<string, Reward> _catalog = new();
+    private static string _json = "", _lang = "";
     private static DateTime _loaded = DateTime.MinValue;
     private static Task? _loading;
     private static string _base = "";
@@ -41,10 +42,16 @@ public static class RewardService
 
     public static bool IsReward(string id) => IdRx.IsMatch(id);
 
-    public static Reward? Get(string id) => _catalog.TryGetValue(id, out var r) ? r : null;
+    /// <summary>Katalog in der aktuellen Sprache (nach Sprachwechsel aus der gemerkten Antwort neu aufgelöst).</summary>
+    private static Dictionary<string, Reward> Catalog
+    {
+        get { if (_json != "" && _lang != Loc.Lang) Parse(_json); return _catalog; }
+    }
 
-    public static IEnumerable<Reward> Banners => _catalog.Values.Where(r => r.Kind == "banner").OrderBy(r => r.Order);
-    public static IEnumerable<Reward> Avatars => _catalog.Values.Where(r => r.Kind == "avatar").OrderBy(r => r.Order);
+    public static Reward? Get(string id) => Catalog.TryGetValue(id, out var r) ? r : null;
+
+    public static IEnumerable<Reward> Banners => Catalog.Values.Where(r => r.Kind == "banner").OrderBy(r => r.Order);
+    public static IEnumerable<Reward> Avatars => Catalog.Values.Where(r => r.Kind == "avatar").OrderBy(r => r.Order);
 
     /// <summary>Katalog laden (höchstens alle 30 Minuten neu).</summary>
     public static Task LoadAsync(string? supportUrl)
@@ -61,25 +68,33 @@ public static class RewardService
         {
             var url = _base + "/api/rewards.php";
             ActivityLog.Net($"HTTPS {new Uri(url).Host} · rewards");
-            var text = await Http.GetStringAsync(url);
+            var text = await SupportGate.TrackAsync(() => Http.GetStringAsync(url));
             if (text.Length > 256 * 1024) return;
-            using var doc = JsonDocument.Parse(text);
-            if (!doc.RootElement.TryGetProperty("rewards", out var arr) || arr.ValueKind != JsonValueKind.Array) return;
-            var list = new Dictionary<string, Reward>();
-            foreach (var r in arr.EnumerateArray().Take(200))
-            {
-                var id = Str(r, "id");
-                var kind = Str(r, "kind");
-                var image = Str(r, "image");
-                if (!IdRx.IsMatch(id) || kind is not ("badge" or "banner" or "avatar") || !PathRx.IsMatch(image)) continue;
-                list[id] = new Reward(id, kind, r.TryGetProperty("order", out var o) && o.TryGetInt32(out var n) ? n : 100,
-                    Local(r, "title", 60), Local(r, "hint", 200), image, Regex.Replace(Str(r, "v"), "[^0-9]", ""));
-            }
-            _catalog = list;
+            if (!Parse(text)) return;
+            _json = text;
             _loaded = DateTime.UtcNow;
         }
         catch (Exception ex) { Log.Write("rewards: " + ex.Message); }
         finally { _loading = null; }
+    }
+
+    private static bool Parse(string text)
+    {
+        using var doc = JsonDocument.Parse(text);
+        if (!doc.RootElement.TryGetProperty("rewards", out var arr) || arr.ValueKind != JsonValueKind.Array) return false;
+        var list = new Dictionary<string, Reward>();
+        foreach (var r in arr.EnumerateArray().Take(200))
+        {
+            var id = Str(r, "id");
+            var kind = Str(r, "kind");
+            var image = Str(r, "image");
+            if (!IdRx.IsMatch(id) || kind is not ("badge" or "banner" or "avatar") || !PathRx.IsMatch(image)) continue;
+            list[id] = new Reward(id, kind, r.TryGetProperty("order", out var o) && o.ValueKind == JsonValueKind.Number && o.TryGetInt32(out var n) ? n : 100,
+                Local(r, "title", 60), Local(r, "hint", 200), image, Regex.Replace(Str(r, "v"), "[^0-9]", ""));
+        }
+        _catalog = list;
+        _lang = Loc.Lang;
+        return true;
     }
 
     private static string Str(JsonElement e, string k) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
@@ -103,16 +118,22 @@ public static class RewardService
         if (!File.Exists(file)) return null;
         try
         {
+            using var fs = File.OpenRead(file);   // Datenstrom statt Adresse: Datei bleibt nach einem Fehler löschbar
             var bmp = new BitmapImage();
             bmp.BeginInit();
-            bmp.UriSource = new Uri(file);
+            bmp.StreamSource = fs;
             bmp.DecodePixelWidth = r.Kind == "banner" ? (thumb ? 520 : 1600) : r.Kind == "avatar" ? 256 : 128;
             bmp.CacheOption = BitmapCacheOption.OnLoad;
             bmp.EndInit();
             bmp.Freeze();
             img = bmp;
         }
-        catch (Exception ex) { Log.Write("reward image: " + ex.Message); img = null; }
+        catch (Exception ex)
+        {
+            Log.Write("reward image: " + ex.Message); img = null;
+            // Nicht dekodierbare Datei löschen, damit sie neu geladen wird (nicht bei Zugriffsfehlern)
+            if (ex is not (IOException or UnauthorizedAccessException)) { try { File.Delete(file); } catch { } }
+        }
         return Images[key] = img;
     }
 
@@ -153,13 +174,21 @@ public static class RewardService
         {
             var url = $"{_base}/{r.Image}?v={r.Version}";
             ActivityLog.Net($"HTTPS {new Uri(url).Host} · reward image");
-            using var resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+            using var resp = await SupportGate.TrackAsync(() => Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead));
             if (!resp.IsSuccessStatusCode || resp.Content.Headers.ContentLength > 1024 * 1024) return;
             var bytes = await resp.Content.ReadAsByteArrayAsync();
             if (bytes.Length > 1024 * 1024) return;
+            // Nur echte PNG- oder JPEG-Dateien ablegen (Signatur am Anfang)
+            if (!bytes.AsSpan().StartsWith(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }) && !bytes.AsSpan().StartsWith(new byte[] { 0xFF, 0xD8, 0xFF }))
+            {
+                Log.Write("reward download: not an image: " + r.Id);
+                return;
+            }
             Directory.CreateDirectory(CacheDir);
+            var tmp = Path.Combine(CacheDir, r.Id + ".tmp");
+            await File.WriteAllBytesAsync(tmp, bytes);
             foreach (var old in Directory.GetFiles(CacheDir, r.Id + "-*")) { try { File.Delete(old); } catch { } }
-            await File.WriteAllBytesAsync(FileFor(r), bytes);
+            File.Move(tmp, FileFor(r), true);
             Images.Remove(r.Id); Images.Remove(r.Id + "|t");
         }
         catch (Exception ex) { Log.Write("reward download: " + ex.Message); }

@@ -34,7 +34,6 @@ public partial class MainWindow
         _namesBusy = true; _namesAt = DateTime.UtcNow;
         try
         {
-            await SendPendingRenamesAsync();   // frühere Umbenennungen erneut senden
             var folder = RoePaths.AccountFolder(sv.Address);
             var accounts = AccountStore.Read(folder);
             if (!accounts.Any(a => a.Token != "")) return;
@@ -49,7 +48,7 @@ public partial class MainWindow
                 renamed.Add((a.Name, name, a.Token));
                 a.Name = name;
             }
-            if (renamed.Count > 0 && SelectedServer == sv)
+            if (renamed.Count > 0 && SelectedServer?.Address == sv.Address)
             {
                 // Konten neu lesen (z. B. neu angelegtes Konto während der Abfrage) und nur Namen per Token übernehmen
                 var fresh = AccountStore.Read(folder);
@@ -71,7 +70,6 @@ public partial class MainWindow
                         _u.PendingRenames.Add(new PendingRename { Server = AvatarService.ServerKey(sv.Address), Old = old, New = @new });
                     }
                     SettingsService.Save(_u);
-                    await SendPendingRenamesAsync();
                     // Alles, was am alten Namen hing, neu laden
                     _myProfile = null; _myProfileKey = "";
                     LoadAccounts();
@@ -79,27 +77,43 @@ public partial class MainWindow
             }
         }
         catch (Exception ex) { Log.Write("names: " + ex.Message); }
-        finally { _namesBusy = false; }
+        finally
+        {
+            _namesBusy = false;
+            _ = SendPendingRenamesAsync();   // außerhalb von _namesBusy: eine langsame Support-Seite hält „Spielen“ nicht auf
+        }
     }
 
-    /// <summary>Gemerkte Umbenennungen an die Support-Seite senden. Endgültige Antworten (ok, owner, taken, input) beenden den Eintrag, Netzfehler/Limit nicht.</summary>
+    private bool _renamesSending;
+
+    /// <summary>Gemerkte Umbenennungen an die Support-Seite senden. Nur Erfolg und die endgültigen Antworten „owner“, „taken“, „input“ beenden den Eintrag.</summary>
     private async Task SendPendingRenamesAsync()
     {
-        foreach (var p in _u.PendingRenames.ToList())
+        if (_renamesSending) return;
+        _renamesSending = true;
+        try
         {
-            // Konto über den Namen finden; wurde es danach nochmal umbenannt, der Kette folgen
-            var name = p.New;
-            foreach (var q in _u.PendingRenames.SkipWhile(x => x != p).Skip(1).Where(x => x.Server == p.Server))
-                if (q.Old == name) name = q.New;
-            var token = AccountStore.Read(RoePaths.AccountFolder(p.Server)).FirstOrDefault(a => a.Token != "" && a.Name == name)?.Token;
-            if (token != null)
+            var blocked = new List<PendingRename>();   // fehlgeschlagen: diese Kette später erneut, andere weiter senden
+            foreach (var p in _u.PendingRenames.ToList())
             {
-                var r = await ProfileService.RenameAsync(_cfg.SupportUrl, p.Server, p.Old, p.New, AvatarService.Fingerprint(p.Server, token));
-                if (r != "") Log.Write($"rename on support site: {r}");
-                if (r != "" && r != "owner" && r != "taken" && r != "input") return;   // später erneut (offline, Limit, ...)
+                if (blocked.Any(b => b.Server == p.Server && b.New == p.Old)) { blocked.Add(p); continue; }
+                // Konto über den Namen finden; wurde es danach nochmal umbenannt, der Kette folgen
+                var name = p.New;
+                foreach (var q in _u.PendingRenames.SkipWhile(x => x != p).Skip(1).Where(x => x.Server == p.Server))
+                    if (q.Old == name) name = q.New;
+                var token = AccountStore.Read(RoePaths.AccountFolder(p.Server)).FirstOrDefault(a => a.Token != "" && a.Name == name)?.Token;
+                if (token != null)
+                {
+                    var r = await ProfileService.RenameAsync(_cfg.SupportUrl, p.Server, p.Old, p.New, AvatarService.Fingerprint(p.Server, token));
+                    if (r != "") Log.Write($"rename on support site: {r}");
+                    if (r is not ("" or "owner" or "taken" or "input")) { blocked.Add(p); continue; }   // später erneut
+                    if (r == "") { _myProfile = null; _myProfileKey = ""; await RefreshMailCountAsync(false); }   // Profil unter dem neuen Namen neu laden
+                }
+                _u.PendingRenames.Remove(p);   // erledigt oder Konto nicht mehr vorhanden
+                SettingsService.Save(_u);
             }
-            _u.PendingRenames.Remove(p);   // erledigt oder Konto nicht mehr vorhanden
-            SettingsService.Save(_u);
         }
+        catch (Exception ex) { Log.Write("names: " + ex.Message); }
+        finally { _renamesSending = false; }
     }
 }

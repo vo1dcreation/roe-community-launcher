@@ -356,13 +356,6 @@
   "ru": "Доступна версия {0}.",
   "ar": "الإصدار {0} متاح."
  },
- "btn_upd_open": {
-  "de": "HERUNTERLADEN",
-  "en": "DOWNLOAD",
-  "zh": "下载",
-  "ru": "СКАЧАТЬ",
-  "ar": "تنزيل"
- },
  "set_updates_h": {
   "de": "UPDATES",
   "en": "UPDATES",
@@ -1174,13 +1167,6 @@
   "zh": "游戏版本",
   "ru": "Версия игры",
   "ar": "إصدار اللعبة"
- },
- "su_manual": {
-  "de": "manuell gewählt",
-  "en": "selected manually",
-  "zh": "手动选择",
-  "ru": "выбрано вручную",
-  "ar": "تم اختياره يدويًا"
  },
  "gf_noexe": {
   "de": "In diesem Ordner befindet sich keine Europa_Client.exe: {0}",
@@ -2365,13 +2351,6 @@
   "ru": "BARRUFET НА GITHUB",
   "ar": "BARRUFET على GITHUB"
  },
- "tr_btn_creator": {
-  "de": "VOID-CREATION.DE",
-  "en": "VOID-CREATION.DE",
-  "zh": "VOID-CREATION.DE",
-  "ru": "VOID-CREATION.DE",
-  "ar": "VOID-CREATION.DE"
- },
  "tr_dec_h": {
   "de": "GRUNDSÄTZE UND GRENZEN",
   "en": "PRINCIPLES AND LIMITS",
@@ -2561,13 +2540,6 @@
   "ru": "ЗАКРЕПЛЕНО",
   "ar": "مثبّت"
  },
- "side_community": {
-  "de": "COMMUNITY",
-  "en": "COMMUNITY",
-  "zh": "社区",
-  "ru": "СООБЩЕСТВО",
-  "ar": "المجتمع"
- },
  "btn_discord": {
   "de": "DISCORD BEITRETEN",
   "en": "JOIN DISCORD",
@@ -2623,20 +2595,6 @@
   "zh": "游戏仍在运行。如果现在关闭启动器，原始语音聊天 DLL 将在下次启动时才会恢复。\n\n仍要关闭启动器吗？",
   "ru": "Игра ещё запущена. Если закрыть лаунчер сейчас, оригинальная DLL голосового чата будет восстановлена только при следующем запуске.\n\nВсё равно закрыть лаунчер?",
   "ar": "اللعبة لا تزال قيد التشغيل. إذا أُغلق المشغّل الآن، فلن تتم استعادة ملف DLL الأصلي للدردشة الصوتية إلا عند التشغيل التالي.\n\nهل تريد إغلاق المشغّل على أي حال؟"
- },
- "stat_modes": {
-  "de": "SUCHE NACH MODUS",
-  "en": "SEARCHING BY MODE",
-  "zh": "按模式匹配",
-  "ru": "ПОИСК ПО РЕЖИМАМ",
-  "ar": "البحث حسب الوضع"
- },
- "stat_nosearch": {
-  "de": "Derzeit sucht niemand ein Match.",
-  "en": "Nobody is searching for a match right now.",
-  "zh": "目前没有人在匹配。",
-  "ru": "Сейчас никто не ищет матч.",
-  "ar": "لا أحد يبحث عن مباراة حاليًا."
  },
  "stat_wait": {
   "de": "≤ {0} s",
@@ -3373,13 +3331,6 @@
   "ru": "Сервер {0} удалён из списка.",
   "ar": "تمت إزالة الخادم {0} من القائمة."
  },
- "nav_friends": {
-  "de": "FREUNDE",
-  "en": "FRIENDS",
-  "zh": "好友",
-  "ru": "ДРУЗЬЯ",
-  "ar": "الأصدقاء"
- },
  "fr_title": {
   "de": "Freunde",
   "en": "Friends",
@@ -4087,13 +4038,6 @@
   "ru": "Ответ на ваш тикет {0}",
   "ar": "رد على تذكرتك {0}"
  },
- "tk_title": {
-  "de": "Antwort vom Support",
-  "en": "Reply from support",
-  "zh": "支持团队的回复",
-  "ru": "Ответ поддержки",
-  "ar": "رد من الدعم"
- },
  "tr_net11_h": {
   "de": "Antworten auf eigene Meldungen",
   "en": "Replies to your own reports",
@@ -4107,13 +4051,6 @@
   "zh": "仅当你通过“报告问题”发送过内容时：启动时、每 5 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
   "ru": "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 5 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
   "ar": "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 5 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة."
- },
- "tray_open": {
-  "de": "Öffnen",
-  "en": "Open",
-  "zh": "打开",
-  "ru": "Открыть",
-  "ar": "فتح"
  },
  "tray_exit": {
   "de": "Beenden",
@@ -5186,27 +5123,6 @@
   "ru": "Сервер запускается или остановлен.",
   "ar": "الخادم قيد التشغيل أو متوقف."
  },
- "live_quiet": {
-  "de": "Gerade keine Matches und keine offenen Räume.",
-  "en": "No matches and no open rooms right now.",
-  "zh": "目前没有比赛，也没有开放的房间。",
-  "ru": "Сейчас нет ни матчей, ни открытых комнат.",
-  "ar": "لا توجد مباريات ولا غرف مفتوحة الآن."
- },
- "live_running": {
-  "de": "LAUFENDE MATCHES",
-  "en": "RUNNING MATCHES",
-  "zh": "进行中的比赛",
-  "ru": "ИДУЩИЕ МАТЧИ",
-  "ar": "مباريات جارية"
- },
- "live_filling": {
-  "de": "RÄUME FÜLLEN SICH",
-  "en": "ROOMS FILLING UP",
-  "zh": "正在集结的房间",
-  "ru": "КОМНАТЫ НАБИРАЮТСЯ",
-  "ar": "غرف تمتلئ"
- },
  "live_alive": {
   "de": "{0} von {1} am Leben",
   "en": "{0} of {1} alive",
@@ -5297,27 +5213,6 @@
   "zh": "打开时读取。提建议、投票或评论时：服务器名、玩家名、与头像相同的指纹以及你的文字。条目会以你的玩家名对所有人可见；账号密钥从不发送。",
   "ru": "Чтение при открытии. При предложении, голосовании и комментарии: имя сервера, имя игрока, тот же отпечаток, что и для аватаров, и ваш текст. Записи видны всем с вашим именем игрока; ключ аккаунта никогда не отправляется.",
   "ar": "القراءة عند الفتح. عند الاقتراح أو التصويت أو التعليق: اسم الخادم واسم اللاعب والبصمة نفسها المستخدمة للصور الرمزية ونصّك. الإدخالات مرئية للجميع باسم اللاعب؛ ولا يُرسَل مفتاح الحساب أبدًا."
- },
- "live_customs": {
-  "de": "WARTENDE CUSTOM-RÄUME",
-  "en": "CUSTOM ROOMS WAITING",
-  "zh": "等待中的自定义房间",
-  "ru": "СВОИ КОМНАТЫ В ОЖИДАНИИ",
-  "ar": "غرف مخصصة بانتظار اللاعبين"
- },
- "live_searching": {
-  "de": "SUCHEN",
-  "en": "SEARCHING",
-  "zh": "匹配中",
-  "ru": "ПОИСК",
-  "ar": "البحث"
- },
- "live_nothing": {
-  "de": "Keine",
-  "en": "None",
-  "zh": "无",
-  "ru": "Нет",
-  "ar": "لا يوجد"
  },
  "live_q_searching": {
   "de": "{0} suchen",
@@ -5437,13 +5332,6 @@
   "zh": "{0} 后缩圈",
   "ru": "сужение через {0}",
   "ar": "الإغلاق التالي خلال {0}"
- },
- "lb_whisper": {
-  "de": "Flüstern",
-  "en": "Whisper",
-  "zh": "私聊",
-  "ru": "Шёпот",
-  "ar": "همس"
  },
  "lb_add_friend": {
   "de": "Als Freund hinzufügen",
@@ -5577,13 +5465,6 @@
   "zh": "好友与聊天",
   "ru": "Друзья и чат",
   "ar": "الأصدقاء والدردشة"
- },
- "trf_friends_hint": {
-  "de": "{0} online",
-  "en": "{0} online",
-  "zh": "{0} 在线",
-  "ru": "{0} в сети",
-  "ar": "{0} متصل"
  },
  "trf_matches_open": {
   "de": "Aktuelle Matches",
@@ -5913,13 +5794,6 @@
   "zh": "尚未完成",
   "ru": "ещё не решено",
   "ar": "لم تُحل بعد"
- },
- "lg_board_soon": {
-  "de": "Eine Bestenliste mit anderen Spielern kommt in einem späteren Update.",
-  "en": "A leaderboard with other players is coming in a later update.",
-  "zh": "与其他玩家的排行榜将在后续更新中推出。",
-  "ru": "Таблица лидеров с другими игроками появится в одном из следующих обновлений.",
-  "ar": "ستأتي قائمة متصدرين مع لاعبين آخرين في تحديث لاحق."
  },
  "lg_stats_h": {
   "de": "STATISTIK",
@@ -6397,6 +6271,20 @@
   "ru": "Сайт поддержки сейчас недоступен. Попробуй ещё раз чуть позже.",
   "ar": "تعذّر الوصول إلى موقع الدعم الآن. حاول مرة أخرى بعد قليل."
  },
+ "prf_err_banner": {
+  "de": "Dieses Titelbild ist für dich nicht freigeschaltet. Wähle ein anderes.",
+  "en": "This banner is not unlocked for you. Please choose another one.",
+  "zh": "你尚未解锁此横幅，请选择其他横幅。",
+  "ru": "Этот баннер тебе не открыт. Выбери другой.",
+  "ar": "هذه الصورة غير متاحة لك. اختر صورة أخرى."
+ },
+ "prf_err_owner": {
+  "de": "Dieser Spielername ist mit einem anderen Geräteschlüssel verknüpft. Die Änderung wurde nicht gespeichert.",
+  "en": "This player name is linked to a different device key. The change was not saved.",
+  "zh": "此玩家名称已关联到其他设备密钥，更改未保存。",
+  "ru": "Это имя игрока привязано к другому ключу устройства. Изменение не сохранено.",
+  "ar": "اسم اللاعب هذا مرتبط بمفتاح جهاز آخر. لم يتم حفظ التغيير."
+ },
  "prf_no_launcher": {
   "de": "{0} hat noch kein Profil. Es entsteht automatisch, sobald {0} den Community Launcher ab Version 0.28 mit eingeschalteten Community-Funktionen startet. Bis dahin können keine Nachrichten zugestellt werden.",
   "en": "{0} has no profile yet. It is created automatically once {0} starts the Community Launcher 0.28 or newer with community features turned on. Until then, messages cannot be delivered.",
@@ -6754,13 +6642,6 @@
   "ru": "Сообщение для {0} отправлено.",
   "ar": "تم إرسال الرسالة إلى {0}."
  },
- "mbx_reply": {
-  "de": "Antworten",
-  "en": "Reply",
-  "zh": "回复",
-  "ru": "Ответить",
-  "ar": "رد"
- },
  "mbx_profile": {
   "de": "Profil ansehen",
   "en": "View profile",
@@ -6823,13 +6704,6 @@
   "zh": "已举报",
   "ru": "жалоба отправлена",
   "ar": "تم الإبلاغ"
- },
- "mbx_delete": {
-  "de": "Löschen",
-  "en": "Delete",
-  "zh": "删除",
-  "ru": "Удалить",
-  "ar": "حذف"
  },
  "mbx_now": {
   "de": "gerade eben",
@@ -6907,20 +6781,6 @@
   "zh": "正在加载排行榜…",
   "ru": "Загрузка рейтинга…",
   "ar": "جارٍ تحميل قائمة الترتيب…"
- },
- "prf_best": {
-  "de": "Beste Platzierung: #{0} · {1}",
-  "en": "Best placement: #{0} · {1}",
-  "zh": "最佳排名：#{0} · {1}",
-  "ru": "Лучшее место: #{0} · {1}",
-  "ar": "أفضل ترتيب: #{0} · {1}"
- },
- "prf_has_entry": {
-  "de": "Hier gibt es eine Platzierung",
-  "en": "Has a placement here",
-  "zh": "此处有排名",
-  "ru": "Здесь есть место в рейтинге",
-  "ar": "يوجد ترتيب هنا"
  },
  "prf_msg_menu": {
   "de": "Nachricht ins Postfach",
@@ -7132,13 +6992,6 @@
   "ru": "Удалить всю переписку с {0}? Она исчезнет только у тебя, {0} по-прежнему её видит.",
   "ar": "حذف المحادثة كاملة مع {0}؟ تُحذف عندك فقط، وسيظل {0} يراها."
  },
- "nav_chat": {
-  "de": "Chat",
-  "en": "Chat",
-  "zh": "聊天",
-  "ru": "Чат",
-  "ar": "الدردشة"
- },
  "prf_back": {
   "de": "Zurück",
   "en": "Back",
@@ -7320,13 +7173,6 @@
   "zh": "赛事",
   "ru": "ТУРНИРЫ",
   "ar": "البطولات"
- },
- "nav_tournaments_tip": {
-  "de": "Turniere auf dem Server: anmelden, einchecken, Punkte und Ergebnisse (öffnet sich im Browser)",
-  "en": "Tournaments on the server: sign up, check in, points and results (opens in the browser)",
-  "zh": "服务器上的赛事：报名、签到、积分与结果（在浏览器中打开）",
-  "ru": "Турниры на сервере: регистрация, чек-ин, очки и результаты (откроется в браузере)",
-  "ar": "البطولات على الخادم: التسجيل وتأكيد الحضور والنقاط والنتائج (تُفتح في المتصفح)"
  },
  "tour_confirm": {
   "de": "Die Turniere des Servers werden im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
@@ -7915,5 +7761,12 @@
   "zh": "启动器正在同步账号名称。请稍后再次点击“开始游戏”。",
   "ru": "Лаунчер ещё синхронизирует имена аккаунтов. Нажмите «Играть» ещё раз через пару секунд.",
   "ar": "لا يزال المشغّل يزامن أسماء الحسابات. يرجى النقر على «العب» مرة أخرى بعد لحظة."
+ },
+ "fw_query_failed": {
+  "de": "Die Windows-Firewall ließ sich nicht auslesen, die Regeln wurden nicht geprüft.",
+  "en": "The Windows Firewall could not be read, its rules were not checked.",
+  "zh": "无法读取 Windows 防火墙，未检查其规则。",
+  "ru": "Не удалось прочитать брандмауэр Windows, правила не проверены.",
+  "ar": "تعذّرت قراءة جدار حماية Windows، ولم يتم التحقق من قواعده."
  }
 }

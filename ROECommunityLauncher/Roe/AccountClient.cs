@@ -126,7 +126,6 @@ public static class AccountClient
         public string Detail => Down ? Loc.T("stat_offline") : Loc.T("info_line", Online, Matches, Searching) + (Modes != "" ? $" ({Modes})" : "");
     }
 
-    /// <summary>Suchende pro Modus ("solo-tpp:2;squad-fpp:1", "-" = keine) in Spielreihenfolge; Unbekanntes bleibt weg.</summary>
     /// <summary>Bezeichnung eines Modus wie "solo-fpp" → "Solo FPP" (lokalisiert); unbekannte Modi bereinigt.</summary>
     public static string ModeLabel(string mode)
     {
@@ -166,6 +165,7 @@ public static class AccountClient
         return list;
     }
 
+    /// <summary>Suchende pro Modus ("solo-tpp:2;squad-fpp:1", "-" = keine) in Spielreihenfolge; Unbekanntes bleibt weg.</summary>
     public static string QueueCounts(string field)
     {
         var counts = new Dictionary<string, int>();
@@ -190,7 +190,7 @@ public static class AccountClient
         foreach (var word in reply.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1))
         {
             var f = word.Split(',');
-            if (f.Length < 6 || !Regex.IsMatch(f[0], @"^\d+$") || !Regex.IsMatch(f[1], "^[a-z]{1,12}$") ||
+            if (f.Length < 6 || !Regex.IsMatch(f[0], @"^\d{1,9}$") || !Regex.IsMatch(f[1], "^[a-z]{1,12}$") ||
                 f.Skip(2).Take(3).Any(x => !Regex.IsMatch(x, @"^\d{1,9}$"))) continue;
             string name = "";
             try { name = Uri.UnescapeDataString(f[5]); } catch { }
@@ -209,8 +209,6 @@ public static class AccountClient
         }
         return list;
     }
-
-    public static List<string> FormatStats(string? reply) => ParseStats(reply).Select(r => $"{r.Title}: {r.Detail}").ToList();
 
     public static string FormatInfo(string? reply)
     {
@@ -241,14 +239,6 @@ public static class AccountClient
     }
 
     public static bool Restarting(string? info) => info != null && Regex.IsMatch(info, "(^| )restarting=[1-9]");
-
-    public static string FormatNow(string? info, string? stats)
-    {
-        var regions = FormatStats(stats);
-        var text = regions.Count == 0 ? FormatInfo(info) : string.Join(" | ", regions);
-        if (regions.Count > 0 && Restarting(info)) text += " · " + Loc.T("info_restart");
-        return text;
-    }
 
     public static string InfoServerName(string? reply)
     {
@@ -543,17 +533,5 @@ public static class AccountClient
         // Die Admin-Seite kennt en, da, de, fr, es, ru, pt; sonst Englisch
         var lang = Loc.Lang is "de" or "ru" ? Loc.Lang : "en";
         return ($"{b}/login?ticket={ticket}&lang={lang}", "");
-    }
-
-    public static async Task UpdateNamesAsync(string ip, string folder, List<RoeAccount> accounts)
-    {
-        bool changed = false;
-        foreach (var a in accounts.Where(x => x.Token != ""))
-        {
-            var reply = await InvokeAsync(ip, folder, $"NAME {a.Token}");
-            if (reply == null || (!reply.StartsWith("OK ") && reply != "DENIED")) break;
-            if (reply.StartsWith("OK ") && reply.Length > 3 && SafeName(reply[3..]) != a.Name) { a.Name = SafeName(reply[3..]); changed = true; }
-        }
-        if (changed) AccountStore.Save(folder, accounts);
     }
 }

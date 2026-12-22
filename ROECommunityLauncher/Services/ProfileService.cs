@@ -134,12 +134,6 @@ public static class ProfileService
         return FlagCache[code] = img;
     }
 
-    private static CultureInfo UiCulture()
-    {
-        try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-SA", var l => l }); }
-        catch { return CultureInfo.InvariantCulture; }
-    }
-
     /// <summary>Ländername in der Sprache des Launchers (CLDR-Tabelle, unabhängig von der Windows-Sprache).</summary>
     public static string CountryName(string code)
     {
@@ -187,17 +181,24 @@ public static class ProfileService
     private static async Task<JsonElement?> PostAsync(string supportUrl, string action, Dictionary<string, object?> body)
     {
         if (!ReportService.Community(supportUrl)) return null;
+        if (action is "me" or "unread" or "rename" && SupportGate.Closed) return null;
         var url = supportUrl.TrimEnd('/') + "/api/profile.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · profile {action}");
         body["action"] = action;
         try
         {
             using var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-            using var resp = await Http.PostAsync(url, content);
+            using var resp = await SupportGate.TrackAsync(() => Http.PostAsync(url, content));
             var text = await resp.Content.ReadAsStringAsync();
             if (text.Length > 512 * 1024) return null;
-            using var doc = JsonDocument.Parse(text);
-            return doc.RootElement.Clone();
+            JsonElement? result = null;
+            try { using var doc = JsonDocument.Parse(text); result = doc.RootElement.Clone(); }
+            finally
+            {
+                if (!resp.IsSuccessStatusCode || result is { ValueKind: JsonValueKind.Object } r && r.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.False)
+                    Log.Write($"profile {action}: HTTP {(int)resp.StatusCode} {(result is { ValueKind: JsonValueKind.Object } ? Err(result) : "")}");
+            }
+            return result;
         }
         catch (Exception ex) { Log.Write("profile: " + ex.Message); return null; }
     }
@@ -249,15 +250,33 @@ public static class ProfileService
     }
 
     /// <summary>Öffentliches Profil. null = keine Verbindung.</summary>
-    public static async Task<PlayerProfile?> GetAsync(string supportUrl, string server, string player)
+    public static async Task<PlayerProfile?> GetAsync(string supportUrl, string server, string player) =>
+        (await GetWithErrorAsync(supportUrl, server, player)).Profile;
+
+    /// <summary>Wie GetAsync, zusätzlich mit Fehlercode.</summary>
+    public static async Task<(PlayerProfile? Profile, string Error)> GetWithErrorAsync(string supportUrl, string server, string player)
     {
         var j = await PostAsync(supportUrl, "get", new() { ["server"] = server, ["player"] = player });
-        if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return null;
-        return Parse(p, j.Value.TryGetProperty("solitaire", out var s) ? s : null);
+        if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return (null, Err(j));
+        return (Parse(p, j.Value.TryGetProperty("solitaire", out var s) ? s : null), "");
     }
 
-    /// <summary>Eigenes Profil (legt es beim ersten Mal an) und ungelesene Nachrichten.</summary>
-    public static async Task<(PlayerProfile? Profile, int Unread, string Error, List<string> Owned)> MeAsync(string supportUrl, RmIdentity who)
+    private static readonly Dictionary<(string Server, string Name, string Owner), Task<(PlayerProfile? Profile, int Unread, string Error, List<string> Owned)>> MeInFlight = new();
+
+    /// <summary>Eigenes Profil (legt es beim ersten Mal an) und ungelesene Nachrichten. Gleichzeitige Aufrufe teilen sich eine Anfrage.</summary>
+    public static Task<(PlayerProfile? Profile, int Unread, string Error, List<string> Owned)> MeAsync(string supportUrl, RmIdentity who)
+    {
+        var key = (who.Server, who.Name, who.Owner);
+        lock (MeInFlight)
+        {
+            if (MeInFlight.TryGetValue(key, out var running)) return running;
+            var task = MeInFlight[key] = RequestMeAsync(supportUrl, who);
+            _ = task.ContinueWith(_ => { lock (MeInFlight) MeInFlight.Remove(key); }, TaskScheduler.Default);
+            return task;
+        }
+    }
+
+    private static async Task<(PlayerProfile? Profile, int Unread, string Error, List<string> Owned)> RequestMeAsync(string supportUrl, RmIdentity who)
     {
         var j = await PostAsync(supportUrl, "me", Who(who));
         if (!Ok(j) || !j!.Value.TryGetProperty("profile", out var p)) return (null, 0, Err(j), new());
@@ -278,7 +297,6 @@ public static class ProfileService
 
     public static async Task<bool> EraseAsync(string supportUrl, RmIdentity who) => Ok(await PostAsync(supportUrl, "erase", Who(who)));
 
-    /// <summary>Ungelesene Nachrichten. -1 = unbekannt.</summary>
     /// <summary>Ungelesene Nachrichten (-1 = unbekannt) und freigeschaltete Belohnungen (null = unbekannt).</summary>
     public static async Task<(int Unread, List<string>? Owned)> UnreadAsync(string supportUrl, RmIdentity who)
     {

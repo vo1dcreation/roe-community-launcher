@@ -11,7 +11,6 @@
     <SolidColorBrush x:Key="OrangeHoverBrush" Color="#FFA21A"/>
     <SolidColorBrush x:Key="BgBrush" Color="#080D14"/>
     <SolidColorBrush x:Key="PanelBrush" Color="#B30E1621"/>
-    <SolidColorBrush x:Key="Panel2Brush" Color="#1AFFFFFF"/>
     <SolidColorBrush x:Key="LineBrush" Color="#2EFFFFFF"/>
     <SolidColorBrush x:Key="MutedBrush" Color="#9FB0C3"/>
     <SolidColorBrush x:Key="InkBrush" Color="#0A0F16"/>
@@ -424,7 +423,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="5" x:Name="Bd" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
-              <Border.RenderTransform><ScaleTransform x:Name="Scale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+              <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
               <ContentPresenter ui:Ui.Clip="4"/>
             </Border>
             <ControlTemplate.Triggers>

@@ -50,6 +50,7 @@ public partial class MainWindow
             if (!IsVisible) return;
             await PollSocialAsync(FriendsVisible);
             await StatsTickAsync();
+            await RefreshStreamsAsync();
         };
     }
 

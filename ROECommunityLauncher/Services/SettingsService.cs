@@ -1,5 +1,6 @@
 using System.Text.Json;
 using ROECommunityLauncher.Models;
+using ROECommunityLauncher.Roe;
 
 namespace ROECommunityLauncher.Services;
 
@@ -12,7 +13,7 @@ public static class SettingsService
             if (File.Exists(AppPaths.SettingsFile))
                 return JsonSerializer.Deserialize<UserSettings>(File.ReadAllText(AppPaths.SettingsFile), Json.Options) ?? new();
         }
-        catch (Exception ex) { Log.Write("Settings laden: " + ex); }
+        catch (Exception ex) { Log.Write("Settings laden: " + ex); SafeIo.KeepBad(AppPaths.SettingsFile); }
         return new();
     }
 

@@ -64,7 +64,8 @@ public sealed class SolitaireBoard : Canvas
         Height = RowY + 440;
         Background = Brushes.Transparent;
         ClipToBounds = false;
-        _flashTimer.Tick += (_, _) => { _flashTimer.Stop(); _flashId = 0; _flashBrush = null; Render(); };
+        // Beim Ziehen nicht neu aufbauen: der Takt läuft weiter und räumt danach auf
+        _flashTimer.Tick += (_, _) => { if (_src != null) return; _flashTimer.Stop(); _flashId = 0; _flashBrush = null; Render(); };
         LostMouseCapture += (_, _) => { if (_src != null && _moved) SnapBack(); _src = null; };
     }
 
