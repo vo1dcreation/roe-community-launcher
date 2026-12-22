@@ -205,9 +205,9 @@ public static class VoiceService
             {
                 // Ohne Eintrag erkennt das Zurückspielen unsere DLL später nicht: gleich das Original zurück
                 Services.Log.Write("voice: " + ex.Message);
-                if (good) CopyChecked(OriginalPath(client), target, previous.original);
-                log(Loc.T("v_off", Loc.T("v_reason_backup")));
-                return false;
+                if (good && CopyChecked(OriginalPath(client), target, previous.original) == "") { log(Loc.T("v_off", Loc.T("v_reason_backup"))); return false; }
+                log(Loc.T("v_on_nobackup", VerifyHint));   // unsere DLL bleibt im Spiel
+                return true;
             }
             log(good ? Loc.T("v_on") : Loc.T("v_on_nobackup", VerifyHint));
             return true;

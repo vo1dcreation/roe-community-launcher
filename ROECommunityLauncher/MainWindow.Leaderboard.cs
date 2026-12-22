@@ -56,7 +56,7 @@ public partial class MainWindow
         ShowPage("leaderboard");
         // Beim erneuten Anzeigen nichts anhängen (sonst kämen jedes Mal 100 Zeilen dazu): nach 5 Minuten neu laden, sonst nur
         // eigene Platzierung und Freunde auffrischen
-        if (_lbRows.Count == 0 || DateTime.UtcNow - _lbAt > TimeSpan.FromMinutes(5)) { await LoadLeaderboardAsync(true); return; }
+        if (_lbRows.Count == 0 || DateTime.UtcNow - _lbAt > TimeSpan.FromMinutes(5)) { await LoadLeaderboardAsync(true, keep: true); return; }
         var gen = _lbGen;
         await UpdateMyPlacementAsync();
         if (gen == _lbGen) RenderLeaderboard();
@@ -67,7 +67,7 @@ public partial class MainWindow
     private string MyAccountName => (AccountBox.SelectedItem as AccountItem)?.Account?.Name ?? "";
 
     /// <summary>Lädt (falls nötig) die Auswahl des Servers und die erste Seite.</summary>
-    private async Task LoadLeaderboardAsync(bool reset)
+    private async Task LoadLeaderboardAsync(bool reset, bool keep = false)   // keep: alte Zeilen stehen lassen, bis neue da sind
     {
         if (reset) _lbGen++;
         if (_lbBase == null) return;
@@ -88,10 +88,11 @@ public partial class MainWindow
                 Pick(ref _lbTeam, _lbInfo.Teams); Pick(ref _lbView, _lbInfo.Views); Pick(ref _lbSort, _lbInfo.Sorts); Pick(ref _lbSeason, _lbInfo.Seasons);
                 BuildLbFilters();
             }
-            if (reset) { _lbRows.Clear(); _lbTotal = 0; _lbFound = null; }
-            var page = await LeaderboardService.PageAsync(_lbBase, _lbRegion, _lbTeam, _lbView, _lbSort, _lbSeason, _lbRows.Count);
+            if (reset && !keep) { _lbRows.Clear(); _lbTotal = 0; _lbFound = null; }
+            var page = await LeaderboardService.PageAsync(_lbBase, _lbRegion, _lbTeam, _lbView, _lbSort, _lbSeason, reset ? 0 : _lbRows.Count);
             if (gen != _lbGen) return;
             if (page == null) { if (_lbRows.Count == 0) ShowLbMessage(Loc.T("lb_offline")); return; }
+            if (reset) { _lbRows.Clear(); _lbFound = null; }
             foreach (var r in page.Rows) if (_lbRows.All(x => x.Rank != r.Rank || x.Name != r.Name)) _lbRows.Add(r);
             _lbTotal = page.Total;
             if (reset) _lbAt = DateTime.UtcNow;
