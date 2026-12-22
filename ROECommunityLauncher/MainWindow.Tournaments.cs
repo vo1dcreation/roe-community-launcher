@@ -135,7 +135,8 @@ public partial class MainWindow
         _recentAt = DateTime.UtcNow;
         var key = _tourKey;
         var l = await TournamentService.FinishedAsync(host);
-        if (l == null || key != _tourKey || host != TourHost) return;
+        if (key != _tourKey || host != TourHost) return;
+        if (l == null) { _recentAt = DateTime.MinValue; return; }   // Fehler: beim nächsten Öffnen gleich wieder versuchen
         _recent = l;
         if (_page == "tournaments") RenderTournamentsPage();
     }

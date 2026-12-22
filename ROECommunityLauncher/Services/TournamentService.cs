@@ -125,9 +125,10 @@ public static class TournamentService
             var list = new List<Listed>();
             if (doc.RootElement.TryGetProperty("tournaments", out var arr) && arr.ValueKind == JsonValueKind.Array)
                 foreach (var t in arr.EnumerateArray())
-                    list.Add(ParseListed(t, host));
+                    try { list.Add(ParseListed(t, host)); }
+                    catch (Exception ex) { Log.Write("tournaments finished, entry skipped: " + ex.Message); }   // ein kaputter Eintrag darf nicht alle verstecken
             var since = DateTimeOffset.UtcNow.AddDays(-30);
-            return list.Where(x => !x.State.StartsWith("cancel", StringComparison.Ordinal)
+            return list.Where(x => !x.State.StartsWith("cancel", StringComparison.Ordinal) && x.State is not ("open" or "checkin" or "running")
                                    && (Regex.IsMatch(x.State, "^(finished|done|ended|closed|complete)") || x.Winners.Count > 0)
                                    && x.Start > since)
                        .OrderByDescending(x => x.Start).Take(3).ToList();
