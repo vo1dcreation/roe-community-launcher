@@ -11,6 +11,18 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // UI-Testmodus (CI): zuerst auswerten, damit nichts davon die echten Benutzerdaten oder das Netz berührt
+        if (e.Args.Contains(UiTestMode.Arg))
+        {
+            if (!UiTestMode.TryParse(e.Args))
+            {
+                Console.Error.WriteLine(UiTestMode.Error);
+                Shutdown(2);
+                return;
+            }
+            StartUiTest();
+            return;
+        }
         // Interner Schritt eines Updates: neue Version kopiert sich in den Programmordner, ohne Fenster
         if (e.Args.Contains(UpdateInstaller.ApplyArg))
         {
@@ -97,6 +109,25 @@ public partial class App : Application
     }
 
     /// <summary>
+    /// Start im UI-Testmodus: Beispieldaten nach &lt;out&gt;/appdata schreiben, Sprache setzen, Hauptfenster direkt zeigen.
+    /// Ohne Einzelinstanz-Sperre, Ladebildschirm, Einrichtung, Infobereich und Update-Prüfung; Fehler gehen nur ins Testprotokoll,
+    /// damit kein Dialog den Testlauf blockiert.
+    /// </summary>
+    private void StartUiTest()
+    {
+        DispatcherUnhandledException += (_, ex) => { UiTestMode.Log("Unhandled: " + ex.Exception); ex.Handled = true; };
+        AppDomain.CurrentDomain.UnhandledException += (_, ex) => UiTestMode.Log("Unhandled (domain): " + ex.ExceptionObject);
+        TaskScheduler.UnobservedTaskException += (_, ex) => { UiTestMode.Log("Unobserved task: " + ex.Exception); ex.SetObserved(); };
+        UiTestMode.Prepare();
+        Loc.Set(UiTestMode.Lang);
+        var main = new MainWindow();
+        MainWindow = main;
+        main.Show();
+        main.Activate();
+        UiTestMode.Log("MainWindow shown");
+    }
+
+    /// <summary>
     /// Start mit Windows: warten, bis Windows fertig ist (Symbol im Infobereich da, Rechner mindestens 40 s an), dann
     /// Ladebildschirm abspielen und das Fenster öffnen. Zu früh angelegt bliebe es sonst schwarz.
     /// </summary>
@@ -176,6 +207,7 @@ public static class InstanceSignal
     /// <summary>Wartet im Hintergrund auf das Signal und ruft dann <paramref name="onSignal"/> auf (Hintergrund-Thread).</summary>
     public static void Listen(string name, Action onSignal)
     {
+        if (UiTestMode.Active) return;   // Testmodus: nicht mit anderen Launcher-Prozessen sprechen
         var handle = new EventWaitHandle(false, EventResetMode.AutoReset, name);
         new Thread(() => { while (true) { handle.WaitOne(); onSignal(); } }) { IsBackground = true, Name = "signal " + name }.Start();
     }

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "profile": {
+    "name": "Testpilot",
+    "launcher": true,
+    "country": "de",
+    "bio": "Spiele am liebsten Squad TPP.\nGrüße gehen raus an die Testabend-Runde!\n\nI mostly play squad TPP.",
+    "banner": "roe_polarlicht",
+    "langs": [
+      "de",
+      "en",
+      "ar"
+    ],
+    "links": {
+      "twitch": "testpilot_live",
+      "youtube": "@testpilot",
+      "discord": "testpilot"
+    },
+    "mail": "all",
+    "since": "2025-03-14",
+    "badges": [
+      {
+        "id": "rw_duo_cup_player",
+        "note": "Duo Cup 2026",
+        "at": "2026-12-18"
+      },
+      {
+        "id": "rw_early_tester",
+        "note": "",
+        "at": "2025-04-01"
+      }
+    ]
+  },
+  "solitaire": {
+    "best_ms": 187000,
+    "days": 12
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "next_poll": 300,
+  "signed_up": [
+    {
+      "tournament": {
+        "id": 101,
+        "name": "Testabend Squad Cup",
+        "state": "checkin",
+        "start_at": 2064333600,
+        "team_size": 4
+      },
+      "entry": {
+        "id": 5001,
+        "name": "Frostbyte Squad",
+        "state": "signed_up"
+      },
+      "opens_at": 1797591600,
+      "closes_at": 2064333000,
+      "page_url": "https://roe-os.de/tournaments/101",
+      "checked_in": false,
+      "can_check_in": true,
+      "check_in_reason": "open",
+      "role": "captain"
+    }
+  ]
+}

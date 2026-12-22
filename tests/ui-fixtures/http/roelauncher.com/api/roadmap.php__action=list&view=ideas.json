@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "items": [
+    {
+      "id": 1,
+      "type": "idea",
+      "status": "open",
+      "title": "Replay viewer in the launcher",
+      "body": "It would be great to open recorded matches directly from the launcher instead of the web page.",
+      "author": "Eisfuchs",
+      "score": 42,
+      "comments": 3,
+      "created": 1796817600,
+      "version": "",
+      "my_vote": 1
+    },
+    {
+      "id": 2,
+      "type": "bug",
+      "status": "open",
+      "title": "Chat scrolls to the top when a new whisper arrives",
+      "body": "Steps: open a whisper, scroll up, wait for a new line. The view jumps to the oldest line.",
+      "author": "Graupelhexe",
+      "score": 17,
+      "comments": 2,
+      "created": 1797249600,
+      "version": "",
+      "my_vote": 0
+    },
+    {
+      "id": 8,
+      "type": "idea",
+      "status": "open",
+      "title": "فكرة: دعم اللغة العربية في كل الصفحات",
+      "body": "من الجيد أن تظهر كل الصفحات من اليمين إلى اليسار.",
+      "author": "فارس_الشمال",
+      "score": 7,
+      "comments": 1,
+      "created": 1797422400,
+      "version": "",
+      "my_vote": 0
+    },
+    {
+      "id": 9,
+      "type": "idea",
+      "status": "open",
+      "title": "Per-server notification settings",
+      "body": "Mute friend notifications on some servers only.",
+      "author": "Zephyr_Nine",
+      "score": 5,
+      "comments": 0,
+      "created": 1797508800,
+      "version": "",
+      "my_vote": 0
+    },
+    {
+      "id": 10,
+      "type": "bug",
+      "status": "open",
+      "title": "Banner preview is cut off on small windows",
+      "body": "On a 1280x720 window the banner preview in the profile editor is cropped on the right.",
+      "author": "OlgaTheWolf",
+      "score": 3,
+      "comments": 0,
+      "created": 1797508800,
+      "version": "",
+      "my_vote": 0
+    }
+  ],
+  "counts": {
+    "ideas": 5,
+    "roadmap": 3,
+    "done": 2
+  }
+}

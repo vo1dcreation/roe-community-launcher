@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using ROECommunityLauncher.Services;
 
 namespace ROECommunityLauncher;
 
@@ -31,6 +32,7 @@ public partial class InputDialog : Window
 
     public static string? Ask(Window? owner, string prompt, string? problem = null, string initial = "")
     {
+        if (UiTestMode.Active) { UiTestMode.BlockedDialog("input", prompt); return null; }   // Testmodus: nie blockieren (null = abgebrochen)
         var dlg = new InputDialog(owner, prompt, problem, initial);
         return dlg.ShowDialog() == true ? dlg.Value : null;
     }

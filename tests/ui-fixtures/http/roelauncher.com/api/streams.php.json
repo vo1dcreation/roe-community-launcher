@@ -1,0 +1,49 @@
+{
+  "streams": [
+    {
+      "login": "frostbyte_tv",
+      "name": "Frostbyte",
+      "title": "Ranglistenjagd auf Platz 1: heute nur Squad FPP, Fragen im Chat willkommen",
+      "viewers": 214,
+      "lang": "de",
+      "started": "2026-12-18T09:30:00Z",
+      "thumb": "cache/twitch/frostbyte_tv.jpg?v=1797595200"
+    },
+    {
+      "login": "nordlicht_live",
+      "name": "Nordlicht",
+      "title": "Duo Cup Training mit Zuschauern",
+      "viewers": 88,
+      "lang": "en",
+      "started": "2026-12-18T10:48:00Z",
+      "thumb": "cache/twitch/nordlicht_live.jpg?v=1797595200"
+    },
+    {
+      "login": "pixelpiratin",
+      "name": "Pixelpiratin",
+      "title": "Solo-Runden bis zum Sonnenaufgang · extra langer Titel zum Prüfen des Zeilenumbruchs in der Kachel, bitte nicht kürzen",
+      "viewers": 41,
+      "lang": "en",
+      "started": "2026-12-18T08:00:00Z",
+      "thumb": "cache/twitch/pixelpiratin.jpg?v=1797595200"
+    },
+    {
+      "login": "beishan_zhibo",
+      "name": "北境猎手",
+      "title": "每日排位赛，欢迎围观",
+      "viewers": 23,
+      "lang": "zh",
+      "started": "2026-12-18T11:24:00Z",
+      "thumb": "cache/twitch/beishan_zhibo.jpg?v=1797595200"
+    },
+    {
+      "login": "dosendrache_ru",
+      "name": "Дракон из банки",
+      "title": "Тренировка перед турниром",
+      "viewers": 9,
+      "lang": "ru",
+      "started": "2026-12-18T11:42:00Z",
+      "thumb": "cache/twitch/dosendrache_ru.jpg?v=1797595200"
+    }
+  ]
+}

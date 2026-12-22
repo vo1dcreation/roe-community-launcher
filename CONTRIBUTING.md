@@ -26,6 +26,15 @@ Thanks for helping with the RoE Community Launcher! Every contribution counts: a
 
 By contributing you agree that your contribution is licensed under the GPL-3.0 like the rest of the source code.
 
+## Tests
+
+Dieser Abschnitt ist auf Deutsch, weil er sich an die Maintainer richtet.
+
+- **Unit-Tests lokal:** `dotnet test tests/ROECommunityLauncher.Tests/ROECommunityLauncher.Tests.csproj -c Release`. Auf GitHub läuft derselbe Aufruf im Workflow „Tests“ bei jedem Pull Request und Push auf `main`.
+- **Oberflächen-Check:** auf GitHub unter Actions den Workflow „Oberflächen-Check“ wählen und „Run workflow“ klicken. Der Launcher startet pro Sprache im Testmodus mit Beispieldaten, macht Screenshots (1440x900 und 1440x860) und Claude prüft sie auf abgeschnittenen Text, Überlappungen, fehlende Übersetzungen und kaputtes RTL. Bericht in der Zusammenfassung des Laufs, alle Bilder im Artefakt `ui-check-results`.
+- **Secret:** Für die Claude-Prüfung muss unter Settings → Secrets and variables → Actions das Secret `ANTHROPIC_API_KEY` angelegt sein. Fehlt es, läuft der Check ohne Claude und weist darauf hin. Mit dem Haken „review“ aus bleibt Claude ebenfalls aus.
+- **Kosten:** Pro Screenshot gibt es eine Anfrage. Was ein Lauf kostet, hängt also von der Zahl der Screenshots ab (Sprachen × Größen × Seiten); der Bericht nennt am Ende den Token-Verbrauch.
+
 ## Code of conduct
 
 Be kind and respectful. No harassment, no cheats, no piracy. We are all here because we love this game.

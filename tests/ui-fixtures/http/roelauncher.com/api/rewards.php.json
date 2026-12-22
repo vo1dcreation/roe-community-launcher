@@ -1,0 +1,130 @@
+{
+  "rewards": [
+    {
+      "id": "rw_duo_cup_player",
+      "kind": "badge",
+      "order": 10,
+      "title": {
+        "de": "Duo-Cup-Teilnehmer",
+        "en": "Duo Cup Player",
+        "zh": "双人杯选手",
+        "ru": "Участник Duo Cup",
+        "ar": "مشارك في كأس الثنائيات"
+      },
+      "hint": {
+        "de": "Beim Duo Cup mitgespielt.",
+        "en": "Played in the Duo Cup.",
+        "zh": "参加过双人杯。",
+        "ru": "Играл в Duo Cup.",
+        "ar": "شارك في كأس الثنائيات."
+      },
+      "image": "assets/rewards/rw_duo_cup_player.png",
+      "v": "1"
+    },
+    {
+      "id": "rw_duo_cup_top3",
+      "kind": "badge",
+      "order": 20,
+      "title": {
+        "de": "Duo Cup Top 3",
+        "en": "Duo Cup Top 3",
+        "zh": "双人杯前三",
+        "ru": "Duo Cup: топ-3",
+        "ar": "أفضل 3 في كأس الثنائيات"
+      },
+      "hint": {
+        "de": "Unter den ersten drei beim Duo Cup.",
+        "en": "Finished in the top three of the Duo Cup.",
+        "zh": "双人杯前三名。",
+        "ru": "Вошёл в тройку лучших Duo Cup.",
+        "ar": "ضمن أفضل ثلاثة في كأس الثنائيات."
+      },
+      "image": "assets/rewards/rw_duo_cup_top3.png",
+      "v": "1"
+    },
+    {
+      "id": "rw_early_tester",
+      "kind": "badge",
+      "order": 30,
+      "title": {
+        "de": "Früher Tester",
+        "en": "Early Tester",
+        "zh": "早期测试员",
+        "ru": "Ранний тестер",
+        "ar": "مختبر مبكر"
+      },
+      "hint": {
+        "de": "Hat den Launcher früh getestet.",
+        "en": "Tested the launcher early on.",
+        "zh": "很早就测试了启动器。",
+        "ru": "Тестировал лаунчер на раннем этапе.",
+        "ar": "اختبر المشغّل مبكرًا."
+      },
+      "image": "assets/rewards/rw_early_tester.png",
+      "v": "1"
+    },
+    {
+      "id": "rw_banner_ember",
+      "kind": "banner",
+      "order": 10,
+      "title": {
+        "de": "Glutfeld",
+        "en": "Ember Field",
+        "zh": "余烬之野",
+        "ru": "Поле углей",
+        "ar": "حقل الجمر"
+      },
+      "hint": {
+        "de": "Exklusives Titelbild für Turniersieger.",
+        "en": "Exclusive banner for tournament winners.",
+        "zh": "赛事冠军专属横幅。",
+        "ru": "Эксклюзивный баннер для победителей турниров.",
+        "ar": "لافتة حصرية لفائزي البطولات."
+      },
+      "image": "assets/rewards/rw_banner_ember.png",
+      "v": "1"
+    },
+    {
+      "id": "rw_banner_tide",
+      "kind": "banner",
+      "order": 20,
+      "title": {
+        "de": "Gezeitenkante",
+        "en": "Tide Edge",
+        "zh": "潮汐之缘",
+        "ru": "Край прилива",
+        "ar": "حافة المد"
+      },
+      "hint": {
+        "de": "Exklusives Titelbild für Teilnehmer.",
+        "en": "Exclusive banner for participants.",
+        "zh": "参赛者专属横幅。",
+        "ru": "Эксклюзивный баннер для участников.",
+        "ar": "لافتة حصرية للمشاركين."
+      },
+      "image": "assets/rewards/rw_banner_tide.png",
+      "v": "1"
+    },
+    {
+      "id": "rw_avatar_golem",
+      "kind": "avatar",
+      "order": 10,
+      "title": {
+        "de": "Steingolem",
+        "en": "Stone Golem",
+        "zh": "石头傀儡",
+        "ru": "Каменный голем",
+        "ar": "غولم حجري"
+      },
+      "hint": {
+        "de": "Exklusiver Avatar für Turniersieger.",
+        "en": "Exclusive avatar for tournament winners.",
+        "zh": "赛事冠军专属头像。",
+        "ru": "Эксклюзивный аватар для победителей турниров.",
+        "ar": "صورة رمزية حصرية لفائزي البطولات."
+      },
+      "image": "assets/rewards/rw_avatar_golem.png",
+      "v": "1"
+    }
+  ]
+}

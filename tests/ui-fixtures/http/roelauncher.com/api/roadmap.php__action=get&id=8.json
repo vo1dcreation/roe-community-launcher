@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "item": {
+    "id": 8,
+    "type": "idea",
+    "status": "open",
+    "title": "فكرة: دعم اللغة العربية في كل الصفحات",
+    "body": "من الجيد أن تظهر كل الصفحات من اليمين إلى اليسار.",
+    "author": "فارس_الشمال",
+    "score": 7,
+    "comments": 1,
+    "created": 1797422400,
+    "version": "",
+    "my_vote": 0
+  },
+  "comment_list": [
+    {
+      "author": "Nordlicht_Team",
+      "staff": true,
+      "body": "Thanks, we have this on our list.",
+      "created": 1797336000
+    }
+  ]
+}

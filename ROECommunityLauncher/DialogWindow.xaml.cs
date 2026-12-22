@@ -74,6 +74,7 @@ public static class Dlg
         MessageBoxImage image = MessageBoxImage.Information, MessageBoxResult defaultResult = MessageBoxResult.None,
         string? yesText = null, string? noText = null)
     {
+        if (UiTestMode.Active) return UiTestMode.BlockedDialog(title, text, buttons, defaultResult);   // Testmodus: nie blockieren
         try
         {
             var d = new DialogWindow(owner, text, title, buttons, image, defaultResult);

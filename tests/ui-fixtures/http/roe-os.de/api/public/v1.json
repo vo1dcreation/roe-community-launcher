@@ -1,0 +1,32 @@
+{
+  "regions": [
+    {
+      "region": "eu",
+      "name": "Europe"
+    },
+    {
+      "region": "na",
+      "name": "North America"
+    }
+  ],
+  "leaderboard": {
+    "teams": [
+      "solo",
+      "squad"
+    ],
+    "views": [
+      "tpp",
+      "fpp"
+    ],
+    "sorts": [
+      "rating",
+      "kills",
+      "survival"
+    ],
+    "seasons": [
+      "current",
+      "previous"
+    ],
+    "season_length": 30
+  }
+}

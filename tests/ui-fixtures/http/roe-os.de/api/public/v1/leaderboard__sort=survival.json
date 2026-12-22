@@ -1,0 +1,144 @@
+{
+  "updated": 1797595200,
+  "total": 15,
+  "season": {
+    "start": 1796558400
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "name": "Sturmlaeufer",
+      "value": 801,
+      "rating": 2690,
+      "kill": 990,
+      "survival": 801,
+      "badge": "gold"
+    },
+    {
+      "rank": 2,
+      "name": "Hyperion_Vanguard_of_Frozen_Peak",
+      "value": 733,
+      "rating": 2601,
+      "kill": 870,
+      "survival": 733,
+      "badge": "silver"
+    },
+    {
+      "rank": 3,
+      "name": "Graupelhexe",
+      "value": 702,
+      "rating": 2810,
+      "kill": 1210,
+      "survival": 702,
+      "badge": "bronze"
+    },
+    {
+      "rank": 4,
+      "name": "Pixel_Piratin",
+      "value": 688,
+      "rating": 2412,
+      "kill": 760,
+      "survival": 688,
+      "badge": ""
+    },
+    {
+      "rank": 5,
+      "name": "فارس_الشمال",
+      "value": 655,
+      "rating": 2330,
+      "kill": 615,
+      "survival": 655,
+      "badge": ""
+    },
+    {
+      "rank": 6,
+      "name": "北境猎手",
+      "value": 640,
+      "rating": 2644,
+      "kill": 1105,
+      "survival": 640,
+      "badge": ""
+    },
+    {
+      "rank": 7,
+      "name": "Eisfuchs",
+      "value": 610,
+      "rating": 2874,
+      "kill": 1432,
+      "survival": 610,
+      "badge": ""
+    },
+    {
+      "rank": 8,
+      "name": "Mondscheinsonate",
+      "value": 599,
+      "rating": 2150,
+      "kill": 540,
+      "survival": 599,
+      "badge": ""
+    },
+    {
+      "rank": 9,
+      "name": "Testpilot",
+      "value": 590,
+      "rating": 2488,
+      "kill": 905,
+      "survival": 590,
+      "badge": ""
+    },
+    {
+      "rank": 10,
+      "name": "DosenDrache",
+      "value": 520,
+      "rating": 2219,
+      "kill": 702,
+      "survival": 520,
+      "badge": ""
+    },
+    {
+      "rank": 11,
+      "name": "Kaltwasser",
+      "value": 512,
+      "rating": 2549,
+      "kill": 1320,
+      "survival": 512,
+      "badge": ""
+    },
+    {
+      "rank": 12,
+      "name": "OlgaTheWolf",
+      "value": 470,
+      "rating": 2377,
+      "kill": 1040,
+      "survival": 470,
+      "badge": ""
+    },
+    {
+      "rank": 13,
+      "name": "Rival_Fox",
+      "value": 455,
+      "rating": 2755,
+      "kill": 1688,
+      "survival": 455,
+      "badge": ""
+    },
+    {
+      "rank": 14,
+      "name": "Zephyr_Nine",
+      "value": 431,
+      "rating": 2284,
+      "kill": 889,
+      "survival": 431,
+      "badge": ""
+    },
+    {
+      "rank": 15,
+      "name": "Little_Owl",
+      "value": 410,
+      "rating": 2088,
+      "kill": 433,
+      "survival": 410,
+      "badge": ""
+    }
+  ]
+}

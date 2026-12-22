@@ -1,0 +1,46 @@
+# Führt die Unit-Tests des Launchers aus (tests/ROECommunityLauncher.Tests).
+name: Tests
+
+on:
+  pull_request:
+    paths:
+      - 'ROECommunityLauncher/**'
+      - 'tests/**'
+      - '*.sln'
+  push:
+    branches: [main]
+    paths:
+      - 'ROECommunityLauncher/**'
+      - 'tests/**'
+      - '*.sln'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Tests ausführen
+        run: >
+          dotnet test tests/ROECommunityLauncher.Tests/ROECommunityLauncher.Tests.csproj
+          -c Release --logger "trx;LogFileName=tests.trx" --logger "console;verbosity=normal"
+
+      - name: Prüfwerkzeug UiReview bauen
+        # Wird sonst nur im Oberflächen-Check mit API-Schlüssel gebaut; so fallen Kompilierfehler schon hier auf
+        run: dotnet build tests/UiReview/UiReview.csproj -c Release
+
+      - name: Testergebnis (trx) aufbewahren
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-results
+          path: tests/ROECommunityLauncher.Tests/TestResults/*.trx
+          if-no-files-found: warn

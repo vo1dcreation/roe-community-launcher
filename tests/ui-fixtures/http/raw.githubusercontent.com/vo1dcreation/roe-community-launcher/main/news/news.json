@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ui-test-event",
+      "type": "event",
+      "date": "2026-12-12",
+      "pinned": true,
+      "start": "2030-05-18 20:00",
+      "end": "2030-05-18 23:00",
+      "image": "images/ui-test-event.png",
+      "title": {
+        "de": "Testabend: Squad-Turnier mit Preisen",
+        "en": "Test night: squad tournament with prizes",
+        "zh": "测试之夜：小队赛与奖品",
+        "ru": "Тестовый вечер: командный турнир с призами",
+        "ar": "ليلة اختبار: بطولة فرق مع جوائز"
+      },
+      "text": {
+        "de": "Wir spielen gemeinsam auf ROE-OS. Es gibt Abzeichen für alle Teilnehmer und ein exklusives Titelbild für das Siegerteam.\n\n• Server: ROE-OS (roe-os.de)\n• Anmeldung über die Turnierseite\n• Der Countdown läuft auch im Launcher",
+        "en": "We play together on ROE-OS. Every participant gets a badge, and the winning squad gets an exclusive banner.\n\n• Server: ROE-OS (roe-os.de)\n• Sign up on the tournament page\n• The countdown also runs in the launcher",
+        "zh": "我们一起在 ROE-OS 上游玩。所有参赛者都能获得徽章，冠军小队还将获得专属横幅。\n\n• 服务器：ROE-OS (roe-os.de)\n• 在赛事页面报名\n• 启动器中也会显示倒计时",
+        "ru": "Играем вместе на ROE-OS. Все участники получат значок, а победившая команда — эксклюзивный баннер.\n\n• Сервер: ROE-OS (roe-os.de)\n• Регистрация на странице турнира\n• Обратный отсчёт виден и в лаунчере",
+        "ar": "نلعب معًا على ROE-OS. يحصل كل مشارك على شارة، ويحصل الفريق الفائز على لافتة حصرية.\n\n• الخادم: ROE-OS (roe-os.de)\n• التسجيل من صفحة البطولة\n• العدّ التنازلي يظهر أيضًا في المشغّل"
+      },
+      "link": "https://discord.gg/ringofelysium?event=0"
+    },
+    {
+      "id": "ui-test-patch",
+      "type": "patch",
+      "date": "2026-12-15",
+      "image": "images/ui-test-patch.png",
+      "title": {
+        "de": "Launcher-Update mit langem Titel, damit der Zeilenumbruch in der Kachel geprüft wird",
+        "en": "Launcher update with a deliberately long title to check line wrapping inside the tile",
+        "zh": "带有较长标题的启动器更新，用于检查卡片中的换行",
+        "ru": "Обновление лаунчера с намеренно длинным заголовком для проверки переноса строк в плитке",
+        "ar": "تحديث المشغّل بعنوان طويل عمدًا لاختبار التفاف الأسطر داخل البطاقة"
+      },
+      "text": {
+        "de": "Neu:\n• Seite „Turniere“\n• Check-in mit einem Klick\n• Abwesend-Status in der Freundesliste\n\nBehoben:\n• Rangliste lädt wieder zuverlässig\n• Umbenennungen im Spiel werden übernommen",
+        "en": "New:\n• Tournaments page\n• One-click check-in\n• Away status in the friends list\n\nFixed:\n• Leaderboard loads reliably again\n• In-game renames are picked up",
+        "zh": "新增：\n• 赛事页面\n• 一键签到\n• 好友列表中的离开状态\n\n修复：\n• 排行榜重新稳定加载\n• 游戏内改名会被同步",
+        "ru": "Новое:\n• Страница «Турниры»\n• Чек-ин в один клик\n• Статус «отошёл» в списке друзей\n\nИсправлено:\n• Таблица лидеров снова загружается стабильно\n• Переименования в игре подхватываются",
+        "ar": "جديد:\n• صفحة البطولات\n• تأكيد الحضور بنقرة واحدة\n• حالة «بعيد» في قائمة الأصدقاء\n\nتم الإصلاح:\n• تحميل لوحة الصدارة بشكل موثوق\n• اعتماد تغيير الأسماء داخل اللعبة"
+      },
+      "link": "https://github.com/vo1dcreation/roe-community-launcher/releases"
+    },
+    {
+      "id": "ui-test-maintenance",
+      "type": "maintenance",
+      "date": "2026-12-05",
+      "title": {
+        "de": "Wartung am Samstag",
+        "en": "Maintenance on Saturday",
+        "zh": "周六维护",
+        "ru": "Обслуживание в субботу",
+        "ar": "صيانة يوم السبت"
+      },
+      "text": {
+        "de": "Der Server wird am Samstag kurz neu gestartet. Laufende Matches enden vorher.",
+        "en": "The server restarts briefly on Saturday. Running matches end beforehand.",
+        "zh": "服务器将在周六短暂重启，进行中的比赛会提前结束。",
+        "ru": "В субботу сервер ненадолго перезапустится. Текущие матчи завершатся заранее.",
+        "ar": "سيُعاد تشغيل الخادم لفترة وجيزة يوم السبت وستنتهي المباريات الجارية قبل ذلك."
+      }
+    }
+  ]
+}

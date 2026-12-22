@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "item": {
+    "id": 9,
+    "type": "idea",
+    "status": "open",
+    "title": "Per-server notification settings",
+    "body": "Mute friend notifications on some servers only.",
+    "author": "Zephyr_Nine",
+    "score": 5,
+    "comments": 0,
+    "created": 1797508800,
+    "version": "",
+    "my_vote": 0
+  },
+  "comment_list": []
+}

@@ -106,7 +106,16 @@ public partial class MainWindow : Window
         InitAway();
         InitTournaments();
         InitFriends(); InitTickets(); InitNotify(); InitProfile(); InitNames();
-        FitToScreen();
+        if (UiTestMode.Active)
+        {
+            // Testmodus: feste Fenstergröße (setzt der Testlauf), danach alle Seiten durchgehen
+            OnReady(() => _ = new UiTestRunner(this, new UiTestHost(
+                ShowPage, OpenProfileAsync, () => OpenMailAsync(null), ShowSettingsTab,
+                tab => { if (tab == null) SetPanel(false); else { SetPanel(true); ShowSpTab(tab); } },
+                () => MyName,
+                async page => { if (page == "leaderboard") await LoadLeaderboardAsync(_lbRows.Count == 0); else if (page == "roadmap") await LoadRoadmapAsync(); })).RunAsync());
+        }
+        else FitToScreen();
         OnReady(async () =>
         {
             await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
@@ -132,7 +141,7 @@ public partial class MainWindow : Window
                 AddLog(Loc.T("upd_done", UpdateService.Current.ToString(3)));
                 Dlg.Show(this, Loc.T("upd_done", UpdateService.Current.ToString(3)), Loc.T("upd_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
             }
-            _ = Task.Run(() => UpdateInstaller.Cleanup());
+            if (!UiTestMode.Active) _ = Task.Run(() => UpdateInstaller.Cleanup());
             if (_u.CheckUpdates)
             {
                 if (IsVisible) await CheckUpdatesAsync(false);
@@ -243,6 +252,7 @@ public partial class MainWindow : Window
     /// <summary>Öffnet nur https-Adressen im Standardbrowser und protokolliert das.</summary>
     internal static void OpenUrl(string url)
     {
+        if (UiTestMode.Active) { UiTestMode.Log("OPEN URL blocked (no browser in UI test mode): " + url); return; }
         if (!Uri.TryCreate(url, UriKind.Absolute, out var u) || u.Scheme != Uri.UriSchemeHttps) return;
         ActivityLog.Net($"browser: {u.Host}");
         try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); } catch (Exception ex) { Services.Log.Write("open url: " + ex.Message); }
@@ -747,6 +757,7 @@ public partial class MainWindow : Window
     /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
     private async Task<bool> PlayAsync()
     {
+        if (UiTestMode.Active) { UiTestMode.Log("PLAY blocked (no game start in UI test mode)"); return false; }
         if (_busy || _installing || _playStarting) return false;
         if (_namesBusy)
         {

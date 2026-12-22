@@ -1,0 +1,163 @@
+{
+  "updated": 1797595200,
+  "running": true,
+  "players_online": 43,
+  "regions": [
+    {
+      "region": "eu",
+      "name": "Europe",
+      "up": true,
+      "online": 31,
+      "searching": 4,
+      "matches": [
+        {
+          "mode_title": "Solo",
+          "map_title": "Frozen Valley",
+          "team": "solo",
+          "view": "tpp",
+          "players": 60,
+          "alive": 34,
+          "bots": 20,
+          "bots_alive": 11,
+          "elapsed_seconds": 707.0,
+          "zone_stage": {
+            "stage": 5,
+            "last_stage": 9,
+            "next_closing_seconds": 152
+          }
+        },
+        {
+          "mode_title": "Squad",
+          "map_title": "Glacier Harbour",
+          "team": "squad",
+          "view": "fpp",
+          "players": 40,
+          "alive": 9,
+          "bots": 0,
+          "bots_alive": 0,
+          "elapsed_seconds": 1320,
+          "zone_stage": {
+            "stage": 8,
+            "last_stage": 9,
+            "next_closing_seconds": 41
+          }
+        },
+        {
+          "custom": true,
+          "name": "Testabend Scrim #2",
+          "mode_title": "Squad",
+          "map_title": "Frozen Valley",
+          "team": "squad",
+          "view": "tpp",
+          "players": 24,
+          "alive": 24,
+          "bots": 0,
+          "bots_alive": 0,
+          "elapsed_seconds": 95
+        },
+        {
+          "private": true,
+          "custom": true
+        }
+      ],
+      "open_rooms": [
+        {
+          "mode_title": "Solo",
+          "map_title": "Frozen Valley",
+          "queue": "solo-tpp",
+          "players": 38,
+          "capacity": 60,
+          "state": "starting",
+          "starts_in_seconds": 24
+        },
+        {
+          "mode_title": "Squad",
+          "map_title": "Glacier Harbour",
+          "queue": "squad-fpp",
+          "players": 12,
+          "capacity": 40,
+          "state": "waiting"
+        }
+      ],
+      "custom_rooms": [
+        {
+          "name": "Anfaenger willkommen",
+          "mode_title": "Duo",
+          "map_title": "Frozen Valley",
+          "team": "duo",
+          "view": "tpp",
+          "players": 6,
+          "capacity": 20,
+          "bots": true
+        },
+        {
+          "private": true
+        }
+      ],
+      "queues": [
+        {
+          "queue": "solo-tpp",
+          "searching": 2,
+          "longest_wait_seconds": 35
+        },
+        {
+          "queue": "squad-fpp",
+          "searching": 2,
+          "longest_wait_seconds": 118
+        },
+        {
+          "queue": "training-fpp",
+          "searching": 0,
+          "mode": "training",
+          "training": true,
+          "longest_wait_seconds": 0
+        }
+      ]
+    },
+    {
+      "region": "na",
+      "name": "North America",
+      "up": true,
+      "online": 12,
+      "searching": 1,
+      "matches": [
+        {
+          "mode_title": "Solo",
+          "map_title": "Glacier Harbour",
+          "team": "solo",
+          "view": "fpp",
+          "players": 30,
+          "alive": 17,
+          "bots": 10,
+          "bots_alive": 4,
+          "elapsed_seconds": 512,
+          "zone_stage": {
+            "stage": 4,
+            "last_stage": 9,
+            "next_closing_seconds": 75
+          }
+        }
+      ],
+      "open_rooms": [],
+      "custom_rooms": [],
+      "queues": [
+        {
+          "queue": "solo-fpp",
+          "searching": 1,
+          "longest_wait_seconds": 12
+        }
+      ]
+    },
+    {
+      "region": "as",
+      "name": "Asia",
+      "up": false,
+      "online": 0,
+      "searching": 0,
+      "matches": [],
+      "open_rooms": [],
+      "custom_rooms": [],
+      "queues": []
+    }
+  ]
+}

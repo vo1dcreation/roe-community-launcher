@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "item": {
+    "id": 5,
+    "type": "idea",
+    "status": "planned",
+    "title": "Show my K/D history as a chart",
+    "body": "A small chart on the profile page per season.",
+    "author": "Kaltwasser",
+    "score": 12,
+    "comments": 0,
+    "created": 1796558400,
+    "version": "",
+    "my_vote": 0
+  },
+  "comment_list": []
+}

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "total": 4,
+  "rows": [
+    {
+      "name": "Rival_Fox",
+      "ms": 142500,
+      "moves": 96
+    },
+    {
+      "name": "Eisfuchs",
+      "ms": 151200,
+      "moves": 104
+    },
+    {
+      "name": "Testpilot",
+      "ms": 187000,
+      "moves": 121
+    },
+    {
+      "name": "Little_Owl",
+      "ms": 245000,
+      "moves": 158
+    }
+  ],
+  "me": {
+    "rank": 3,
+    "ms": 187000,
+    "moves": 121
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "item": {
+    "id": 10,
+    "type": "bug",
+    "status": "open",
+    "title": "Banner preview is cut off on small windows",
+    "body": "On a 1280x720 window the banner preview in the profile editor is cropped on the right.",
+    "author": "OlgaTheWolf",
+    "score": 3,
+    "comments": 0,
+    "created": 1797508800,
+    "version": "",
+    "my_vote": 0
+  },
+  "comment_list": []
+}
