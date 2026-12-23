@@ -200,6 +200,16 @@ wjson(API + "/matches.json", {
                       "elapsed_seconds": 512, "zone_stage": {"stage": 4, "last_stage": 9, "next_closing_seconds": 75}}],
          "open_rooms": [], "custom_rooms": [], "queues": [{"queue": "solo-fpp", "searching": 1, "longest_wait_seconds": 12}]},
         {"region": "as", "name": "Asia", "up": False, "online": 0, "searching": 0, "matches": [], "open_rooms": [], "custom_rooms": [], "queues": []},
+    ],
+    # Matchmaking-Zeiten: eine läuft (bis in ferne Zukunft), eine zweite folgt
+    "hours": [
+        {"id": 1, "name": "EU FPP Squad MM", "region": "eu", "queue": "squad-fpp", "sized": True, "mode": "normal", "mode_title": "Normal",
+         "players": 2, "players_auto": True, "searching": 3,
+         "rotation_order": "rotate", "maps": [],
+         "rotation": [{"map": "europa", "map_title": "Europa", "mode": "pirate", "mode_title": "Grand Adventure", "weight": 1},
+                      {"map": "dione", "map_title": "Dione", "mode": "normal", "mode_title": "Normal", "weight": 1}],
+         "running": {"from": 1797588000, "until": 2064333600},
+         "coming": [{"from": 1797588000, "until": 2064333600}, {"from": 2064420000, "until": 2064438000}]},
     ]})
 
 # ---- Turniere (öffentliche Liste und eigene Anmeldungen)

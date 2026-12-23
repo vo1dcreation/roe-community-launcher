@@ -139,6 +139,34 @@ public sealed class LiveState
     public List<LiveRegion> Regions { get; init; } = new();
     public int MatchCount => Regions.Sum(r => r.Matches.Count);
     public int Searching => Regions.Sum(r => r.Searching);
+    public List<MatchHours> Hours { get; init; } = new();
+}
+
+/// <summary>Matchmaking-Zeit: In dieser Zeit spielen alle eine Warteschlange, alles andere ist geschlossen.</summary>
+public sealed class MatchHours
+{
+    public string Queue { get; init; } = "";    // z. B. "Squad FPP", leer: eine gemeinsame Warteschlange ohne Teamgröße
+    public string Region { get; init; } = "";   // z. B. "EU", leer: alle Regionen
+    public string Mode { get; init; } = "";
+    public List<string> Maps { get; init; } = new();
+    public int Players { get; init; }           // ab so vielen startet ein Match
+    public bool PlayersAuto { get; init; }      // Players gilt dann nur im Moment der Abfrage
+    public int Searching { get; init; }
+    public List<(DateTimeOffset From, DateTimeOffset Until)> Times { get; init; } = new();   // sortiert, ohne Überschneidungen
+
+    /// <summary>Die Zeit, die gerade läuft (From &lt;= now &lt; Until).</summary>
+    public (DateTimeOffset From, DateTimeOffset Until)? Current(DateTimeOffset now)
+    {
+        foreach (var t in Times) if (t.From <= now && now < t.Until) return t;
+        return null;
+    }
+
+    /// <summary>Die nächste Zeit, die noch nicht begonnen hat.</summary>
+    public (DateTimeOffset From, DateTimeOffset Until)? Next(DateTimeOffset now)
+    {
+        foreach (var t in Times) if (t.From > now) return t;
+        return null;
+    }
 }
 
 /// <summary>
@@ -212,8 +240,8 @@ public static class LeaderboardService
     }
 
     private static string Str(JsonElement e, string k, int max = 64) =>
-        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
-            ? new string((v.GetString() ?? "").Where(ch => !char.IsControl(ch)).Take(max).ToArray()).Trim() : "";
+        e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? Clean(v.GetString(), max) : "";
+    private static string Clean(string? s, int max) => new string((s ?? "").Where(ch => !char.IsControl(ch)).Take(max).ToArray()).Trim();
     // Zahlen kommen teils als Kommazahl (z. B. "elapsed_seconds": 707.0)
     private static long Num(JsonElement e, string k) =>
         e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number
@@ -332,6 +360,72 @@ public static class LeaderboardService
         return phase + " · " + Loc.T("live_zone_next", t);
     }
 
+    /// <summary>Matchmaking-Zeiten aus /matches ("hours"). Ältere Server: Feld fehlt, leere Liste. Kaputte Einträge werden übersprungen.</summary>
+    internal static List<MatchHours> ParseHours(JsonElement root)
+    {
+        var list = new List<MatchHours>();
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("hours", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+        foreach (var h in arr.EnumerateArray())
+        {
+            if (list.Count >= 10) break;
+            if (h.ValueKind != JsonValueKind.Object) continue;
+            try
+            {
+                var raw = new List<(DateTimeOffset From, DateTimeOffset Until)>();
+                void Add(JsonElement t)
+                {
+                    if (t.ValueKind != JsonValueKind.Object) return;
+                    long from = Num(t, "from"), until = Num(t, "until");
+                    if (from > 0 && until > from && until < 100_000_000_000)
+                        raw.Add((DateTimeOffset.FromUnixTimeSeconds(from), DateTimeOffset.FromUnixTimeSeconds(until)));
+                }
+                if (h.TryGetProperty("running", out var run)) Add(run);
+                if (h.TryGetProperty("coming", out var coming) && coming.ValueKind == JsonValueKind.Array)
+                    foreach (var t in coming.EnumerateArray().Take(40)) Add(t);
+                var times = new List<(DateTimeOffset From, DateTimeOffset Until)>();
+                foreach (var t in raw.OrderBy(v => v.From))
+                {
+                    if (times.Count > 0 && t.From <= times[^1].Until)
+                    {
+                        if (t.Until > times[^1].Until) times[^1] = (times[^1].From, t.Until);
+                    }
+                    else times.Add(t);
+                }
+                if (times.Count == 0) continue;
+
+                var maps = new List<string>();
+                if (h.TryGetProperty("rotation", out var rot) && rot.ValueKind == JsonValueKind.Array)
+                    foreach (var x in rot.EnumerateArray().Take(30))
+                    {
+                        if (x.ValueKind != JsonValueKind.Object) continue;
+                        var map = Str(x, "map_title", 30) is { Length: > 0 } mt ? mt : Str(x, "map", 30);
+                        if (map == "") continue;
+                        var mode = Str(x, "mode", 20);
+                        if (mode != "" && mode != "normal") map += $" ({(Str(x, "mode_title", 30) is { Length: > 0 } title ? title : mode)})";
+                        if (!maps.Contains(map)) maps.Add(map);
+                    }
+                if (maps.Count == 0 && h.TryGetProperty("maps", out var plain) && plain.ValueKind == JsonValueKind.Array)
+                    maps = plain.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String)
+                        .Select(x => Clean(x.GetString(), 30)).Where(s => s != "").Distinct().Take(30).ToList();
+
+                var sized = !(h.TryGetProperty("sized", out var sz) && sz.ValueKind == JsonValueKind.False);
+                var queue = sized ? string.Join(" ", Str(h, "queue", 24).Split('-', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(p => p is "fpp" or "tpp" ? Up(p) : Up(p[..1]) + p[1..])) : "";
+                var region = Str(h, "region", 16);
+                list.Add(new MatchHours
+                {
+                    Queue = queue, Region = region.Equals("all", StringComparison.OrdinalIgnoreCase) ? "" : Up(region),
+                    Mode = Str(h, "mode_title", 30) is { Length: > 0 } m ? m : Str(h, "mode", 20), Maps = maps,
+                    Players = (int)Math.Clamp(Num(h, "players"), 0, 1000),
+                    PlayersAuto = h.TryGetProperty("players_auto", out var pa) && pa.ValueKind == JsonValueKind.True,
+                    Searching = (int)Math.Clamp(Num(h, "searching"), 0, 100_000), Times = times.Take(20).ToList()
+                });
+            }
+            catch (Exception ex) { Log.Write("matchmaking hours: " + ex.Message); }
+        }
+        return list;
+    }
+
     /// <summary>Laufende Matches und Räume aller Regionen. null = keine Verbindung oder keine öffentliche Schnittstelle.</summary>
     public static async Task<LiveState?> MatchesAsync(string baseUrl)
     {
@@ -408,7 +502,7 @@ public static class LeaderboardService
             return new LiveState
             {
                 Running = !(r.TryGetProperty("running", out var run) && run.ValueKind == JsonValueKind.False),
-                PlayersOnline = (int)Num(r, "players_online"), Updated = Time(r, "updated"), Regions = regions
+                PlayersOnline = (int)Num(r, "players_online"), Updated = Time(r, "updated"), Regions = regions, Hours = ParseHours(r)
             };
         }
         catch { return null; }

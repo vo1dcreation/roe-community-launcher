@@ -327,6 +327,8 @@
          <TextBlock x:Name="SteamBannerText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
         </DockPanel>
        </Border>
+       <!-- Matchmaking-Zeiten: läuft gerade oder beginnt in den nächsten 24 Stunden -->
+       <Border CornerRadius="5" x:Name="HoursBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
        <!-- Eigene Turniere (ROE-OS): Anmeldung, Check-in mit Knopf, Turnierseite, Kalender -->
        <Border CornerRadius="5" x:Name="TourBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
        <!-- Nächstes Event (News-Eintrag mit "start"): Countdown in Ortszeit -->
@@ -775,6 +777,7 @@
        <TextBlock Text="{loc:T live_title}" FontSize="34" FontWeight="Black"/>
        <TextBlock x:Name="LiveIntro" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
        <TextBlock x:Name="LiveUpdated" Foreground="#718396" FontSize="11" Margin="0,2,0,16"/>
+       <Border x:Name="LiveHours" Style="{StaticResource Card}" Visibility="Collapsed"/>
        <TextBlock x:Name="LiveEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,12"/>
        <StackPanel x:Name="LiveBody">
         <WrapPanel x:Name="LiveRegionChips" Margin="0,0,0,12"/>

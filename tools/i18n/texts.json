@@ -7789,5 +7789,89 @@
   "zh": "冠军：{0}",
   "ru": "Победители: {0}",
   "ar": "الفائزون: {0}"
+ },
+ "mh_chip": {
+  "en": "MATCHMAKING HOURS",
+  "de": "MATCHMAKING-ZEIT",
+  "zh": "匹配时段",
+  "ru": "ЧАСЫ ПОДБОРА",
+  "ar": "ساعات المطابقة"
+ },
+ "mh_title": {
+  "en": "Matchmaking Hours",
+  "de": "Matchmaking-Zeiten",
+  "zh": "匹配时段",
+  "ru": "Часы подбора",
+  "ar": "ساعات المطابقة"
+ },
+ "mh_now": {
+  "en": "Right now everyone plays {0}",
+  "de": "Gerade spielen alle {0}",
+  "zh": "现在大家都在玩 {0}",
+  "ru": "Сейчас все играют {0}",
+  "ar": "الآن يلعب الجميع {0}"
+ },
+ "mh_next": {
+  "en": "Soon everyone plays {0}",
+  "de": "Bald spielen alle {0}",
+  "zh": "即将一起玩 {0}",
+  "ru": "Скоро все играют {0}",
+  "ar": "قريبًا يلعب الجميع {0}"
+ },
+ "mh_one": {
+  "en": "one shared queue",
+  "de": "eine gemeinsame Warteschlange",
+  "zh": "同一个队列",
+  "ru": "в одной общей очереди",
+  "ar": "في قائمة انتظار واحدة"
+ },
+ "mh_fill": {
+  "en": "{0} searching, starts from {1} players",
+  "de": "{0} suchen, Start ab {1} Spielern",
+  "zh": "{0} 人匹配中，满 {1} 人开始",
+  "ru": "ищут: {0}, старт от {1} игроков",
+  "ar": "يبحثون: {0}، البدء من {1} لاعبين"
+ },
+ "mh_maps": {
+  "en": "Maps: {0}",
+  "de": "Karten: {0}",
+  "zh": "地图：{0}",
+  "ru": "Карты: {0}",
+  "ar": "الخرائط: {0}"
+ },
+ "mh_solo": {
+  "en": "No team? Just search alone, you will be put into one.",
+  "de": "Kein Team? Such einfach allein, du kommst automatisch in eins.",
+  "zh": "没有队伍？直接单人匹配，系统会为你安排队伍。",
+  "ru": "Нет команды? Ищите в одиночку, вас добавят в команду.",
+  "ar": "ليس لديك فريق؟ ابحث بمفردك وستُضاف إلى فريق."
+ },
+ "mh_closed": {
+  "en": "During these hours, Training, custom games and all other queues are closed.",
+  "de": "In dieser Zeit sind Training, eigene Spiele und alle anderen Warteschlangen geschlossen.",
+  "zh": "在此期间，训练、自定义房间和其他队列均关闭。",
+  "ru": "В это время тренировка, свои игры и все остальные очереди закрыты.",
+  "ar": "خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وجميع قوائم الانتظار الأخرى."
+ },
+ "mh_closed_region": {
+  "en": "During these hours, Training, custom games, all other queues and the other regions are closed. Players from everywhere are welcome on {0}.",
+  "de": "In dieser Zeit sind Training, eigene Spiele, alle anderen Warteschlangen und die anderen Regionen geschlossen. Auf {0} sind alle willkommen.",
+  "zh": "在此期间，训练、自定义房间、其他队列和其他地区均关闭。欢迎所有玩家来 {0}。",
+  "ru": "В это время тренировка, свои игры, остальные очереди и другие регионы закрыты. На {0} рады всем.",
+  "ar": "خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وقوائم الانتظار والمناطق الأخرى. الجميع مرحّب بهم على {0}."
+ },
+ "mh_times": {
+  "en": "Next times: {0}",
+  "de": "Nächste Termine: {0}",
+  "zh": "接下来的时段：{0}",
+  "ru": "Ближайшее время: {0}",
+  "ar": "المواعيد القادمة: {0}"
+ },
+ "mh_details": {
+  "en": "DETAILS",
+  "de": "DETAILS",
+  "zh": "详情",
+  "ru": "ПОДРОБНЕЕ",
+  "ar": "التفاصيل"
  }
 }

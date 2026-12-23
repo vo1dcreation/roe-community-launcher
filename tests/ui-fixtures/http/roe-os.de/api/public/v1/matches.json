@@ -159,5 +159,51 @@
       "custom_rooms": [],
       "queues": []
     }
+  ],
+  "hours": [
+    {
+      "id": 1,
+      "name": "EU FPP Squad MM",
+      "region": "eu",
+      "queue": "squad-fpp",
+      "sized": true,
+      "mode": "normal",
+      "mode_title": "Normal",
+      "players": 2,
+      "players_auto": true,
+      "searching": 3,
+      "rotation_order": "rotate",
+      "maps": [],
+      "rotation": [
+        {
+          "map": "europa",
+          "map_title": "Europa",
+          "mode": "pirate",
+          "mode_title": "Grand Adventure",
+          "weight": 1
+        },
+        {
+          "map": "dione",
+          "map_title": "Dione",
+          "mode": "normal",
+          "mode_title": "Normal",
+          "weight": 1
+        }
+      ],
+      "running": {
+        "from": 1797588000,
+        "until": 2064333600
+      },
+      "coming": [
+        {
+          "from": 1797588000,
+          "until": 2064333600
+        },
+        {
+          "from": 2064420000,
+          "until": 2064438000
+        }
+      ]
+    }
   ]
 }

@@ -1120,6 +1120,18 @@ internal static class Strings
         ["tc_recent"] = "Zuletzt beendet",
         ["tc_chip_finished"] = "BEENDET",
         ["tc_winners"] = "Sieger: {0}",
+        ["mh_chip"] = "MATCHMAKING-ZEIT",
+        ["mh_title"] = "Matchmaking-Zeiten",
+        ["mh_now"] = "Gerade spielen alle {0}",
+        ["mh_next"] = "Bald spielen alle {0}",
+        ["mh_one"] = "eine gemeinsame Warteschlange",
+        ["mh_fill"] = "{0} suchen, Start ab {1} Spielern",
+        ["mh_maps"] = "Karten: {0}",
+        ["mh_solo"] = "Kein Team? Such einfach allein, du kommst automatisch in eins.",
+        ["mh_closed"] = "In dieser Zeit sind Training, eigene Spiele und alle anderen Warteschlangen geschlossen.",
+        ["mh_closed_region"] = "In dieser Zeit sind Training, eigene Spiele, alle anderen Warteschlangen und die anderen Regionen geschlossen. Auf {0} sind alle willkommen.",
+        ["mh_times"] = "Nächste Termine: {0}",
+        ["mh_details"] = "DETAILS",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2237,6 +2249,18 @@ internal static class Strings
         ["tc_recent"] = "Recently finished",
         ["tc_chip_finished"] = "FINISHED",
         ["tc_winners"] = "Winners: {0}",
+        ["mh_chip"] = "MATCHMAKING HOURS",
+        ["mh_title"] = "Matchmaking Hours",
+        ["mh_now"] = "Right now everyone plays {0}",
+        ["mh_next"] = "Soon everyone plays {0}",
+        ["mh_one"] = "one shared queue",
+        ["mh_fill"] = "{0} searching, starts from {1} players",
+        ["mh_maps"] = "Maps: {0}",
+        ["mh_solo"] = "No team? Just search alone, you will be put into one.",
+        ["mh_closed"] = "During these hours, Training, custom games and all other queues are closed.",
+        ["mh_closed_region"] = "During these hours, Training, custom games, all other queues and the other regions are closed. Players from everywhere are welcome on {0}.",
+        ["mh_times"] = "Next times: {0}",
+        ["mh_details"] = "DETAILS",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3354,6 +3378,18 @@ internal static class Strings
         ["tc_recent"] = "最近结束",
         ["tc_chip_finished"] = "已结束",
         ["tc_winners"] = "冠军：{0}",
+        ["mh_chip"] = "匹配时段",
+        ["mh_title"] = "匹配时段",
+        ["mh_now"] = "现在大家都在玩 {0}",
+        ["mh_next"] = "即将一起玩 {0}",
+        ["mh_one"] = "同一个队列",
+        ["mh_fill"] = "{0} 人匹配中，满 {1} 人开始",
+        ["mh_maps"] = "地图：{0}",
+        ["mh_solo"] = "没有队伍？直接单人匹配，系统会为你安排队伍。",
+        ["mh_closed"] = "在此期间，训练、自定义房间和其他队列均关闭。",
+        ["mh_closed_region"] = "在此期间，训练、自定义房间、其他队列和其他地区均关闭。欢迎所有玩家来 {0}。",
+        ["mh_times"] = "接下来的时段：{0}",
+        ["mh_details"] = "详情",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4471,6 +4507,18 @@ internal static class Strings
         ["tc_recent"] = "Недавно завершённые",
         ["tc_chip_finished"] = "ЗАВЕРШЁН",
         ["tc_winners"] = "Победители: {0}",
+        ["mh_chip"] = "ЧАСЫ ПОДБОРА",
+        ["mh_title"] = "Часы подбора",
+        ["mh_now"] = "Сейчас все играют {0}",
+        ["mh_next"] = "Скоро все играют {0}",
+        ["mh_one"] = "в одной общей очереди",
+        ["mh_fill"] = "ищут: {0}, старт от {1} игроков",
+        ["mh_maps"] = "Карты: {0}",
+        ["mh_solo"] = "Нет команды? Ищите в одиночку, вас добавят в команду.",
+        ["mh_closed"] = "В это время тренировка, свои игры и все остальные очереди закрыты.",
+        ["mh_closed_region"] = "В это время тренировка, свои игры, остальные очереди и другие регионы закрыты. На {0} рады всем.",
+        ["mh_times"] = "Ближайшее время: {0}",
+        ["mh_details"] = "ПОДРОБНЕЕ",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5588,6 +5636,18 @@ internal static class Strings
         ["tc_recent"] = "انتهت مؤخرًا",
         ["tc_chip_finished"] = "انتهت",
         ["tc_winners"] = "الفائزون: {0}",
+        ["mh_chip"] = "ساعات المطابقة",
+        ["mh_title"] = "ساعات المطابقة",
+        ["mh_now"] = "الآن يلعب الجميع {0}",
+        ["mh_next"] = "قريبًا يلعب الجميع {0}",
+        ["mh_one"] = "في قائمة انتظار واحدة",
+        ["mh_fill"] = "يبحثون: {0}، البدء من {1} لاعبين",
+        ["mh_maps"] = "الخرائط: {0}",
+        ["mh_solo"] = "ليس لديك فريق؟ ابحث بمفردك وستُضاف إلى فريق.",
+        ["mh_closed"] = "خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وجميع قوائم الانتظار الأخرى.",
+        ["mh_closed_region"] = "خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وقوائم الانتظار والمناطق الأخرى. الجميع مرحّب بهم على {0}.",
+        ["mh_times"] = "المواعيد القادمة: {0}",
+        ["mh_details"] = "التفاصيل",
     };
 
 }
