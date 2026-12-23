@@ -2,6 +2,29 @@
   "version": 1,
   "items": [
     {
+      "id": "matchmaking-hours",
+      "type": "event",
+      "date": "2026-12-23",
+      "start": "2026-12-23 19:00",
+      "end": "2026-12-23 23:59",
+      "image": "images/matchmaking-hours.jpg",
+      "title": {
+        "de": "Matchmaking-Zeiten: ab heute spielen alle zusammen",
+        "en": "Matchmaking Hours: everyone plays together, starting today",
+        "zh": "匹配时段：从今天起大家一起玩",
+        "ru": "Часы подбора: с сегодняшнего дня играем все вместе",
+        "ar": "ساعات المطابقة: ابتداءً من اليوم نلعب جميعًا معًا"
+      },
+      "text": {
+        "de": "Ab heute gibt es auf ROE-OS feste Zeiten, in denen alle dieselbe Warteschlange spielen. So werden die Matches voller und du wartest kürzer.\n\n• Wann: vorerst jeden Dienstag, Mittwoch und Donnerstag, 19:00 bis 0:00 Uhr (deutsche Zeit)\n• Was: Squad FPP auf dem EU-Server\n• Karten im Wechsel: Europa (Grand Adventure), Dione und Vera\n• Kein Squad? Such einfach allein, du kommst automatisch in ein Team\n\nGut zu wissen: In dieser Zeit sind Training, eigene Spiele, die anderen Warteschlangen und der NA-Server geschlossen. NA-Spieler sind auf EU herzlich willkommen. Danach ist alles wieder offen.\n\nNeu ist auch der schlauere Matchstart: Der Server schaut, wie viele Spieler gerade da sind. Kommen wahrscheinlich noch welche dazu, wartet er kurz. Wartet jemand schon lange, geht es auch mit weniger Spielern los.\n\nBis heute Abend!",
+        "en": "Starting today, ROE-OS has fixed hours in which everyone plays the same queue. That means fuller matches and shorter waiting times.\n\n• When: for now every Tuesday, Wednesday and Thursday, 7:00 pm to midnight (CET)\n• What: Squad FPP on the EU server\n• Maps in rotation: Europa (Grand Adventure), Dione and Vera\n• No squad? Just search alone, you will be put into a team\n\nGood to know: during these hours, Training, custom games, the other queues and the NA server are closed. NA players are very welcome on EU. Afterwards everything opens again.\n\nMatches also start smarter: the server looks at how many players are around. If more are likely to join, it waits a little. If someone has been waiting for a long time, it starts with fewer players.\n\nSee you tonight!",
+        "zh": "从今天起，ROE-OS 设有固定时段，所有人都在同一个队列中匹配。这样对局人数更多，等待时间更短。\n\n• 时间：目前为每周二、周三、周四，中欧时间 19:00 至 24:00\n• 模式：EU 服务器 Squad FPP\n• 地图轮换：Europa（Grand Adventure）、Dione 和 Vera\n• 没有队伍？直接单人匹配，系统会为你安排队伍\n\n请注意：在此期间，训练、自定义房间、其他队列和 NA 服务器均关闭。欢迎 NA 玩家来 EU 一起玩。时段结束后一切恢复开放。\n\n对局开始的方式也更智能：服务器会查看当前有多少玩家。如果可能还有人加入，会稍等片刻；如果有人已经等了很久，人数较少也会开始。\n\n今晚见！",
+        "ru": "С сегодняшнего дня на ROE-OS есть часы, когда все играют в одной очереди. Матчи будут полнее, а ждать придётся меньше.\n\n• Когда: пока каждый вторник, среду и четверг с 19:00 до 00:00 (CET)\n• Что: Squad FPP на сервере EU\n• Карты по очереди: Europa (Grand Adventure), Dione и Vera\n• Нет отряда? Ищите в одиночку, вас добавят в команду\n\nВажно: в это время тренировка, свои игры, остальные очереди и сервер NA закрыты. Игрокам с NA рады на EU. Потом всё снова откроется.\n\nМатчи теперь начинаются умнее: сервер смотрит, сколько игроков сейчас в сети. Если скоро могут подойти ещё, он немного подождёт. Если кто-то ждёт уже долго, матч начнётся и с меньшим числом игроков.\n\nДо вечера!",
+        "ar": "ابتداءً من اليوم توجد على ROE-OS ساعات ثابتة يلعب فيها الجميع في قائمة الانتظار نفسها. هكذا تكتمل المباريات أكثر ويقلّ الانتظار.\n\n• متى: حاليًا كل ثلاثاء وأربعاء وخميس من 19:00 حتى 00:00 بتوقيت وسط أوروبا\n• ماذا: ‏Squad FPP على خادم EU\n• الخرائط بالتناوب: ‏Europa (Grand Adventure)‎ وDione وVera\n• ليس لديك فريق؟ ابحث بمفردك وستُضاف إلى فريق\n\nمن المهم أن تعرف: خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وقوائم الانتظار الأخرى وخادم NA. لاعبو NA مرحّب بهم على EU. وبعدها يُفتح كل شيء من جديد.\n\nوأصبح بدء المباريات أذكى: ينظر الخادم إلى عدد اللاعبين الموجودين. إن كان من المرجّح أن ينضم المزيد ينتظر قليلًا، وإن كان أحدهم ينتظر منذ مدة طويلة تبدأ المباراة بعدد أقل.\n\nنراكم الليلة!"
+      },
+      "link": "https://roe-os.de/"
+    },
+    {
       "id": "game-night-4",
       "type": "event",
       "date": "2026-12-22",

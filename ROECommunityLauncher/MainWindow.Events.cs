@@ -93,7 +93,7 @@ public partial class MainWindow
     {
         var now = DateTimeOffset.Now;
         // Ein Event zum selben Turnier, das schon die Turnierleiste zeigt, nicht doppelt anzeigen
-        var ev = _news.Where(n => n.Start != null && n.End > now && !SameAsTourBanner(n.TitleText) && !(_hoursFrom is { } hf && n.Start is { } ns && (ns - hf).Duration() < TimeSpan.FromMinutes(2))).OrderBy(n => n.Start).FirstOrDefault();
+        var ev = _news.Where(n => n.Start != null && n.End > now && !SameAsTourBanner(n.TitleText) && !(_hoursFrom is { } hf && n.Id.StartsWith("matchmaking", StringComparison.OrdinalIgnoreCase) && n.Start is { } ns && (ns - hf).Duration() < TimeSpan.FromMinutes(2))).OrderBy(n => n.Start).FirstOrDefault();
         _eventId = ev?.Id;
         EventBanner.Visibility = ev != null ? Visibility.Visible : Visibility.Collapsed;
         if (ev == null) { _eventTimer.Stop(); return; }

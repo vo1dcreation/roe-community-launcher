@@ -46,7 +46,8 @@ public partial class MainWindow
         return region != "" ? Loc.T("mh_one") + " " + HoursLtr(region) : Loc.T("mh_one");
     }
 
-    private static string HoursFill(MatchHours h) => h.Players > 0 ? Loc.T("mh_fill", h.Searching, h.Players) : "";
+    // Server nicht erreichbar: die Zahl der Suchenden wäre veraltet
+    private string HoursFill(MatchHours h) => h.Players > 0 && _liveAvailable != false ? Loc.T("mh_fill", h.Searching, h.Players) : "";
 
     private void RenderHoursBanner(List<MatchHours> hours, DateTimeOffset now)
     {
