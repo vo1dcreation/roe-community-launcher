@@ -2,6 +2,27 @@
   "version": 1,
   "items": [
     {
+      "id": "better-fps",
+      "type": "info",
+      "date": "2026-12-24",
+      "link": "https://roe-os.de/",
+      "image": "images/better-fps.jpg",
+      "title": {
+        "de": "Mehr FPS: Dein PC hat jetzt weniger zu tun",
+        "en": "Better FPS: your PC now has less to do",
+        "zh": "帧数提升：你的电脑负担更轻了",
+        "ru": "Больше FPS: вашему ПК теперь легче",
+        "ar": "إطارات أكثر: حاسوبك يعمل الآن بجهد أقل"
+      },
+      "text": {
+        "de": "Barrufet hat seinen Server roe-os.de verbessert, und das Spiel läuft dort jetzt spürbar flüssiger. Bisher musste dein PC alle Bots und Fahrzeuge der ganzen Karte mitrechnen, auch die am anderen Ende. Damit ist Schluss.\n\n• Bots werden nur noch im Umkreis von etwa 1 km geladen, genau wie echte Spieler\n• Autos und Boote ebenfalls nur im Umkreis von etwa 1 km. Die Autos deiner Teamkameraden siehst du immer\n• Weit entfernte Seilbahnen auf Dione werden seltener aktualisiert\n\nEin Beispiel: Auf Europa bekam dein Spiel zum Start alle rund 171 Autos geschickt. Jetzt sind es etwa 28 gleichzeitig.\n\nAm deutlichsten merkst du es in Matches mit vielen Bots. Im Test stiegen die FPS dort von rund 140 auf bis zu 280, in normalen Matches um etwa die Hälfte. Wie viel es bei dir ausmacht, hängt von deinem PC ab.\n\nDu musst nichts tun, die Verbesserung läuft auf dem Server.\n\nDiese Arbeit stammt komplett von Barrufet. Wir geben die Nachricht nur weiter, damit alle im Launcher sie lesen können. Danke, Barrufet! Viel Spaß und schöne Feiertage!",
+        "en": "Barrufet has improved his server roe-os.de, and the game now runs noticeably smoother there. Until now your PC had to keep track of every bot and vehicle on the whole map, even those at the far end. That is over.\n\n• Bots are only loaded within about 1 km, just like real players\n• Cars and boats are also only loaded within about 1 km. Your teammates' cars always show\n• Faraway cable cars on Dione are updated less often\n\nAn example: on Europa your game used to receive all of the roughly 171 cars at the start of a match. Now it is about 28 at a time.\n\nYou will notice it most in matches with many bots. In a test, FPS there went from around 140 to up to 280, and in regular matches they rose by about half. How much you gain depends on your PC.\n\nThere is nothing you need to do, the improvement runs on the server.\n\nThis is entirely Barrufet's work. We are only passing the news on so that everyone using the launcher can read it. Thank you, Barrufet! Have fun and happy holidays!",
+        "zh": "Barrufet 改进了他的服务器 roe-os.de，现在在那里玩游戏明显更流畅了。以前你的电脑需要处理整张地图上的所有机器人和载具，哪怕它们远在地图另一端。现在不用了。\n\n• 机器人只在约 1 公里范围内加载，与真实玩家相同\n• 汽车和船只同样只在约 1 公里范围内加载，队友的车辆始终可见\n• Dione 上远处的缆车更新频率降低\n\n举个例子：在 Europa，以前对局开始时游戏会收到全部约 171 辆车的数据，现在同时只有约 28 辆。\n\n在机器人较多的对局中效果最明显。测试中帧数从约 140 提升到最高 280，普通对局提升约一半。具体提升取决于你的电脑。\n\n你无需做任何操作，这项改进在服务器端运行。\n\n这项工作完全由 Barrufet 完成。我们只是转达消息，让所有启动器用户都能看到。谢谢你，Barrufet！祝大家玩得开心，节日快乐！",
+        "ru": "Barrufet улучшил свой сервер roe-os.de, и игра там теперь идёт заметно плавнее. Раньше вашему ПК приходилось обрабатывать всех ботов и весь транспорт на карте, даже на другом её конце. Больше не нужно.\n\n• Боты загружаются только в радиусе около 1 км, как и живые игроки\n• Машины и лодки тоже загружаются только в радиусе около 1 км. Машины вашей команды видны всегда\n• Далёкие канатные дороги на Dione обновляются реже\n\nПример: на Europa игра в начале матча получала данные обо всех машинах, их около 171. Теперь одновременно их примерно 28.\n\nСильнее всего это заметно в матчах с большим числом ботов. В тесте FPS там выросли примерно со 140 до 280 в лучшем случае, а в обычных матчах примерно в полтора раза. Прирост зависит от вашего ПК.\n\nДелать ничего не нужно, улучшение работает на сервере.\n\nЭто полностью работа Barrufet. Мы лишь передаём новость, чтобы её увидели все пользователи лаунчера. Спасибо, Barrufet! Приятной игры и с праздниками!",
+        "ar": "حسّن Barrufet خادمه roe-os.de، وأصبحت اللعبة عليه أكثر سلاسة بشكل ملحوظ. كان على حاسوبك سابقًا متابعة جميع البوتات والمركبات على الخريطة كلها، حتى الموجودة في الطرف الآخر. انتهى ذلك الآن.\n\n• تُحمَّل البوتات فقط ضمن نطاق 1 كم تقريبًا، تمامًا مثل اللاعبين الحقيقيين\n• وكذلك السيارات والقوارب ضمن نطاق 1 كم تقريبًا، أما سيارات زملائك في الفريق فتظهر دائمًا\n• تُحدَّث عربات التلفريك البعيدة على Dione بوتيرة أقل\n\nمثال: على Europa كانت لعبتك تستقبل في بداية المباراة جميع السيارات، وعددها نحو 171. أما الآن فنحو 28 في الوقت نفسه.\n\nستلاحظ الفرق أكثر في المباريات التي تضم بوتات كثيرة. في أحد الاختبارات ارتفع معدل الإطارات من نحو 140 إلى ما يصل إلى 280، وفي المباريات العادية بنحو النصف. يعتمد مقدار التحسن على حاسوبك.\n\nلا يلزمك فعل أي شيء، فالتحسين يعمل على الخادم.\n\nهذا العمل كله من إنجاز Barrufet. نحن ننقل الخبر فقط ليتمكن جميع مستخدمي المشغّل من قراءته. شكرًا Barrufet! نتمنى لكم وقتًا ممتعًا وأعيادًا سعيدة!"
+      }
+    },
+    {
       "id": "matchmaking-hours",
       "type": "event",
       "date": "2026-12-23",
