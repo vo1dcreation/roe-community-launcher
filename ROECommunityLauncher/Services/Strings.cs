@@ -1132,6 +1132,10 @@ internal static class Strings
         ["mh_closed_region"] = "In dieser Zeit sind Training, eigene Spiele, alle anderen Warteschlangen und die anderen Regionen geschlossen. Auf {0} sind alle willkommen.",
         ["mh_times"] = "Nächste Termine: {0}",
         ["mh_details"] = "DETAILS",
+        ["mh_views"] = "Im Wechsel: {0}",
+        ["mh_min"] = "{0} Min.",
+        ["mh_switch"] = "ab {1} {0}",
+        ["mh_small"] = "Bei weniger als {1} Spielern wird als {0} gespielt.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2261,6 +2265,10 @@ internal static class Strings
         ["mh_closed_region"] = "During these hours, Training, custom games, all other queues and the other regions are closed. Players from everywhere are welcome on {0}.",
         ["mh_times"] = "Next times: {0}",
         ["mh_details"] = "DETAILS",
+        ["mh_views"] = "In turn: {0}",
+        ["mh_min"] = "{0} min",
+        ["mh_switch"] = "{0} from {1}",
+        ["mh_small"] = "With fewer than {1} players, matches are played as {0}.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3390,6 +3398,10 @@ internal static class Strings
         ["mh_closed_region"] = "在此期间，训练、自定义房间、其他队列和其他地区均关闭。欢迎所有玩家来 {0}。",
         ["mh_times"] = "接下来的时段：{0}",
         ["mh_details"] = "详情",
+        ["mh_views"] = "轮流进行：{0}",
+        ["mh_min"] = "{0} 分钟",
+        ["mh_switch"] = "{1} 起 {0}",
+        ["mh_small"] = "少于 {1} 名玩家时，以 {0} 模式进行。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4519,6 +4531,10 @@ internal static class Strings
         ["mh_closed_region"] = "В это время тренировка, свои игры, остальные очереди и другие регионы закрыты. На {0} рады всем.",
         ["mh_times"] = "Ближайшее время: {0}",
         ["mh_details"] = "ПОДРОБНЕЕ",
+        ["mh_views"] = "По очереди: {0}",
+        ["mh_min"] = "{0} мин",
+        ["mh_switch"] = "с {1} {0}",
+        ["mh_small"] = "Если игроков меньше {1}, матч проходит в режиме {0}.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5648,6 +5664,10 @@ internal static class Strings
         ["mh_closed_region"] = "خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وقوائم الانتظار والمناطق الأخرى. الجميع مرحّب بهم على {0}.",
         ["mh_times"] = "المواعيد القادمة: {0}",
         ["mh_details"] = "التفاصيل",
+        ["mh_views"] = "بالتناوب: {0}",
+        ["mh_min"] = "{0} دقيقة",
+        ["mh_switch"] = "{0} ابتداءً من {1}",
+        ["mh_small"] = "إذا كان عدد اللاعبين أقل من {1} تُلعب المباراة بنظام {0}.",
     };
 
 }

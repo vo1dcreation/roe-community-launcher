@@ -203,7 +203,68 @@
           "from": 2064420000,
           "until": 2064438000
         }
-      ]
+      ],
+      "small": {
+        "size": "duo",
+        "below": 14
+      },
+      "views": [
+        {
+          "queue": "squad-fpp",
+          "minutes": 90
+        },
+        {
+          "queue": "squad-tpp",
+          "minutes": 60
+        }
+      ],
+      "view_change": {
+        "at": 2064330000,
+        "queue": "squad-tpp"
+      }
+    },
+    {
+      "id": 2,
+      "name": "EU TPP Squad MM",
+      "region": "eu",
+      "queue": "squad-tpp",
+      "sized": true,
+      "mode": "normal",
+      "mode_title": "Normal",
+      "players": 2,
+      "players_auto": true,
+      "searching": 0,
+      "rotation_order": "rotate",
+      "maps": [],
+      "rotation": [
+        {
+          "map": "europa",
+          "map_title": "Europa",
+          "mode": "pirate",
+          "mode_title": "Grand Adventure",
+          "weight": 1
+        },
+        {
+          "map": "dione",
+          "map_title": "Dione",
+          "mode": "normal",
+          "mode_title": "Normal",
+          "weight": 1
+        }
+      ],
+      "running": null,
+      "coming": [
+        {
+          "from": 2064506400,
+          "until": 2064520800
+        }
+      ],
+      "small": {
+        "size": "duo",
+        "below": 14
+      },
+      "views": null,
+      "view_change": null
     }
   ]
 }

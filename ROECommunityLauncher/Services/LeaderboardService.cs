@@ -153,6 +153,25 @@ public sealed class MatchHours
     public bool PlayersAuto { get; init; }      // Players gilt dann nur im Moment der Abfrage
     public int Searching { get; init; }
     public List<(DateTimeOffset From, DateTimeOffset Until)> Times { get; init; } = new();   // sortiert, ohne Überschneidungen
+    public List<(string Queue, int Minutes)> Views { get; init; } = new();   // FPP und TPP im Wechsel, leer: kein Wechsel
+    public string SmallSize { get; init; } = "";    // z. B. "Duo": so wird bei wenigen Spielern gespielt
+    public int SmallBelow { get; init; }            // ... bei weniger als so vielen, 0 = aus
+    public (DateTimeOffset At, string Queue)? ViewChange { get; init; }   // der nächste Wechsel
+
+    /// <summary>Was in der laufenden Zeit gespielt wird: nach dem Wechsel dessen Warteschlange, sonst Queue.</summary>
+    public string QueueAt(DateTimeOffset now) =>
+        Current(now) != null && ViewChange is { } v && v.At <= now ? v.Queue : Queue;
+
+    /// <summary>Was in einer kommenden Zeit gespielt wird, mit Wechsel z. B. "Squad FPP + TPP".</summary>
+    public string ComingQueue()
+    {
+        var queues = Views.Select(v => v.Queue).Distinct().ToList();
+        if (queues.Count == 0) return Queue;
+        var parts = queues.Select(q => q.Split(' ', 2)).ToList();
+        if (parts.All(p => p.Length == 2 && p[0] == parts[0][0]))
+            return parts[0][0] + " " + string.Join(" + ", parts.Select(p => p[1]));
+        return string.Join(" + ", queues);
+    }
 
     /// <summary>Die Zeit, die gerade läuft (From &lt;= now &lt; Until).</summary>
     public (DateTimeOffset From, DateTimeOffset Until)? Current(DateTimeOffset now)
@@ -360,6 +379,10 @@ public static class LeaderboardService
         return phase + " · " + Loc.T("live_zone_next", t);
     }
 
+    /// <summary>"squad-fpp" wird zu "Squad FPP".</summary>
+    private static string QueueText(string raw) =>
+        string.Join(" ", raw.Split('-', StringSplitOptions.RemoveEmptyEntries).Select(p => p is "fpp" or "tpp" ? Up(p) : Up(p[..1]) + p[1..]));
+
     /// <summary>Matchmaking-Zeiten aus /matches ("hours"). Ältere Server: Feld fehlt, leere Liste. Kaputte Einträge werden übersprungen.</summary>
     internal static List<MatchHours> ParseHours(JsonElement root)
     {
@@ -409,8 +432,35 @@ public static class LeaderboardService
                         .Select(x => Clean(x.GetString(), 30)).Where(s => s != "").Distinct().Take(30).ToList();
 
                 var sized = !(h.TryGetProperty("sized", out var sz) && sz.ValueKind == JsonValueKind.False);
-                var queue = sized ? string.Join(" ", Str(h, "queue", 24).Split('-', StringSplitOptions.RemoveEmptyEntries)
-                    .Select(p => p is "fpp" or "tpp" ? Up(p) : Up(p[..1]) + p[1..])) : "";
+                var queue = sized ? QueueText(Str(h, "queue", 24)) : "";
+
+                var views = new List<(string Queue, int Minutes)>();
+                if (sized && h.TryGetProperty("views", out var vs) && vs.ValueKind == JsonValueKind.Array)
+                    foreach (var x in vs.EnumerateArray().Take(30))
+                    {
+                        if (x.ValueKind != JsonValueKind.Object) continue;
+                        var q = QueueText(Str(x, "queue", 24));
+                        var minutes = Num(x, "minutes");
+                        if (q != "" && minutes is >= 1 and <= 1440 && views.Count < 6) views.Add((q, (int)minutes));
+                    }
+                if (views.Count < 2) views.Clear();
+
+                var smallSize = ""; var smallBelow = 0;
+                if (h.TryGetProperty("small", out var small) && small.ValueKind == JsonValueKind.Object)
+                {
+                    var size = Str(small, "size", 12);
+                    var below = (int)Math.Clamp(Num(small, "below"), 0, 1000);
+                    if (size != "" && below > 0) { smallSize = Up(size[..1]) + size[1..]; smallBelow = below; }
+                }
+
+                (DateTimeOffset At, string Queue)? change = null;
+                if (sized && h.TryGetProperty("view_change", out var vc) && vc.ValueKind == JsonValueKind.Object)
+                {
+                    var at = Num(vc, "at");
+                    var q = QueueText(Str(vc, "queue", 24));
+                    if (at > 0 && at < 100_000_000_000 && q != "") change = (DateTimeOffset.FromUnixTimeSeconds(at), q);
+                }
+
                 var region = Str(h, "region", 16);
                 list.Add(new MatchHours
                 {
@@ -418,7 +468,8 @@ public static class LeaderboardService
                     Mode = Str(h, "mode_title", 30) is { Length: > 0 } m ? m : Str(h, "mode", 20), Maps = maps,
                     Players = (int)Math.Clamp(Num(h, "players"), 0, 1000),
                     PlayersAuto = h.TryGetProperty("players_auto", out var pa) && pa.ValueKind == JsonValueKind.True,
-                    Searching = (int)Math.Clamp(Num(h, "searching"), 0, 100_000), Times = times.Take(20).ToList()
+                    Searching = (int)Math.Clamp(Num(h, "searching"), 0, 100_000), Times = times.Take(20).ToList(),
+                    Views = views, SmallSize = smallSize, SmallBelow = smallBelow, ViewChange = change
                 });
             }
             catch (Exception ex) { Log.Write("matchmaking hours: " + ex.Message); }

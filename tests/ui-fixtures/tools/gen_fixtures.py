@@ -201,7 +201,7 @@ wjson(API + "/matches.json", {
          "open_rooms": [], "custom_rooms": [], "queues": [{"queue": "solo-fpp", "searching": 1, "longest_wait_seconds": 12}]},
         {"region": "as", "name": "Asia", "up": False, "online": 0, "searching": 0, "matches": [], "open_rooms": [], "custom_rooms": [], "queues": []},
     ],
-    # Matchmaking-Zeiten: eine läuft (bis in ferne Zukunft), eine zweite folgt
+    # Matchmaking-Zeiten: eine läuft (bis in ferne Zukunft, mit FPP/TPP-Wechsel), eine zweite folgt
     "hours": [
         {"id": 1, "name": "EU FPP Squad MM", "region": "eu", "queue": "squad-fpp", "sized": True, "mode": "normal", "mode_title": "Normal",
          "players": 2, "players_auto": True, "searching": 3,
@@ -209,7 +209,18 @@ wjson(API + "/matches.json", {
          "rotation": [{"map": "europa", "map_title": "Europa", "mode": "pirate", "mode_title": "Grand Adventure", "weight": 1},
                       {"map": "dione", "map_title": "Dione", "mode": "normal", "mode_title": "Normal", "weight": 1}],
          "running": {"from": 1797588000, "until": 2064333600},
-         "coming": [{"from": 1797588000, "until": 2064333600}, {"from": 2064420000, "until": 2064438000}]},
+         "coming": [{"from": 1797588000, "until": 2064333600}, {"from": 2064420000, "until": 2064438000}],
+         "small": {"size": "duo", "below": 14},
+         "views": [{"queue": "squad-fpp", "minutes": 90}, {"queue": "squad-tpp", "minutes": 60}],
+         "view_change": {"at": 2064330000, "queue": "squad-tpp"}},
+        {"id": 2, "name": "EU TPP Squad MM", "region": "eu", "queue": "squad-tpp", "sized": True, "mode": "normal", "mode_title": "Normal",
+         "players": 2, "players_auto": True, "searching": 0,
+         "rotation_order": "rotate", "maps": [],
+         "rotation": [{"map": "europa", "map_title": "Europa", "mode": "pirate", "mode_title": "Grand Adventure", "weight": 1},
+                      {"map": "dione", "map_title": "Dione", "mode": "normal", "mode_title": "Normal", "weight": 1}],
+         "running": None,
+         "coming": [{"from": 2064506400, "until": 2064520800}],
+         "small": {"size": "duo", "below": 14}, "views": None, "view_change": None},
     ]})
 
 # ---- Turniere (öffentliche Liste und eigene Anmeldungen)

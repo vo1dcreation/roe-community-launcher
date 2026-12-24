@@ -95,4 +95,116 @@ public class HoursTests
         Assert.Null(h.Current(At(1798153200)));
         Assert.Null(h.Next(At(1798153200)));
     }
+
+    private const string Live = """
+    {"hours":[
+      {"queue":"squad-fpp","region":"eu","sized":true,"small":{"size":"duo","below":14},"views":null,"view_change":null,
+       "rotation":[{"map":"europa","map_title":"Europa","mode":"pirate","mode_title":"Grand Adventure"},{"map":"dione","map_title":"Dione","mode":"normal"},{"map":"europa","map_title":"Europa","mode":"pirate","mode_title":"Grand Adventure"},{"map":"vera","map_title":"Vera","mode":"normal"}],
+       "coming":[{"from":1798653600,"until":1798668000}]},
+      {"queue":"squad-tpp","region":"eu","sized":true,"small":{"size":"duo","below":14},"views":null,"view_change":null,
+       "rotation":[{"map":"europa","map_title":"Europa","mode":"pirate","mode_title":"Grand Adventure"},{"map":"dione","map_title":"Dione","mode":"normal"},{"map":"europa","map_title":"Europa","mode":"pirate","mode_title":"Grand Adventure"},{"map":"vera","map_title":"Vera","mode":"normal"}],
+       "coming":[{"from":1798567200,"until":1798581600}]},
+      {"queue":"squad-fpp","region":"eu","sized":true,"small":{"size":"duo","below":14},
+       "views":[{"queue":"squad-fpp","minutes":90},{"queue":"squad-tpp","minutes":60}],"view_change":null,
+       "rotation":[{"map":"europa","map_title":"Europa","mode":"pirate","mode_title":"Grand Adventure"},{"map":"dione","map_title":"Dione","mode":"normal"},{"map":"europa","map_title":"Europa","mode":"pirate","mode_title":"Grand Adventure"},{"map":"vera","map_title":"Vera","mode":"normal"}],
+       "coming":[{"from":1798135200,"until":1798149600}]}
+    ]}
+    """;
+
+    [Fact]
+    public void ParseHours_LiveAnswer_ThreeEntries()
+    {
+        var list = Parse(Live);
+        Assert.Equal(new[] { "Squad FPP", "Squad TPP", "Squad FPP" }, list.Select(h => h.Queue));
+        Assert.Equal(new[] { At(1798653600), At(1798567200), At(1798135200) }, list.Select(h => h.Times[0].From));
+        Assert.All(list, h =>
+        {
+            Assert.Equal("EU", h.Region);
+            Assert.Equal("Duo", h.SmallSize);
+            Assert.Equal(14, h.SmallBelow);
+            Assert.Null(h.ViewChange);
+            Assert.Equal(new[] { "Europa (Grand Adventure)", "Dione", "Vera" }, h.Maps);
+        });
+        Assert.Empty(list[0].Views);
+        Assert.Empty(list[1].Views);
+        Assert.Equal(new[] { ("Squad FPP", 90), ("Squad TPP", 60) }, list[2].Views);
+        Assert.Equal("Squad FPP + TPP", list[2].ComingQueue());
+    }
+
+    [Fact]
+    public void ParseHours_WithoutNewFields_IsUnchanged()
+    {
+        var h = Assert.Single(Parse(Real));
+        Assert.Empty(h.Views);
+        Assert.Equal("", h.SmallSize);
+        Assert.Equal(0, h.SmallBelow);
+        Assert.Null(h.ViewChange);
+        Assert.Equal("Squad FPP", h.QueueAt(At(1798048800)));
+        Assert.Equal("Squad FPP", h.ComingQueue());
+    }
+
+    [Theory]
+    [InlineData("""null""")]
+    [InlineData("""7""")]
+    [InlineData("""[]""")]
+    [InlineData("""[{"queue":"squad-fpp","minutes":90}]""")]
+    [InlineData("""[{"queue":"squad-fpp","minutes":0},{"queue":"squad-tpp","minutes":1441}]""")]
+    [InlineData("""["x",{"minutes":5},{"queue":"squad-tpp","minutes":"60"},{"queue":"squad-fpp","minutes":90}]""")]
+    public void ParseHours_BrokenViews_AreIgnored(string views)
+    {
+        var h = Assert.Single(Parse($$"""{"hours":[{"queue":"squad-fpp","views":{{views}},"coming":[{"from":100,"until":200}]}]}"""));
+        Assert.Empty(h.Views);
+    }
+
+    [Theory]
+    [InlineData("""null""")]
+    [InlineData("""7""")]
+    [InlineData("""{}""")]
+    [InlineData("""{"size":"duo"}""")]
+    [InlineData("""{"below":14}""")]
+    [InlineData("""{"size":5,"below":"14"}""")]
+    [InlineData("""{"size":"duo","below":-1}""")]
+    public void ParseHours_BrokenSmall_IsOff(string small)
+    {
+        var h = Assert.Single(Parse($$"""{"hours":[{"queue":"squad-fpp","small":{{small}},"coming":[{"from":100,"until":200}]}]}"""));
+        Assert.Equal("", h.SmallSize);
+        Assert.Equal(0, h.SmallBelow);
+    }
+
+    [Theory]
+    [InlineData("""null""")]
+    [InlineData("""7""")]
+    [InlineData("""{"at":150}""")]
+    [InlineData("""{"queue":"squad-tpp"}""")]
+    [InlineData("""{"at":"150","queue":"squad-tpp"}""")]
+    [InlineData("""{"at":999999999999999,"queue":"squad-tpp"}""")]
+    public void ParseHours_BrokenViewChange_IsIgnored(string change)
+    {
+        var h = Assert.Single(Parse($$"""{"hours":[{"queue":"squad-fpp","view_change":{{change}},"coming":[{"from":100,"until":200}]}]}"""));
+        Assert.Null(h.ViewChange);
+    }
+
+    [Fact]
+    public void QueueAt_BeforeAtAndAfterTheSwitch()
+    {
+        var h = Assert.Single(Parse("""
+        {"hours":[{"queue":"squad-fpp","view_change":{"at":150,"queue":"squad-tpp"},"running":{"from":100,"until":200}}]}
+        """));
+        Assert.Equal((At(150), "Squad TPP"), h.ViewChange);
+        Assert.Equal("Squad FPP", h.QueueAt(At(149)));
+        Assert.Equal("Squad TPP", h.QueueAt(At(150)));
+        Assert.Equal("Squad TPP", h.QueueAt(At(199)));
+        Assert.Equal("Squad FPP", h.QueueAt(At(200)));
+    }
+
+    [Fact]
+    public void ComingQueue_Combines()
+    {
+        static MatchHours With(params string[] queues) => new() { Views = queues.Select(q => (q, 60)).ToList() };
+        Assert.Equal("Squad FPP + TPP", With("Squad FPP", "Squad TPP", "Squad FPP").ComingQueue());
+        Assert.Equal("Duo FPP + Squad TPP", With("Duo FPP", "Squad TPP").ComingQueue());
+        Assert.Equal("", Assert.Single(Parse("""
+        {"hours":[{"queue":"squad-fpp","sized":false,"views":[{"queue":"squad-fpp","minutes":90},{"queue":"squad-tpp","minutes":60}],"coming":[{"from":100,"until":200}]}]}
+        """)).ComingQueue());
+    }
 }

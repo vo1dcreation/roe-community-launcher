@@ -39,12 +39,18 @@ public partial class MainWindow
         string.Join(Loc.I.Flow == FlowDirection.RightToLeft ? "\u200F · " : " · ", parts.Where(p => p != ""));
 
     /// <summary>Was alle spielen, z. B. „Squad FPP (EU)“.</summary>
-    private static string HoursWhat(MatchHours h)
+    private static string HoursWhat(MatchHours h, DateTimeOffset now)
     {
         var region = h.Region != "" ? $"({h.Region})" : "";
-        if (h.Queue != "") return HoursLtr(region != "" ? h.Queue + " " + region : h.Queue);
+        var queue = h.Current(now) != null ? h.QueueAt(now) : h.ComingQueue();
+        if (queue != "") return HoursLtr(region != "" ? queue + " " + region : queue);
         return region != "" ? Loc.T("mh_one") + " " + HoursLtr(region) : Loc.T("mh_one");
     }
+
+    /// <summary>Der nächste Wechsel in der laufenden Zeit, z. B. „ab 21:30 Squad TPP“.</summary>
+    private static string HoursSwitch(MatchHours h, DateTimeOffset now) =>
+        h.Current(now) is { } c && h.ViewChange is { } v && v.At > now && v.At < c.Until
+            ? Loc.T("mh_switch", HoursLtr(v.Queue), v.At.ToLocalTime().ToString("t")) : "";
 
     // Server nicht erreichbar: die Zahl der Suchenden wäre veraltet
     private string HoursFill(MatchHours h) => h.Players > 0 && _liveAvailable != false ? Loc.T("mh_fill", h.Searching, h.Players) : "";
@@ -78,8 +84,8 @@ public partial class MainWindow
         DockPanel.SetDock(chipEl, Dock.Left);
         dock.Children.Add(chipEl);
 
-        var title = Loc.T(current != null ? "mh_now" : "mh_next", HoursWhat(h));
-        var line = current is { } c ? HoursJoin(new[] { Loc.T("ev_until", EventTime(c.Until)), HoursFill(h) }) : EventTime(h.Next(now)!.Value.From);
+        var title = Loc.T(current != null ? "mh_now" : "mh_next", HoursWhat(h, now));
+        var line = current is { } c ? HoursJoin(new[] { Loc.T("ev_until", EventTime(c.Until)), HoursSwitch(h, now), HoursFill(h) }) : EventTime(h.Next(now)!.Value.From);
         var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         texts.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
         texts.Children.Add(new TextBlock { Text = line, FontSize = 11, Foreground = (Brush)FindResource("MutedBrush"), TextTrimming = TextTrimming.CharacterEllipsis });
@@ -92,12 +98,23 @@ public partial class MainWindow
         LiveHours.Visibility = hours.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (hours.Count == 0) { LiveHours.Child = null; return; }
         var card = new StackPanel();
-        foreach (var h in hours)
+        // Laufende zuerst, dann nach dem nächsten Beginn
+        var sorted = hours.OrderBy(h => h.Current(now) == null).ThenBy(h => (h.Current(now) ?? h.Next(now))!.Value.From).ToList();
+        // Kleine Teams, Karten, Solo-Hinweis, Geschlossen: bei allen gleich nur einmal am Ende
+        var notes = sorted.Select(h => new[]
+        {
+            h.SmallBelow > 0 ? Loc.T("mh_small", HoursLtr(h.SmallSize), h.SmallBelow) : "",
+            h.Maps.Count > 0 ? Loc.T("mh_maps", HoursJoin(h.Maps.Select(HoursLtr))) : "",
+            h.Queue.StartsWith("Duo", StringComparison.OrdinalIgnoreCase) || h.Queue.StartsWith("Squad", StringComparison.OrdinalIgnoreCase) ? Loc.T("mh_solo") : "",
+            h.Region == "" ? Loc.T("mh_closed") : Loc.T("mh_closed_region", HoursLtr(h.Region))
+        }).ToList();
+        var shared = Enumerable.Range(0, 4).Select(i => notes.Count > 1 && notes.All(n => n[i] == notes[0][i])).ToArray();
+        foreach (var (h, note) in sorted.Zip(notes))
         {
             var current = h.Current(now);
             var next = h.Next(now);
             var first = current ?? next!.Value;   // die Liste enthält nur Einträge mit laufender oder kommender Zeit
-            var what = HoursWhat(h);
+            var what = HoursWhat(h, now);
 
             var head = TrSection(Loc.T("mh_title") + " · " + what);
             head.TextWrapping = TextWrapping.Wrap;
@@ -105,17 +122,19 @@ public partial class MainWindow
             card.Children.Add(head);
 
             var state = current is { } c
-                ? HoursJoin(new[] { Loc.T("mh_now", what), Loc.T("ev_until", EventTime(c.Until)), HoursFill(h) })
+                ? HoursJoin(new[] { Loc.T("mh_now", what), Loc.T("ev_until", EventTime(c.Until)), HoursSwitch(h, now), HoursFill(h) })
                 : HoursJoin(new[] { Loc.T("mh_next", what), EventTime(first.From), Countdown(first.From - now) });
             card.Children.Add(new TextBlock { Text = state, FontWeight = FontWeights.Bold, FontSize = 13, TextWrapping = TextWrapping.Wrap });
 
-            if (h.Maps.Count > 0) card.Children.Add(HoursMuted(Loc.T("mh_maps", HoursJoin(h.Maps.Select(HoursLtr)))));
-            if (h.Queue.StartsWith("Duo", StringComparison.OrdinalIgnoreCase) || h.Queue.StartsWith("Squad", StringComparison.OrdinalIgnoreCase))
-                card.Children.Add(HoursMuted(Loc.T("mh_solo")));
-            card.Children.Add(HoursMuted(h.Region == "" ? Loc.T("mh_closed") : Loc.T("mh_closed_region", HoursLtr(h.Region))));
+            if (h.Views.Count > 0) card.Children.Add(HoursMuted(Loc.T("mh_views", HoursJoin(h.Views.Select(v => HoursLtr(v.Queue) + " " + Loc.T("mh_min", v.Minutes))))));
+            for (var i = 0; i < note.Length; i++)
+                if (!shared[i] && note[i] != "") card.Children.Add(HoursMuted(note[i]));
             var more = h.Times.Where(t => t.From > first.From).Take(3).Select(t => EventTime(t.From)).ToList();
             if (more.Count > 0) card.Children.Add(HoursMuted(Loc.T("mh_times", HoursJoin(more))));
         }
+        var end = Enumerable.Range(0, 4).Where(i => shared[i] && notes[0][i] != "").Select(i => HoursMuted(notes[0][i])).ToList();
+        if (end.Count > 0) end[0].Margin = new Thickness(0, 18, 0, 0);
+        foreach (var line in end) card.Children.Add(line);
         LiveHours.Child = card;
     }
 
