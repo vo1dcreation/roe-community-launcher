@@ -24,10 +24,12 @@
   &nbsp;·&nbsp; <a href="https://roelauncher.com/">Website</a>
   &nbsp;·&nbsp; <a href="https://discord.gg/ringofelysium">Discord</a>
   &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
+  &nbsp;·&nbsp; <a href="README.ar.md">العربية</a>
 </p>
 
 > ⭐ **Like the launcher?** A star on GitHub helps other players find it.<br>
 > 🌍 **Speak Russian, Arabic or another language?** [Help translate](#help-translate), no programming needed.
+> 
 
 ---
 
