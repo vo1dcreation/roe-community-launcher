@@ -95,7 +95,7 @@ public partial class MainWindow
         // Ein Event zum selben Turnier, das schon die Turnierleiste zeigt, nicht doppelt anzeigen
         bool Duplicate(NewsEntry n) => Notices.IsDuplicateEvent(n.Type, n.Id, n.Start, SameAsTourBanner(n.TitleText), _hoursFrom);
         var events = _news.Where(n => n.Start != null && n.End > now).ToList();
-        var ev = events.Where(n => !Duplicate(n)).OrderBy(n => n.Start).FirstOrDefault();
+        var ev = events.Where(n => !Duplicate(n)).OrderBy(n => n.Type != "maintenance").ThenBy(n => n.Start).FirstOrDefault();
         _eventId = ev?.Id;
         _eventKind = Notices.EventKind(ev?.Type);
         EventBanner.Visibility = ev != null ? Visibility.Visible : Visibility.Collapsed;

@@ -134,6 +134,7 @@ public partial class MainWindow
         // Im Spiel nichts tun; nach dem Spielende baut PlayAsync die Zeilen einmal neu auf
         _cardTimer.Tick += async (_, _) => { if (_gameRunning) return; RenderCards(); await RefreshCardsAsync(); };
         _cardTimer.Start();
+        Activated += (_, _) => RenderCards();   // im Spiel ruht der Takt: beim Zurückkehren sofort der richtige Stand
         OnReady(async () =>
         {
             if (ReportService.Community(_cfg.SupportUrl)) _cardFeed = CardService.LoadCache();

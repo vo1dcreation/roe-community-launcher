@@ -181,7 +181,7 @@ public static class CardService
 
     /// <summary>Alles Sichtbare einer Kartenzeile außer dem Countdown: nur wenn sich das ändert, wird sie neu gebaut.</summary>
     public static string RowKey(Card c, string language, bool hasImage) =>
-        string.Join("\u001f", language, c.Id, c.Type, c.TitleText, c.BodyText, c.ButtonText, c.Link, hasImage);
+        string.Join("\u001f", language, c.Id, c.Type, c.TitleText, c.BodyText, c.ButtonText, c.Link, c.Image, hasImage);
 
     /// <summary>Geschlossene Karte merken; ab 50 fällt die älteste heraus.</summary>
     public static void Dismiss(List<string> dismissed, string id)
