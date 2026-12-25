@@ -29,7 +29,6 @@
 
 > ⭐ **Like the launcher?** A star on GitHub helps other players find it.<br>
 > 🌍 **Speak Russian, Arabic or another language?** [Help translate](#help-translate), no programming needed.
-> 
 
 ---
 
