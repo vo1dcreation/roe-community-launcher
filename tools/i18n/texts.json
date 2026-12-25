@@ -11,7 +11,7 @@
   "en": "SETUP",
   "zh": "安装设置",
   "ru": "УСТАНОВКА",
-  "ar": "الإعداد"
+  "ar": "التثبيت"
  },
  "nav_settings": {
   "de": "EINSTELLUNGEN",
@@ -39,7 +39,7 @@
   "en": "DEVELOPED BY",
   "zh": "开发者",
   "ru": "РАЗРАБОТЧИК",
-  "ar": "تطوير"
+  "ar": "طُوِّر بواسطة"
  },
  "side_tech": {
   "de": "TECHNOLOGIE & SERVER",
@@ -88,7 +88,7 @@
   "en": "Setup is not complete yet.",
   "zh": "尚未完成安装设置。",
   "ru": "Установка ещё не завершена.",
-  "ar": "لم يكتمل الإعداد بعد."
+  "ar": "لم يكتمل التثبيت بعد."
  },
  "ready_line": {
   "de": "Bereit zum Start",
@@ -137,7 +137,7 @@
   "en": "＋ SERVER",
   "zh": "＋ 添加服务器",
   "ru": "＋ СЕРВЕР",
-  "ar": "＋ خادم"
+  "ar": "＋ إضافة خادم"
  },
  "btn_diag": {
   "de": "DIAGNOSE",
@@ -235,14 +235,14 @@
   "en": "PLAYERS ONLINE",
   "zh": "在线玩家",
   "ru": "ИГРОКОВ ОНЛАЙН",
-  "ar": "لاعب متصل"
+  "ar": "اللاعبون المتصلون"
  },
  "stat_queue": {
   "de": "IM MATCHMAKING",
   "en": "IN QUEUE",
   "zh": "排队中",
   "ru": "В ПОИСКЕ",
-  "ar": "في الانتظار"
+  "ar": "في قائمة الانتظار"
  },
  "stat_matches": {
   "de": "MATCHES",
@@ -291,7 +291,7 @@
   "en": "No response from the account service. Diagnostics shows the cause.",
   "zh": "账号服务未响应。请查看“诊断”以了解原因。",
   "ru": "Нет ответа от сервиса аккаунтов. Диагностика покажет причину.",
-  "ar": "لا يوجد رد من خدمة الحسابات. يُظهر التشخيص السبب."
+  "ar": "لا يوجد رد من خدمة الحسابات. راجع «التشخيص» لمعرفة السبب."
  },
  "stat_unreachable": {
   "de": "Nicht erreichbar: {0}",
@@ -305,7 +305,7 @@
   "en": "Server reachable",
   "zh": "服务器连接正常",
   "ru": "Сервер доступен",
-  "ar": "الخادم متاح"
+  "ar": "يمكن الوصول إلى الخادم"
  },
  "mode_solo": {
   "de": "Solo",
@@ -340,7 +340,7 @@
   "en": "{0} players online · {1} matches · {2} in queue",
   "zh": "{0} 名玩家在线 · {1} 场对局 · {2} 人排队中",
   "ru": "{0} игроков онлайн · {1} матчей · {2} в поиске",
-  "ar": "{0} لاعب متصل · {1} مباراة · {2} في الانتظار"
+  "ar": "{0} لاعب متصل · {1} مباراة · {2} في قائمة الانتظار"
  },
  "info_restart": {
   "de": "Der Server wird in Kürze für ein Update neu gestartet; neue Suchen werden bis dahin abgelehnt.",
@@ -368,7 +368,7 @@
   "en": "Check for updates on startup",
   "zh": "启动时检查更新",
   "ru": "Проверять обновления при запуске",
-  "ar": "البحث عن تحديثات عند بدء التشغيل"
+  "ar": "التحقق من وجود تحديثات عند بدء التشغيل"
  },
  "btn_upd_check": {
   "de": "JETZT PRÜFEN",
@@ -389,14 +389,14 @@
   "en": "Update checking is not configured.",
   "zh": "尚未配置更新检查。",
   "ru": "Проверка обновлений не настроена.",
-  "ar": "لم يتم إعداد البحث عن التحديثات."
+  "ar": "لم تُهيَّأ خاصية التحقق من التحديثات."
  },
  "upd_failed": {
   "de": "Die Update-Prüfung ist fehlgeschlagen: {0}",
   "en": "Update check failed: {0}",
   "zh": "检查更新失败：{0}",
   "ru": "Не удалось проверить обновления: {0}",
-  "ar": "فشل البحث عن التحديثات: {0}"
+  "ar": "فشل التحقق من التحديثات: {0}"
  },
  "upd_current": {
   "de": "Installierte Version: {0}",
@@ -438,7 +438,7 @@
   "en": "Supported game version (2022-0.2.989.0).",
   "zh": "受支持的游戏版本（2022-0.2.989.0）。",
   "ru": "Поддерживаемая версия игры (2022-0.2.989.0).",
-  "ar": "إصدار لعبة مدعوم (2022-0.2.989.0)."
+  "ar": "إصدار اللعبة مدعوم (2022-0.2.989.0)."
  },
  "set_security": {
   "de": "SICHERHEIT",
@@ -487,7 +487,7 @@
   "en": "A backup contains the access keys of your accounts. Keep the file confidential.",
   "zh": "备份文件包含你账号的访问密钥，请妥善保管。",
   "ru": "Резервная копия содержит ключи доступа к вашим аккаунтам. Храните файл в тайне.",
-  "ar": "تحتوي النسخة الاحتياطية على مفاتيح الوصول إلى حساباتك. احتفظ بالملف بسرية."
+  "ar": "تحتوي النسخة الاحتياطية على مفاتيح الوصول إلى حساباتك. احتفظ بالملف في مكان آمن ولا تشاركه مع أحد."
  },
  "btn_export": {
   "de": "BACKUP EXPORTIEREN",
@@ -515,7 +515,7 @@
   "en": "SETUP ASSISTANT",
   "zh": "安装向导",
   "ru": "МАСТЕР УСТАНОВКИ",
-  "ar": "مساعد الإعداد"
+  "ar": "مساعد التثبيت"
  },
  "btn_openlog": {
   "de": "PROTOKOLLORDNER ÖFFNEN",
@@ -578,7 +578,7 @@
   "en": "The address contains invalid characters.",
   "zh": "地址包含无效字符。",
   "ru": "Адрес содержит недопустимые символы.",
-  "ar": "يحتوي العنوان على أحرف غير صالحة."
+  "ar": "يحتوي العنوان على رموز غير صالحة."
  },
  "dlg_play_failed": {
   "de": "Das Spiel konnte nicht gestartet werden",
@@ -599,7 +599,7 @@
   "de": "Die Webseite des Servers wird im Browser geöffnet:\n{0}\n\nDer Link meldet dich einmalig an und gilt eine Minute. Fortfahren?",
   "zh": "将在浏览器中打开服务器网站：\n{0}\n\n该链接只能登录一次，有效期一分钟。继续吗？",
   "ru": "Сайт сервера откроется в браузере:\n{0}\n\nСсылка выполняет вход один раз и действует одну минуту. Продолжить?",
-  "ar": "سيُفتح موقع الخادم في المتصفح:\n{0}\n\nالرابط يسجّل دخولك مرة واحدة وصالح لمدة دقيقة. هل تريد المتابعة؟"
+  "ar": "سيُفتح موقع الخادم في المتصفح:\n{0}\n\nيتيح لك الرابط تسجيل الدخول مرة واحدة، وهو صالح لمدة دقيقة واحدة. هل تريد المتابعة؟"
  },
  "dlg_steam": {
   "de": "Steam-Installation",
@@ -683,14 +683,14 @@
   "en": "{0} account(s) added, {1} updated.",
   "zh": "已添加 {0} 个账号，更新 {1} 个。",
   "ru": "Добавлено аккаунтов: {0}, обновлено: {1}.",
-  "ar": "تمت إضافة {0} حساب وتحديث {1}."
+  "ar": "تمت إضافة {0} من الحسابات وتحديث {1} منها."
  },
  "dlg_import_skipped": {
   "de": "\nÜbersprungen: {0}",
   "en": "\nSkipped: {0}",
   "zh": "\n已跳过：{0}",
   "ru": "\nПропущено: {0}",
-  "ar": "\nتم التخطي: {0}"
+  "ar": "\nتم تخطي: {0}"
  },
  "file_json": {
   "de": "JSON (*.json)|*.json",
@@ -767,7 +767,7 @@
   "en": "The name “{0}” is taken or not allowed on this server.",
   "zh": "名称“{0}”在此服务器上已被占用或不允许使用。",
   "ru": "Имя «{0}» занято или не разрешено на этом сервере.",
-  "ar": "الاسم „{0}“ مستخدم أو غير مسموح به على هذا الخادم."
+  "ar": "الاسم «{0}» مستخدم أو غير مسموح به على هذا الخادم."
  },
  "prompt_files_title": {
   "de": "Spieldateien verändert",
@@ -816,14 +816,14 @@
   "en": "Setup",
   "zh": "安装设置",
   "ru": "Установка",
-  "ar": "الإعداد"
+  "ar": "التثبيت"
  },
  "su_step_welcome": {
   "de": "INSTALLATION",
   "en": "SETUP",
   "zh": "安装设置",
   "ru": "УСТАНОВКА",
-  "ar": "الإعداد"
+  "ar": "التثبيت"
  },
  "su_t_welcome": {
   "de": "Willkommen",
@@ -886,7 +886,7 @@
   "en": "Ring of Elysium is already installed",
   "zh": "《无限法则》已安装",
   "ru": "Ring of Elysium уже установлен",
-  "ar": "Ring of Elysium مثبتة بالفعل"
+  "ar": "تم تثبيت Ring of Elysium بالفعل"
  },
  "su_has_d": {
   "de": "Steam-Installation automatisch erkennen oder einen vorhandenen Ordner auswählen.",
@@ -914,7 +914,7 @@
   "en": "{0} installation(s) found in your Steam libraries. Please select one:",
   "zh": "在你的 Steam 库中找到 {0} 个安装。请选择：",
   "ru": "Найдено установок в библиотеках Steam: {0}. Выберите одну:",
-  "ar": "تم العثور على {0} تثبيت في مكتبات Steam. يُرجى اختيار واحد:"
+  "ar": "وُجدت {0} عملية تثبيت في مكتبات Steam. يُرجى اختيار واحدة:"
  },
  "su_scan_none": {
   "de": "Keine Steam-Installation gefunden. Du kannst einen Ordner manuell auswählen.",
@@ -963,7 +963,7 @@
   "en": "If Ring of Elysium is in your Steam library, install it there and then click “Find installation”.",
   "zh": "如果你的 Steam 库中有 Ring of Elysium（《无限法则》），请先通过 Steam 安装游戏，然后点击“查找安装”。",
   "ru": "Если Ring of Elysium есть в вашей библиотеке Steam, установите его там, затем нажмите «Найти установку».",
-  "ar": "إذا كانت Ring of Elysium في مكتبة Steam، فثبّتها هناك ثم انقر „البحث عن التثبيت“."
+  "ar": "إذا كانت Ring of Elysium في مكتبة Steam، فثبّتها هناك ثم انقر «البحث عن التثبيت»."
  },
  "su_steam_install": {
   "de": "ÜBER STEAM INSTALLIEREN",
@@ -984,7 +984,7 @@
   "en": "Steam has been opened. Start the installation there and then click “Find installation”.",
   "zh": "已打开 Steam。请在其中开始安装，然后点击“查找安装”。",
   "ru": "Steam открыт. Запустите установку там, затем нажмите «Найти установку».",
-  "ar": "تم فتح Steam. ابدأ التثبيت هناك ثم انقر „البحث عن التثبيت“."
+  "ar": "تم فتح Steam. ابدأ التثبيت هناك ثم انقر «البحث عن التثبيت»."
  },
  "su_steam_err": {
   "de": "Steam konnte nicht geöffnet werden: {0}",
@@ -1026,7 +1026,7 @@
   "en": "The game is downloaded from the configured source (signed manifest, SHA-256 verified, resumable).",
   "zh": "游戏将从配置的来源下载（签名清单、SHA-256 校验、支持断点续传）。",
   "ru": "Игра загружается из настроенного источника (подписанный манифест, проверка SHA-256, докачка).",
-  "ar": "يتم تنزيل اللعبة من المصدر المحدد (بيان موقّع، تحقق SHA-256، قابل للاستئناف)."
+  "ar": "يتم تنزيل اللعبة من المصدر المحدد (بيان موقّع رقميًا، مع التحقق عبر SHA-256، وقابل للاستئناف)."
  },
  "su_target": {
   "de": "Zielordner",
@@ -1103,7 +1103,7 @@
   "en": "Please enter a valid, absolute target folder.",
   "zh": "请输入有效的绝对路径作为目标文件夹。",
   "ru": "Укажите корректный абсолютный путь к папке назначения.",
-  "ar": "يُرجى إدخال مجلد هدف صالح ومطلق."
+  "ar": "يُرجى إدخال مسار كامل وصحيح للمجلد الهدف."
  },
  "su_dl_noexe": {
   "de": "Nach dem Download wurde keine {0} gefunden.",
@@ -1152,7 +1152,7 @@
   "en": "For voice chat, a DLL in the game folder is replaced while the game runs. The original is restored automatically afterwards.",
   "zh": "使用语音聊天时，游戏运行期间会替换游戏目录中的一个 DLL，之后会自动恢复原文件。",
   "ru": "Для голосового чата во время игры заменяется DLL в папке игры. После этого оригинал автоматически восстанавливается.",
-  "ar": "للدردشة الصوتية يُستبدل ملف DLL في مجلد اللعبة أثناء تشغيلها. وتتم استعادة الأصلي تلقائيًا بعد ذلك."
+  "ar": "للدردشة الصوتية يُستبدل ملف DLL في مجلد اللعبة أثناء تشغيلها. ويُستعاد الملف الأصلي تلقائيًا بعد ذلك."
  },
  "su_voice_cb": {
   "de": "Sprachchat verwenden (jederzeit änderbar)",
@@ -1173,7 +1173,7 @@
   "en": "No Europa_Client.exe in this folder: {0}",
   "zh": "此文件夹中没有 Europa_Client.exe：{0}",
   "ru": "В этой папке нет Europa_Client.exe: {0}",
-  "ar": "لا يوجد Europa_Client.exe في هذا المجلد: {0}"
+  "ar": "ملف Europa_Client.exe غير موجود في هذا المجلد: {0}"
  },
  "gf_wrongver": {
   "de": "Diese Spielversion wird nicht unterstützt. Benötigt wird 2022-0.2.989.0 x64 (Europa_Client.exe im Hauptordner oder in XVersion). Bitte installiere das Spiel über Steam.",
@@ -1411,14 +1411,14 @@
   "en": "Administrator permission was not granted. Start the launcher via right-click → “Run as administrator”, or confirm the Windows prompt (possibly via the flashing icon in the taskbar).",
   "zh": "未获得管理员权限。请右键点击启动器 → “以管理员身份运行”，或确认 Windows 的提示（可能需要点击任务栏中闪烁的图标）。",
   "ru": "Права администратора не предоставлены. Запустите лаунчер через правый клик → «Запуск от имени администратора» или подтвердите запрос Windows (возможно, через мигающий значок на панели задач).",
-  "ar": "لم يتم منح إذن المسؤول. شغّل المشغّل بالنقر بزر الماوس الأيمن ← „تشغيل كمسؤول“، أو أكّد طلب Windows (ربما عبر الأيقونة الوامضة في شريط المهام)."
+  "ar": "لم يتم منح إذن المسؤول. شغّل المشغّل بالنقر بزر الماوس الأيمن ← «تشغيل كمسؤول»، أو أكّد طلب Windows (ربما عبر الأيقونة الوامضة في شريط المهام)."
  },
  "fw_note_failed": {
   "de": "Die Firewall-Regeln konnten nicht geändert werden. Starte den Launcher per Rechtsklick → „Als Administrator ausführen“ und versuche es erneut.",
   "en": "The firewall rules could not be changed. Start the launcher via right-click → “Run as administrator” and try again.",
   "zh": "无法更改防火墙规则。请右键点击启动器 → “以管理员身份运行”后重试。",
   "ru": "Не удалось изменить правила брандмауэра. Запустите лаунчер через правый клик → «Запуск от имени администратора» и повторите попытку.",
-  "ar": "تعذّر تغيير قواعد جدار الحماية. شغّل المشغّل بالنقر بزر الماوس الأيمن ← „تشغيل كمسؤول“ ثم حاول مرة أخرى."
+  "ar": "تعذّر تغيير قواعد جدار الحماية. شغّل المشغّل بالنقر بزر الماوس الأيمن ← «تشغيل كمسؤول» ثم حاول مرة أخرى."
  },
  "fw_adv_policy": {
   "de": "Entferne oder deaktiviere diese Regeln an ihrer Quelle oder wende dich an den Administrator dieses Computers.",
@@ -1432,7 +1432,7 @@
   "en": "Start the launcher via right-click → “Run as administrator”.",
   "zh": "请右键点击启动器 → “以管理员身份运行”。",
   "ru": "Запустите лаунчер через правый клик → «Запуск от имени администратора».",
-  "ar": "شغّل المشغّل بالنقر بزر الماوس الأيمن ← „تشغيل كمسؤول“."
+  "ar": "شغّل المشغّل بالنقر بزر الماوس الأيمن ← «تشغيل كمسؤول»."
  },
  "fw_adv_admin_running": {
   "de": "Details unter Einstellungen → Sicherheit → Status anzeigen.",
@@ -1474,7 +1474,7 @@
   "en": "{0} blocks {1} ({2}): “{3}”",
   "zh": "{0} 阻止了 {1}（{2}）：“{3}”",
   "ru": "{0} блокирует {1} ({2}): «{3}»",
-  "ar": "{0} تحظر {1} ({2}): „{3}“"
+  "ar": "{0} تحظر {1} ({2}): «{3}»"
  },
  "fw_where_local": {
   "de": "Eine lokale Regel",
@@ -1558,7 +1558,7 @@
   "en": "A rule from a policy or security software blocks {0}: “{1}”.",
   "zh": "来自策略或安全软件的规则阻止了 {0}：“{1}”。",
   "ru": "Правило политики или защитного ПО блокирует {0}: «{1}».",
-  "ar": "قاعدة من سياسة أو برنامج أمان تحظر {0}: „{1}“."
+  "ar": "قاعدة من سياسة أو برنامج أمان تحظر {0}: «{1}»."
  },
  "fw_st_otherfw": {
   "de": "{0} verwaltet die Firewall: Gib das Spiel dort ebenfalls frei.",
@@ -1705,7 +1705,7 @@
   "en": "The name {0} or your address is banned on this server. Contact the server administrator if this is a mistake.",
   "zh": "名称 {0} 或你的地址已被此服务器封禁。如有误，请联系服务器管理员。",
   "ru": "Имя {0} или ваш адрес заблокированы на этом сервере. Если это ошибка, обратитесь к администратору сервера.",
-  "ar": "الاسم {0} أو عنوانك محظور على هذا الخادم. تواصل مع مسؤول الخادم إذا كان هذا خطأ."
+  "ar": "الاسم {0} أو عنوانك محظور على هذا الخادم. تواصل مع مسؤول الخادم إذا كنت تعتقد أن هذا الحظر غير مقصود."
  },
  "err_banned_addr": {
   "de": "Deine Adresse ist auf diesem Server gesperrt. Wende dich an den Server-Administrator, falls es sich um einen Irrtum handelt.",
@@ -1740,7 +1740,7 @@
   "en": "Please select a saved account for this server (with a key).",
   "zh": "请选择此服务器上已保存且带密钥的账号。",
   "ru": "Выберите сохранённый аккаунт этого сервера (с ключом).",
-  "ar": "يُرجى اختيار حساب محفوظ لهذا الخادم (مع مفتاح)."
+  "ar": "يُرجى اختيار حساب محفوظ لهذا الخادم (له مفتاح محفوظ)."
  },
  "adm_nogm": {
   "de": "Dieses Konto hat auf diesem Server keine GM-Rechte.",
@@ -1859,7 +1859,7 @@
   "en": "host unreachable",
   "zh": "主机不可达",
   "ru": "хост недоступен",
-  "ar": "المضيف غير متاح"
+  "ar": "تعذّر الوصول إلى المضيف"
  },
  "diag_tls_ok": {
   "de": "✔ Account-Dienst antwortet (TLS). {0}",
