@@ -1,6 +1,6 @@
 # RoE Community Launcher (Deutsch)
 
-[English](README.md) · **Deutsch**
+[English](README.md) · **Deutsch** · [العربية](README.ar.md)
 
 
 Windows-Launcher für **Ring of Elysium** auf den Community-Servern (Spielversion 2022-0.2.989.0).

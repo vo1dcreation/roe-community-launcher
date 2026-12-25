@@ -106,7 +106,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build and test.
 - Developed by **vo1dhaX**: [void-creation.de](https://www.void-creation.de)
 - Technology, protocol and servers: **Barrufet** ([mschnati](https://github.com/mschnati), [roe-os-client](https://github.com/mschnati/roe-os-client))
 - Simplified Chinese review: [johnchinesetranslator-ui](https://github.com/johnchinesetranslator-ui) ([#6](https://github.com/vo1dcreation/roe-community-launcher/pull/6))
-- Arabic review: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8))
+- Arabic review: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8), [#9](https://github.com/vo1dcreation/roe-community-launcher/pull/9))
 
 ## Uninstall
 

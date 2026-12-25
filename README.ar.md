@@ -108,12 +108,12 @@
 - طوّره **vo1dhaX**: [void-creation.de](https://www.void-creation.de)
 - التقنية والبروتوكول والخوادم: **Barrufet** ([mschnati](https://github.com/mschnati)، [roe-os-client](https://github.com/mschnati/roe-os-client))
 - مراجعة الصينية المبسطة: [johnchinesetranslator-ui](https://github.com/johnchinesetranslator-ui) ([#6](https://github.com/vo1dcreation/roe-community-launcher/pull/6))
-- مراجعة العربية: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8))
+- مراجعة العربية: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8), [#9](https://github.com/vo1dcreation/roe-community-launcher/pull/9))
 
 ## إلغاء التثبيت
 
 المشغّل غير مثبّت، بل يعمل من مجلده:
-1. في الإعدادات أوقف «البدء مع Windows» وانقر «إزالة كل القواعد» أسفل جدار الحماية.
+1. في الإعدادات أوقف «التشغيل مع Windows» وانقر «إزالة جميع القواعد» أسفل جدار الحماية.
 2. اخرج من المشغّل (أيقونة علبة النظام ← خروج).
 3. احذف مجلد المشغّل و`%APPDATA%\ROECommunityStarter` (الإعدادات والسجلات والسوليتير).
 
