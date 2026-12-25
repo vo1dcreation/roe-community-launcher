@@ -28,13 +28,23 @@ public sealed record RegionVm(string Title, string State, Brush Accent, double D
     public string Chevron { get; init; } = "";
     public Visibility ChevronVisibility { get; init; } = Visibility.Collapsed;
     public Visibility DetailVisibility { get; init; } = Visibility.Collapsed;
-    public List<RegionEntry> Entries { get; init; } = new();
+    public List<RegionGroup> Groups { get; init; } = new();
+    public List<RegionSummary> Summaries { get; init; } = new();
+    public Visibility TopSearchVisibility { get; init; } = Visibility.Collapsed;
+    /// <summary>Die Modus-Chips wiederholen die Zeilen: aufgeklappt ausgeblendet.</summary>
+    public Visibility ChipsVisibility => DetailVisibility == Visibility.Visible ? Visibility.Collapsed : ModesVisibility;
     public string DetailEmpty { get; init; } = "";
     public Visibility DetailEmptyVisibility { get; init; } = Visibility.Collapsed;
     public string ShowAll { get; init; } = "";
 }
 
-/// <summary>Eine Zeile in der aufgeklappten Region: laufendes Match, Custom-Lobby, Raum oder Suche.</summary>
+/// <summary>Eine Gruppe in der aufgeklappten Region (Mitspielen, Laufend).</summary>
+public sealed record RegionGroup(string Caption, List<RegionEntry> Rows);
+
+/// <summary>Sammelzeile (Custom-Spiele, Training); öffnet die Matches-Seite mit diesem Reiter.</summary>
+public sealed record RegionSummary(string Key, string Tab, string Icon, string Title, string Info, string Arrow);
+
+/// <summary>Eine Zeile in der aufgeklappten Region: laufendes Match, Raum oder Suche.</summary>
 public sealed record RegionEntry(string Icon, string Title, string Sub, string Right, Brush RightBrush, Visibility SubVisibility);
 
 /// <summary>Anzeige eines News-Eintrags (Kachel und Artikel).</summary>
@@ -113,7 +123,9 @@ public partial class MainWindow : Window
                 ShowPage, OpenProfileAsync, () => OpenMailAsync(null), ShowSettingsTab,
                 tab => { if (tab == null) SetPanel(false); else { SetPanel(true); ShowSpTab(tab); } },
                 () => MyName,
-                async page => { if (page == "leaderboard") await LoadLeaderboardAsync(_lbRows.Count == 0); else if (page == "roadmap") await LoadRoadmapAsync(); })).RunAsync());
+                async page => { if (page == "leaderboard") await LoadLeaderboardAsync(_lbRows.Count == 0); else if (page == "roadmap") await LoadRoadmapAsync();
+                    else if (page == "region") { _openRegions.Add("eu"); RefreshRegionRows(); }
+                    else if (page.StartsWith("live-")) { _liveTab = page[5..]; RenderLive(); } })).RunAsync());
         }
         else FitToScreen();
         OnReady(async () =>

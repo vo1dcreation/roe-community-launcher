@@ -67,6 +67,7 @@ public sealed class LiveMatch
 {
     public bool Private { get; init; }
     public bool Custom { get; init; }
+    public bool Training { get; init; }
     public string Title { get; init; } = "";
     public string Tags { get; init; } = "";
     public int Players { get; init; }
@@ -88,10 +89,18 @@ public sealed class LiveMatch
 }
 
 /// <summary>Ein Raum, der sich füllt (Matchmaking oder Custom).</summary>
-public sealed class LiveRoom
+public sealed record LiveRoom
 {
     public string Title { get; init; } = "";
     public string Tags { get; init; } = "";
+    /// <summary>Warteschlange, Modus und Training: ordnen die Suchen dem Raum zu.</summary>
+    public string Queue { get; init; } = "";
+    public string Mode { get; init; } = "";
+    public bool Training { get; init; }
+    public int Searching { get; init; }
+    public int Wait { get; init; }
+    /// <summary>Tags, dazu wer für diesen Raum noch sucht.</summary>
+    public string Info => string.Join(" · ", new[] { Tags, Searching > 0 ? Loc.T("live_q_searching", Searching) : "", Searching > 0 ? LiveQueue.WaitLabel(Wait) : "" }.Where(p => p != ""));
     public int Players { get; init; }
     public int Capacity { get; init; }
     public int StartsIn { get; init; }
@@ -104,10 +113,14 @@ public sealed class LiveRoom
 public sealed class LiveQueue
 {
     public string Title { get; init; } = "";
+    public string Queue { get; init; } = "";
+    public string Mode { get; init; } = "";
+    public bool Training { get; init; }
     public int Searching { get; init; }
     public int Wait { get; init; }
     public string SearchingText => Loc.T("live_q_searching", Searching);
-    public string WaitText => Wait > 0 ? Loc.T("live_q_wait", Wait / 60 > 0 ? $"{Wait / 60}:{Wait % 60:00}" : $"{Wait} s") : "";
+    public string WaitText => WaitLabel(Wait);
+    public static string WaitLabel(int wait) => wait > 0 ? Loc.T("live_q_wait", wait / 60 > 0 ? $"{wait / 60}:{wait % 60:00}" : $"{wait} s") : "";
 }
 
 /// <summary>Eine Region mit ihren Matches und Räumen.</summary>
@@ -129,7 +142,60 @@ public sealed class LiveRegion
     public Visibility NoQueues => Queues.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     public string Summary => Up ? Loc.T("live_region_sum", Online, Searching, Matches.Count) : Loc.T("stat_offline");
     public double Dim => Up ? 1 : 0.55;
+
+    // Gruppen für Spielen- und Matches-Seite: größte Matches zuerst, dann die längsten
+    private List<LiveMatch> Sorted(Func<LiveMatch, bool> which) => Matches.Where(which).OrderByDescending(m => m.Players).ThenByDescending(m => m.Elapsed).ToList();
+    public List<LiveMatch> NormalMatches => Sorted(m => !m.Custom && !m.Training);
+    public List<LiveMatch> TrainingMatches => Sorted(m => !m.Custom && m.Training);
+    public List<LiveMatch> CustomMatches => Sorted(m => m.Custom);
+    public int JoinCount => Rooms.Count + Queues.Count;
+    public int RunningCount => Matches.Count(m => !m.Custom);
+    public int CustomCount => Customs.Count + Matches.Count(m => m.Custom);
+    /// <summary>Der erste Reiter mit Inhalt: Mitspielen, Laufend, sonst Custom.</summary>
+    public string DefaultTab => JoinCount > 0 ? "join" : RunningCount > 0 ? "running" : "customs";
+
+    /// <summary>Was die aufgeklappte Region zeigt: je Gruppe höchstens max Zeilen, Custom und Training nur als Zahl.</summary>
+    public RegionDigest Digest(int max = 3)
+    {
+        var rooms = Rooms.Take(max).ToList();
+        var queues = Queues.Take(max - rooms.Count).ToList();
+        var normal = NormalMatches;
+        var running = normal.Take(max).ToList();
+        return new RegionDigest(rooms, queues, running, Customs.Count, CustomMatches.Count, TrainingMatches.Count,
+            JoinCount - rooms.Count - queues.Count + normal.Count - running.Count);
+    }
+
+    /// <summary>Die Region, in der mehr suchen als in jeder anderen. null = Gleichstand, niemand sucht oder weniger als zwei Regionen an.</summary>
+    public static LiveRegion? TopSearching(IEnumerable<LiveRegion> regions)
+    {
+        var up = regions.Where(r => r.Up).ToList();
+        if (up.Count < 2) return null;
+        var best = up.MaxBy(r => r.Searching)!;
+        return best.Searching > 0 && up.Count(r => r.Searching == best.Searching) == 1 ? best : null;
+    }
+
+    /// <summary>
+    /// Suchen, die zu einem offenen Raum gehören (gleiche Warteschlange und Training, gleicher Modus, wenn beide einen haben),
+    /// stehen beim ersten solchen Raum statt als eigene Zeile. Die Eingaben bleiben unverändert.
+    /// </summary>
+    public static (List<LiveRoom> Rooms, List<LiveQueue> Queues) MergeQueues(IEnumerable<LiveRoom> rooms, IEnumerable<LiveQueue> queues)
+    {
+        var merged = rooms.ToList();
+        var rest = new List<LiveQueue>();
+        foreach (var q in queues)
+        {
+            var i = merged.FindIndex(o => q.Queue != "" && o.Queue.Equals(q.Queue, StringComparison.OrdinalIgnoreCase) && o.Training == q.Training
+                && (o.Mode == "" || q.Mode == "" || o.Mode.Equals(q.Mode, StringComparison.OrdinalIgnoreCase)));
+            if (i < 0) { if (q.Searching > 0) rest.Add(q); }   // niemand sucht: keine Zeile
+            else merged[i] = merged[i] with { Searching = merged[i].Searching + q.Searching, Wait = Math.Max(merged[i].Wait, q.Wait) };
+        }
+        return (merged, rest);
+    }
 }
+
+/// <summary>Kurzfassung einer Region: gezeigte Zeilen, Zahlen für die Sammelzeilen und was nicht gezeigt wird.</summary>
+public sealed record RegionDigest(List<LiveRoom> Rooms, List<LiveQueue> Queues, List<LiveMatch> Running,
+    int CustomOpen, int CustomRunning, int Training, int Hidden);
 
 public sealed class LiveState
 {
@@ -157,6 +223,10 @@ public sealed class MatchHours
     public string SmallSize { get; init; } = "";    // z. B. "Duo": so wird bei wenigen Spielern gespielt
     public int SmallBelow { get; init; }            // ... bei weniger als so vielen, 0 = aus
     public (DateTimeOffset At, string Queue)? ViewChange { get; init; }   // der nächste Wechsel
+
+    /// <summary>Kommende Zeiten über alle Einträge, nach Beginn sortiert, ohne die laufenden.</summary>
+    public static List<(MatchHours Hours, DateTimeOffset From, DateTimeOffset Until)> Schedule(IEnumerable<MatchHours> hours, DateTimeOffset now, int max = 4) =>
+        hours.SelectMany(h => h.Times.Where(t => t.From > now).Select(t => (Hours: h, t.From, t.Until))).OrderBy(x => x.From).Take(max).ToList();
 
     /// <summary>Was in der laufenden Zeit gespielt wird: ab dem Wechsel im Takt von Views, sonst Queue.</summary>
     public string QueueAt(DateTimeOffset now) => ViewAt(now).Queue;
@@ -388,6 +458,9 @@ public static class LeaderboardService
     private static string Join(params string[] parts) => string.Join(" · ", parts.Where(p => p != ""));
     private static string ModeMap(JsonElement x) => Join(Str(x, "mode_title", 30) is { Length: > 0 } m ? m : Str(x, "mode", 20), Str(x, "map_title", 30));
 
+    private static bool IsTraining(JsonElement x) =>
+        x.TryGetProperty("training", out var t) && t.ValueKind == JsonValueKind.True || Str(x, "mode", 20) == "training";
+
     /// <summary>Laufzeit eines Matches: elapsed_seconds, sonst aus einer Startzeit (unix) und dem Stand der Antwort.</summary>
     private static int ElapsedOf(JsonElement m, long updated)
     {
@@ -533,7 +606,7 @@ public static class LeaderboardService
                                 ? new LiveMatch { Private = true, Custom = true, Title = Loc.T("live_private"), Tags = Loc.T("live_custom") }
                                 : new LiveMatch
                                 {
-                                    Custom = custom, Title = custom && Str(m, "name", 40) is { Length: > 0 } n ? n : ModeMap(m),
+                                    Custom = custom, Training = Str(m, "mode", 20) == "training", Title = custom && Str(m, "name", 40) is { Length: > 0 } n ? n : ModeMap(m),
                                     Tags = Join(custom ? Loc.T("live_custom") : "", custom ? ModeMap(m) : "", Up(Str(m, "team", 8)), Up(Str(m, "view", 4))),
                                     Players = (int)Num(m, "players"), Alive = (int)Num(m, "alive"), Bots = (int)Num(m, "bots"),
                                     BotsAlive = (int)Num(m, "bots_alive"), Elapsed = ElapsedOf(m, updated), Zone = ZoneOf(m)
@@ -545,6 +618,7 @@ public static class LeaderboardService
                             rooms.Add(new LiveRoom
                             {
                                 Title = ModeMap(o), Tags = Up(Str(o, "queue", 20).Replace('-', ' ')),
+                                Queue = Str(o, "queue", 24), Mode = Str(o, "mode", 20), Training = IsTraining(o),
                                 Players = (int)Num(o, "players"), Capacity = (int)Num(o, "capacity"),
                                 StartsIn = Str(o, "state", 10) == "starting" ? (int)Math.Clamp(Num(o, "starts_in_seconds"), 0, 3600) : 0
                             });
@@ -571,9 +645,11 @@ public static class LeaderboardService
                             queues.Add(new LiveQueue
                             {
                                 Title = Join(name, mode != "" && mode != "normal" ? mode : "", q.TryGetProperty("training", out var tr) && tr.ValueKind == JsonValueKind.True ? "Training" : ""),
+                                Queue = Str(q, "queue", 24), Mode = mode, Training = IsTraining(q),
                                 Searching = (int)Num(q, "searching"), Wait = (int)Math.Clamp(Num(q, "longest_wait_seconds"), 0, 86400)
                             });
                         }
+                    (rooms, queues) = LiveRegion.MergeQueues(rooms, queues);
                     regions.Add(new LiveRegion
                     {
                         Name = Str(g, "name", 40) is { Length: > 0 } rn ? rn : Up(Str(g, "region", 16)),

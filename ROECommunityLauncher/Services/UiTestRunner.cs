@@ -68,9 +68,12 @@ internal sealed class UiTestRunner
         _steps = new List<Step>
         {
             new("play", "Spielen (Startseite)", () => Do(() => _host.ShowPage("play"))),
+            new("play-region", "Spielen mit aufgeklappter Region", async () => { _host.ShowPage("play"); await _host.LoadPage("region"); }),
             new("news", "Neuigkeiten", () => Do(() => _host.ShowPage("news"))),
             new("streams", "Streams", () => Do(() => _host.ShowPage("streams"))),
             new("live", "Matches (live)", () => Do(() => _host.ShowPage("live"))),
+            new("live-running", "Matches: laufend", async () => { _host.ShowPage("live"); await _host.LoadPage("live-running"); }),
+            new("live-customs", "Matches: Custom-Spiele", async () => { _host.ShowPage("live"); await _host.LoadPage("live-customs"); }),
             new("leaderboard", "Rangliste", async () => { _host.ShowPage("leaderboard"); await _host.LoadPage("leaderboard"); }),
             new("tournaments", "Turniere", () => Do(() => _host.ShowPage("tournaments"))),
             new("roadmap", "Roadmap", async () => { _host.ShowPage("roadmap"); await _host.LoadPage("roadmap"); }),

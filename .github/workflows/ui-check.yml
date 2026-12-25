@@ -15,6 +15,10 @@ on:
         description: 'Screenshots von Claude prüfen lassen'
         default: true
         type: boolean
+      preview:
+        description: 'Seiten als kleine Bilder ins Log schreiben (z. B. "de/play de/live"), leer = keine'
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -71,6 +75,29 @@ jobs:
             Write-Host '::endgroup::'
           }
           if ($failed.Count -gt 0) { "UI_FAILED=$($failed -join ' ')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+
+      - name: Vorschaubilder ins Log
+        if: always() && inputs.preview != ''
+        shell: pwsh
+        env:
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
+          $opt = New-Object Drawing.Imaging.EncoderParameters 1
+          $opt.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 70L
+          foreach ($p in ($env:PREVIEW -split '\s+' | Where-Object { $_ -match '^[a-z]{2}/[a-z-]+$' })) {
+            $lang, $page = $p -split '/'
+            $f = Get-ChildItem ui-results -Recurse -Filter "$page.png" | Where-Object { $_.FullName -match "[\\/]$lang[\\/]1440x900[\\/]" } | Select-Object -First 1
+            if (-not $f) { Write-Host "PREVIEW-MISSING $p"; continue }
+            $src = [Drawing.Image]::FromFile($f.FullName)
+            $dst = New-Object Drawing.Bitmap $src, 1080, ([int](1080 * $src.Height / $src.Width))
+            $ms = New-Object IO.MemoryStream
+            $dst.Save($ms, $codec, $opt)
+            $b = [Convert]::ToBase64String($ms.ToArray())
+            for ($i = 0; $i -lt $b.Length; $i += 4000) { Write-Host "PREVIEW $p $($b.Substring($i, [Math]::Min(4000, $b.Length - $i)))" }
+            $src.Dispose(); $dst.Dispose()
+          }
 
       - name: Automatische Prüfungen
         if: always()

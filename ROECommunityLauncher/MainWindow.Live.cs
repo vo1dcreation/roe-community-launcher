@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using ROECommunityLauncher.Services;
 
@@ -16,7 +17,9 @@ public partial class MainWindow
     private bool _liveLoading;
     private bool? _liveAvailable;   // null = noch nicht gefragt
     private LiveState? _liveState;
-    private string _liveRegion = "", _liveCategory = "matches";
+    private string _liveRegion = "";
+    // Reiter: angezeigt (leer = beim nächsten Aufbau bestimmen) und vom Spieler angeklickt (gilt für die Sitzung)
+    private string _liveTab = "", _livePicked = "";
 
     private void InitLive()
     {
@@ -46,7 +49,9 @@ public partial class MainWindow
 
     private void OnLivePageShown(bool shown)
     {
-        if (shown) _ = RefreshLiveAsync(true);
+        if (!shown) return;
+        _liveTab = _livePicked;
+        _ = RefreshLiveAsync(true);
     }
 
     private async void LiveNav_Click(object sender, RoutedEventArgs e)
@@ -106,24 +111,35 @@ public partial class MainWindow
         var region = state.Regions.First(r => r.Name == _liveRegion);
 
         FillChips(LiveRegionChips, "liveRegion", state.Regions.Select(r => (r.Name, "\uf0ac", $"{r.Name}  {r.Online}")), _liveRegion,
-            v => { _liveRegion = v; Dispatcher.BeginInvoke(RenderLive); });
+            v => { _liveRegion = v; _liveTab = _livePicked; Dispatcher.BeginInvoke(RenderLive); });
+        if (_liveTab == "") _liveTab = region.DefaultTab;
         FillChips(LiveCategoryChips, "liveCat", new[]
         {
-            ("matches", "\uf05b", $"{Loc.T("live_cat_running")}  {region.Matches.Count}"),
-            ("rooms", "\uf0c0", $"{Loc.T("live_cat_filling")}  {region.Rooms.Count}"),
-            ("customs", "\uf013", $"{Loc.T("live_cat_customs")}  {region.Customs.Count}"),
-            ("queues", "\uf002", $"{Loc.T("live_cat_searching")}  {region.Searching}")
-        }, _liveCategory, v => { _liveCategory = v; Dispatcher.BeginInvoke(RenderLive); });
+            ("join", "\uf0c0", $"{Loc.T("live_cat_join")}  {region.JoinCount}"),
+            ("running", "\uf05b", $"{Loc.T("live_cat_running")}  {region.RunningCount}"),
+            ("customs", "\uf013", $"{Loc.T("live_cat_customs")}  {region.CustomCount}")
+        }, _liveTab, v => { _liveTab = _livePicked = v; Dispatcher.BeginInvoke(RenderLive); });
 
-        LiveStatOnline.Text = region.Up ? region.Online.ToString("N0") : "–";
-        LiveStatSearching.Text = region.Up ? region.Searching.ToString("N0") : "–";
-        LiveStatMatches.Text = region.Up ? region.Matches.Count.ToString("N0") : "–";
+        LiveStats.Text = region.Summary;
 
-        LiveMatchList.ItemsSource = _liveCategory == "matches" ? region.Matches : null;
-        LiveRoomList.ItemsSource = _liveCategory == "rooms" ? region.Rooms : _liveCategory == "customs" ? region.Customs : null;
-        LiveQueueList.ItemsSource = _liveCategory == "queues" ? region.Queues : null;
-        int count = _liveCategory switch { "matches" => region.Matches.Count, "rooms" => region.Rooms.Count, "customs" => region.Customs.Count, _ => region.Queues.Count };
-        LiveNone.Text = !region.Up ? Loc.T("live_region_down") : Loc.T("live_none_" + _liveCategory);
-        LiveNone.Visibility = count == 0 || !region.Up ? Visibility.Visible : Visibility.Collapsed;
+        // Jeder Reiter hat bis zu zwei Abschnitte
+        (string Key1, IReadOnlyCollection<object> Items1, string Key2, IReadOnlyCollection<object> Items2) tab = _liveTab switch
+        {
+            "join" => ("live_cat_filling", region.Rooms, "live_cat_searching", region.Queues),
+            "running" => ("live_sec_matches", region.NormalMatches, "live_training", region.TrainingMatches),
+            _ => ("live_sec_lobbies", region.Customs, "live_sec_running", region.CustomMatches)
+        };
+        FillSection(LiveCaption1, LiveList1, tab.Key1, tab.Items1);
+        FillSection(LiveCaption2, LiveList2, tab.Key2, tab.Items2);
+        LiveNone.Text = !region.Up ? Loc.T("live_region_down") : Loc.T("live_none_" + _liveTab);
+        LiveNone.Visibility = tab.Items1.Count + tab.Items2.Count == 0 || !region.Up ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Abschnitt mit Überschrift und Anzahl; ohne Einträge unsichtbar.</summary>
+    private static void FillSection(TextBlock caption, ItemsControl list, string key, IReadOnlyCollection<object> items)
+    {
+        caption.Text = $"{Loc.T(key)} ({items.Count})";
+        caption.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        list.ItemsSource = items;
     }
 }

@@ -172,7 +172,7 @@ for p in PLAYERS:
 wjson(API + "/matches.json", {
     "updated": BASE, "running": True, "players_online": 43,
     "regions": [
-        {"region": "eu", "name": "Europe", "up": True, "online": 31, "searching": 4,
+        {"region": "eu", "name": "Europe", "up": True, "online": 31, "searching": 5,
          "matches": [
              {"mode_title": "Solo", "map_title": "Frozen Valley", "team": "solo", "view": "tpp", "players": 60, "alive": 34, "bots": 20, "bots_alive": 11,
               "elapsed_seconds": 707.0, "zone_stage": {"stage": 5, "last_stage": 9, "next_closing_seconds": 152}},
@@ -181,18 +181,33 @@ wjson(API + "/matches.json", {
              {"custom": True, "name": "Testabend Scrim #2", "mode_title": "Squad", "map_title": "Frozen Valley", "team": "squad", "view": "tpp",
               "players": 24, "alive": 24, "bots": 0, "bots_alive": 0, "elapsed_seconds": 95},
              {"private": True, "custom": True},
+             {"mode_title": "Duo", "map_title": "Frozen Valley", "team": "duo", "view": "tpp", "players": 50, "alive": 41, "bots": 12, "bots_alive": 9, "elapsed_seconds": 188,
+              "zone_stage": {"stage": 2, "last_stage": 9, "next_closing_seconds": 64}},
+             {"mode_title": "Squad", "map_title": "Frozen Valley", "team": "squad", "view": "tpp", "players": 60, "alive": 52, "bots": 8, "bots_alive": 7, "elapsed_seconds": 143},
+             {"mode_title": "Solo", "map_title": "Glacier Harbour", "team": "solo", "view": "fpp", "players": 48, "alive": 12, "bots": 30, "bots_alive": 3, "elapsed_seconds": 1015},
+             {"mode_title": "Duo", "map_title": "Glacier Harbour", "team": "duo", "view": "fpp", "players": 32, "alive": 27, "bots": 0, "bots_alive": 0, "elapsed_seconds": 260},
+             {"mode_title": "Solo", "map_title": "Frozen Valley", "team": "solo", "view": "fpp", "players": 24, "alive": 5, "bots": 6, "bots_alive": 1, "elapsed_seconds": 1204},
+             {"mode_title": "Squad", "map_title": "Glacier Harbour", "team": "squad", "view": "tpp", "players": 20, "alive": 18, "bots": 0, "bots_alive": 0, "elapsed_seconds": 75},
+             {"mode": "training", "mode_title": "Training", "map_title": "Frozen Valley", "team": "solo", "view": "tpp", "players": 30, "alive": 21, "bots": 29, "bots_alive": 20, "elapsed_seconds": 310},
+             {"mode": "training", "mode_title": "Training", "map_title": "Glacier Harbour", "team": "duo", "view": "fpp", "players": 24, "alive": 9, "bots": 22, "bots_alive": 8, "elapsed_seconds": 640},
+             {"mode": "training", "mode_title": "Training", "map_title": "Frozen Valley", "team": "squad", "view": "fpp", "players": 16, "alive": 14, "bots": 12, "bots_alive": 11, "elapsed_seconds": 52},
+             {"custom": True, "name": "Clan Night", "mode_title": "Duo", "map_title": "Glacier Harbour", "team": "duo", "view": "fpp", "players": 18, "alive": 7, "bots": 0, "bots_alive": 0, "elapsed_seconds": 830},
+             {"custom": True, "name": "Snipers only", "mode_title": "Solo", "map_title": "Frozen Valley", "team": "solo", "view": "tpp", "players": 14, "alive": 11, "bots": 0, "bots_alive": 0, "elapsed_seconds": 205},
          ],
          "open_rooms": [
              {"mode_title": "Solo", "map_title": "Frozen Valley", "queue": "solo-tpp", "players": 38, "capacity": 60, "state": "starting", "starts_in_seconds": 24},
              {"mode_title": "Squad", "map_title": "Glacier Harbour", "queue": "squad-fpp", "players": 12, "capacity": 40, "state": "waiting"},
+             {"mode_title": "Solo", "map_title": "Glacier Harbour", "queue": "solo-fpp", "players": 9, "capacity": 60, "state": "waiting"},
          ],
          "custom_rooms": [
              {"name": "Anfaenger willkommen", "mode_title": "Duo", "map_title": "Frozen Valley", "team": "duo", "view": "tpp", "players": 6, "capacity": 20, "bots": True},
              {"private": True},
+             {"name": "Freitagsrunde", "mode_title": "Squad", "map_title": "Glacier Harbour", "team": "squad", "view": "fpp", "players": 11, "capacity": 40},
          ],
          "queues": [
              {"queue": "solo-tpp", "searching": 2, "longest_wait_seconds": 35},
              {"queue": "squad-fpp", "searching": 2, "longest_wait_seconds": 118},
+             {"queue": "duo-tpp", "searching": 1, "longest_wait_seconds": 136},
              {"queue": "training-fpp", "searching": 0, "mode": "training", "training": True, "longest_wait_seconds": 0},
          ]},
         {"region": "na", "name": "North America", "up": True, "online": 12, "searching": 1,

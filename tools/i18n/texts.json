@@ -5243,11 +5243,11 @@
   "ar": "غرف تمتلئ"
  },
  "live_cat_customs": {
-  "de": "Custom-Räume",
-  "en": "Custom rooms",
-  "zh": "自定义房间",
-  "ru": "Свои комнаты",
-  "ar": "غرف مخصصة"
+  "de": "Custom-Spiele",
+  "en": "Custom games",
+  "zh": "自定义对局",
+  "ru": "Свои игры",
+  "ar": "ألعاب مخصصة"
  },
  "live_cat_searching": {
   "de": "Suchen",
@@ -5256,33 +5256,61 @@
   "ru": "Поиск",
   "ar": "البحث"
  },
- "live_none_matches": {
+ "live_cat_join": {
+  "de": "Mitspielen",
+  "en": "Join now",
+  "zh": "立即加入",
+  "ru": "Присоединиться",
+  "ar": "انضم الآن"
+ },
+ "live_sec_matches": {
+  "de": "Matches",
+  "en": "Matches",
+  "zh": "比赛",
+  "ru": "Матчи",
+  "ar": "المباريات"
+ },
+ "live_sec_running": {
+  "de": "Läuft gerade",
+  "en": "Running",
+  "zh": "进行中",
+  "ru": "Идут",
+  "ar": "جارية"
+ },
+ "live_sec_lobbies": {
+  "de": "Offene Lobbys",
+  "en": "Open lobbies",
+  "zh": "开放房间",
+  "ru": "Открытые лобби",
+  "ar": "ردهات مفتوحة"
+ },
+ "live_training": {
+  "de": "Training gegen KI",
+  "en": "Training vs. AI",
+  "zh": "人机训练",
+  "ru": "Тренировка против ИИ",
+  "ar": "تدريب ضد الذكاء الاصطناعي"
+ },
+ "live_none_join": {
+  "de": "Gerade kannst du nirgends mitspielen.",
+  "en": "Nothing to join right now.",
+  "zh": "目前没有可加入的对局。",
+  "ru": "Сейчас не к чему присоединиться.",
+  "ar": "لا يوجد ما تنضم إليه الآن."
+ },
+ "live_none_running": {
   "de": "In dieser Region läuft gerade kein Match.",
   "en": "No match running in this region right now.",
   "zh": "该地区目前没有进行中的比赛。",
   "ru": "В этом регионе сейчас нет матчей.",
   "ar": "لا توجد مباراة جارية في هذه المنطقة الآن."
  },
- "live_none_rooms": {
-  "de": "Gerade füllt sich kein Raum.",
-  "en": "No room is filling up right now.",
-  "zh": "目前没有正在集结的房间。",
-  "ru": "Сейчас ни одна комната не набирается.",
-  "ar": "لا توجد غرفة تمتلئ الآن."
- },
  "live_none_customs": {
-  "de": "Gerade wartet kein Custom-Raum.",
-  "en": "No custom room is waiting right now.",
-  "zh": "目前没有等待中的自定义房间。",
-  "ru": "Сейчас нет ожидающих своих комнат.",
-  "ar": "لا توجد غرفة مخصصة بانتظار اللاعبين الآن."
- },
- "live_none_queues": {
-  "de": "Gerade sucht niemand ein Match.",
-  "en": "Nobody is searching for a match right now.",
-  "zh": "目前没有人在匹配。",
-  "ru": "Сейчас никто не ищет матч.",
-  "ar": "لا أحد يبحث عن مباراة الآن."
+  "de": "Gerade gibt es keine Custom-Spiele.",
+  "en": "No custom games right now.",
+  "zh": "目前没有自定义对局。",
+  "ru": "Сейчас нет своих игр.",
+  "ar": "لا توجد ألعاب مخصصة الآن."
  },
  "live_region_down": {
   "de": "Diese Region nimmt gerade keine neuen Matches an.",
@@ -5571,13 +5599,6 @@
   "ru": "{0} польз.",
   "ar": "{0} مخصص"
  },
- "reg_lobby_open": {
-  "de": "Lobby offen",
-  "en": "Lobby open",
-  "zh": "房间开放",
-  "ru": "Лобби открыто",
-  "ar": "الردهة مفتوحة"
- },
  "reg_detail_empty": {
   "de": "Gerade läuft hier nichts.",
   "en": "Nothing running here right now.",
@@ -5598,6 +5619,27 @@
   "zh": "还有 {0} 个，查看该地区所有对局 →",
   "ru": "Ещё {0}, все матчи этого региона →",
   "ar": "{0} أخرى، عرض كل مباريات هذه المنطقة ←"
+ },
+ "reg_custom_sum": {
+  "de": "{0} offen · {1} laufen",
+  "en": "{0} open · {1} running",
+  "zh": "{0} 个开放 · {1} 场进行中",
+  "ru": "открыто: {0} · идёт: {1}",
+  "ar": "{0} مفتوحة · {1} جارية"
+ },
+ "reg_training_sum": {
+  "de": "{0} Matches",
+  "en": "{0} matches",
+  "zh": "{0} 场比赛",
+  "ru": "матчей: {0}",
+  "ar": "{0} مباريات"
+ },
+ "reg_top_search": {
+  "de": "Hier suchen die meisten",
+  "en": "Most players searching here",
+  "zh": "这里匹配的人最多",
+  "ru": "Здесь ищут больше всего",
+  "ar": "أكثر الباحثين هنا"
  },
  "chat_close": {
   "de": "Chat schließen (der Verlauf bleibt erhalten)",
@@ -7860,19 +7902,19 @@
   "ru": "В это время тренировка, свои игры, остальные очереди и другие регионы закрыты. На {0} рады всем.",
   "ar": "خلال هذه الساعات يُغلق التدريب والألعاب المخصصة وقوائم الانتظار والمناطق الأخرى. الجميع مرحّب بهم على {0}."
  },
- "mh_times": {
-  "en": "Next times: {0}",
-  "de": "Nächste Termine: {0}",
-  "zh": "接下来的时段：{0}",
-  "ru": "Ближайшее время: {0}",
-  "ar": "المواعيد القادمة: {0}"
- },
  "mh_details": {
   "en": "DETAILS",
   "de": "DETAILS",
   "zh": "详情",
   "ru": "ПОДРОБНЕЕ",
   "ar": "التفاصيل"
+ },
+ "mh_less": {
+  "en": "LESS",
+  "de": "WENIGER",
+  "zh": "收起",
+  "ru": "СВЕРНУТЬ",
+  "ar": "أقل"
  },
  "mh_views": {
   "en": "In turn: {0}",

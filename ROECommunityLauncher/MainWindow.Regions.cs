@@ -8,13 +8,12 @@ namespace ROECommunityLauncher;
 
 /// <summary>
 /// Regionszeilen auf der Spielen-Seite: Marke für laufende Custom-Lobbys und zum Aufklappen die Live-Daten der Region
-/// (laufende Matches, Custom-Lobbys mit Modus, Räume, die sich füllen, und wer sucht). Daten von der öffentlichen
+/// (Räume und Suchen zum Mitspielen, laufende Matches, Custom und Training als Sammelzeile). Daten von der öffentlichen
 /// Schnittstelle des Servers; aufgeklappt wird alle 10 s statt alle 30 s nachgeladen.
 /// </summary>
 public partial class MainWindow
 {
     private readonly HashSet<string> _openRegions = new();
-    private const int RegionEntryMax = 6;
 
     private static string RegionKey(string title) =>
         Regex.Match(title ?? "", "[A-Za-z]+").Value.ToLowerInvariant();
@@ -25,37 +24,44 @@ public partial class MainWindow
     private RegionVm WithLive(RegionVm vm)
     {
         var live = LiveFor(vm.Key);
-        if (live == null) return vm with { ChevronVisibility = Visibility.Collapsed, DetailVisibility = Visibility.Collapsed };
+        if (live == null) return vm with { ChevronVisibility = Visibility.Collapsed, DetailVisibility = Visibility.Collapsed, TopSearchVisibility = Visibility.Collapsed };
         var open = _openRegions.Contains(vm.Key);
-        int customs = live.Customs.Count + live.Matches.Count(m => m.Custom);
+        int customs = live.CustomCount;
         var orange = (Brush)FindResource("OrangeBrush");
         var muted = (Brush)FindResource("MutedBrush");
-        var entries = new List<RegionEntry>();
+        var groups = new List<RegionGroup>();
+        var summaries = new List<RegionSummary>();
+        int hidden = 0;
         if (open)
         {
             static Visibility Vis(string s) => s != "" ? Visibility.Visible : Visibility.Collapsed;
             static string Join(params string[] p) => string.Join(" · ", p.Where(x => x != ""));
-            foreach (var m in live.Matches.OrderByDescending(m => m.Custom))
-                entries.Add(new RegionEntry(m.Custom ? "" : "", m.Title, Join(m.Tags, m.ElapsedText), m.AliveText, orange, Vis(Join(m.Tags, m.ElapsedText))));
-            foreach (var c in live.Customs)
-                entries.Add(new RegionEntry("", c.Title, Join(Loc.T("reg_lobby_open"), c.Tags), $"{c.Fill} · {c.State}", c.StateBrush, Visibility.Visible));
-            foreach (var r in live.Rooms)
-                entries.Add(new RegionEntry("", r.Title, r.Tags, $"{r.Fill} · {r.State}", r.StateBrush, Vis(r.Tags)));
-            foreach (var q in live.Queues)
-                entries.Add(new RegionEntry("", q.Title, q.WaitText, q.SearchingText, muted, Vis(q.WaitText)));
+            var d = live.Digest();
+            hidden = d.Hidden;
+            var join = d.Rooms.Select(r => new RegionEntry("\uf0c0", r.Title, r.Info, $"{r.Fill} · {r.State}", r.StateBrush, Vis(r.Info)))
+                .Concat(d.Queues.Select(q => new RegionEntry("\uf002", q.Title, q.WaitText, q.SearchingText, muted, Vis(q.WaitText)))).ToList();
+            var running = d.Running.Select(m => new RegionEntry("\uf05b", m.Title, Join(m.Tags, m.ElapsedText), m.AliveText, orange, Vis(Join(m.Tags, m.ElapsedText)))).ToList();
+            if (join.Count > 0) groups.Add(new RegionGroup(Loc.T("live_cat_join"), join));
+            if (running.Count > 0) groups.Add(new RegionGroup(Loc.T("live_sec_running"), running));
+            var arrow = Loc.I.Flow == FlowDirection.RightToLeft ? "\uf053" : "\uf054";
+            if (d.CustomOpen + d.CustomRunning > 0)
+                summaries.Add(new RegionSummary(vm.Key, "customs", "\uf013", Loc.T("live_cat_customs"), Loc.T("reg_custom_sum", d.CustomOpen, d.CustomRunning), arrow));
+            if (d.Training > 0)
+                summaries.Add(new RegionSummary(vm.Key, "running", "\uf544", Loc.T("live_training"), Loc.T("reg_training_sum", d.Training), arrow));
         }
-        int more = entries.Count - RegionEntryMax;
         return vm with
         {
             CustomBadge = Loc.T("reg_custom_badge", customs),
             CustomBadgeVisibility = customs > 0 ? Visibility.Visible : Visibility.Collapsed,
-            Chevron = open ? "" : "",
+            TopSearchVisibility = LiveRegion.TopSearching(_liveState!.Regions) == live ? Visibility.Visible : Visibility.Collapsed,
+            Chevron = open ? "\uf077" : "\uf078",
             ChevronVisibility = Visibility.Visible,
             DetailVisibility = open ? Visibility.Visible : Visibility.Collapsed,
-            Entries = entries.Take(RegionEntryMax).ToList(),
+            Groups = groups,
+            Summaries = summaries,
             DetailEmpty = live.Up ? Loc.T("reg_detail_empty") : Loc.T("stat_offline"),
-            DetailEmptyVisibility = entries.Count == 0 ? Visibility.Visible : Visibility.Collapsed,
-            ShowAll = more > 0 ? Loc.T("reg_show_all_more", more) : Loc.T("reg_show_all"),
+            DetailEmptyVisibility = groups.Count == 0 && summaries.Count == 0 ? Visibility.Visible : Visibility.Collapsed,
+            ShowAll = hidden > 0 ? Loc.T("reg_show_all_more", hidden) : Loc.T("reg_show_all"),
         };
     }
 
@@ -75,14 +81,24 @@ public partial class MainWindow
         if (_openRegions.Contains(vm.Key)) await RefreshLiveAsync(true);
     }
 
-    private async void RegionAll_Click(object sender, RoutedEventArgs e)
+    private async void RegionAll_Click(object sender, RoutedEventArgs e) =>
+        await OpenLiveAsync((sender as FrameworkElement)?.DataContext is RegionVm vm ? vm.Key : "", null);
+
+    private async void RegionSummary_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is RegionVm vm && LiveFor(vm.Key) is { } live)
+        if ((sender as FrameworkElement)?.DataContext is RegionSummary s) await OpenLiveAsync(s.Key, s.Tab);
+    }
+
+    /// <summary>Matches-Seite mit dieser Region öffnen; tab null = erster Reiter mit Inhalt.</summary>
+    private async Task OpenLiveAsync(string regionKey, string? tab)
+    {
+        ShowPage("live");
+        if (LiveFor(regionKey) is { } live)
         {
             _liveRegion = live.Name;
-            _liveCategory = live.Matches.Count == 0 && live.Customs.Count > 0 ? "customs" : "matches";
+            _liveTab = tab ?? live.DefaultTab;
+            RenderLive();
         }
-        ShowPage("live");
         await RefreshLiveAsync(true);
     }
 
