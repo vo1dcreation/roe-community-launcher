@@ -17,4 +17,13 @@ public sealed class WpfPrompt : IPrompt
     public Task<bool> ConfirmAsync(string title, string text, string yes, string no) =>
         _owner.Dispatcher.InvokeAsync(() =>
             Dlg.Show(_owner, text, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No, yes, no) == MessageBoxResult.Yes).Task;
+
+    public Task<RepairChoice> AskRepairAsync(string title, string text, string repair, string startAnyway) =>
+        _owner.Dispatcher.InvokeAsync(() =>
+            Dlg.Show(_owner, text, title, MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel, repair, startAnyway) switch
+            {
+                MessageBoxResult.Yes => RepairChoice.Repair,
+                MessageBoxResult.No => RepairChoice.StartAnyway,
+                _ => RepairChoice.Cancel
+            }).Task;
 }

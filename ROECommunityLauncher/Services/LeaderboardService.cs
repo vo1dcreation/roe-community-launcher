@@ -158,9 +158,41 @@ public sealed class MatchHours
     public int SmallBelow { get; init; }            // ... bei weniger als so vielen, 0 = aus
     public (DateTimeOffset At, string Queue)? ViewChange { get; init; }   // der nächste Wechsel
 
-    /// <summary>Was in der laufenden Zeit gespielt wird: nach dem Wechsel dessen Warteschlange, sonst Queue.</summary>
-    public string QueueAt(DateTimeOffset now) =>
-        Current(now) != null && ViewChange is { } v && v.At <= now ? v.Queue : Queue;
+    /// <summary>Was in der laufenden Zeit gespielt wird: ab dem Wechsel im Takt von Views, sonst Queue.</summary>
+    public string QueueAt(DateTimeOffset now) => ViewAt(now).Queue;
+
+    /// <summary>Der nächste Wechsel in der laufenden Zeit. null = keiner mehr vor ihrem Ende.</summary>
+    public (DateTimeOffset At, string Queue)? NextSwitch(DateTimeOffset now) => ViewAt(now).Next;
+
+    // ViewChange gilt nur in der Zeit, in die er fällt; in einer späteren beginnt der Takt mit Views[0] am Anfang der Zeit
+    private (string Queue, (DateTimeOffset At, string Queue)? Next) ViewAt(DateTimeOffset now)
+    {
+        if (Current(now) is not { } c || ViewChange is not { } v) return (Queue, null);
+        (DateTimeOffset At, string Queue)? Within(DateTimeOffset at, string queue) => at < c.Until ? (at, queue) : null;
+        var earlier = v.At < c.From;
+        if (!earlier && now < v.At) return (Queue, Within(v.At, v.Queue));
+        var first = earlier ? 0 : Views.FindIndex(x => x.Queue == v.Queue);
+        if (Views.Count == 0 || first < 0) return (earlier ? Queue : v.Queue, null);
+
+        var start = earlier ? c.From : v.At;
+        var cycle = TimeSpan.FromMinutes(Views.Sum(x => x.Minutes)).Ticks;
+        var end = now.AddTicks(-((now - start).Ticks % cycle));   // Beginn des laufenden Durchgangs
+        var i = first;
+        end = end.AddMinutes(Views[i].Minutes);
+        while (now >= end)
+        {
+            i = (i + 1) % Views.Count;
+            end = end.AddMinutes(Views[i].Minutes);
+        }
+        var current = Views[i].Queue;
+        for (var k = 1; k < Views.Count; k++)
+        {
+            var next = Views[(i + k) % Views.Count];
+            if (next.Queue != current) return (current, Within(end, next.Queue));
+            end = end.AddMinutes(next.Minutes);
+        }
+        return (current, null);
+    }
 
     /// <summary>Was in einer kommenden Zeit gespielt wird, mit Wechsel z. B. "Squad FPP + TPP".</summary>
     public string ComingQueue()

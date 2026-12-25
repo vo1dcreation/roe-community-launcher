@@ -306,10 +306,15 @@ public static class AccountStore
     }
 }
 
+/// <summary>Antwort auf die Frage zu veränderten Spieldateien.</summary>
+public enum RepairChoice { Repair, StartAnyway, Cancel }
+
 /// <summary>Rückfragen an den Spieler (vom UI umgesetzt).</summary>
 public interface IPrompt
 {
     /// <summary>Kontoname erfragen; null = abgebrochen. <paramref name="problem"/>: z. B. "Name vergeben".</summary>
     Task<string?> AskNameAsync(string? problem);
     Task<bool> ConfirmAsync(string title, string text, string yes, string no);
+    /// <summary>Drei Knöpfe: reparieren, trotzdem starten, abbrechen. Escape/Schließen = abbrechen.</summary>
+    Task<RepairChoice> AskRepairAsync(string title, string text, string repair, string startAnyway);
 }

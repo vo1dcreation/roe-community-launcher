@@ -800,7 +800,7 @@ public partial class MainWindow : Window
             var name = await svc.RunAsync(new PlayOptions
             {
                 Client = folder, Server = sv.Address, Account = item?.Account, NewAccount = item?.Account == null,
-                UseVoice = VoiceBox.IsChecked == true, SkipFileCheck = _u.SkipFileCheck
+                UseVoice = VoiceBox.IsChecked == true, SkipFileCheck = _u.SkipFileCheck, SteamAppId = _cfg.SteamAppId
             });
             AddLog(Loc.T("play_done", name));
             ok = true;

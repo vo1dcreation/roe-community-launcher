@@ -99,6 +99,18 @@ public static class GameFiles
         return Path.GetFileName(t) == "XVersion" && Path.GetDirectoryName(t) is { Length: > 0 } p ? p : t;
     }
 
+    /// <summary>
+    /// "In Steam reparieren" nur anbieten, wenn etwas fehlt oder geändert ist (zusätzliche Dateien entfernt Steam nicht)
+    /// und der Spielordner eine Steam-Installation ist (steam://validate prüft nur diese).
+    /// </summary>
+    public static bool CanRepairInSteam(IEnumerable<string> found, string client, IEnumerable<string> steamFolders)
+    {
+        if (!found.Any(f => !f.EndsWith("|added"))) return false;
+        static string Normalize(string folder) => GameBase(Path.GetFullPath(folder));
+        var game = Normalize(client);
+        return steamFolders.Any(s => string.Equals(Normalize(s), game, StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>Abweichungen vom Original ("X geändert/fehlt/hinzugefügt"). Leer = alles original.</summary>
     public static List<string> ChangedFiles(string client)
     {

@@ -24,6 +24,7 @@
              Foreground="#D5DEE8" FontSize="13" Cursor="Arrow"/>
    </ScrollViewer>
    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,22,24,22">
+    <Button x:Name="CancelButton" Click="Cancel_Click" MinWidth="110" Margin="0,0,10,0" Visibility="Collapsed"/>
     <Button x:Name="SecondaryButton" Click="Secondary_Click" MinWidth="110" Margin="0,0,10,0"/>
     <Button x:Name="PrimaryButton" Click="Primary_Click" MinWidth="110" Margin="0" Style="{StaticResource PrimaryButton}"/>
    </StackPanel>

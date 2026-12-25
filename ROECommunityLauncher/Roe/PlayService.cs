@@ -15,6 +15,7 @@ public sealed class PlayOptions
     public bool NewAccount;
     public bool UseVoice;
     public bool SkipFileCheck;
+    public int SteamAppId;
 }
 
 /// <summary>Der komplette Beitritt: Dateien prüfen, Server kontaktieren, Firewall, Login, Spiel starten.</summary>
@@ -85,8 +86,7 @@ public sealed class PlayService
         {
             _log(Loc.T("pf_files"));
             var found = await Task.Run(() => GameFiles.ChangedFiles(client));
-            if (found.Count > 0 && !await _prompt.ConfirmAsync(Loc.T("prompt_files_title"), GameFiles.Describe(found, client) + "\n\n" + Loc.T("prompt_start_anyway"), "", ""))
-                throw new OperationCanceledException();
+            if (found.Count > 0) await AskChangedFilesAsync(found, client, o.SteamAppId);
         }
 
         var hostName = ServerHost(o.Server);
@@ -184,6 +184,41 @@ public sealed class PlayService
             if (chatMarker) await ChatMarker.RemoveAsync(client, 15, true, _log);
         }
         return login.Name;
+    }
+
+    // ---------- Veränderte Spieldateien ----------
+    // Kehrt zurück, wenn trotzdem gestartet werden soll; sonst Abbruch wie bei "Nein".
+    private async Task AskChangedFilesAsync(List<string> found, string client, int appId)
+    {
+        var title = Loc.T("prompt_files_title");
+        var text = GameFiles.Describe(found, client) + "\n\n";
+        var repairable = await Task.Run(() =>
+        {
+            try { return GameFiles.CanRepairInSteam(found, client, SteamLocator.FindInstalls(appId).Select(i => i.Path)); }
+            catch (Exception ex) { Services.Log.Write("steam repair check: " + ex.Message); return false; }
+        });
+        if (!repairable)
+        {
+            if (!await _prompt.ConfirmAsync(title, text + Loc.T("prompt_start_anyway"), "", "")) throw new OperationCanceledException();
+            return;
+        }
+        var choice = await _prompt.AskRepairAsync(title, text + Loc.T("prompt_repair"), Loc.T("btn_repair_steam"), Loc.T("btn_start_anyway"));
+        if (choice == RepairChoice.StartAnyway) return;
+        if (choice == RepairChoice.Repair)
+        {
+            try
+            {
+                ActivityLog.Sys($"steam://validate/{appId}");
+                Process.Start(new ProcessStartInfo($"steam://validate/{appId}") { UseShellExecute = true });
+                _log(Loc.T("pf_repair_started"));
+            }
+            catch (Exception ex)
+            {
+                Services.Log.Write("steam validate: " + ex.Message);
+                _log(Loc.T("gf_verify", VoiceService.VerifyHint));
+            }
+        }
+        throw new OperationCanceledException();
     }
 
     // ---------- Firewall-Schritt eines Beitritts ----------

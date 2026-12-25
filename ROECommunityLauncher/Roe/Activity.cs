@@ -144,4 +144,59 @@ public static class ServerDiagnostics
         else report(Loc.T("diag_nothing"));
         report(Loc.T("diag_cmp", host, RoePaths.LobbyPort));
     }
+
+    /// <summary>Lokale Prüfungen (nur lesend, ohne Administratorrechte): Spieldateien und Windows-Firewall.</summary>
+    public static async Task RunLocalAsync(string? client, string server, Action<string> report)
+    {
+        if (UiTestMode.Active) return;   // RunAsync meldet den Testmodus schon
+        if (client == null) { report(Loc.T("diag_local_nofolder")); return; }
+        bool blocked = false, partial = false;
+
+        try
+        {
+            var found = await Task.Run(() => GameFiles.ChangedFiles(client));
+            if (found.Count == 0) report(Loc.T("diag_files_ok"));
+            else { blocked = true; report("✘ " + GameFiles.Describe(found, client)); }
+        }
+        catch (Exception ex) { partial = true; report(Loc.T("diag_files_err", ex.Message)); }
+
+        try
+        {
+            // Ohne auflösbare Adresse (schon im Netzwerkteil gemeldet) bleibt nur die Suche nach fremden Sperrregeln
+            var ips = new List<string>();
+            try
+            {
+                var host = PlayService.ServerHost(server);
+                PlayService.ForgetDnsFailure(host);
+                ips = (await PlayService.ResolveIpsAsync(host).WaitAsync(TimeSpan.FromSeconds(6))).Where(i => !i.StartsWith("127.")).ToList();
+            }
+            catch (Exception ex) { Services.Log.Write("diagnostics: " + ex.Message); }
+
+            var programs = await Task.Run(() => FirewallService.GamePrograms(client));
+            var q = await FirewallService.QueryAsync(programs, $"ROE2022-join-{RoePaths.GroupId(client)}");
+            var folder = FirewallService.FolderRules(client, programs, q);
+            var foreign = folder.Other.Where(r => !r.Group.StartsWith("ROE2022-", StringComparison.Ordinal)).ToList();
+            var blocking = folder.Fixed.Concat(foreign).ToList();
+            foreach (var r in blocking)
+                report("✘ " + Loc.T("fw_prob_block", Loc.T(folder.Fixed.Contains(r) ? "fw_where_policy" : "fw_where_local"),
+                    r.Program != "" ? Path.GetFileName(r.Program) : Loc.T("fw_game"), r.Direction, r.DisplayName));
+
+            // Fremde Regeln sind oben schon gemeldet: hier nur die eigenen (und die des Skripts). Keine Regeln = kein Fehler.
+            var roe = new FwFolder { Own = folder.Own, Other = folder.Other.Except(foreign).ToList() };
+            bool stale = ips.Count > 0 && !FirewallService.ServerReachable(roe, ips, out _);
+            if (stale) report(Loc.T("diag_fw_stale", string.Join(", ", ips)));
+
+            if (blocking.Count > 0 || stale) blocked = true;
+            else if (q.Problems.Contains("svc")) { partial = true; report(Loc.T("diag_fw_unread")); }   // Dienst aus: Regeln sind nicht lesbar
+            else report(Loc.T("diag_fw_ok"));
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("diagnostics firewall: " + ex.Message);
+            partial = true;
+            report(Loc.T("diag_fw_unread"));
+        }
+
+        report(Loc.T(blocked ? "diag_local_fix" : partial ? "diag_local_part" : "diag_local_ok"));
+    }
 }

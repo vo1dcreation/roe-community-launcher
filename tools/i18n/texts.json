@@ -7901,5 +7901,96 @@
   "zh": "少于 {1} 名玩家时，以 {0} 模式进行。",
   "ru": "Если игроков меньше {1}, матч проходит в режиме {0}.",
   "ar": "إذا كان عدد اللاعبين أقل من {1} تُلعب المباراة بنظام {0}."
+ },
+ "btn_repair_steam": {
+  "de": "IN STEAM REPARIEREN",
+  "en": "REPAIR IN STEAM",
+  "zh": "通过 STEAM 修复",
+  "ru": "ИСПРАВИТЬ В STEAM",
+  "ar": "إصلاح عبر STEAM"
+ },
+ "btn_start_anyway": {
+  "de": "TROTZDEM STARTEN",
+  "en": "START ANYWAY",
+  "zh": "仍要启动",
+  "ru": "ВСЁ РАВНО ЗАПУСТИТЬ",
+  "ar": "البدء على أي حال"
+ },
+ "prompt_repair": {
+  "de": "Die Dateien vor dem Start in Steam reparieren?",
+  "en": "Repair the files in Steam before starting?",
+  "zh": "启动前要通过 Steam 修复文件吗？",
+  "ru": "Исправить файлы в Steam перед запуском?",
+  "ar": "هل تريد إصلاح الملفات عبر Steam قبل البدء؟"
+ },
+ "pf_repair_started": {
+  "de": "Steam prüft jetzt die Spieldateien. Wenn Steam fertig ist, drücke erneut auf SPIELEN.",
+  "en": "Steam is now verifying the game files. Press PLAY again when Steam is finished.",
+  "zh": "Steam 正在验证游戏文件。Steam 完成后，请再次点击“开始游戏”。",
+  "ru": "Steam проверяет файлы игры. Когда Steam закончит, снова нажмите «ИГРАТЬ».",
+  "ar": "يتحقق Steam الآن من ملفات اللعبة. اضغط على «العب» مرة أخرى عندما ينتهي Steam."
+ },
+ "diag_files_ok": {
+  "de": "✔ Spieldateien: alle original.",
+  "en": "✔ Game files: all original.",
+  "zh": "✔ 游戏文件：均为原版。",
+  "ru": "✔ Файлы игры: все оригинальные.",
+  "ar": "✔ ملفات اللعبة: كلها أصلية."
+ },
+ "diag_files_err": {
+  "de": "ℹ Die Spieldateien konnten nicht geprüft werden: {0}",
+  "en": "ℹ The game files could not be checked: {0}",
+  "zh": "ℹ 无法检查游戏文件：{0}",
+  "ru": "ℹ Не удалось проверить файлы игры: {0}",
+  "ar": "ℹ تعذّر فحص ملفات اللعبة: {0}"
+ },
+ "diag_local_nofolder": {
+  "de": "ℹ Kein gültiger Spielordner gewählt: lokale Prüfungen übersprungen.",
+  "en": "ℹ No valid game folder selected: local checks skipped.",
+  "zh": "ℹ 未选择有效的游戏目录：已跳过本地检查。",
+  "ru": "ℹ Не выбрана подходящая папка игры: локальные проверки пропущены.",
+  "ar": "ℹ لم يتم اختيار مجلد لعبة صالح: تم تخطي الفحوصات المحلية."
+ },
+ "diag_fw_ok": {
+  "de": "✔ Windows-Firewall: Keine Regel blockiert das Spiel.",
+  "en": "✔ Windows Firewall: no rule blocks the game.",
+  "zh": "✔ Windows 防火墙：没有规则阻止游戏。",
+  "ru": "✔ Брандмауэр Windows: ни одно правило не блокирует игру.",
+  "ar": "✔ جدار حماية Windows: لا توجد قاعدة تحظر اللعبة."
+ },
+ "diag_fw_stale": {
+  "de": "✘ Unsere Firewall-Regeln enthalten die aktuelle Serveradresse nicht ({0}). Der Launcher aktualisiert sie beim Klick auf SPIELEN. Bleibt das Problem, entferne alle Regeln unter Einstellungen → Spiel.",
+  "en": "✘ Our firewall rules do not include the server's current address ({0}). The launcher updates them when you press PLAY. If the problem persists, remove all rules in Settings → Game.",
+  "zh": "✘ 我们的防火墙规则不包含服务器的当前地址（{0}）。点击“开始游戏”时启动器会更新规则。如果问题仍然存在，请在“设置 → 游戏”中删除所有规则。",
+  "ru": "✘ В наших правилах брандмауэра нет текущего адреса сервера ({0}). Лаунчер обновит их при нажатии «ИГРАТЬ». Если проблема останется, удалите все правила в разделе «Настройки → Игра».",
+  "ar": "✘ لا تتضمن قواعد جدار الحماية الخاصة بنا عنوان الخادم الحالي ({0}). يحدّثها المشغّل عند الضغط على «العب». إذا استمرت المشكلة، فأزل جميع القواعد من «الإعدادات ← اللعبة»."
+ },
+ "diag_fw_unread": {
+  "de": "ℹ Die Windows-Firewall konnte nicht ausgelesen werden.",
+  "en": "ℹ The Windows Firewall could not be read.",
+  "zh": "ℹ 无法读取 Windows 防火墙。",
+  "ru": "ℹ Не удалось прочитать брандмауэр Windows.",
+  "ar": "ℹ تعذّرت قراءة جدار حماية Windows."
+ },
+ "diag_local_ok": {
+  "de": "Nichts auf diesem Computer blockiert das Spiel.",
+  "en": "Nothing on this computer blocks the game.",
+  "zh": "此电脑上没有任何内容阻止游戏。",
+  "ru": "Ничто на этом компьютере не блокирует игру.",
+  "ar": "لا يوجد على هذا الكمبيوتر ما يحظر اللعبة."
+ },
+ "diag_local_part": {
+  "de": "Nichts gefunden, was das Spiel blockiert. Einen Teil konnte der Launcher aber nicht prüfen (siehe ℹ).",
+  "en": "Nothing found that blocks the game, but some checks could not be completed (see ℹ).",
+  "zh": "未发现阻止游戏的问题，但部分检查未能完成（见 ℹ）。",
+  "ru": "Ничего, что блокирует игру, не найдено, но часть проверок выполнить не удалось (см. ℹ).",
+  "ar": "لم يُعثر على ما يمنع اللعبة، لكن تعذّر إكمال بعض الفحوصات (انظر ℹ)."
+ },
+ "diag_local_fix": {
+  "de": "Behebe zuerst die mit ✘ markierten Punkte oben.",
+  "en": "Fix the ✘ points above first.",
+  "zh": "请先解决上面标有 ✘ 的问题。",
+  "ru": "Сначала исправьте пункты выше, отмеченные ✘.",
+  "ar": "أصلح أولاً النقاط المعلّمة بـ ✘ أعلاه."
  }
 }

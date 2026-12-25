@@ -1136,6 +1136,19 @@ internal static class Strings
         ["mh_min"] = "{0} Min.",
         ["mh_switch"] = "ab {1} {0}",
         ["mh_small"] = "Bei weniger als {1} Spielern wird als {0} gespielt.",
+        ["btn_repair_steam"] = "IN STEAM REPARIEREN",
+        ["btn_start_anyway"] = "TROTZDEM STARTEN",
+        ["prompt_repair"] = "Die Dateien vor dem Start in Steam reparieren?",
+        ["pf_repair_started"] = "Steam prüft jetzt die Spieldateien. Wenn Steam fertig ist, drücke erneut auf SPIELEN.",
+        ["diag_files_ok"] = "✔ Spieldateien: alle original.",
+        ["diag_files_err"] = "ℹ Die Spieldateien konnten nicht geprüft werden: {0}",
+        ["diag_local_nofolder"] = "ℹ Kein gültiger Spielordner gewählt: lokale Prüfungen übersprungen.",
+        ["diag_fw_ok"] = "✔ Windows-Firewall: Keine Regel blockiert das Spiel.",
+        ["diag_fw_stale"] = "✘ Unsere Firewall-Regeln enthalten die aktuelle Serveradresse nicht ({0}). Der Launcher aktualisiert sie beim Klick auf SPIELEN. Bleibt das Problem, entferne alle Regeln unter Einstellungen → Spiel.",
+        ["diag_fw_unread"] = "ℹ Die Windows-Firewall konnte nicht ausgelesen werden.",
+        ["diag_local_ok"] = "Nichts auf diesem Computer blockiert das Spiel.",
+        ["diag_local_part"] = "Nichts gefunden, was das Spiel blockiert. Einen Teil konnte der Launcher aber nicht prüfen (siehe ℹ).",
+        ["diag_local_fix"] = "Behebe zuerst die mit ✘ markierten Punkte oben.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2269,6 +2282,19 @@ internal static class Strings
         ["mh_min"] = "{0} min",
         ["mh_switch"] = "{0} from {1}",
         ["mh_small"] = "With fewer than {1} players, matches are played as {0}.",
+        ["btn_repair_steam"] = "REPAIR IN STEAM",
+        ["btn_start_anyway"] = "START ANYWAY",
+        ["prompt_repair"] = "Repair the files in Steam before starting?",
+        ["pf_repair_started"] = "Steam is now verifying the game files. Press PLAY again when Steam is finished.",
+        ["diag_files_ok"] = "✔ Game files: all original.",
+        ["diag_files_err"] = "ℹ The game files could not be checked: {0}",
+        ["diag_local_nofolder"] = "ℹ No valid game folder selected: local checks skipped.",
+        ["diag_fw_ok"] = "✔ Windows Firewall: no rule blocks the game.",
+        ["diag_fw_stale"] = "✘ Our firewall rules do not include the server's current address ({0}). The launcher updates them when you press PLAY. If the problem persists, remove all rules in Settings → Game.",
+        ["diag_fw_unread"] = "ℹ The Windows Firewall could not be read.",
+        ["diag_local_ok"] = "Nothing on this computer blocks the game.",
+        ["diag_local_part"] = "Nothing found that blocks the game, but some checks could not be completed (see ℹ).",
+        ["diag_local_fix"] = "Fix the ✘ points above first.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3402,6 +3428,19 @@ internal static class Strings
         ["mh_min"] = "{0} 分钟",
         ["mh_switch"] = "{1} 起 {0}",
         ["mh_small"] = "少于 {1} 名玩家时，以 {0} 模式进行。",
+        ["btn_repair_steam"] = "通过 STEAM 修复",
+        ["btn_start_anyway"] = "仍要启动",
+        ["prompt_repair"] = "启动前要通过 Steam 修复文件吗？",
+        ["pf_repair_started"] = "Steam 正在验证游戏文件。Steam 完成后，请再次点击“开始游戏”。",
+        ["diag_files_ok"] = "✔ 游戏文件：均为原版。",
+        ["diag_files_err"] = "ℹ 无法检查游戏文件：{0}",
+        ["diag_local_nofolder"] = "ℹ 未选择有效的游戏目录：已跳过本地检查。",
+        ["diag_fw_ok"] = "✔ Windows 防火墙：没有规则阻止游戏。",
+        ["diag_fw_stale"] = "✘ 我们的防火墙规则不包含服务器的当前地址（{0}）。点击“开始游戏”时启动器会更新规则。如果问题仍然存在，请在“设置 → 游戏”中删除所有规则。",
+        ["diag_fw_unread"] = "ℹ 无法读取 Windows 防火墙。",
+        ["diag_local_ok"] = "此电脑上没有任何内容阻止游戏。",
+        ["diag_local_part"] = "未发现阻止游戏的问题，但部分检查未能完成（见 ℹ）。",
+        ["diag_local_fix"] = "请先解决上面标有 ✘ 的问题。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4535,6 +4574,19 @@ internal static class Strings
         ["mh_min"] = "{0} мин",
         ["mh_switch"] = "с {1} {0}",
         ["mh_small"] = "Если игроков меньше {1}, матч проходит в режиме {0}.",
+        ["btn_repair_steam"] = "ИСПРАВИТЬ В STEAM",
+        ["btn_start_anyway"] = "ВСЁ РАВНО ЗАПУСТИТЬ",
+        ["prompt_repair"] = "Исправить файлы в Steam перед запуском?",
+        ["pf_repair_started"] = "Steam проверяет файлы игры. Когда Steam закончит, снова нажмите «ИГРАТЬ».",
+        ["diag_files_ok"] = "✔ Файлы игры: все оригинальные.",
+        ["diag_files_err"] = "ℹ Не удалось проверить файлы игры: {0}",
+        ["diag_local_nofolder"] = "ℹ Не выбрана подходящая папка игры: локальные проверки пропущены.",
+        ["diag_fw_ok"] = "✔ Брандмауэр Windows: ни одно правило не блокирует игру.",
+        ["diag_fw_stale"] = "✘ В наших правилах брандмауэра нет текущего адреса сервера ({0}). Лаунчер обновит их при нажатии «ИГРАТЬ». Если проблема останется, удалите все правила в разделе «Настройки → Игра».",
+        ["diag_fw_unread"] = "ℹ Не удалось прочитать брандмауэр Windows.",
+        ["diag_local_ok"] = "Ничто на этом компьютере не блокирует игру.",
+        ["diag_local_part"] = "Ничего, что блокирует игру, не найдено, но часть проверок выполнить не удалось (см. ℹ).",
+        ["diag_local_fix"] = "Сначала исправьте пункты выше, отмеченные ✘.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5668,6 +5720,19 @@ internal static class Strings
         ["mh_min"] = "{0} دقيقة",
         ["mh_switch"] = "{0} ابتداءً من {1}",
         ["mh_small"] = "إذا كان عدد اللاعبين أقل من {1} تُلعب المباراة بنظام {0}.",
+        ["btn_repair_steam"] = "إصلاح عبر STEAM",
+        ["btn_start_anyway"] = "البدء على أي حال",
+        ["prompt_repair"] = "هل تريد إصلاح الملفات عبر Steam قبل البدء؟",
+        ["pf_repair_started"] = "يتحقق Steam الآن من ملفات اللعبة. اضغط على «العب» مرة أخرى عندما ينتهي Steam.",
+        ["diag_files_ok"] = "✔ ملفات اللعبة: كلها أصلية.",
+        ["diag_files_err"] = "ℹ تعذّر فحص ملفات اللعبة: {0}",
+        ["diag_local_nofolder"] = "ℹ لم يتم اختيار مجلد لعبة صالح: تم تخطي الفحوصات المحلية.",
+        ["diag_fw_ok"] = "✔ جدار حماية Windows: لا توجد قاعدة تحظر اللعبة.",
+        ["diag_fw_stale"] = "✘ لا تتضمن قواعد جدار الحماية الخاصة بنا عنوان الخادم الحالي ({0}). يحدّثها المشغّل عند الضغط على «العب». إذا استمرت المشكلة، فأزل جميع القواعد من «الإعدادات ← اللعبة».",
+        ["diag_fw_unread"] = "ℹ تعذّرت قراءة جدار حماية Windows.",
+        ["diag_local_ok"] = "لا يوجد على هذا الكمبيوتر ما يحظر اللعبة.",
+        ["diag_local_part"] = "لم يُعثر على ما يمنع اللعبة، لكن تعذّر إكمال بعض الفحوصات (انظر ℹ).",
+        ["diag_local_fix"] = "أصلح أولاً النقاط المعلّمة بـ ✘ أعلاه.",
     };
 
 }

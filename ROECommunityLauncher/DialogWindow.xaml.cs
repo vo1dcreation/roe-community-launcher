@@ -36,23 +36,33 @@ public partial class DialogWindow : Window
         PrimaryButton.Content = yesNo ? Loc.T("dlg_yes") : Loc.T("btn_ok");
         SecondaryButton.Content = yesNo ? Loc.T("dlg_no") : Loc.T("btn_cancel");
         SecondaryButton.Visibility = buttons == MessageBoxButton.OK ? Visibility.Collapsed : Visibility.Visible;
+        CancelButton.Content = Loc.T("btn_cancel");
+        CancelButton.Visibility = buttons == MessageBoxButton.YesNoCancel ? Visibility.Visible : Visibility.Collapsed;
         _default = defaultResult;
-        Result = buttons == MessageBoxButton.OK ? MessageBoxResult.OK : yesNo ? MessageBoxResult.No : MessageBoxResult.Cancel;
+        // Bei drei Knöpfen heißt Schließen/Escape immer Abbrechen, nie "Nein"
+        Result = buttons == MessageBoxButton.OK ? MessageBoxResult.OK : buttons == MessageBoxButton.YesNo ? MessageBoxResult.No : MessageBoxResult.Cancel;
 
         SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
-        Loaded += (_, _) => (_default is MessageBoxResult.No or MessageBoxResult.Cancel && SecondaryButton.IsVisible ? SecondaryButton : PrimaryButton).Focus();
+        Loaded += (_, _) => DefaultButton.Focus();
         PreviewKeyDown += OnKey;
     }
+
+    private System.Windows.Controls.Button DefaultButton =>
+        _default == MessageBoxResult.Cancel && CancelButton.IsVisible ? CancelButton
+        : _default is MessageBoxResult.No or MessageBoxResult.Cancel && SecondaryButton.IsVisible ? SecondaryButton : PrimaryButton;
 
     private void OnKey(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape) { Close(); e.Handled = true; }
         else if (e.Key == Key.Enter && Keyboard.FocusedElement is not System.Windows.Controls.Button)
         {
-            if (_default is MessageBoxResult.No or MessageBoxResult.Cancel && SecondaryButton.IsVisible) Secondary_Click(this, e); else Primary_Click(this, e);
+            var button = DefaultButton;
+            if (button == CancelButton) Close(); else if (button == SecondaryButton) Secondary_Click(this, e); else Primary_Click(this, e);
             e.Handled = true;
         }
     }
+
+    private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
 
     private void Primary_Click(object sender, RoutedEventArgs e)
     {

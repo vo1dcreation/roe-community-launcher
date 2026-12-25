@@ -49,8 +49,11 @@ public partial class MainWindow
 
     /// <summary>Der nächste Wechsel in der laufenden Zeit, z. B. „ab 21:30 Squad TPP“.</summary>
     private static string HoursSwitch(MatchHours h, DateTimeOffset now) =>
-        h.Current(now) is { } c && h.ViewChange is { } v && v.At > now && v.At < c.Until
-            ? Loc.T("mh_switch", HoursLtr(v.Queue), v.At.ToLocalTime().ToString("t")) : "";
+        h.NextSwitch(now) is { } v ? Loc.T("mh_switch", HoursLtr(v.Queue), v.At.ToLocalTime().ToString("t")) : "";
+
+    // Laufende zuerst, dann nach dem nächsten Beginn: für Leiste und Karte gleich
+    private static List<MatchHours> HoursSorted(List<MatchHours> hours, DateTimeOffset now) =>
+        hours.OrderBy(h => h.Current(now) == null).ThenBy(h => (h.Current(now) ?? h.Next(now))!.Value.From).ToList();
 
     // Server nicht erreichbar: die Zahl der Suchenden wäre veraltet
     private string HoursFill(MatchHours h) => h.Players > 0 && _liveAvailable != false ? Loc.T("mh_fill", h.Searching, h.Players) : "";
@@ -58,8 +61,7 @@ public partial class MainWindow
     private void RenderHoursBanner(List<MatchHours> hours, DateTimeOffset now)
     {
         // Eine laufende Zeit gewinnt, sonst die früheste in den nächsten 24 Stunden
-        var h = hours.FirstOrDefault(x => x.Current(now) != null)
-                ?? hours.Where(x => x.Next(now) is { } n && n.From - now <= TimeSpan.FromHours(24)).OrderBy(x => x.Next(now)!.Value.From).FirstOrDefault();
+        var h = HoursSorted(hours, now).FirstOrDefault(x => x.Current(now) != null || x.Next(now) is { } n && n.From - now <= TimeSpan.FromHours(24));
         HoursBanner.Visibility = h != null ? Visibility.Visible : Visibility.Collapsed;
         var from = (h?.Current(now) ?? h?.Next(now))?.From;
         if (from != _hoursFrom) { _hoursFrom = from; RenderEvent(); }
@@ -98,8 +100,7 @@ public partial class MainWindow
         LiveHours.Visibility = hours.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (hours.Count == 0) { LiveHours.Child = null; return; }
         var card = new StackPanel();
-        // Laufende zuerst, dann nach dem nächsten Beginn
-        var sorted = hours.OrderBy(h => h.Current(now) == null).ThenBy(h => (h.Current(now) ?? h.Next(now))!.Value.From).ToList();
+        var sorted = HoursSorted(hours, now);
         // Kleine Teams, Karten, Solo-Hinweis, Geschlossen: bei allen gleich nur einmal am Ende
         var notes = sorted.Select(h => new[]
         {
@@ -126,7 +127,7 @@ public partial class MainWindow
                 : HoursJoin(new[] { Loc.T("mh_next", what), EventTime(first.From), Countdown(first.From - now) });
             card.Children.Add(new TextBlock { Text = state, FontWeight = FontWeights.Bold, FontSize = 13, TextWrapping = TextWrapping.Wrap });
 
-            if (h.Views.Count > 0) card.Children.Add(HoursMuted(Loc.T("mh_views", HoursJoin(h.Views.Select(v => HoursLtr(v.Queue) + " " + Loc.T("mh_min", v.Minutes))))));
+            if (h.Views.Count > 0) card.Children.Add(HoursMuted(Loc.T("mh_views", HoursJoin(h.Views.Select(v => HoursLtr(v.Queue) + " " + (Loc.I.Flow == FlowDirection.RightToLeft ? "\u200F" : "") + Loc.T("mh_min", v.Minutes))))));
             for (var i = 0; i < note.Length; i++)
                 if (!shared[i] && note[i] != "") card.Children.Add(HoursMuted(note[i]));
             var more = h.Times.Where(t => t.From > first.From).Take(3).Select(t => EventTime(t.From)).ToList();

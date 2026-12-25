@@ -262,7 +262,10 @@ public partial class MainWindow
         button.IsEnabled = false;
         try
         {
-            await ServerDiagnostics.RunAsync(sv.Address, line => Dispatcher.BeginInvoke(() => { box.AppendText(line + "\n"); box.ScrollToEnd(); }));
+            void Report(string line) => Dispatcher.BeginInvoke(() => { box.AppendText(line + "\n"); box.ScrollToEnd(); });
+            try { await ServerDiagnostics.RunAsync(sv.Address, Report); }
+            catch (Exception ex) { Report("✘ " + ex.Message); }
+            await ServerDiagnostics.RunLocalAsync(GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _), sv.Address, Report);
         }
         catch (Exception ex) { box.AppendText("✘ " + ex.Message + "\n"); }
         finally { button.IsEnabled = true; _diagRunning = false; }

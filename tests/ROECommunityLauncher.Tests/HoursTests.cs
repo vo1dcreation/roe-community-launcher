@@ -197,6 +197,64 @@ public class HoursTests
         Assert.Equal("Squad FPP", h.QueueAt(At(200)));
     }
 
+    // Zwei Zeiten, Wechsel in der ersten bei 1000: FPP 90 Minuten (5400 s), TPP 60 Minuten (3600 s)
+    private static MatchHours Rotating(long changeAt = 1000, string changeQueue = "Squad TPP", long until = 50_000) => new()
+    {
+        Queue = "Squad FPP",
+        Times = new() { (At(100), At(until)), (At(100_000), At(150_000)) },
+        Views = new() { ("Squad FPP", 90), ("Squad TPP", 60) },
+        ViewChange = (At(changeAt), changeQueue)
+    };
+
+    [Theory]
+    [InlineData(999, "Squad FPP", 1000, "Squad TPP")]       // vor dem Wechsel
+    [InlineData(1000, "Squad TPP", 4600, "Squad FPP")]      // genau beim Wechsel
+    [InlineData(4599, "Squad TPP", 4600, "Squad FPP")]
+    [InlineData(4600, "Squad FPP", 10000, "Squad TPP")]     // nach dem ersten Wechsel
+    [InlineData(10000, "Squad TPP", 13600, "Squad FPP")]    // zweiter
+    [InlineData(13600, "Squad FPP", 19000, "Squad TPP")]    // dritter
+    [InlineData(19000, "Squad TPP", 22600, "Squad FPP")]
+    public void QueueAt_KeepsRotatingAfterTheSwitch(long now, string queue, long nextAt, string nextQueue)
+    {
+        var h = Rotating();
+        Assert.Equal(queue, h.QueueAt(At(now)));
+        Assert.Equal((At(nextAt), nextQueue), h.NextSwitch(At(now)));
+    }
+
+    [Fact]
+    public void QueueAt_LaterWindow_StartsWithFirstView()
+    {
+        var h = Rotating();
+        Assert.Equal("Squad FPP", h.QueueAt(At(100_000)));
+        Assert.Equal((At(105_400), "Squad TPP"), h.NextSwitch(At(100_000)));
+        Assert.Equal("Squad TPP", h.QueueAt(At(105_400)));
+        Assert.Equal((At(109_000), "Squad FPP"), h.NextSwitch(At(105_400)));
+        Assert.Null(h.NextSwitch(At(60_000)));   // zwischen den Zeiten
+    }
+
+    [Fact]
+    public void QueueAt_UnknownQueueOrNoViews_StaysOnTheChange()
+    {
+        var unknown = Rotating(changeQueue: "Duo TPP");
+        Assert.Equal("Duo TPP", unknown.QueueAt(At(20_000)));
+        Assert.Null(unknown.NextSwitch(At(20_000)));
+
+        var h = new MatchHours { Queue = "Squad FPP", Times = new() { (At(100), At(200)), (At(300), At(400)) }, ViewChange = (At(150), "Squad TPP") };
+        Assert.Equal((At(150), "Squad TPP"), h.NextSwitch(At(149)));
+        Assert.Equal("Squad TPP", h.QueueAt(At(199)));
+        Assert.Null(h.NextSwitch(At(150)));
+        Assert.Equal("Squad FPP", h.QueueAt(At(300)));
+        Assert.Null(h.NextSwitch(At(300)));
+    }
+
+    [Fact]
+    public void NextSwitch_AtOrAfterTheWindowEnd_IsNull()
+    {
+        Assert.Null(Rotating(until: 4600).NextSwitch(At(1000)));
+        Assert.Equal((At(4600), "Squad FPP"), Rotating(until: 4601).NextSwitch(At(1000)));
+        Assert.Null(Rotating(changeAt: 4600, until: 4600).NextSwitch(At(1000)));
+    }
+
     [Fact]
     public void ComingQueue_Combines()
     {
