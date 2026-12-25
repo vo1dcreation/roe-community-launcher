@@ -93,10 +93,11 @@ public partial class MainWindow
     {
         var now = DateTimeOffset.Now;
         // Ein Event zum selben Turnier, das schon die Turnierleiste zeigt, nicht doppelt anzeigen
-        bool Duplicate(NewsEntry n) => SameAsTourBanner(n.TitleText) || (_hoursFrom is { } hf && n.Id.StartsWith("matchmaking", StringComparison.OrdinalIgnoreCase) && n.Start is { } ns && (ns - hf).Duration() < TimeSpan.FromMinutes(2));
+        bool Duplicate(NewsEntry n) => Notices.IsDuplicateEvent(n.Type, n.Id, n.Start, SameAsTourBanner(n.TitleText), _hoursFrom);
         var events = _news.Where(n => n.Start != null && n.End > now).ToList();
         var ev = events.Where(n => !Duplicate(n)).OrderBy(n => n.Start).FirstOrDefault();
         _eventId = ev?.Id;
+        _eventKind = Notices.EventKind(ev?.Type);
         EventBanner.Visibility = ev != null ? Visibility.Visible : Visibility.Collapsed;
         // Dieselbe Meldung nicht zweimal: weder neben der Event-Zeile noch als Zwilling eines unterdrückten Events
         NewsBanner.Visibility = _newsTopId != null && _newsTopId != ev?.Id && !events.Any(n => n.Id == _newsTopId && Duplicate(n))

@@ -17,6 +17,7 @@ public partial class MainWindow
     private bool _noticesExpanded;                    // gilt für die Sitzung
     private bool _tourUrgent, _hoursRunning;
     private NoticeKind _card1Kind = NoticeKind.Card, _card2Kind = NoticeKind.Card;
+    private NoticeKind _eventKind = NoticeKind.Event;
 
     private readonly DispatcherTimer _cardTimer = new() { Interval = TimeSpan.FromSeconds(15) };
     private CardFeed? _cardFeed;
@@ -36,7 +37,7 @@ public partial class MainWindow
             (CardSlot2, CardBanner2, _card2Kind),
             (TourSlot, TourBanner, _tourUrgent ? NoticeKind.TourUrgent : NoticeKind.Tour),
             (HoursSlot, HoursBanner, _hoursRunning ? NoticeKind.HoursRunning : NoticeKind.HoursUpcoming),
-            (EventSlot, EventBanner, NoticeKind.Event),
+            (EventSlot, EventBanner, _eventKind),
             (NewsSlot, NewsBanner, NoticeKind.News)
         };
         var (order, hidden) = Notices.Arrange(rows.Select(r => (r.Kind, r.Row.Visibility == Visibility.Visible)).ToList(), _noticesExpanded);
@@ -87,12 +88,20 @@ public partial class MainWindow
         text.Inlines.Add(new Run(title) { FontWeight = FontWeights.SemiBold });
         if (detail != "") text.Inlines.Add(new Run("   " + detail) { FontSize = 11, Foreground = detailBrush ?? (Brush)FindResource("MutedBrush") });
         Put(text, 2);
-        if (countdown != "")
-            Put(new TextBlock { Text = countdown, FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) }, 3);
+        Put(new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) }, 3);
+        SetCountdown(grid, countdown);
         var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         foreach (var b in buttons) panel.Children.Add(b);
         Put(panel, 4);
         return grid;
+    }
+
+    /// <summary>Nur den Countdown einer Zeile ändern (Knöpfe und Tastaturfokus bleiben).</summary>
+    private static void SetCountdown(Grid row, string countdown)
+    {
+        var block = row.Children.OfType<TextBlock>().First(t => Grid.GetColumn(t) == 3);
+        block.Text = countdown;
+        block.Visibility = countdown != "" ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private Button NoticeButton(string text, bool primary = false)
@@ -120,7 +129,10 @@ public partial class MainWindow
     {
         Loc.Changed += RenderCards;
         Closed += (_, _) => Loc.Changed -= RenderCards;
-        _cardTimer.Tick += async (_, _) => { RenderCards(); await RefreshCardsAsync(); };
+        Loc.Changed += RenderConnectionNotice;
+        Closed += (_, _) => Loc.Changed -= RenderConnectionNotice;
+        // Im Spiel nichts tun; nach dem Spielende baut PlayAsync die Zeilen einmal neu auf
+        _cardTimer.Tick += async (_, _) => { if (_gameRunning) return; RenderCards(); await RefreshCardsAsync(); };
         _cardTimer.Start();
         OnReady(async () =>
         {
@@ -157,6 +169,9 @@ public partial class MainWindow
         _card1Kind = RenderCard(CardBanner1, cards.ElementAtOrDefault(0));
         _card2Kind = RenderCard(CardBanner2, cards.ElementAtOrDefault(1));
         ArrangeNotices();
+        if (!_gameRunning)
+            foreach (var c in cards.Where(x => x.Image != "" && !_cardImages.ContainsKey(x.Image)))
+                _ = LoadCardImageAsync(c.Image);
     }
 
     private NoticeKind RenderCard(Border row, Card? c)
@@ -164,6 +179,12 @@ public partial class MainWindow
         row.Visibility = c != null ? Visibility.Visible : Visibility.Collapsed;
         if (c == null) { row.Child = null; return NoticeKind.Card; }
         var now = DateTimeOffset.UtcNow;
+        var kind = c.Type == "maintenance" ? NoticeKind.Maintenance : NoticeKind.Card;
+        var countdown = c.At is { } at && at > now ? Countdown(at - now) : "";
+        var img = _cardImages.GetValueOrDefault(c.Image);
+        var key = CardService.RowKey(c, Loc.Lang, img != null);
+        if (row.Child is Grid old && row.Tag as string == key) { SetCountdown(old, countdown); return kind; }
+        row.Tag = key;
         var buttons = new List<FrameworkElement>();
         if (CardService.LinkAllowed(c.Link))
         {
@@ -181,22 +202,14 @@ public partial class MainWindow
             }));
 
         FrameworkElement? thumb = null;
-        if (c.Image != "")
+        if (img != null)
         {
-            if (_cardImages.TryGetValue(c.Image, out var img))
-            {
-                if (img != null)
-                {
-                    var box = new Border { Width = 54, Height = 30, Margin = new Thickness(0, 0, 10, 0), Child = new Image { Source = img, Stretch = Stretch.UniformToFill, FlowDirection = FlowDirection.LeftToRight } };
-                    Ui.SetClip(box, 3);
-                    thumb = box;
-                }
-            }
-            else _ = LoadCardImageAsync(c.Image);
+            var box = new Border { Width = 54, Height = 30, Margin = new Thickness(0, 0, 10, 0), Child = new Image { Source = img, Stretch = Stretch.UniformToFill, FlowDirection = FlowDirection.LeftToRight } };
+            Ui.SetClip(box, 3);
+            thumb = box;
         }
-        row.Child = NoticeRow(Loc.T("news_type_" + c.Type), NewsBrush(c.Type), c.TitleText, c.BodyText, null,
-            c.At is { } at && at > now ? Countdown(at - now) : "", thumb, buttons.ToArray());
-        return c.Type == "maintenance" ? NoticeKind.Maintenance : NoticeKind.Card;
+        row.Child = NoticeRow(Loc.T("news_type_" + c.Type), NewsBrush(c.Type), c.TitleText, c.BodyText, null, countdown, thumb, buttons.ToArray());
+        return kind;
     }
 
     private async Task LoadCardImageAsync(string source)

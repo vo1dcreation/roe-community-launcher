@@ -7,6 +7,14 @@ public static class Notices
 {
     public const int MaxRows = 3;
 
+    /// <summary>Doppelt zur Turnier- oder Zeiten-Zeile? Eine Wartungsmeldung wird nie unterdrückt.</summary>
+    public static bool IsDuplicateEvent(string type, string id, DateTimeOffset? start, bool sameAsTournament, DateTimeOffset? hoursFrom) =>
+        type != "maintenance" && (sameAsTournament
+            || (hoursFrom is { } hf && id.StartsWith("matchmaking", StringComparison.OrdinalIgnoreCase) && start is { } s && (s - hf).Duration() < TimeSpan.FromMinutes(2)));
+
+    /// <summary>Priorität der Event-Zeile: eine Wartung mit Beginn steht oben wie eine Wartungskarte.</summary>
+    public static NoticeKind EventKind(string? type) => type == "maintenance" ? NoticeKind.Maintenance : NoticeKind.Event;
+
     /// <summary>
     /// Welche Zeilen erscheinen und in welcher Reihenfolge (Indizes in <paramref name="rows"/>, nach Priorität, bei
     /// gleicher Art in der Eingabereihenfolge), und wie viele sichtbare wegen der Begrenzung fehlen.

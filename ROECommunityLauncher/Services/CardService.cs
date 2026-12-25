@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using ROECommunityLauncher.Roe;
 
 namespace ROECommunityLauncher.Services;
 
@@ -24,7 +25,14 @@ public sealed record Card(string Id, string Type, IReadOnlyDictionary<string, st
 }
 
 /// <summary>Antwort von api/cards.php. Hours null = die Zeiten der Server-Antwort gelten unverändert.</summary>
-public sealed record CardFeed(List<Card> Cards, List<MatchHours>? Hours);
+public sealed record CardFeed(List<Card> Cards, List<MatchHours>? Hours)
+{
+    /// <summary>Wann die Antwort geholt wurde (UTC); gesetzt von Laden und Zwischenspeicher.</summary>
+    public DateTime At { get; init; }
+
+    /// <summary>Die Zeiten gelten nur, solange die Antwort höchstens einen Tag alt ist.</summary>
+    public List<MatchHours>? HoursAt(DateTime utcNow) => utcNow - At <= TimeSpan.FromDays(1) ? Hours : null;
+}
 
 /// <summary>
 /// Karten der Support-Seite (api/cards.php, öffentlich): Info, Wartung und Event für die Spielen-Seite, dazu optional
@@ -70,20 +78,19 @@ public static class CardService
                 File.Move(tmp, CacheFile, true);
             }
             catch (Exception ex) { Log.Write("cards cache: " + ex.Message); }
-            return feed;
+            return feed with { At = DateTime.UtcNow };
         }
         catch (Exception ex) { Log.Write("cards: " + ex.Message); return null; }
     }
 
-    /// <summary>Letzter gespeicherter Stand. Die Zeiten darin gelten nur, solange er höchstens einen Tag alt ist.</summary>
+    /// <summary>Letzter gespeicherter Stand.</summary>
     public static CardFeed? LoadCache()
     {
         try
         {
             var file = new FileInfo(CacheFile);
             if (!file.Exists || file.Length > MaxBytes) return null;
-            var feed = Parse(File.ReadAllText(CacheFile));
-            return feed != null && DateTime.UtcNow - file.LastWriteTimeUtc > TimeSpan.FromDays(1) ? feed with { Hours = null } : feed;
+            return Parse(File.ReadAllText(CacheFile)) is { } feed ? feed with { At = file.LastWriteTimeUtc } : null;
         }
         catch (Exception ex) { Log.Write("cards cache: " + ex.Message); return null; }
     }
@@ -171,6 +178,10 @@ public static class CardService
     public static List<Card> Active(IEnumerable<Card> cards, DateTimeOffset now, ICollection<string> dismissed) =>
         cards.Where(c => c.From <= now && now < c.Until && c.TitleText != "" && (c.Type == "maintenance" || !dismissed.Contains(c.Id)))
             .OrderBy(c => c.Type != "maintenance").Take(MaxShown).ToList();
+
+    /// <summary>Alles Sichtbare einer Kartenzeile außer dem Countdown: nur wenn sich das ändert, wird sie neu gebaut.</summary>
+    public static string RowKey(Card c, string language, bool hasImage) =>
+        string.Join("\u001f", language, c.Id, c.Type, c.TitleText, c.BodyText, c.ButtonText, c.Link, hasImage);
 
     /// <summary>Geschlossene Karte merken; ab 50 fällt die älteste heraus.</summary>
     public static void Dismiss(List<string> dismissed, string id)

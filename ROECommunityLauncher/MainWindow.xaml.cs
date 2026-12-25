@@ -832,6 +832,7 @@ public partial class MainWindow : Window
         {
             _busy = false;
             _gameRunning = false;
+            RenderCards();
             _ = UpdatePresenceAsync();
             _ = RefreshTournamentsAsync();
             _s = RoeSettings.Load();

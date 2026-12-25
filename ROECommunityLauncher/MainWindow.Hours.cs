@@ -42,7 +42,7 @@ public partial class MainWindow
     private IEnumerable<MatchHours> EffectiveHours()
     {
         var direct = _liveState?.Hours ?? new List<MatchHours>();
-        if (_cardFeed?.Hours is not { } cards || !ReportService.Community(_cfg.SupportUrl)) return direct;
+        if (_cardFeed?.HoursAt(DateTime.UtcNow) is not { } cards || !ReportService.Community(_cfg.SupportUrl)) return direct;
         var b = LeaderboardService.Base(SelectedServer?.Address);
         return b != null && new Uri(b).Host == "roe-os.de" ? MatchHours.WithSearchingFrom(cards, direct) : direct;
     }

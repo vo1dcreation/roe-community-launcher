@@ -32,6 +32,29 @@ public class NoticeTests
     [Fact]
     public void Arrange_NothingVisible_IsEmpty() => Assert.Empty(Notices.Arrange(new[] { (NoticeKind.News, false) }, false).Order);
 
+    [Theory]
+    [InlineData("event", "x", true, false)]
+    [InlineData("event", "matchmaking-1", false, true)]
+    public void IsDuplicateEvent_Event(string type, string id, bool sameTournament, bool hoursMatch)
+    {
+        var at = DateTimeOffset.FromUnixTimeSeconds(1000);
+        Assert.True(Notices.IsDuplicateEvent(type, id, at, sameTournament, hoursMatch ? at : null));
+    }
+
+    [Fact]
+    public void IsDuplicateEvent_Maintenance_Never()
+    {
+        var at = DateTimeOffset.FromUnixTimeSeconds(1000);
+        Assert.False(Notices.IsDuplicateEvent("maintenance", "matchmaking-1", at, true, at));
+    }
+
+    [Fact]
+    public void EventKind_Maintenance_HasMaintenancePriority()
+    {
+        Assert.Equal(NoticeKind.Maintenance, Notices.EventKind("maintenance"));
+        Assert.Equal(NoticeKind.Event, Notices.EventKind("event"));
+    }
+
     // ---------- Karten ----------
     private static string Card(string id = "c1", string type = "info", string extra = "", long from = 100, long until = 200) =>
         $$"""{"id":"{{id}}","type":"{{type}}","title":{"en":"Title","de":"Titel"},"from":{{from}},"until":{{until}}{{extra}}}""";
@@ -138,6 +161,26 @@ public class NoticeTests
         Assert.Equal(50, list.Count);
         Assert.Equal("c5", list[0]);
         Assert.Equal("c20", list[^1]);
+    }
+
+    [Fact]
+    public void Hours_ExpireAfterOneDay()
+    {
+        var at = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        var feed = new CardFeed(new(), new()) { At = at };
+        Assert.NotNull(feed.HoursAt(at.AddHours(24)));
+        Assert.Null(feed.HoursAt(at.AddHours(25)));
+    }
+
+    [Fact]
+    public void RowKey_IgnoresCountdown_ReactsToVisibleChanges()
+    {
+        var c = Assert.Single(Feed(Card())!.Cards);
+        var key = CardService.RowKey(c, "en", false);
+        Assert.Equal(key, CardService.RowKey(c with { At = DateTimeOffset.FromUnixTimeSeconds(999) }, "en", false));
+        Assert.NotEqual(key, CardService.RowKey(c, "de", false));
+        Assert.NotEqual(key, CardService.RowKey(c, "en", true));
+        Assert.NotEqual(key, CardService.RowKey(c with { Id = "c2" }, "en", false));
     }
 
     // ---------- Verbindungsprüfung ----------
