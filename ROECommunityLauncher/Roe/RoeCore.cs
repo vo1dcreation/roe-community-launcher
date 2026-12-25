@@ -110,6 +110,8 @@ public sealed class RoeServer
     public List<string> Addresses { get; set; } = new();
     public List<string> Ips { get; set; } = new();
     public string Label => Name != "" ? $"{Name} ({Address})" : Address;
+    /// <summary>Für die Liste: mit LRM eingerahmt, damit die Klammer im Arabischen auf der richtigen Seite bleibt.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string ShownLabel => "\u200E" + Label + "\u200E";
 }
 
 /// <summary>roe-join.json (gemeinsam mit dem Skript): Spielordner, Firewall/Voice-Wahl, Serverliste.</summary>

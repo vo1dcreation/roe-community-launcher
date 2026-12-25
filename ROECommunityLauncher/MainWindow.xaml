@@ -415,7 +415,7 @@
             <Button DockPanel.Dock="Right" Click="Diagnose_Click" Padding="10,4" FontSize="11" Margin="0"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0f1;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock Text="{loc:T btn_diag}" VerticalAlignment="Center"/></StackPanel></Button>
             <TextBlock Text="{loc:T lbl_server}" Style="{StaticResource SectionLabel}" Margin="0" VerticalAlignment="Center"/>
            </DockPanel>
-           <ListBox x:Name="ServerBox" MaxHeight="132" DisplayMemberPath="Label" SelectionChanged="ServerBox_SelectionChanged"/>
+           <ListBox x:Name="ServerBox" MaxHeight="132" DisplayMemberPath="ShownLabel" SelectionChanged="ServerBox_SelectionChanged"/>
            <DockPanel Margin="0,6,0,0">
             <TextBlock x:Name="PingText" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold" Margin="10,0,0,0" Visibility="Collapsed" ToolTip="{loc:T ping_tip}"/>
             <TextBlock x:Name="ServerStatus" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
