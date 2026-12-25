@@ -26,3 +26,16 @@ jobs:
           SUPPORT_URL: ${{ vars.SUPPORT_URL }}
           SUPPORT_KEY: ${{ secrets.SUPPORT_INGEST_KEY }}
         run: python3 -I .github/scripts/send_feed.py
+      # Neue und geänderte Beiträge an Bing und Yandex melden (IndexNow). Der Schlüssel ist öffentlich, siehe Webseite.
+      - name: Suchmaschinen informieren
+        continue-on-error: true
+        env:
+          SITE: https://roelauncher.com
+          KEY: 65f78bd5e0cbca9c0e8bda028e0a8fa9
+        run: |
+          urls=$(curl -fsS --max-time 30 "$SITE/sitemap.xml" | grep -oP '<loc>\K[^<]+' | sed 's/&amp;/\&/g' | grep "^$SITE/news")
+          [ -n "$urls" ] || { echo "::error::keine News in der Sitemap"; exit 1; }
+          body=$(jq -Rn --arg key "$KEY" --arg site "$SITE" '{host: ($site | ltrimstr("https://")), key: $key, keyLocation: "\($site)/\($key).txt", urlList: [inputs]}' <<< "$urls")
+          for url in https://api.indexnow.org/indexnow https://yandex.com/indexnow; do
+            curl -s -o /dev/null -w "$url: HTTP %{http_code}\n" --max-time 30 -H 'Content-Type: application/json; charset=utf-8' --data "$body" "$url" || true
+          done
