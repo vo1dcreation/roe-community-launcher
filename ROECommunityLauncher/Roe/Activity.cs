@@ -183,6 +183,7 @@ public static class ServerDiagnostics
 
             // Fremde Regeln sind oben schon gemeldet: hier nur die eigenen (und die des Skripts). Keine Regeln = kein Fehler.
             var roe = new FwFolder { Own = folder.Own, Other = folder.Other.Except(foreign).ToList() };
+            if (ips.Count == 0) partial = true;   // ohne Adresse lassen sich die eigenen Regeln nicht beurteilen
             bool stale = ips.Count > 0 && !FirewallService.ServerReachable(roe, ips, out _);
             if (stale) report(Loc.T("diag_fw_stale", string.Join(", ", ips)));
 
