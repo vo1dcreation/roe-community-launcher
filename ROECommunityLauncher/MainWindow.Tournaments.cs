@@ -172,44 +172,35 @@ public partial class MainWindow
             };
         }
 
-        var dock = new DockPanel();
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        DockPanel.SetDock(buttons, Dock.Right);
+        var buttons = new List<FrameworkElement>();
         if (needsCheckIn && t.CanCheckIn && !running)
         {
-            var b = new Button { Content = Loc.T("tc_checkin"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(16, 7, 16, 7), FontSize = 11, Margin = new Thickness(12, 0, 0, 0), IsEnabled = !_tourCheckingIn };
+            var b = NoticeButton(Loc.T("tc_checkin"), primary: true);
+            b.IsEnabled = !_tourCheckingIn;
             b.Click += async (_, _) => { b.IsEnabled = false; await CheckInAsync(t); };
-            buttons.Children.Add(b);
+            buttons.Add(b);
         }
-        var page = new Button { Content = Loc.T("tc_page"), Padding = new Thickness(14, 6, 14, 6), FontSize = 11, Margin = new Thickness(8, 0, 0, 0) };
+        var page = NoticeButton(Loc.T("tc_page"));
         page.Click += async (_, _) => await OpenTournamentPageAsync(t.TournamentId, t.PageUrl);
-        buttons.Children.Add(page);
-        if (IcsFor(t.TournamentId) is { Length: > 0 } ics && !running) buttons.Children.Add(CalendarButton(ics));
-        dock.Children.Add(buttons);
-
-        if (!running && !needsCheckIn && t.Start > now)
+        buttons.Add(page);
+        if (IcsFor(t.TournamentId) is { Length: > 0 } ics && !running)
         {
-            var cd = new TextBlock { Text = Countdown(t.Start - now), FontSize = 20, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-            DockPanel.SetDock(cd, Dock.Right);
-            dock.Children.Add(cd);
+            var cal = CalendarButton(ics);
+            cal.Padding = new Thickness(8, 4, 8, 4);
+            buttons.Add(cal);
         }
-
-        var chipEl = new Border { Style = (Style)FindResource("Chip"), Background = chipBrush, VerticalAlignment = VerticalAlignment.Center,
-                                  Child = new TextBlock { Text = chip, FontSize = 10, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("InkBrush") } };
-        DockPanel.SetDock(chipEl, Dock.Left);
-        dock.Children.Add(chipEl);
+        var countdown = !running && !needsCheckIn && t.Start > now ? Countdown(t.Start - now) : "";
 
         var role = t.Role switch { "captain" => Loc.T("tc_role_captain"), "co_captain" => Loc.T("tc_role_co_captain"), "member" => Loc.T("tc_role_member"), _ => "" };
         var who = string.Join(" · ", new[] { t.EntryName != "" ? Loc.T("tc_team", t.EntryName) : "", role }.Where(x => x != ""));
         var title = t.Name + (who != "" ? "  ·  " + who : "") + (_tours.Count > 1 ? "  " + Loc.T("tc_more", _tours.Count - 1) : "");
         var sub = string.Join("  ·  ", new[] { line, running ? "" : Loc.T("tc_start", EventTime(t.Start)) }.Where(x => x != ""));
-        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-        texts.Children.Add(new TextBlock { Text = sub, FontSize = 11, Foreground = needsCheckIn ? (Brush)FindResource("OrangeBrush") : (Brush)FindResource("MutedBrush"), TextTrimming = TextTrimming.CharacterEllipsis });
-        dock.Children.Add(texts);
-
-        TourBanner.BorderBrush = needsCheckIn ? (Brush)FindResource("OrangeBrush") : (Brush)FindResource("LineBrush");
-        TourBanner.Child = dock;
+        // Offener Check-in: oranger Streifen und Hauch von Orange über die ganze Zeile
+        TourBanner.BorderBrush = needsCheckIn ? (Brush)FindResource("OrangeBrush") : Brushes.Transparent;
+        TourBanner.Background = needsCheckIn ? new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0x99, 0x00)) : Brushes.Transparent;
+        TourBanner.Child = NoticeRow(chip, chipBrush, title, sub, needsCheckIn ? (Brush)FindResource("OrangeBrush") : null, countdown, null, buttons.ToArray());
+        _tourUrgent = running || needsCheckIn;
+        ArrangeNotices();
     }
 
     /// <summary>Hinweise: Check-in offen (einmal) und 10 Minuten vor Schluss (einmal), nur solange keiner eingecheckt hat.</summary>
@@ -295,31 +286,17 @@ public partial class MainWindow
         var n = _listed.FirstOrDefault(l => l.SignupOpen && l.Start > now);
         TourBanner.Visibility = n != null ? Visibility.Visible : Visibility.Collapsed;
         SetTourBannerName(n?.Name ?? "");
-        if (n == null) { TourBanner.Child = null; return; }
-        var dock = new DockPanel();
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        DockPanel.SetDock(buttons, Dock.Right);
-        var signup = new Button { Content = Loc.T("tc_signup"), Padding = new Thickness(14, 6, 14, 6), FontSize = 11, Margin = new Thickness(12, 0, 0, 0) };
+        _tourUrgent = false;
+        if (n == null) { TourBanner.Child = null; ArrangeNotices(); return; }
+        var signup = NoticeButton(Loc.T("tc_signup"));
         signup.Click += async (_, _) => await OpenTournamentPageAsync(n.Id, n.PageUrl);
-        buttons.Children.Add(signup);
-        var all = new Button { Content = Loc.T("tc_all"), Padding = new Thickness(14, 6, 14, 6), FontSize = 11, Margin = new Thickness(8, 0, 0, 0) };
+        var all = NoticeButton(Loc.T("tc_all"));
         all.Click += (_, _) => ShowPage("tournaments");
-        buttons.Children.Add(all);
-        dock.Children.Add(buttons);
-        var cd = new TextBlock { Text = Countdown(n.Start - now), FontSize = 20, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-        DockPanel.SetDock(cd, Dock.Right);
-        dock.Children.Add(cd);
-        var chipEl = new Border { Style = (Style)FindResource("Chip"), Background = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center,
-                                  Child = new TextBlock { Text = Loc.T("tc_chip_signed"), FontSize = 10, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("InkBrush") } };
-        DockPanel.SetDock(chipEl, Dock.Left);
-        dock.Children.Add(chipEl);
-        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = n.Name, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-        texts.Children.Add(new TextBlock { Text = string.Join("  ·  ", new[] { Loc.T("tc_start", EventTime(n.Start)), FormatText(n.TeamSize, n.Matches), EntriesText(n) }.Where(x => x != "")),
-                                           FontSize = 11, Foreground = (Brush)FindResource("MutedBrush"), TextTrimming = TextTrimming.CharacterEllipsis });
-        dock.Children.Add(texts);
-        TourBanner.BorderBrush = (Brush)FindResource("LineBrush");
-        TourBanner.Child = dock;
+        TourBanner.BorderBrush = Brushes.Transparent;
+        TourBanner.Background = Brushes.Transparent;
+        var facts = string.Join("  ·  ", new[] { Loc.T("tc_start", EventTime(n.Start)), FormatText(n.TeamSize, n.Matches), EntriesText(n) }.Where(x => x != ""));
+        TourBanner.Child = NoticeRow(Loc.T("tc_chip_signed"), (Brush)FindResource("OrangeBrush"), n.Name, facts, null, Countdown(n.Start - now), null, signup, all);
+        ArrangeNotices();
     }
 
     private static string FormatText(int teamSize, int matches) => string.Join(", ", new[]

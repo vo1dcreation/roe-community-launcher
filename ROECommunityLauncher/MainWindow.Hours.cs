@@ -32,9 +32,19 @@ public partial class MainWindow
     {
         if (!IsInitialized) return;
         var now = DateTimeOffset.UtcNow;
-        var hours = _liveState?.Hours.Where(h => h.Current(now) != null || h.Next(now) != null).ToList() ?? new();
+        var hours = EffectiveHours().Where(h => h.Current(now) != null || h.Next(now) != null).ToList();
         RenderHoursBanner(hours, now);
+        ArrangeNotices();
         RenderHoursCard(hours, now);
+    }
+
+    /// <summary>Die Zeiten der Support-Seite (nur für roe-os.de) ersetzen die der Server-Antwort.</summary>
+    private IEnumerable<MatchHours> EffectiveHours()
+    {
+        var direct = _liveState?.Hours ?? new List<MatchHours>();
+        if (_cardFeed?.Hours is not { } cards || !ReportService.Community(_cfg.SupportUrl)) return direct;
+        var b = LeaderboardService.Base(SelectedServer?.Address);
+        return b != null && new Uri(b).Host == "roe-os.de" ? MatchHours.WithSearchingFrom(cards, direct) : direct;
     }
 
     // Arabisch: lateinische Namen mit LRM einrahmen, damit Klammern und Wortfolge nicht umsortiert werden
@@ -54,7 +64,7 @@ public partial class MainWindow
     }
 
     /// <summary>Der nächste Wechsel in der laufenden Zeit, z. B. „ab 21:30 Squad TPP“.</summary>
-    private static string HoursSwitch(MatchHours h, DateTimeOffset now, string format = "t") =>
+    private static string HoursSwitch(MatchHours h, DateTimeOffset now, string format = "HH:mm") =>
         h.NextSwitch(now) is { } v ? Loc.T("mh_switch", HoursLtr(v.Queue), v.At.ToLocalTime().ToString(format)) : "";
 
     // Laufende zuerst, dann nach dem nächsten Beginn: für Leiste und Karte gleich
@@ -73,32 +83,14 @@ public partial class MainWindow
         if (from != _hoursFrom) { _hoursFrom = from; RenderEvent(); }
         if (h == null) { HoursBanner.Child = null; return; }
         var current = h.Current(now);
+        _hoursRunning = current != null;
 
-        var dock = new DockPanel();
-        var details = new Button { Content = Loc.T("mh_details"), Padding = new Thickness(14, 6, 14, 6), FontSize = 11, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var details = NoticeButton(Loc.T("mh_details"));
         details.Click += async (_, _) => { ShowPage("live"); await RefreshLiveAsync(true); };
-        DockPanel.SetDock(details, Dock.Right);
-        dock.Children.Add(details);
-
-        if (current == null && h.Next(now) is { } next)
-        {
-            var cd = new TextBlock { Text = Countdown(next.From - now), FontSize = 20, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
-            DockPanel.SetDock(cd, Dock.Right);
-            dock.Children.Add(cd);
-        }
-
-        var chipEl = new Border { Style = (Style)FindResource("Chip"), Background = current != null ? OkBrush : (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center,
-                                  Child = new TextBlock { Text = Loc.T("mh_chip"), FontSize = 10, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("InkBrush") } };
-        DockPanel.SetDock(chipEl, Dock.Left);
-        dock.Children.Add(chipEl);
-
+        var countdown = current == null && h.Next(now) is { } next ? Countdown(next.From - now) : "";
         var title = Loc.T(current != null ? "mh_now" : "mh_next", HoursWhat(h, now));
         var line = current is { } c ? HoursJoin(new[] { Loc.T("ev_until", EventTime(c.Until)), HoursSwitch(h, now), HoursFill(h) }) : EventTime(h.Next(now)!.Value.From);
-        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-        texts.Children.Add(new TextBlock { Text = line, FontSize = 11, Foreground = (Brush)FindResource("MutedBrush"), TextTrimming = TextTrimming.CharacterEllipsis });
-        dock.Children.Add(texts);
-        HoursBanner.Child = dock;
+        HoursBanner.Child = NoticeRow(Loc.T("mh_chip"), current != null ? OkBrush : (Brush)FindResource("OrangeBrush"), title, line, null, countdown, null, details);
     }
 
     private void HoursDetails_Click(object sender, RoutedEventArgs e)

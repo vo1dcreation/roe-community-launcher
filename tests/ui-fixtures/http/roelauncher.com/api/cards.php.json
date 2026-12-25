@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "v": 1,
+  "cards": [
+    {
+      "id": "c1-ab12cd",
+      "type": "maintenance",
+      "title": {
+        "de": "Wartung am Server",
+        "en": "Server maintenance",
+        "zh": "服务器维护",
+        "ru": "Обслуживание сервера",
+        "ar": "صيانة الخادم"
+      },
+      "text": {
+        "de": "Etwa 30 Minuten kein Matchmaking.",
+        "en": "No matchmaking for about 30 minutes.",
+        "zh": "约 30 分钟内无法匹配。",
+        "ru": "Около 30 минут подбор недоступен.",
+        "ar": "لا توجد مطابقة لنحو 30 دقيقة."
+      },
+      "button": {
+        "de": "MEHR",
+        "en": "MORE",
+        "zh": "详情",
+        "ru": "ПОДРОБНЕЕ",
+        "ar": "المزيد"
+      },
+      "link": "https://roelauncher.com/status",
+      "image": "",
+      "from": 1797591600,
+      "until": 2064333600,
+      "at": 2064247200
+    },
+    {
+      "id": "c2-cd34ef",
+      "type": "event",
+      "title": {
+        "de": "Community-Abend",
+        "en": "Community night",
+        "zh": "社区之夜",
+        "ru": "Вечер сообщества",
+        "ar": "أمسية المجتمع"
+      },
+      "text": {
+        "de": "Alle zusammen in einem Custom-Spiel.",
+        "en": "Everyone in one custom game.",
+        "zh": "大家一起玩一场自定义比赛。",
+        "ru": "Все вместе в одной своей игре.",
+        "ar": "الجميع في لعبة مخصصة واحدة."
+      },
+      "button": {
+        "de": "DISCORD",
+        "en": "DISCORD",
+        "zh": "DISCORD",
+        "ru": "DISCORD",
+        "ar": "DISCORD"
+      },
+      "link": "https://discord.gg/roe",
+      "image": "",
+      "from": 1797591600,
+      "until": 2064333600,
+      "at": 2064333600
+    }
+  ],
+  "hours": null
+}

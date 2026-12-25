@@ -97,6 +97,7 @@ spielen keine Rolle.
 | **Belohnungen** (Abzeichen, Titelbilder, Avatar) | `http/roelauncher.com/api/rewards.php.json`, `http/roelauncher.com/assets/rewards/*.png` |
 | **Roadmap** (Ideen, Plan, Erledigt, jeder Eintrag mit Kommentaren) | `…/api/roadmap.php__action=list&view=<ideas\|roadmap\|done>.json`, `…__action=get&id=<1-10>.json` |
 | **Meine Tickets** („Problem melden“) und FAQ | `…/api/my-tickets.php.json`, `…/api/faq.php.json` |
+| Spielen: Karten (Wartung, Event mit Link) | `http/roelauncher.com/api/cards.php.json` |
 | Lounge: Solitär online | `…/api/solitaire.php__action=day.json`, `…__action=board.json`, `…__action=who.json` |
 
 ## Nicht nachgebildet

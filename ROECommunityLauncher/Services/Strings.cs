@@ -1155,6 +1155,13 @@ internal static class Strings
         ["diag_local_ok"] = "Nichts auf diesem Computer blockiert das Spiel.",
         ["diag_local_part"] = "Nichts gefunden, was das Spiel blockiert. Einen Teil konnte der Launcher aber nicht prüfen (siehe ℹ).",
         ["diag_local_fix"] = "Behebe zuerst die mit ✘ markierten Punkte oben.",
+        ["notice_more"] = "{0} weitere anzeigen",
+        ["notice_less"] = "Weniger anzeigen",
+        ["card_dismiss"] = "Ausblenden",
+        ["conn_chip"] = "VERBINDUNG",
+        ["conn_problem"] = "Das Spiel läuft, ist aber noch nicht mit dem Server verbunden.",
+        ["tr_net17_h"] = "Hinweise (Support-Seite)",
+        ["tr_net17_d"] = "api/cards.php: alle 2 Minuten, solange die Spielen-Seite zu sehen ist (nicht minimiert, nicht im Spiel), Abruf von Hinweisen und Matchmaking-Zeiten. Es wird nichts gesendet außer der Anfrage selbst. Vorschaubilder kommen nur von der Support-Seite.",
     };
 
     public static readonly Dictionary<string, string> En = new()
@@ -2307,6 +2314,13 @@ internal static class Strings
         ["diag_local_ok"] = "Nothing on this computer blocks the game.",
         ["diag_local_part"] = "Nothing found that blocks the game, but some checks could not be completed (see ℹ).",
         ["diag_local_fix"] = "Fix the ✘ points above first.",
+        ["notice_more"] = "Show {0} more",
+        ["notice_less"] = "Show less",
+        ["card_dismiss"] = "Dismiss",
+        ["conn_chip"] = "CONNECTION",
+        ["conn_problem"] = "The game is running but not connected to the server yet.",
+        ["tr_net17_h"] = "Notices (support site)",
+        ["tr_net17_d"] = "api/cards.php: every 2 minutes while the Play page is visible (not minimized, not in game), notices and matchmaking hours are fetched. Nothing is sent except the request itself. Thumbnails only come from the support site.",
     };
 
     public static readonly Dictionary<string, string> Zh = new()
@@ -3459,6 +3473,13 @@ internal static class Strings
         ["diag_local_ok"] = "此电脑上没有任何内容阻止游戏。",
         ["diag_local_part"] = "未发现阻止游戏的问题，但部分检查未能完成（见 ℹ）。",
         ["diag_local_fix"] = "请先解决上面标有 ✘ 的问题。",
+        ["notice_more"] = "再显示 {0} 条",
+        ["notice_less"] = "收起",
+        ["card_dismiss"] = "关闭",
+        ["conn_chip"] = "连接",
+        ["conn_problem"] = "游戏正在运行，但尚未连接到服务器。",
+        ["tr_net17_h"] = "通知（支持网站）",
+        ["tr_net17_d"] = "api/cards.php：当开始游戏页面可见时（未最小化且不在游戏中）每 2 分钟获取一次通知和匹配时段。除请求本身外不发送任何内容。缩略图只来自支持网站。",
     };
 
     public static readonly Dictionary<string, string> Ru = new()
@@ -4611,6 +4632,13 @@ internal static class Strings
         ["diag_local_ok"] = "Ничто на этом компьютере не блокирует игру.",
         ["diag_local_part"] = "Ничего, что блокирует игру, не найдено, но часть проверок выполнить не удалось (см. ℹ).",
         ["diag_local_fix"] = "Сначала исправьте пункты выше, отмеченные ✘.",
+        ["notice_more"] = "Показать ещё {0}",
+        ["notice_less"] = "Свернуть",
+        ["card_dismiss"] = "Скрыть",
+        ["conn_chip"] = "СОЕДИНЕНИЕ",
+        ["conn_problem"] = "Игра запущена, но ещё не подключена к серверу.",
+        ["tr_net17_h"] = "Объявления (сайт поддержки)",
+        ["tr_net17_d"] = "api/cards.php: каждые 2 минуты, пока видна страница «Играть» (не свёрнута и не в игре), загружаются объявления и часы подбора. Кроме самого запроса ничего не отправляется. Превью приходят только с сайта поддержки.",
     };
 
     public static readonly Dictionary<string, string> Ar = new()
@@ -5763,6 +5791,13 @@ internal static class Strings
         ["diag_local_ok"] = "لا يوجد على هذا الكمبيوتر ما يحظر اللعبة.",
         ["diag_local_part"] = "لم يُعثر على ما يمنع اللعبة، لكن تعذّر إكمال بعض الفحوصات (انظر ℹ).",
         ["diag_local_fix"] = "أصلح أولاً النقاط المعلّمة بـ ✘ أعلاه.",
+        ["notice_more"] = "عرض {0} أخرى",
+        ["notice_less"] = "عرض أقل",
+        ["card_dismiss"] = "إخفاء",
+        ["conn_chip"] = "الاتصال",
+        ["conn_problem"] = "اللعبة تعمل لكنها لم تتصل بالخادم بعد.",
+        ["tr_net17_h"] = "الإشعارات (موقع الدعم)",
+        ["tr_net17_d"] = "api/cards.php: كل دقيقتين أثناء ظهور صفحة اللعب (دون تصغير وخارج اللعبة) تُجلب الإشعارات وساعات المطابقة. لا يُرسل شيء سوى الطلب نفسه. تأتي الصور المصغّرة من موقع الدعم فقط.",
     };
 
 }

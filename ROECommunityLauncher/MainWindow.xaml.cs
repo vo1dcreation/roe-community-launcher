@@ -77,6 +77,7 @@ public partial class MainWindow : Window
     private DateTime _newsStamp = DateTime.Now;
     private readonly Dictionary<string, ImageSource?> _newsImages = new();
     private bool _imagesLoading;
+    private string? _newsTopId;
 
     private static readonly Brush OkBrush = Frozen(0xA8, 0xE6, 0xB5);
     private static readonly Brush BadBrush = Frozen(0xE0, 0x7F, 0x7F);
@@ -115,6 +116,7 @@ public partial class MainWindow : Window
         InitSolitaireOnline();
         InitAway();
         InitTournaments();
+        InitCards();
         InitFriends(); InitTickets(); InitNotify(); InitProfile(); InitNames();
         if (UiTestMode.Active)
         {
@@ -124,7 +126,7 @@ public partial class MainWindow : Window
                 tab => { if (tab == null) SetPanel(false); else { SetPanel(true); ShowSpTab(tab); } },
                 () => MyName,
                 async page => { if (page == "leaderboard") await LoadLeaderboardAsync(_lbRows.Count == 0); else if (page == "roadmap") await LoadRoadmapAsync();
-                    else if (page == "region") { _openRegions.Add("eu"); RefreshRegionRows(); }
+                    else if (page == "region") { if (RegionList.ItemsSource is IEnumerable<RegionVm> rv && rv.FirstOrDefault() is { } first) _openRegions.Add(first.Key); RefreshRegionRows(); }
                     else if (page.StartsWith("live-")) { _liveTab = page[5..]; RenderLive(); } })).RunAsync());
         }
         else FitToScreen();
@@ -198,7 +200,7 @@ public partial class MainWindow : Window
         TournamentsNav.IsChecked = page == "tournaments";
         if (page == "tournaments") _ = LoadTournamentsPageAsync();
         OnLivePageShown(page == "live");
-        if (page == "play") RefreshLiveSoon();
+        if (page == "play") { RefreshLiveSoon(); _ = RefreshCardsAsync(); }
         RoadmapTop.Tag = page == "roadmap" ? "on" : null;
         LoungeNav.IsChecked = page == "lounge";
         OnLoungeShown(page == "lounge");
@@ -808,7 +810,9 @@ public partial class MainWindow : Window
                     _ = UpdatePresenceAsync();
                     // Spielmodus: minimiert zeichnet Windows das Fenster nicht, das Spiel hat die Leistung für sich
                     if (running && _u.MinimizeOnPlay) WindowState = WindowState.Minimized;
-                }));
+                }),
+                problem => Dispatcher.BeginInvoke(() => ShowConnectionProblem(problem)));
+            _connectionDismissed = false;
             var name = await svc.RunAsync(new PlayOptions
             {
                 Client = folder, Server = sv.Address, Account = item?.Account, NewAccount = item?.Account == null,
@@ -975,6 +979,8 @@ public partial class MainWindow : Window
             AddLog(Loc.T(community ? "set_community_on" : "set_community_off"));
             ApplyStreamsEnabled();
             ApplyRoadmapEnabled();
+            RenderCards();
+            RenderHours();
         }
         SettingsService.Save(_u);
         UpdateFriendsBadge();
@@ -1103,7 +1109,7 @@ public partial class MainWindow : Window
 
         // Hinweis auf der Spielen-Seite: neuester ungelesener Eintrag, sonst eine laufende Wartung
         var top = unseen.FirstOrDefault() ?? _news.FirstOrDefault(n => n.Type == "maintenance");
-        NewsBanner.Visibility = top != null ? Visibility.Visible : Visibility.Collapsed;
+        _newsTopId = top?.Id;   // ob die Zeile erscheint, entscheidet RenderEvent (keine Doppelung)
         if (top != null)
         {
             NewsBannerType.Text = Loc.T("news_type_" + top.Type);

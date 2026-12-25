@@ -8034,5 +8034,54 @@
   "zh": "请先解决上面标有 ✘ 的问题。",
   "ru": "Сначала исправьте пункты выше, отмеченные ✘.",
   "ar": "أصلح أولاً النقاط المعلّمة بـ ✘ أعلاه."
+ },
+ "notice_more": {
+  "de": "{0} weitere anzeigen",
+  "en": "Show {0} more",
+  "zh": "再显示 {0} 条",
+  "ru": "Показать ещё {0}",
+  "ar": "عرض {0} أخرى"
+ },
+ "notice_less": {
+  "de": "Weniger anzeigen",
+  "en": "Show less",
+  "zh": "收起",
+  "ru": "Свернуть",
+  "ar": "عرض أقل"
+ },
+ "card_dismiss": {
+  "de": "Ausblenden",
+  "en": "Dismiss",
+  "zh": "关闭",
+  "ru": "Скрыть",
+  "ar": "إخفاء"
+ },
+ "conn_chip": {
+  "de": "VERBINDUNG",
+  "en": "CONNECTION",
+  "zh": "连接",
+  "ru": "СОЕДИНЕНИЕ",
+  "ar": "الاتصال"
+ },
+ "conn_problem": {
+  "de": "Das Spiel läuft, ist aber noch nicht mit dem Server verbunden.",
+  "en": "The game is running but not connected to the server yet.",
+  "zh": "游戏正在运行，但尚未连接到服务器。",
+  "ru": "Игра запущена, но ещё не подключена к серверу.",
+  "ar": "اللعبة تعمل لكنها لم تتصل بالخادم بعد."
+ },
+ "tr_net17_h": {
+  "de": "Hinweise (Support-Seite)",
+  "en": "Notices (support site)",
+  "zh": "通知（支持网站）",
+  "ru": "Объявления (сайт поддержки)",
+  "ar": "الإشعارات (موقع الدعم)"
+ },
+ "tr_net17_d": {
+  "de": "api/cards.php: alle 2 Minuten, solange die Spielen-Seite zu sehen ist (nicht minimiert, nicht im Spiel), Abruf von Hinweisen und Matchmaking-Zeiten. Es wird nichts gesendet außer der Anfrage selbst. Vorschaubilder kommen nur von der Support-Seite.",
+  "en": "api/cards.php: every 2 minutes while the Play page is visible (not minimized, not in game), notices and matchmaking hours are fetched. Nothing is sent except the request itself. Thumbnails only come from the support site.",
+  "zh": "api/cards.php：当开始游戏页面可见时（未最小化且不在游戏中）每 2 分钟获取一次通知和匹配时段。除请求本身外不发送任何内容。缩略图只来自支持网站。",
+  "ru": "api/cards.php: каждые 2 минуты, пока видна страница «Играть» (не свёрнута и не в игре), загружаются объявления и часы подбора. Кроме самого запроса ничего не отправляется. Превью приходят только с сайта поддержки.",
+  "ar": "api/cards.php: كل دقيقتين أثناء ظهور صفحة اللعب (دون تصغير وخارج اللعبة) تُجلب الإشعارات وساعات المطابقة. لا يُرسل شيء سوى الطلب نفسه. تأتي الصور المصغّرة من موقع الدعم فقط."
  }
 }

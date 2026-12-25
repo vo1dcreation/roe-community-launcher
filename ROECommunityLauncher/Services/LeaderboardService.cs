@@ -100,7 +100,8 @@ public sealed record LiveRoom
     public int Searching { get; init; }
     public int Wait { get; init; }
     /// <summary>Tags, dazu wer für diesen Raum noch sucht.</summary>
-    public string Info => string.Join(" · ", new[] { Tags, Searching > 0 ? Loc.T("live_q_searching", Searching) : "", Searching > 0 ? LiveQueue.WaitLabel(Wait) : "" }.Where(p => p != ""));
+    // Arabisch: RLM hinter dem Trennpunkt, sonst hängen sich Ziffern an den lateinischen Lauf davor („SOLO TPP · 2 …“)
+    public string Info => string.Join(Loc.I.Flow == FlowDirection.RightToLeft ? " · \u200F" : " · ", new[] { Tags, Searching > 0 ? Loc.T("live_q_searching", Searching) : "", Searching > 0 ? LiveQueue.WaitLabel(Wait) : "" }.Where(p => p != ""));
     public int Players { get; init; }
     public int Capacity { get; init; }
     public int StartsIn { get; init; }
@@ -211,18 +212,29 @@ public sealed class LiveState
 /// <summary>Matchmaking-Zeit: In dieser Zeit spielen alle eine Warteschlange, alles andere ist geschlossen.</summary>
 public sealed class MatchHours
 {
+    public int Id { get; init; }                // Nummer des Eintrags beim Server, 0 = keine
     public string Queue { get; init; } = "";    // z. B. "Squad FPP", leer: eine gemeinsame Warteschlange ohne Teamgröße
     public string Region { get; init; } = "";   // z. B. "EU", leer: alle Regionen
     public string Mode { get; init; } = "";
     public List<string> Maps { get; init; } = new();
     public int Players { get; init; }           // ab so vielen startet ein Match
     public bool PlayersAuto { get; init; }      // Players gilt dann nur im Moment der Abfrage
-    public int Searching { get; init; }
+    public int Searching { get; internal set; }
     public List<(DateTimeOffset From, DateTimeOffset Until)> Times { get; init; } = new();   // sortiert, ohne Überschneidungen
     public List<(string Queue, int Minutes)> Views { get; init; } = new();   // FPP und TPP im Wechsel, leer: kein Wechsel
     public string SmallSize { get; init; } = "";    // z. B. "Duo": so wird bei wenigen Spielern gespielt
     public int SmallBelow { get; init; }            // ... bei weniger als so vielen, 0 = aus
     public (DateTimeOffset At, string Queue)? ViewChange { get; init; }   // der nächste Wechsel
+
+    /// <summary>Zeiten aus <paramref name="hours"/>, bei gleicher Id mit der Zahl der Suchenden aus <paramref name="direct"/>.</summary>
+    public static List<MatchHours> WithSearchingFrom(IEnumerable<MatchHours> hours, IReadOnlyCollection<MatchHours> direct) =>
+        hours.Select(h =>
+        {
+            if (h.Id == 0 || direct.FirstOrDefault(d => d.Id == h.Id) is not { } same) return h;
+            var copy = (MatchHours)h.MemberwiseClone();
+            copy.Searching = same.Searching;
+            return copy;
+        }).ToList();
 
     /// <summary>Kommende Zeiten über alle Einträge, nach Beginn sortiert, ohne die laufenden.</summary>
     public static List<(MatchHours Hours, DateTimeOffset From, DateTimeOffset Until)> Schedule(IEnumerable<MatchHours> hours, DateTimeOffset now, int max = 4) =>
@@ -569,6 +581,7 @@ public static class LeaderboardService
                 var region = Str(h, "region", 16);
                 list.Add(new MatchHours
                 {
+                    Id = (int)Math.Clamp(Num(h, "id"), 0, int.MaxValue),
                     Queue = queue, Region = region.Equals("all", StringComparison.OrdinalIgnoreCase) ? "" : Up(region),
                     Mode = Str(h, "mode_title", 30) is { Length: > 0 } m ? m : Str(h, "mode", 20), Maps = maps,
                     Players = (int)Math.Clamp(Num(h, "players"), 0, 1000),

@@ -26,9 +26,11 @@ public sealed class PlayService
     private readonly Action<string> _stats;
     private readonly Action<List<AccountClient.RegionStat>> _regions;
     private readonly Action<bool> _gameState;
+    private readonly Action<bool>? _connectionProblem;
 
-    public PlayService(IPrompt prompt, Action<string> log, Action<string> stats, Action<List<AccountClient.RegionStat>> regions, Action<bool> gameState)
-    { _prompt = prompt; _log = log; _stats = stats; _regions = regions; _gameState = gameState; }
+    public PlayService(IPrompt prompt, Action<string> log, Action<string> stats, Action<List<AccountClient.RegionStat>> regions, Action<bool> gameState,
+        Action<bool>? connectionProblem = null)
+    { _prompt = prompt; _log = log; _stats = stats; _regions = regions; _gameState = gameState; _connectionProblem = connectionProblem; }
 
     /// <summary>Regionstabelle aktualisieren; ohne Regionen (älterer Server) die INFO-Zeile.</summary>
     private void ShowStats(string? info, string? stats)
@@ -171,6 +173,10 @@ public sealed class PlayService
             throw;
         }
         _gameState(true);
+        using var gameEnded = new CancellationTokenSource();
+        // Läuft nebenher und fängt eigene Fehler selbst ab; bewusst ohne await
+        var ended = gameEnded.Token;
+        if (_connectionProblem is { } problem) _ = Task.Run(() => ConnectionWatch.RunAsync(serverIps, problem, ended));
         try
         {
             // Während des Spiels keine Abfragen und kein Neuzeichnen (Spielmodus): nur auf das Ende warten.
@@ -179,6 +185,7 @@ public sealed class PlayService
         }
         finally
         {
+            gameEnded.Cancel();
             _gameState(false);
             if (voiceOn) await VoiceService.RestoreAsync(client, 15, _log);
             if (chatMarker) await ChatMarker.RemoveAsync(client, 15, true, _log);

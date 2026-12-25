@@ -46,6 +46,7 @@ public static class ServerDiagnostics
         var sw = Stopwatch.StartNew();
         try
         {
+            using var probe = port == RoePaths.LobbyPort ? Services.OwnLobbyProbes.Begin() : null;
             using var tcp = new TcpClient();
             using var cts = new CancellationTokenSource(4000);
             await tcp.ConnectAsync(ip, port, cts.Token);

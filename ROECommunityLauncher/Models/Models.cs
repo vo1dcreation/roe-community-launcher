@@ -72,6 +72,8 @@ public sealed class UserSettings
     public bool StarHintShown { get; set; }
     /// <summary>Belohnungen, auf die der Launcher schon hingewiesen hat.</summary>
     public List<string> SeenRewards { get; set; } = new();
+    /// <summary>Mit X geschlossene Karten der Support-Seite (höchstens 50, die älteste fällt heraus).</summary>
+    public List<string> DismissedCards { get; set; } = new();
     /// <summary>Geschlossene Flüster-Chats (Name klein → Zeitpunkt der letzten Nachricht beim Schließen). Neue Nachrichten öffnen sie wieder.</summary>
     public Dictionary<string, long> ClosedChats { get; set; } = new();
     public bool TrayHintShown { get; set; }

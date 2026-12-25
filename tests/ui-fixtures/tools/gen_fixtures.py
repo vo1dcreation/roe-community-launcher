@@ -292,6 +292,20 @@ faq = [
 ]
 wjson(SITE + "/api/faq.php.json", {"items": [{"id": i, "category": c, "q": q, "a": a} for i, c, q, a in faq]})
 
+# ---- Karten (Hinweisbereich der Spielen-Seite)
+wjson(SITE + "/api/cards.php.json", {"ok": True, "v": 1, "cards": [
+    {"id": "c1-ab12cd", "type": "maintenance",
+     "title": L("Wartung am Server", "Server maintenance", "服务器维护", "Обслуживание сервера", "صيانة الخادم"),
+     "text": L("Etwa 30 Minuten kein Matchmaking.", "No matchmaking for about 30 minutes.", "约 30 分钟内无法匹配。", "Около 30 минут подбор недоступен.", "لا توجد مطابقة لنحو 30 دقيقة."),
+     "button": L("MEHR", "MORE", "详情", "ПОДРОБНЕЕ", "المزيد"),
+     "link": "https://roelauncher.com/status", "image": "", "from": BASE - 3600, "until": FUT, "at": FUT - 86400},
+    {"id": "c2-cd34ef", "type": "event",
+     "title": L("Community-Abend", "Community night", "社区之夜", "Вечер сообщества", "أمسية المجتمع"),
+     "text": L("Alle zusammen in einem Custom-Spiel.", "Everyone in one custom game.", "大家一起玩一场自定义比赛。", "Все вместе в одной своей игре.", "الجميع في لعبة مخصصة واحدة."),
+     "button": L("DISCORD", "DISCORD", "DISCORD", "DISCORD", "DISCORD"),
+     "link": "https://discord.gg/roe", "image": "", "from": BASE - 3600, "until": FUT, "at": FUT},
+], "hours": None})
+
 # ---- Tickets
 wjson(SITE + "/api/my-tickets.php.json", {"tickets": [
     {"ticket": "RoE-AB12CD", "created": "2026-12-15 18:30:12", "status": "answered", "category": "connection",

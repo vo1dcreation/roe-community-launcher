@@ -78,7 +78,7 @@ public partial class MainWindow
         var local = when.ToLocalTime();
         CultureInfo ci;
         try { ci = CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l }); } catch { ci = CultureInfo.CurrentCulture; }
-        return $"{local.ToString("ddd", ci)}, {local.ToString("d", ci)} {local.ToString("t", ci)}";
+        return $"{local.ToString("ddd", ci)}, {local.ToString("d", ci)} {local.ToString("HH:mm", ci)}";
     }
 
     private static string Countdown(TimeSpan left)
@@ -93,9 +93,15 @@ public partial class MainWindow
     {
         var now = DateTimeOffset.Now;
         // Ein Event zum selben Turnier, das schon die Turnierleiste zeigt, nicht doppelt anzeigen
-        var ev = _news.Where(n => n.Start != null && n.End > now && !SameAsTourBanner(n.TitleText) && !(_hoursFrom is { } hf && n.Id.StartsWith("matchmaking", StringComparison.OrdinalIgnoreCase) && n.Start is { } ns && (ns - hf).Duration() < TimeSpan.FromMinutes(2))).OrderBy(n => n.Start).FirstOrDefault();
+        bool Duplicate(NewsEntry n) => SameAsTourBanner(n.TitleText) || (_hoursFrom is { } hf && n.Id.StartsWith("matchmaking", StringComparison.OrdinalIgnoreCase) && n.Start is { } ns && (ns - hf).Duration() < TimeSpan.FromMinutes(2));
+        var events = _news.Where(n => n.Start != null && n.End > now).ToList();
+        var ev = events.Where(n => !Duplicate(n)).OrderBy(n => n.Start).FirstOrDefault();
         _eventId = ev?.Id;
         EventBanner.Visibility = ev != null ? Visibility.Visible : Visibility.Collapsed;
+        // Dieselbe Meldung nicht zweimal: weder neben der Event-Zeile noch als Zwilling eines unterdrückten Events
+        NewsBanner.Visibility = _newsTopId != null && _newsTopId != ev?.Id && !events.Any(n => n.Id == _newsTopId && Duplicate(n))
+            ? Visibility.Visible : Visibility.Collapsed;
+        ArrangeNotices();
         if (ev == null) { _eventTimer.Stop(); return; }
         if (!_eventTimer.IsEnabled) _eventTimer.Start();
 
@@ -108,6 +114,7 @@ public partial class MainWindow
             : Loc.T("ev_local", EventTime(ev.Start!.Value));
         EventCountdown.Text = live ? "" : Countdown(ev.Start!.Value - now);
         EventCountdown.Visibility = live ? Visibility.Collapsed : Visibility.Visible;
+        EventText.ToolTip = EventTitle.Text + "\n" + EventWhen.Text;
     }
 
     private void EventOpen_Click(object sender, RoutedEventArgs e)
@@ -242,6 +249,7 @@ public partial class MainWindow
         int? ms = null;
         try
         {
+            using var probe = OwnLobbyProbes.Begin();
             using var tcp = new System.Net.Sockets.TcpClient();
             using var cts = new CancellationTokenSource(2000);
             var sw = System.Diagnostics.Stopwatch.StartNew();

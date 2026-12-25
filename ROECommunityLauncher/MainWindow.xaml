@@ -327,35 +327,64 @@
          <TextBlock x:Name="SteamBannerText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
         </DockPanel>
        </Border>
-       <!-- Matchmaking-Zeiten: läuft gerade oder beginnt in den nächsten 24 Stunden -->
-       <Border CornerRadius="5" x:Name="HoursBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
-       <!-- Eigene Turniere (ROE-OS): Anmeldung, Check-in mit Knopf, Turnierseite, Kalender -->
-       <Border CornerRadius="5" x:Name="TourBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
-       <!-- Nächstes Event (News-Eintrag mit "start"): Countdown in Ortszeit -->
-       <Border CornerRadius="5" x:Name="EventBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
-        <DockPanel>
-         <Button x:Name="EventOpen" DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="EventOpen_Click"/>
-         <TextBlock x:Name="EventCountdown" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="20" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" Margin="12,0,0,0"/>
-         <Border x:Name="EventChip" Style="{StaticResource Chip}" Background="{StaticResource OrangeBrush}" VerticalAlignment="Center">
-          <TextBlock x:Name="EventChipText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
-         </Border>
-         <StackPanel VerticalAlignment="Center">
-          <TextBlock x:Name="EventTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-          <TextBlock x:Name="EventWhen" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+       <!-- Ein Hinweisbereich: Zeilen nach Priorität (MainWindow.Notices.cs), höchstens drei, der Rest auf Klick -->
+       <Border CornerRadius="5" x:Name="NoticeArea" Visibility="Collapsed" Margin="0,0,0,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+        <Border.Resources>
+         <Style x:Key="NoticeSlot" TargetType="Border">
+          <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+          <Setter Property="Visibility" Value="Collapsed"/>
+         </Style>
+         <!-- Der linke Streifen ist sonst durchsichtig (gleiche Einrückung); beim offenen Check-in orange -->
+         <Style x:Key="NoticeLine" TargetType="Border">
+          <Setter Property="Padding" Value="11,4"/>
+          <Setter Property="MinHeight" Value="40"/>
+          <Setter Property="BorderThickness" Value="3,0,0,0"/>
+          <Setter Property="Visibility" Value="Collapsed"/>
+         </Style>
+        </Border.Resources>
+        <StackPanel>
+         <StackPanel x:Name="NoticeList" Grid.IsSharedSizeScope="True">
+          <!-- Spiel läuft, aber nicht mit dem Server verbunden -->
+          <Border x:Name="ConnectionSlot" Style="{StaticResource NoticeSlot}"><Border x:Name="ConnectionBanner" Style="{StaticResource NoticeLine}"/></Border>
+          <!-- Karten der Support-Seite -->
+          <Border x:Name="CardSlot1" Style="{StaticResource NoticeSlot}"><Border x:Name="CardBanner1" Style="{StaticResource NoticeLine}"/></Border>
+          <Border x:Name="CardSlot2" Style="{StaticResource NoticeSlot}"><Border x:Name="CardBanner2" Style="{StaticResource NoticeLine}"/></Border>
+          <!-- Eigene Turniere (ROE-OS): Anmeldung, Check-in mit Knopf, Turnierseite, Kalender -->
+          <Border x:Name="TourSlot" Style="{StaticResource NoticeSlot}"><Border x:Name="TourBanner" Style="{StaticResource NoticeLine}"/></Border>
+          <!-- Matchmaking-Zeiten: läuft gerade oder beginnt in den nächsten 24 Stunden -->
+          <Border x:Name="HoursSlot" Style="{StaticResource NoticeSlot}"><Border x:Name="HoursBanner" Style="{StaticResource NoticeLine}"/></Border>
+          <!-- Nächstes Event (News-Eintrag mit "start"): Countdown in Ortszeit -->
+          <Border x:Name="EventSlot" Style="{StaticResource NoticeSlot}">
+           <Border x:Name="EventBanner" Style="{StaticResource NoticeLine}">
+            <Grid>
+             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="NoticeChip"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+             <Border x:Name="EventChip" Style="{StaticResource Chip}" Background="{StaticResource OrangeBrush}" Margin="0,0,10,0">
+              <TextBlock x:Name="EventChipText" FontSize="10" FontWeight="Black" HorizontalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+             </Border>
+             <TextBlock x:Name="EventText" Grid.Column="2" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"><Run x:Name="EventTitle" FontWeight="SemiBold"/><Run Text="   "/><Run x:Name="EventWhen" FontSize="11" Foreground="{StaticResource MutedBrush}"/></TextBlock>
+             <TextBlock x:Name="EventCountdown" Grid.Column="3" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource OrangeBrush}" Margin="12,0,0,0"/>
+             <Button x:Name="EventOpen" Grid.Column="4" Content="{loc:T news_open}" Padding="12,4" FontSize="10.5" Margin="8,0,0,0" Click="EventOpen_Click"/>
+            </Grid>
+           </Border>
+          </Border>
+          <Border x:Name="NewsSlot" Style="{StaticResource NoticeSlot}">
+           <Border x:Name="NewsBanner" Style="{StaticResource NoticeLine}">
+            <Grid>
+             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="NoticeChip"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+             <Border x:Name="NewsBannerChip" Style="{StaticResource Chip}" Background="{StaticResource OrangeBrush}" Margin="0,0,10,0">
+              <TextBlock x:Name="NewsBannerType" FontSize="10" FontWeight="Black" HorizontalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+             </Border>
+             <Border x:Name="NewsBannerThumb" Grid.Column="1" Width="54" Height="30" Margin="0,0,10,0" ui:Ui.Clip="3" Visibility="Collapsed">
+              <Image FlowDirection="LeftToRight" x:Name="NewsBannerImage" Stretch="UniformToFill"/>
+             </Border>
+             <TextBlock x:Name="NewsBannerText" Grid.Column="2" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+             <Button x:Name="NewsBannerOpen" Grid.Column="3" Content="{loc:T news_open}" Padding="12,4" FontSize="10.5" Margin="8,0,0,0" Click="NewsNav_Click"/>
+            </Grid>
+           </Border>
+          </Border>
          </StackPanel>
-        </DockPanel>
-       </Border>
-       <Border CornerRadius="5" x:Name="NewsBanner" Visibility="Collapsed" Margin="0,0,0,10" Padding="14,10" Background="#B30E1621" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
-        <DockPanel>
-         <Button x:Name="NewsBannerOpen" DockPanel.Dock="Right" Content="{loc:T news_open}" Padding="14,6" FontSize="11" Margin="12,0,0,0" Click="NewsNav_Click"/>
-         <Border x:Name="NewsBannerThumb" Width="72" Height="40" Margin="0,0,12,0" ui:Ui.Clip="3" Visibility="Collapsed">
-          <Image FlowDirection="LeftToRight" x:Name="NewsBannerImage" Stretch="UniformToFill"/>
-         </Border>
-         <Border x:Name="NewsBannerChip" Style="{StaticResource Chip}" Background="{StaticResource OrangeBrush}">
-          <TextBlock x:Name="NewsBannerType" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
-         </Border>
-         <TextBlock x:Name="NewsBannerText" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-        </DockPanel>
+         <Button x:Name="NoticeMore" Style="{StaticResource LinkButton}" HorizontalAlignment="Center" Margin="0,3,0,5" Visibility="Collapsed" Click="NoticeMore_Click"/>
+        </StackPanel>
        </Border>
       </StackPanel>
 
@@ -813,14 +842,14 @@
       <ScrollViewer.Resources>
        <!-- Kompakte Zeilen; feste Spaltenbreiten, damit die Werte untereinander stehen -->
        <DataTemplate DataType="{x:Type loc:LiveMatch}">
-        <Border CornerRadius="4" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
+        <Border CornerRadius="4" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
          <Grid>
-          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="270"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="340"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
           <StackPanel VerticalAlignment="Center">
            <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis"/>
            <TextBlock Text="{Binding Tags}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Tags}"/>
           </StackPanel>
-          <TextBlock Grid.Column="1" Text="{Binding ZoneText}" Foreground="{StaticResource OrangeBrush}" FontSize="11" TextWrapping="Wrap" MaxHeight="30" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <TextBlock Grid.Column="1" Text="{Binding ZoneText}" ToolTip="{Binding ZoneText}" Foreground="{StaticResource OrangeBrush}" FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,0,0"/>
           <TextBlock Grid.Column="2" Text="{Binding ElapsedText}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"/>
           <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0" Visibility="{Binding DetailVisibility}">
            <DockPanel Margin="0,0,0,4">
@@ -840,7 +869,7 @@
         </Border>
        </DataTemplate>
        <DataTemplate DataType="{x:Type loc:LiveRoom}">
-        <Border CornerRadius="4" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
+        <Border CornerRadius="4" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
          <Grid>
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
           <StackPanel VerticalAlignment="Center">
@@ -856,7 +885,7 @@
         </Border>
        </DataTemplate>
        <DataTemplate DataType="{x:Type loc:LiveQueue}">
-        <Border CornerRadius="4" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
+        <Border CornerRadius="4" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
          <Grid>
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
           <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>

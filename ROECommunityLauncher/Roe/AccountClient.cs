@@ -487,6 +487,7 @@ public static class AccountClient
     {
         if (UiTestMode.Active) { UiTestMode.Log("LOBBY MISS ROE-NAME (no socket in UI test mode)"); throw new InvalidOperationException(Loc.T("err_nolobby", ip, RoePaths.LobbyPort)); }
         ActivityLog.Net($"{ip}:{RoePaths.LobbyPort} · register player name (ROE-NAME)");
+        using var probe = Services.OwnLobbyProbes.Begin();
         using var tcp = new TcpClient();
         using var cts = new CancellationTokenSource(5000);
         try { await tcp.ConnectAsync(ip, RoePaths.LobbyPort, cts.Token); }
