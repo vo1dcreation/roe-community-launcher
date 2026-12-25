@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/vo1dcreation/roe-community-launcher/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/vo1dcreation/roe-community-launcher?label=version&color=ff9800&style=for-the-badge"></a>
-  <a href="https://github.com/vo1dcreation/roe-community-launcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/vo1dcreation/roe-community-launcher/total?color=ff9800&style=for-the-badge"></a>
+  <a href="https://github.com/vo1dcreation/roe-community-launcher/releases"><img alt="Downloads" src="https://img.shields.io/endpoint?url=https%3A%2F%2Froelauncher.com%2Fapi%2Fdownloads.php&style=for-the-badge"></a>
   <a href="https://github.com/vo1dcreation/roe-community-launcher/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/vo1dcreation/roe-community-launcher?color=ff9800&style=for-the-badge"></a>
   <a href="https://discord.gg/ringofelysium"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white&style=for-the-badge"></a>
   <br>
