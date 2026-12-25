@@ -492,7 +492,7 @@ public partial class MainWindow : Window
         var muted = (Brush)FindResource("MutedBrush");
         var orange = (Brush)FindResource("OrangeBrush");
         RegionList.ItemsSource = regions.Select(r => WithLive(new RegionVm(
-            r.Title,
+            HoursLtr(r.Title),
             Loc.T(r.Down ? "stat_offline" : "stat_online"),
             r.Down ? BadBrush : r.Online > 0 ? orange : muted,
             r.Down ? 0.55 : 1.0,
@@ -522,7 +522,7 @@ public partial class MainWindow : Window
         var token = ++_serverToken;
         var sv = SelectedServer;
         if (sv == null) return;
-        StatServerName.Text = sv.Label;
+        StatServerName.Text = HoursLtr(sv.Label);
         ServerStatus.Text = Loc.T("stat_connecting");
         ShowPing(null);
         ClearStats("");
@@ -537,7 +537,7 @@ public partial class MainWindow : Window
             if (c.Name != "")
             {
                 var fresh = RoeSettings.Load();
-                if (fresh.SetServerName(sv.Address, c.Name)) { fresh.Save(); _s = fresh; StatServerName.Text = $"{c.Name} ({sv.Address})"; }
+                if (fresh.SetServerName(sv.Address, c.Name)) { fresh.Save(); _s = fresh; StatServerName.Text = HoursLtr($"{c.Name} ({sv.Address})"); }
             }
             ServerStatus.Text = Loc.T("stat_reachable") + (c.Notice != null ? "\n" + c.Notice : "");
             ShowStats(c.Info, c.Regions);

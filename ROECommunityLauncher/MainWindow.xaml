@@ -146,7 +146,7 @@
        <TextBlock Text="{loc:T side_credit}" Style="{StaticResource StatLabel}"/>
        <Button Content="vo1dhaX" Style="{StaticResource LinkButton}" FontSize="13" Foreground="White" Click="Creator_Click" HorizontalAlignment="Left" Margin="0,3,0,12" ToolTip="https://www.void-creation.de"/>
        <TextBlock Text="{loc:T side_tech}" Style="{StaticResource StatLabel}"/>
-       <Button Content="Barrufet (mschnati)" Style="{StaticResource LinkButton}" FontSize="13" Foreground="White" Click="Tech_Click" HorizontalAlignment="Left" Margin="0,3,0,14" ToolTip="https://github.com/mschnati"/>
+       <Button Content="&#x200E;Barrufet (mschnati)&#x200E;" Style="{StaticResource LinkButton}" FontSize="13" Foreground="White" Click="Tech_Click" HorizontalAlignment="Left" Margin="0,3,0,14" ToolTip="https://github.com/mschnati"/>
        <TextBlock x:Name="VersionText" Foreground="#718396" FontSize="10" FontWeight="Bold"/>
       </StackPanel>
       <Grid/>

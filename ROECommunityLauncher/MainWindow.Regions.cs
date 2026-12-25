@@ -35,7 +35,7 @@ public partial class MainWindow
         if (open)
         {
             static Visibility Vis(string s) => s != "" ? Visibility.Visible : Visibility.Collapsed;
-            static string Join(params string[] p) => string.Join(" · ", p.Where(x => x != ""));
+            static string Join(params string[] p) => HoursJoin(p);
             var d = live.Digest();
             hidden = d.Hidden;
             var join = d.Rooms.Select(r => new RegionEntry("\uf0c0", r.Title, r.Info, $"{r.Fill} · {r.State}", r.StateBrush, Vis(r.Info)))
