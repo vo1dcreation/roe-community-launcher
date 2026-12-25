@@ -11,8 +11,8 @@
       "searching": 5,
       "matches": [
         {
-          "mode_title": "Solo",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "solo",
           "view": "tpp",
           "players": 60,
@@ -27,8 +27,8 @@
           }
         },
         {
-          "mode_title": "Squad",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "squad",
           "view": "fpp",
           "players": 40,
@@ -45,8 +45,8 @@
         {
           "custom": true,
           "name": "Testabend Scrim #2",
-          "mode_title": "Squad",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "squad",
           "view": "tpp",
           "players": 24,
@@ -60,8 +60,8 @@
           "custom": true
         },
         {
-          "mode_title": "Duo",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "duo",
           "view": "tpp",
           "players": 50,
@@ -76,8 +76,8 @@
           }
         },
         {
-          "mode_title": "Squad",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "squad",
           "view": "tpp",
           "players": 60,
@@ -87,8 +87,8 @@
           "elapsed_seconds": 143
         },
         {
-          "mode_title": "Solo",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "solo",
           "view": "fpp",
           "players": 48,
@@ -98,8 +98,8 @@
           "elapsed_seconds": 1015
         },
         {
-          "mode_title": "Duo",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "duo",
           "view": "fpp",
           "players": 32,
@@ -109,8 +109,8 @@
           "elapsed_seconds": 260
         },
         {
-          "mode_title": "Solo",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "solo",
           "view": "fpp",
           "players": 24,
@@ -120,8 +120,8 @@
           "elapsed_seconds": 1204
         },
         {
-          "mode_title": "Squad",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "squad",
           "view": "tpp",
           "players": 20,
@@ -133,7 +133,7 @@
         {
           "mode": "training",
           "mode_title": "Training",
-          "map_title": "Frozen Valley",
+          "map_title": "Dione",
           "team": "solo",
           "view": "tpp",
           "players": 30,
@@ -145,7 +145,7 @@
         {
           "mode": "training",
           "mode_title": "Training",
-          "map_title": "Glacier Harbour",
+          "map_title": "Europa",
           "team": "duo",
           "view": "fpp",
           "players": 24,
@@ -157,7 +157,7 @@
         {
           "mode": "training",
           "mode_title": "Training",
-          "map_title": "Frozen Valley",
+          "map_title": "Dione",
           "team": "squad",
           "view": "fpp",
           "players": 16,
@@ -169,8 +169,8 @@
         {
           "custom": true,
           "name": "Clan Night",
-          "mode_title": "Duo",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "duo",
           "view": "fpp",
           "players": 18,
@@ -182,8 +182,8 @@
         {
           "custom": true,
           "name": "Snipers only",
-          "mode_title": "Solo",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "solo",
           "view": "tpp",
           "players": 14,
@@ -195,8 +195,8 @@
       ],
       "open_rooms": [
         {
-          "mode_title": "Solo",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "queue": "solo-tpp",
           "players": 38,
           "capacity": 60,
@@ -204,16 +204,16 @@
           "starts_in_seconds": 24
         },
         {
-          "mode_title": "Squad",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "queue": "squad-fpp",
           "players": 12,
           "capacity": 40,
           "state": "waiting"
         },
         {
-          "mode_title": "Solo",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "queue": "solo-fpp",
           "players": 9,
           "capacity": 60,
@@ -223,8 +223,8 @@
       "custom_rooms": [
         {
           "name": "Anfaenger willkommen",
-          "mode_title": "Duo",
-          "map_title": "Frozen Valley",
+          "mode_title": "Normal",
+          "map_title": "Dione",
           "team": "duo",
           "view": "tpp",
           "players": 6,
@@ -236,8 +236,8 @@
         },
         {
           "name": "Freitagsrunde",
-          "mode_title": "Squad",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "squad",
           "view": "fpp",
           "players": 11,
@@ -277,8 +277,8 @@
       "searching": 1,
       "matches": [
         {
-          "mode_title": "Solo",
-          "map_title": "Glacier Harbour",
+          "mode_title": "Normal",
+          "map_title": "Europa",
           "team": "solo",
           "view": "fpp",
           "players": 30,
