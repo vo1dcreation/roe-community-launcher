@@ -2685,7 +2685,7 @@
   "en": "The update could not be installed: {0}\n\nThe current version remains unchanged. Alternatively, the update can be downloaded manually via “What's new?”.",
   "zh": "无法安装更新：{0}\n\n当前版本保持不变。也可以通过“更新内容”手动下载更新。",
   "ru": "Не удалось установить обновление: {0}\n\nТекущая версия не изменена. Обновление можно также загрузить вручную через «Что нового?».",
-  "ar": "تعذّر تثبيت التحديث: {0}\n\nيبقى الإصدار الحالي دون تغيير. يمكن بدلًا من ذلك تنزيل التحديث يدويًا عبر „ما الجديد؟“."
+  "ar": "تعذّر تثبيت التحديث: {0}\n\nيبقى الإصدار الحالي دون تغيير. يمكن بدلًا من ذلك تنزيل التحديث يدويًا عبر «ما الجديد؟»."
  },
  "upd_err_hash": {
   "de": "die Prüfsumme stimmt nicht überein",
@@ -2706,7 +2706,7 @@
   "en": "the program folder is not writable (e.g. under “Program Files”). Please extract the launcher into a folder of your own",
   "zh": "程序目录不可写（例如位于 Program Files）。请将启动器解压到自己的文件夹中",
   "ru": "нет прав на запись в папку программы (например, в Program Files). Распакуйте лаунчер в собственную папку",
-  "ar": "لا توجد صلاحية كتابة في مجلد البرنامج (مثلًا ضمن „Program Files“). يُرجى فك ضغط المشغّل في مجلد خاص بك"
+  "ar": "لا توجد صلاحية كتابة في مجلد البرنامج (مثلًا ضمن «Program Files»). يُرجى فك ضغط المشغّل في مجلد خاص بك"
  },
  "upd_err_package": {
   "de": "das Download-Paket ist ungültig",
@@ -2832,7 +2832,7 @@
   "en": "With this, the Play button in Steam opens the launcher: it uses the most recently selected server and account and starts the game after 3 seconds. Steam tracks your playtime and the Steam overlay is available.\n\nSetup: copy the line and paste it in Steam under Ring of Elysium › Properties › General › Launch Options. To remove it, clear the launch options. If you move the launcher folder, copy the line again.",
   "zh": "设置后，Steam 中的“开始游戏”按钮会打开启动器：启动器会使用你最近一次选择的服务器和账号，并在 3 秒后启动游戏。Steam 会记录你的游戏时长，你也可以使用 Steam 游戏内覆盖界面。\n\n设置方法：复制这行内容，并将其粘贴到 Steam 中 Ring of Elysium（《无限法则》）→ 属性 → 通用 → 启动选项。若要移除，请清空启动选项。若你移动了启动器文件夹，请重新复制这行内容。",
   "ru": "После настройки кнопка «Играть» в Steam открывает лаунчер: он использует последний выбранный сервер и аккаунт и запускает игру через 3 секунды. Steam учитывает время в игре, оверлей Steam доступен.\n\nНастройка: скопируйте строку и вставьте её в Steam: Ring of Elysium › Свойства › Общие › Параметры запуска. Чтобы отключить, очистите параметры запуска. После перемещения папки лаунчера скопируйте строку заново.",
-  "ar": "بهذا يفتح زر „العب“ في Steam هذا المشغّل: يستخدم آخر خادم وحساب تم اختيارهما ويبدأ اللعبة بعد 3 ثوانٍ. يسجّل Steam وقت اللعب، وتتوفر واجهة Steam داخل اللعبة.\n\nالإعداد: انسخ السطر والصقه في Steam ضمن Ring of Elysium › الخصائص › عام › خيارات التشغيل. للإزالة: امسح خيارات التشغيل. إذا نقلت مجلد المشغّل، فانسخ السطر من جديد."
+  "ar": "بهذا يفتح زر «العب» في Steam هذا المشغّل: يستخدم آخر خادم وحساب تم اختيارهما ويبدأ اللعبة بعد 3 ثوانٍ. يسجّل Steam وقت اللعب، وتتوفر واجهة Steam داخل اللعبة.\n\nالتهيئة: انسخ السطر والصقه في Steam ضمن Ring of Elysium › الخصائص › عام › خيارات التشغيل. للإزالة: امسح خيارات التشغيل. إذا نقلت مجلد المشغّل، فانسخ السطر من جديد."
  },
  "btn_copy": {
   "de": "KOPIEREN",
@@ -2867,7 +2867,7 @@
   "en": "Automatic start cancelled. You can start the game at any time with PLAY.",
   "zh": "已取消自动启动。可随时点击“开始游戏”启动。",
   "ru": "Автоматический запуск отменён. Игру можно запустить в любой момент кнопкой «ИГРАТЬ».",
-  "ar": "تم إلغاء البدء التلقائي. يمكنك بدء اللعبة في أي وقت بزر „العب“."
+  "ar": "تم إلغاء البدء التلقائي. يمكنك بدء اللعبة في أي وقت بزر «العب»."
  },
  "steam_notready": {
   "de": "Start über Steam: Bitte zuerst Spielordner und Server einrichten.",
@@ -2923,21 +2923,21 @@
   "en": "✓ Set up in Steam.",
   "zh": "✓ 已在 Steam 中设置。",
   "ru": "✓ Настроено в Steam.",
-  "ar": "✓ تم الإعداد في Steam."
+  "ar": "✓ تمت التهيئة في Steam."
  },
  "steam_state_missing": {
   "de": "Noch nicht in Steam eingetragen. Hinweis: Steam speichert Startoptionen teils erst beim Beenden.",
   "en": "Not set up in Steam yet. Note: Steam sometimes only saves launch options when it closes.",
   "zh": "尚未在 Steam 中设置。提示：Steam 有时在退出时才保存启动选项。",
   "ru": "Ещё не настроено в Steam. Примечание: Steam иногда сохраняет параметры запуска только при закрытии.",
-  "ar": "لم يتم الإعداد في Steam بعد. ملاحظة: يحفظ Steam خيارات التشغيل أحيانًا عند إغلاقه فقط."
+  "ar": "لم تتم التهيئة في Steam بعد. ملاحظة: يحفظ Steam خيارات التشغيل أحيانًا عند إغلاقه فقط."
  },
  "steam_state_confirmed": {
   "de": "Als eingetragen bestätigt (Steam hat die Änderung noch nicht gespeichert).",
   "en": "Confirmed as set up (Steam has not saved the change yet).",
   "zh": "已确认设置（Steam 尚未保存此更改）。",
   "ru": "Подтверждено как настроенное (Steam ещё не сохранил изменение).",
-  "ar": "تم التأكيد على الإعداد (لم يحفظ Steam التغيير بعد)."
+  "ar": "تم تأكيد التهيئة (لم يحفظ Steam التغيير بعد)."
  },
  "steam_state_other": {
   "de": "In Steam ist eine andere Startoption eingetragen: {0}",
@@ -3147,7 +3147,7 @@
   "en": "“Report a problem” is not configured (supportUrl in launcher.json).",
   "zh": "“报告问题”未配置（launcher.json 中的 supportUrl）。",
   "ru": "«Сообщить о проблеме» не настроено (supportUrl в launcher.json).",
-  "ar": "„الإبلاغ عن مشكلة“ غير مُعد (supportUrl في launcher.json)."
+  "ar": "«الإبلاغ عن مشكلة» غير مُهيَّأة (supportUrl في launcher.json)."
  },
  "tr_net9_h": {
   "de": "Problem melden (nur auf Klick)",
@@ -3252,7 +3252,7 @@
   "en": "Nobody is streaming Ring of Elysium right now. Want to show the community? Stream in the Twitch category “Ring of Elysium” – your stream will then appear here automatically.",
   "zh": "目前没有人在直播 Ring of Elysium。想展示社区吗？在 Twitch 的“Ring of Elysium”分类中直播——你的直播会自动显示在这里。",
   "ru": "Сейчас никто не стримит Ring of Elysium. Хотите показать сообщество? Стримьте в категории Twitch «Ring of Elysium» – ваша трансляция автоматически появится здесь.",
-  "ar": "لا أحد يبث Ring of Elysium الآن. هل تريد إظهار المجتمع؟ ابدأ البث في فئة „Ring of Elysium“ على Twitch – وسيظهر بثك هنا تلقائيًا."
+  "ar": "لا أحد يبث Ring of Elysium الآن. هل تريد إظهار المجتمع؟ ابدأ البث في فئة «Ring of Elysium» على Twitch – وسيظهر بثك هنا تلقائيًا."
  },
  "tr_net10_h": {
   "de": "Twitch-Livestreams",
@@ -3728,7 +3728,7 @@
   "en": "Whisper to {0}: reaches {0} in the game or in an open launcher. Enter sends.",
   "zh": "私聊 {0}：在游戏中或打开的启动器中送达。按 Enter 发送。",
   "ru": "Шёпот для {0}: дойдёт в игре или в открытом лаунчере. Enter отправляет.",
-  "ar": "همس إلى {0}: تصل في اللعبة أو في مشغّل مفتوح. Enter للإرسال."
+  "ar": "همس إلى {0}: تصل إلى {0} في اللعبة أو في مشغّل مفتوح. Enter للإرسال."
  },
  "chat_no_feature": {
   "de": "Dieser Server bietet keinen Chat an.",
