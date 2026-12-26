@@ -28,7 +28,7 @@
 </p>
 
 > ⭐ **Like the launcher?** A star on GitHub helps other players find it.<br>
-> 🌍 **Speak Russian, Arabic or another language?** [Help translate](#help-translate), no programming needed.
+> 🌍 **Speak another language?** [Help translate](#help-translate), no programming needed.
 
 ---
 
@@ -78,8 +78,6 @@ The launcher speaks English, German, Chinese, Russian and Arabic. Native speaker
 
 | | What | Issue |
 |---|---|---|
-| 🇷🇺 | Review the Russian texts | [#2](https://github.com/vo1dcreation/roe-community-launcher/issues/2) |
-| 🇸🇦 | Review the Arabic texts | [#3](https://github.com/vo1dcreation/roe-community-launcher/issues/3) |
 | 🌍 | Add a new language (Spanish, Portuguese, Polish, Turkish, ...) | [#4](https://github.com/vo1dcreation/roe-community-launcher/issues/4) |
 
 **How it works, right in your browser:**
@@ -106,7 +104,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build and test.
 - Developed by **vo1dhaX**: [void-creation.de](https://www.void-creation.de)
 - Technology, protocol and servers: **Barrufet** ([mschnati](https://github.com/mschnati), [roe-os-client](https://github.com/mschnati/roe-os-client))
 - Simplified Chinese review: [johnchinesetranslator-ui](https://github.com/johnchinesetranslator-ui) ([#6](https://github.com/vo1dcreation/roe-community-launcher/pull/6))
-- Arabic review: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8), [#9](https://github.com/vo1dcreation/roe-community-launcher/pull/9))
+- Arabic review: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8), [#9](https://github.com/vo1dcreation/roe-community-launcher/pull/9), [#11](https://github.com/vo1dcreation/roe-community-launcher/pull/11))
+- Russian review: [johnprox](https://github.com/johnprox) ([#10](https://github.com/vo1dcreation/roe-community-launcher/pull/10))
 
 ## Uninstall
 

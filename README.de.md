@@ -114,8 +114,6 @@ Die News kommen aus [`news/news.json`](news/news.json) in diesem Repository und 
 
 Der Launcher spricht Englisch, Deutsch, Chinesisch, Russisch und Arabisch. Gesucht werden Muttersprachler, die die Texte prüfen oder eine neue Sprache beisteuern, ganz ohne Programmierkenntnisse:
 
-- Russisch prüfen: [#2](https://github.com/vo1dcreation/roe-community-launcher/issues/2)
-- Arabisch prüfen: [#3](https://github.com/vo1dcreation/roe-community-launcher/issues/3)
 - Neue Sprache (Spanisch, Portugiesisch, Polnisch, Türkisch, …): [#4](https://github.com/vo1dcreation/roe-community-launcher/issues/4)
 - Idee für ein drittes Lounge-Spiel: [#5](https://github.com/vo1dcreation/roe-community-launcher/issues/5)
 

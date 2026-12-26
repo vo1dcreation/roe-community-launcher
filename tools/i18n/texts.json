@@ -2544,7 +2544,7 @@
   "de": "DISCORD BEITRETEN",
   "en": "JOIN DISCORD",
   "zh": "加入 DISCORD",
-  "ru": "ПРИСОЕДИНИТЬСЯ К DISCORD",
+  "ru": "НАШ DISCORD",
   "ar": "انضم إلى DISCORD"
  },
  "dlg_yes": {
@@ -5596,7 +5596,7 @@
   "de": "{0} Custom",
   "en": "{0} custom",
   "zh": "{0} 个自定义",
-  "ru": "{0} своих игр",
+  "ru": "свои игры: {0}",
   "ar": "{0} مخصص"
  },
  "reg_detail_empty": {

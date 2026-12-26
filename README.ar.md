@@ -30,7 +30,7 @@
 </p>
 
 > ⭐ **أعجبك المشغّل؟** نجمة على GitHub تساعد لاعبين آخرين على العثور عليه.<br>
-> 🌍 **تتحدث الروسية أو العربية أو لغة أخرى؟** [ساعد في الترجمة](#المساعدة-في-الترجمة)، لا حاجة إلى البرمجة.
+> 🌍 **تتحدث لغة أخرى؟** [ساعد في الترجمة](#المساعدة-في-الترجمة)، لا حاجة إلى البرمجة.
 
 ---
 
@@ -80,8 +80,6 @@
 
 | | المطلوب | القضية |
 |---|---|---|
-| 🇷🇺 | مراجعة النصوص الروسية | [#2](https://github.com/vo1dcreation/roe-community-launcher/issues/2) |
-| 🇸🇦 | مراجعة النصوص العربية | [#3](https://github.com/vo1dcreation/roe-community-launcher/issues/3) |
 | 🌍 | إضافة لغة جديدة (الإسبانية أو البرتغالية أو البولندية أو التركية...) | [#4](https://github.com/vo1dcreation/roe-community-launcher/issues/4) |
 
 **كيف يعمل الأمر، من متصفحك مباشرة:**
@@ -108,7 +106,8 @@
 - طوّره **vo1dhaX**: [void-creation.de](https://www.void-creation.de)
 - التقنية والبروتوكول والخوادم: **Barrufet** ([mschnati](https://github.com/mschnati)، [roe-os-client](https://github.com/mschnati/roe-os-client))
 - مراجعة الصينية المبسطة: [johnchinesetranslator-ui](https://github.com/johnchinesetranslator-ui) ([#6](https://github.com/vo1dcreation/roe-community-launcher/pull/6))
-- مراجعة العربية: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8), [#9](https://github.com/vo1dcreation/roe-community-launcher/pull/9))
+- مراجعة العربية: [zeyadsleem](https://github.com/zeyadsleem) ([#8](https://github.com/vo1dcreation/roe-community-launcher/pull/8), [#9](https://github.com/vo1dcreation/roe-community-launcher/pull/9)، [#11](https://github.com/vo1dcreation/roe-community-launcher/pull/11))
+- مراجعة الروسية: [johnprox](https://github.com/johnprox) ([#10](https://github.com/vo1dcreation/roe-community-launcher/pull/10))
 
 ## إلغاء التثبيت
 
