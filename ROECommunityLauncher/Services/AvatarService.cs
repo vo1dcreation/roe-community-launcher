@@ -124,6 +124,19 @@ public sealed class AvatarService
         if (_known.TryGetValue(Key(server, name), out var e) && DateTime.UtcNow - e.At > TimeSpan.FromSeconds(30)) Want(server, name);
     }
 
+    /// <summary>
+    /// Im Spiel umbenannt: das bisherige Bild sofort unter dem neuen Namen zeigen. Ein automatischer Avatar entsteht aus dem
+    /// Namen; die Support-Seite trägt beim Umzug das Bild des alten Namens fest ein, deshalb hier genauso.
+    /// </summary>
+    public void Carry(string server, string oldName, string newName)
+    {
+        if (!_known.TryGetValue(Key(server, oldName), out var e)) return;
+        _known[Key(server, newName)] = new Entry { Id = e.Id != "" || e.Discord != "" ? e.Id : AutoId(oldName), Discord = e.Discord, DiscordLinked = e.DiscordLinked, At = DateTime.UtcNow };
+    }
+
+    /// <summary>Neu abfragen, ohne das gezeigte Bild bis dahin wegzunehmen (z. B. nach dem Umzug auf einen neuen Namen).</summary>
+    public void Reload(string server, string name) { _blockedUntil = DateTime.MinValue; Want(server, name); }
+
     private string _wantServer = "";
     private void Want(string server, string name)
     {

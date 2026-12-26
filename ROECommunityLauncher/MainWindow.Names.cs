@@ -67,6 +67,7 @@ public partial class MainWindow
                     {
                         AddLog(Loc.T("acct_renamed", old, @new));
                         Log.Write($"account renamed: {old} -> {@new}");
+                        _avatars.Carry(sv.Address, old, @new);
                         _u.PendingRenames.Add(new PendingRename { Server = AvatarService.ServerKey(sv.Address), Old = old, New = @new });
                     }
                     SettingsService.Save(_u);
@@ -111,6 +112,8 @@ public partial class MainWindow
                 }
                 _u.PendingRenames.Remove(p);   // erledigt oder Konto nicht mehr vorhanden
                 SettingsService.Save(_u);
+                // Der Avatar wurde evtl. schon vor dem Umzug abgefragt (dann leer): jetzt den endgültigen Stand holen
+                if (SelectedServer is { } cur && AvatarService.ServerKey(cur.Address) == p.Server) _avatars.Reload(p.Server, name);
             }
         }
         catch (Exception ex) { Log.Write("names: " + ex.Message); }
