@@ -1,3 +1,4 @@
+using ROECommunityLauncher.Models;
 using ROECommunityLauncher.Services;
 using Xunit;
 
@@ -15,6 +16,31 @@ public class ReportServiceTests
         Assert.NotEqual(a, b);
         ReportService.ForgetRequest("t1");
         Assert.NotEqual(b, ReportService.RequestIdFor("text b", "t1"));
+    }
+
+    [Fact]
+    public void ReportKey_ChangesWithPlayerInput_NotWithLogText()
+    {
+        var r = new ReportService.Report("other", "desc", "", false, "sys", "", "log 1");
+        var key = ReportService.ReportKey(r, null);
+        Assert.Equal(key, ReportService.ReportKey(r with { Log = "log 2", System = "sys 2" }, null));
+        Assert.NotEqual(key, ReportService.ReportKey(r with { Contact = "a@b.de" }, null));
+        Assert.NotEqual(key, ReportService.ReportKey(r with { Notify = true }, null));
+        Assert.NotEqual(key, ReportService.ReportKey(r with { Log = "" }, null));
+        Assert.NotEqual(key, ReportService.ReportKey(r with { Diagnostics = "ping" }, null));
+        Assert.NotEqual(key, ReportService.ReportKey(r, new ReportService.TicketAccount("s", "n", "o")));
+    }
+
+    [Fact]
+    public void SelectRefs_OpenBeforeClosed_LimitedToTen()
+    {
+        var day = new DateTime(2026, 12, 1);
+        var tickets = Enumerable.Range(0, 12)
+            .Select(i => new TicketRef { Ticket = "T" + i, Code = "C", Created = day.AddDays(i), Status = i < 9 ? "open" : "closed" })
+            .Append(new TicketRef { Ticket = "account", Created = day.AddDays(30) })
+            .ToList();
+        Assert.Equal(new[] { "T8", "T7", "T6", "T5", "T4", "T3", "T2", "T1", "T0", "T11" }, ReportService.SelectRefs(tickets).Select(t => t.Ticket));
+        Assert.Equal("T9", ReportService.SelectRefs(tickets, "T9")[0].Ticket);
     }
 
     [Fact]

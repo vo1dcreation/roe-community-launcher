@@ -103,6 +103,16 @@ public static class ReportService
         return id;
     }
 
+    /// <summary>Inhalt einer Meldung für <see cref="RequestIdFor"/>: alles, was der Spieler ändern kann. Von Diagnose und
+    /// Protokoll zählt nur, ob sie dabei sind (der Text ändert sich bei jedem Versuch).</summary>
+    internal static string ReportKey(Report r, TicketAccount? account) => string.Join("\u001f",
+        r.Category, r.Description, r.Contact, r.Notify, r.Diagnostics != "", r.Log != "", account?.Server, account?.Name, account?.Owner);
+
+    /// <summary>Höchstens 10 Tickets mit Code abfragen: das gemeinte zuerst, dann offene vor erledigten, neueste zuerst.</summary>
+    internal static List<Models.TicketRef> SelectRefs(IEnumerable<Models.TicketRef> tickets, string? first = null) =>
+        tickets.Where(t => t.Code != "").OrderByDescending(t => t.Ticket == first).ThenBy(t => t.Status == "closed")
+            .ThenByDescending(t => t.Created).Take(10).ToList();
+
     /// <summary>Nach Erfolg vergessen: derselbe Inhalt ist danach eine neue Anfrage.</summary>
     internal static void ForgetRequest(string slot = "report") => Requests.Remove(slot);
 
@@ -126,8 +136,7 @@ public static class ReportService
     public static async Task<List<TicketView>> MyTicketsAsync(string supportUrl, TicketAccount? account, IEnumerable<Models.TicketRef> tickets, string? close = null,
         string? replyTo = null, object? reply = null)
     {
-        // Beim Antworten gehört das gemeinte Ticket sicher zu den 10 gesendeten
-        var refs = tickets.Where(t => t.Code != "").OrderByDescending(t => t.Ticket == replyTo).ThenByDescending(t => t.Created).Take(10).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
+        var refs = SelectRefs(tickets, replyTo ?? close).Select(t => new { t = t.Ticket, code = t.Code }).ToList();
         var result = new List<TicketView>();
         if (refs.Count == 0 && account == null) return result;
         // Werfen statt leerer Liste: die angezeigten Tickets bleiben stehen
@@ -205,7 +214,7 @@ public static class ReportService
     {
         var url = supportUrl.TrimEnd('/') + "/api/report.php";
         ActivityLog.Net($"HTTPS {new Uri(url).Host} · problem report ({r.Category}, log {(r.Log == "" ? "no" : "yes")}, diagnostics {(r.Diagnostics == "" ? "no" : "yes")})");
-        var request = RequestIdFor(string.Join("\u001f", r.Category, r.Description, account?.Server, account?.Name, account?.Owner));
+        var request = RequestIdFor(ReportKey(r, account));
         var body = new
         {
             request,

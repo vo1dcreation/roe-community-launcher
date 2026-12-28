@@ -27,6 +27,9 @@ public partial class MainWindow
     private readonly HashSet<string> _ticketSending = new();
     private UIElement? _ticketOverlay;   // die offene Ansicht „Meine Tickets“
     private ScrollViewer? _ticketScroll;
+    private readonly Dictionary<string, TextBox> _ticketBoxes = new();   // Antwortfelder der gezeigten Ansicht
+    private int _ticketGen;      // Antwort/„Problem gelöst“: ältere Abfragen sind damit überholt
+    private int _ticketResets;   // Kontowechsel: laufendes Antworten/Schließen gehört zum vorigen Konto
 
     private ReportService.TicketAccount? TicketAccount =>
         RmWho is { } w && ReportService.Configured(_cfg.SupportUrl) ? new ReportService.TicketAccount(w.Server, w.Name, w.Owner) : null;
@@ -43,7 +46,10 @@ public partial class MainWindow
     /// <summary>Anderes Konto: Tickets des vorigen nicht weiter zeigen und neu abfragen.</summary>
     private void ResetTickets(bool recheck)
     {
+        _ticketResets++;
         _ticketList = new(); _ticketNew.Clear();
+        _ticketDraft.Clear(); _ticketError.Clear();
+        if (TicketsOpen) CloseProfileEditor();
         ShowTicketButton();
         if (recheck) _ = CheckTicketsAsync(true);
     }
@@ -80,41 +86,49 @@ public partial class MainWindow
         // (nur mit Code: Konto-Tickets kämen sonst bei jeder Abfrage ohne „gesehen“ zurück und würden erneut gemeldet)
         if (_u.Tickets.RemoveAll(t => t.Code != "" && DateTime.UtcNow - t.Created > TimeSpan.FromDays(60)) > 0) SettingsService.Save(_u);
         var account = TicketAccount;
-        var ask = _u.Tickets.Where(t => t.Code != "" && t.Status != "closed").ToList();
+        // Auch erledigte mit Code (bis zur 60-Tage-Grenze): ohne Konto sähe man sie und spätere Antworten sonst nicht
+        var ask = _u.Tickets.Where(t => t.Code != "").ToList();
         if (ask.Count == 0 && account == null) { _ticketList.Clear(); ShowTicketButton(); return; }
         _ticketBusy = true;
         _ticketAt = DateTime.UtcNow;
+        var gen = _ticketGen;
         try
         {
             var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, account, ask);
-            if (account != TicketAccount) return;   // inzwischen anderes Konto: Ergebnis verwerfen
-            _ticketNew.Clear();
-            foreach (var st in list)
-            {
-                var t = _u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket);
-                if (t == null)
-                {
-                    // Ticket vom Konto (z. B. auf einem anderen PC gemeldet): nur zum Merken, ob die Antwort gelesen ist
-                    var created = DateTime.TryParse(st.Created, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var c) ? c : DateTime.UtcNow;
-                    t = new TicketRef { Ticket = st.Ticket, Code = "", Created = created };
-                    _u.Tickets.Add(t);
-                }
-                t.Status = st.Status;
-                if (st.Answered != "" && st.Answer != "" && st.Answered != t.Seen)
-                    _ticketNew[st.Ticket] = new ReportService.TicketState(st.Ticket, st.Status, st.Answered, st.Answer);
-            }
-            TrimTickets();
-            SettingsService.Save(_u);
-            _ticketList = list;
-            ShowTicketButton();
+            if (account != TicketAccount || gen != _ticketGen) return;   // anderes Konto oder überholt: Ergebnis verwerfen
+            ApplyTickets(list);
             if (_ticketNew.Count > 0 && _u.ChatFlash) TaskbarFlash.Start(this);
         }
         catch (Exception ex) { Services.Log.Write("tickets: " + ex.Message); }
         finally
         {
             _ticketBusy = false;
-            if (account != TicketAccount) _ = CheckTicketsAsync(true);   // Konto währenddessen gewechselt: gleich nochmal
+            if (account != TicketAccount || gen != _ticketGen) _ = CheckTicketsAsync(true);   // währenddessen geändert: gleich nochmal
         }
+    }
+
+    /// <summary>Neue Ticketliste übernehmen. „Gelesen“ setzt nur <see cref="ShowMyTickets"/>.</summary>
+    private void ApplyTickets(List<ReportService.TicketView> list)
+    {
+        _ticketNew.Clear();
+        foreach (var st in list)
+        {
+            var t = _u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket);
+            if (t == null)
+            {
+                // Ticket vom Konto (z. B. auf einem anderen PC gemeldet): nur zum Merken, ob die Antwort gelesen ist
+                var created = DateTime.TryParse(st.Created, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var c) ? c : DateTime.UtcNow;
+                t = new TicketRef { Ticket = st.Ticket, Code = "", Created = created };
+                _u.Tickets.Add(t);
+            }
+            t.Status = st.Status;
+            if (st.Answered != "" && st.Answer != "" && st.Answered != t.Seen)
+                _ticketNew[st.Ticket] = new ReportService.TicketState(st.Ticket, st.Status, st.Answered, st.Answer);
+        }
+        TrimTickets();
+        SettingsService.Save(_u);
+        _ticketList = list;
+        ShowTicketButton();
     }
 
     private void ShowTicketButton()
@@ -134,6 +148,10 @@ public partial class MainWindow
     /// <summary>„Meine Tickets“: jede Meldung mit Stand, eigenem Text und Antwort. Öffnen markiert alle Antworten als gelesen.</summary>
     private void ShowMyTickets()
     {
+        // Wird beim Tippen neu gezeichnet: Feld und Schreibmarke merken
+        var typing = TicketsOpen ? _ticketBoxes.FirstOrDefault(b => b.Value.IsKeyboardFocused) : default;
+        var (caret, selected) = (typing.Value?.SelectionStart ?? 0, typing.Value?.SelectionLength ?? 0);
+        _ticketBoxes.Clear();
         var list = new StackPanel();
         if (_ticketList.Count == 0)
             list.Children.Add(new TextBlock { Text = Loc.T("tk_mine_empty"), Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 6) });
@@ -203,6 +221,12 @@ public partial class MainWindow
         CloseProfileEditor();
         ShowOverlay(root, Math.Min(820, Math.Max(560, ContentRoot.ActualWidth - 80)), false);
         _ticketOverlay = _pe;
+        if (typing.Key != null && _ticketBoxes.TryGetValue(typing.Key, out var again))
+        {
+            _pe?.UpdateLayout();
+            again.Focus();
+            again.Select(caret, selected);
+        }
 
         // Alle gezeigten Antworten gelten als gelesen
         foreach (var st in _ticketNew.Values)
@@ -259,6 +283,7 @@ public partial class MainWindow
             };
             AutomationProperties.SetName(box, $"{Loc.T("tk_reply_btn")} {id}");
             panel.Children.Add(box);
+            _ticketBoxes[id] = box;
             if (_ticketError.TryGetValue(id, out var error))
                 panel.Children.Add(new TextBlock { Text = Loc.T(error), FontSize = 12, Foreground = Brushes.Orange, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
             var buttons = new WrapPanel();
@@ -306,23 +331,21 @@ public partial class MainWindow
     {
         if (!_ticketSending.Add(id)) return;
         _ticketError.Remove(id);
+        var account = TicketAccount;
+        var reset = _ticketResets;
+        _ticketGen++;
         try
         {
-            var account = TicketAccount;
             var list = await ReportService.ReplyAsync(_cfg.SupportUrl, account, _u.Tickets.Where(t => t.Code != ""), id, text.Replace("\r\n", "\n").Trim());
+            if (reset != _ticketResets || account != TicketAccount) return;   // inzwischen anderes Konto: nichts übernehmen
+            _ticketGen++;
             _ticketDraft.Remove(id);
-            foreach (var st in list)
-                if (_u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket) is { } r) { r.Status = st.Status; if (st.Ticket == id && st.Answered != "") r.Seen = st.Answered; }
-            SettingsService.Save(_u);
-            if (account != TicketAccount) return;   // inzwischen anderes Konto: Liste nicht übernehmen
-            _ticketList = list;
-            _ticketNew.Remove(id);
-            ShowTicketButton();
+            ApplyTickets(list);
         }
         catch (Exception ex)
         {
             Services.Log.Write("tickets reply: " + ex.Message);
-            _ticketError[id] = ex.Message == "limit" ? "tk_reply_limit" : "tk_reply_fail";
+            if (reset == _ticketResets) _ticketError[id] = ex.Message == "limit" ? "tk_reply_limit" : "tk_reply_fail";
         }
         finally
         {
@@ -335,24 +358,22 @@ public partial class MainWindow
 
     private async Task CloseTicketAsync(string id)
     {
+        var account = TicketAccount;
+        var reset = _ticketResets;
+        _ticketGen++;
         try
         {
-            var account = TicketAccount;
             var list = await ReportService.MyTicketsAsync(_cfg.SupportUrl, account, _u.Tickets.Where(t => t.Code != ""), id);
-            foreach (var st in list)
-                if (_u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket) is { } r) { r.Status = st.Status; if (st.Answered != "") r.Seen = st.Answered; }
-            SettingsService.Save(_u);
-            if (account != TicketAccount) return;   // inzwischen anderes Konto: Liste nicht übernehmen
-            _ticketList = list;
-            _ticketNew.Remove(id);
-            ShowTicketButton();
-            ShowMyTickets();
+            if (reset != _ticketResets || account != TicketAccount) return;   // inzwischen anderes Konto: Liste nicht übernehmen
+            _ticketGen++;
+            ApplyTickets(list);
+            if (TicketsOpen) ShowMyTickets();
         }
         catch (Exception ex)
         {
             Services.Log.Write("tickets close: " + ex.Message);
             Dlg.Show(this, Loc.T("tk_solved_fail"), Loc.T("tk_mine"), MessageBoxButton.OK, MessageBoxImage.Warning);
-            ShowMyTickets();
+            if (TicketsOpen) ShowMyTickets();
         }
     }
 
