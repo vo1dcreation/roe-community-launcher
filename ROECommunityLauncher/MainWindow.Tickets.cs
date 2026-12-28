@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -20,6 +21,12 @@ public partial class MainWindow
     private readonly Dictionary<string, ReportService.TicketState> _ticketNew = new();
     private bool _ticketBusy;
     private List<ReportService.TicketView> _ticketList = new();
+    // Antworten: Entwürfe, laufendes Senden und Fehler je Ticket (nur im Speicher, überlebt das Schließen der Ansicht)
+    private readonly Dictionary<string, string> _ticketDraft = new();
+    private readonly Dictionary<string, string> _ticketError = new();
+    private readonly HashSet<string> _ticketSending = new();
+    private UIElement? _ticketOverlay;   // die offene Ansicht „Meine Tickets“
+    private ScrollViewer? _ticketScroll;
 
     private ReportService.TicketAccount? TicketAccount =>
         RmWho is { } w && ReportService.Configured(_cfg.SupportUrl) ? new ReportService.TicketAccount(w.Server, w.Name, w.Owner) : null;
@@ -156,30 +163,15 @@ public partial class MainWindow
                 Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)), Padding = new Thickness(0), MaxHeight = 140,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto
             });
-            if (t.Answer != "")
+            var messages = t.Messages;
+            if (messages is { Count: > 0 })
             {
-                var ans = new StackPanel();
-                ans.Children.Add(new TextBlock { Text = Loc.T("tk_reply", Local(t.Answered)), FontSize = 11, Opacity = 0.7, Margin = new Thickness(0, 0, 0, 3) });
-                ans.Children.Add(new TextBox
-                {
-                    Text = t.Answer, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                    Foreground = Brushes.White, Padding = new Thickness(0)
-                });
-                card.Children.Add(new Border
-                {
-                    Child = ans, Margin = new Thickness(0, 10, 0, 0), Padding = new Thickness(12, 8, 12, 10), CornerRadius = new CornerRadius(6),
-                    Background = new SolidColorBrush(Color.FromArgb(0x22, 0x3C, 0xC8, 0x7A)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x3C, 0xC8, 0x7A)), BorderThickness = new Thickness(1)
-                });
+                foreach (var m in messages) card.Children.Add(TicketBubble(Loc.T(m.Team ? "tk_reply" : "tk_reply_you", Local(m.At)), m.Text, m.Team));
             }
-            else card.Children.Add(new TextBlock { Text = Loc.T("tk_waiting"), FontSize = 12, Opacity = 0.6, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
-            if (t.Status != "closed")
-            {
-                // „Problem gelöst“: schließt das Ticket auch im Support-Backend
-                var solved = new Button { Content = Loc.T("tk_solved"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, ToolTip = Loc.T("tk_solved_tip") };
-                var id = t.Ticket;
-                solved.Click += async (_, _) => { solved.IsEnabled = false; await CloseTicketAsync(id); };
-                card.Children.Add(solved);
-            }
+            else if (t.Answer != "") card.Children.Add(TicketBubble(Loc.T("tk_reply", Local(t.Answered)), t.Answer, true));
+            if (messages is { Count: > 0 } ? !messages[^1].Team : t.Answer == "")
+                card.Children.Add(new TextBlock { Text = Loc.T("tk_waiting"), FontSize = 12, Opacity = 0.6, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+            AddTicketActions(card, t);
             list.Children.Add(new Border
             {
                 Child = card, Margin = new Thickness(0, 0, 0, 12), Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(8),
@@ -204,9 +196,13 @@ public partial class MainWindow
             DockPanel.SetDock(hint, Dock.Top);
             root.Children.Add(hint);
         }
-        root.Children.Add(new ScrollViewer { Content = list, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = Math.Max(300, ContentRoot.ActualHeight - 200) });
+        var offset = TicketsOpen ? _ticketScroll?.VerticalOffset ?? 0 : 0;   // beim Neuzeichnen an der Stelle bleiben
+        _ticketScroll = new ScrollViewer { Content = list, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = Math.Max(300, ContentRoot.ActualHeight - 200) };
+        _ticketScroll.ScrollToVerticalOffset(offset);
+        root.Children.Add(_ticketScroll);
         CloseProfileEditor();
         ShowOverlay(root, Math.Min(820, Math.Max(560, ContentRoot.ActualWidth - 80)), false);
+        _ticketOverlay = _pe;
 
         // Alle gezeigten Antworten gelten als gelesen
         foreach (var st in _ticketNew.Values)
@@ -218,6 +214,121 @@ public partial class MainWindow
         SettingsService.Save(_u);
         _ticketNew.Clear();
         ShowTicketButton();
+    }
+
+    private bool TicketsOpen => _pe != null && _pe == _ticketOverlay;
+
+    private static Border TicketBubble(string title, string text, bool team)
+    {
+        var box = new StackPanel();
+        box.Children.Add(new TextBlock { Text = title, FontSize = 11, Opacity = 0.7, Margin = new Thickness(0, 0, 0, 3) });
+        box.Children.Add(new TextBox
+        {
+            Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
+            Foreground = Brushes.White, Padding = new Thickness(0)
+        });
+        // Team grün, eigene Nachricht neutral
+        return new Border
+        {
+            Child = box, Margin = new Thickness(0, 10, 0, 0), Padding = new Thickness(12, 8, 12, 10), CornerRadius = new CornerRadius(6),
+            Background = new SolidColorBrush(team ? Color.FromArgb(0x22, 0x3C, 0xC8, 0x7A) : Color.FromArgb(0x12, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new SolidColorBrush(team ? Color.FromArgb(0x55, 0x3C, 0xC8, 0x7A) : Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1)
+        };
+    }
+
+    /// <summary>Knopfzeile („Antworten“, „Problem gelöst“) und darunter das Antwortfeld.</summary>
+    private void AddTicketActions(StackPanel card, ReportService.TicketView t)
+    {
+        var id = t.Ticket;
+        var row = new WrapPanel();
+        card.Children.Add(row);
+        // Antworten nur, wenn die Support-Seite den Verlauf liefert
+        if (t.Messages != null)
+        {
+            var open = _ticketDraft.ContainsKey(id);
+            var sending = _ticketSending.Contains(id);
+            var answer = new Button { Content = Loc.T("tk_reply_btn"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 8, 0), Visibility = open ? Visibility.Collapsed : Visibility.Visible };
+            row.Children.Add(answer);
+            var panel = new StackPanel { Margin = new Thickness(0, 10, 0, 0), Visibility = open ? Visibility.Visible : Visibility.Collapsed };
+            if (t.Status == "closed")
+                panel.Children.Add(new TextBlock { Text = Loc.T("tk_reply_reopen"), FontSize = 12, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
+            var box = new TextBox
+            {
+                Text = _ticketDraft.GetValueOrDefault(id, ""), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MaxLength = 4000,
+                MinHeight = 70, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, IsReadOnly = sending
+            };
+            AutomationProperties.SetName(box, $"{Loc.T("tk_reply_btn")} {id}");
+            panel.Children.Add(box);
+            if (_ticketError.TryGetValue(id, out var error))
+                panel.Children.Add(new TextBlock { Text = Loc.T(error), FontSize = 12, Foreground = Brushes.Orange, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+            var buttons = new WrapPanel();
+            var send = new Button { Content = Loc.T("tk_reply_send"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 8, 8, 0), IsEnabled = !sending && ReportService.ReplyLongEnough(box.Text) };
+            var cancel = new Button { Content = Loc.T("pfe_cancel"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 8, 0, 0), IsEnabled = !sending };
+            buttons.Children.Add(send); buttons.Children.Add(cancel);
+            panel.Children.Add(buttons);
+            card.Children.Add(panel);
+
+            answer.Click += (_, _) =>
+            {
+                _ticketDraft[id] = box.Text;
+                answer.Visibility = Visibility.Collapsed; panel.Visibility = Visibility.Visible;
+                panel.UpdateLayout();
+                box.Focus();
+            };
+            box.TextChanged += (_, _) =>
+            {
+                if (panel.Visibility != Visibility.Visible) return;
+                _ticketDraft[id] = box.Text;
+                send.IsEnabled = !_ticketSending.Contains(id) && ReportService.ReplyLongEnough(box.Text);
+            };
+            cancel.Click += (_, _) =>
+            {
+                panel.Visibility = Visibility.Collapsed; answer.Visibility = Visibility.Visible;
+                box.Text = "";
+                _ticketDraft.Remove(id); _ticketError.Remove(id);
+            };
+            send.Click += async (_, _) =>
+            {
+                send.IsEnabled = cancel.IsEnabled = false; box.IsReadOnly = true;
+                await ReplyTicketAsync(id, box.Text);
+            };
+        }
+        if (t.Status != "closed")
+        {
+            // „Problem gelöst“: schließt das Ticket auch im Support-Backend
+            var solved = new Button { Content = Loc.T("tk_solved"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 0, 0), ToolTip = Loc.T("tk_solved_tip") };
+            solved.Click += async (_, _) => { solved.IsEnabled = false; await CloseTicketAsync(id); };
+            row.Children.Add(solved);
+        }
+    }
+
+    private async Task ReplyTicketAsync(string id, string text)
+    {
+        if (!_ticketSending.Add(id)) return;
+        _ticketError.Remove(id);
+        try
+        {
+            var account = TicketAccount;
+            var list = await ReportService.ReplyAsync(_cfg.SupportUrl, account, _u.Tickets.Where(t => t.Code != ""), id, text.Replace("\r\n", "\n").Trim());
+            _ticketDraft.Remove(id);
+            foreach (var st in list)
+                if (_u.Tickets.FirstOrDefault(x => x.Ticket == st.Ticket) is { } r) { r.Status = st.Status; if (st.Ticket == id && st.Answered != "") r.Seen = st.Answered; }
+            SettingsService.Save(_u);
+            if (account != TicketAccount) return;   // inzwischen anderes Konto: Liste nicht übernehmen
+            _ticketList = list;
+            _ticketNew.Remove(id);
+            ShowTicketButton();
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("tickets reply: " + ex.Message);
+            _ticketError[id] = ex.Message == "limit" ? "tk_reply_limit" : "tk_reply_fail";
+        }
+        finally
+        {
+            _ticketSending.Remove(id);
+            if (TicketsOpen) ShowMyTickets();   // nur neu zeichnen, wenn die Ansicht noch offen ist
+        }
     }
 
     private void SideMyTickets_Click(object sender, RoutedEventArgs e) => ShowMyTickets();

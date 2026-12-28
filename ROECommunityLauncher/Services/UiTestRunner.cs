@@ -91,6 +91,7 @@ internal sealed class UiTestRunner
             // Freundesleiste über der Startseite (eigene Leiste, nicht die Seite „Freunde“); zuletzt, weil sie über anderen Seiten offen bliebe
             new("friends-panel", "Freundesleiste über der Startseite (Liste)", () => Do(() => { _host.ShowPage("play"); _host.Panel("list"); })),
             new("friends-panel-chat", "Freundesleiste über der Startseite (Chat)", () => Do(() => _host.Panel("chat"))),
+            new("mytickets", "Meine Tickets mit Verlauf", async () => { _host.Panel(null); _host.ShowPage("play"); await _host.LoadPage("mytickets"); }),
         };
     }
 
@@ -111,6 +112,7 @@ internal sealed class UiTestRunner
                 await ApplySizeAsync(w, h);
                 foreach (var step in _steps) await RunStepAsync(step);
                 _host.Panel(null);
+                await _host.LoadPage("overlay-close");
             }
             Finish(0, null);
         }

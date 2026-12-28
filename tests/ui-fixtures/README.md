@@ -28,7 +28,7 @@ Im Testmodus geht `Services/UiTestRunner.cs` selbst alle Seiten durch, macht Scr
 - **Größen:** 1440x900 und 1440x860 (unter 880 px Höhe schaltet das Menü auf „kompakt“). Windows begrenzt das Fenster auf den Bildschirm; im Testmodus wird dieses Limit
   per `WM_GETMINMAXINFO` angehoben. Stimmt die Größe trotzdem nicht, gibt es einen `error` und der Lauf geht weiter.
 - **Seiten je Größe:** play, news, streams, live, leaderboard, tournaments, roadmap, lounge, friends, settings-general / -game / -social / -updates / -help, trans,
-  profile (Testpilot), profile-rival (Rival_Fox), mail, friends-panel (Freundesleiste über der Startseite, Liste) und friends-panel-chat.
+  profile (Testpilot), profile-rival (Rival_Fox), mail, friends-panel (Freundesleiste über der Startseite, Liste), friends-panel-chat und mytickets („Meine Tickets“ mit Verlauf).
 - **Warten:** mindestens 1,5 s, danach bis zu 6 s, bis keine Ladeanzeige („Wird geladen …“, Fortschrittsbalken) mehr sichtbar ist.
 - **Automatische Prüfungen:** `error` bei Textschlüsseln statt Text und bei Fehlern, die die globalen Handler der App melden, sowie bei leerem Screenshot und falscher Fenstergröße;
   `warning` bei abgeschnittenen oder überlaufenden Texten, unterdrückten Dialogen (`Dlg.Show` und Eingabefenster blockieren im Testmodus nie, sie liefern Abbrechen/Standard)

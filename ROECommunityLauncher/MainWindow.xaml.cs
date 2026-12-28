@@ -127,6 +127,8 @@ public partial class MainWindow : Window
                 () => MyName,
                 async page => { if (page == "leaderboard") await LoadLeaderboardAsync(_lbRows.Count == 0); else if (page == "roadmap") await LoadRoadmapAsync();
                     else if (page == "region") { if (RegionList.ItemsSource is IEnumerable<RegionVm> rv && rv.FirstOrDefault() is { } first) _openRegions.Add(first.Key); RefreshRegionRows(); }
+                    else if (page == "mytickets") { await CheckTicketsAsync(true); ShowMyTickets(); }
+                    else if (page == "overlay-close") CloseProfileEditor();
                     else if (page.StartsWith("live-")) { _liveTab = page[5..]; RenderLive(); } })).RunAsync());
         }
         else FitToScreen();

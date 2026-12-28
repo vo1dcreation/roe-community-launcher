@@ -7,7 +7,19 @@
       "category": "connection",
       "description": "Ich komme seit gestern Abend nicht mehr auf den Server, die Diagnose zeigt Port 8002 als blockiert.\nI cannot join the server since yesterday evening.",
       "answered": "2026-12-16 09:12:40",
-      "answer": "Danke für die Meldung! Bitte prüfe, ob deine Firewall den Launcher blockiert, und teste es danach noch einmal. Wenn es weiter hakt, antworte einfach hier.\n\nThanks for the report! Please check whether your firewall blocks the launcher and try again."
+      "answer": "Danke für die Meldung! Bitte prüfe, ob deine Firewall den Launcher blockiert, und teste es danach noch einmal. Wenn es weiter hakt, antworte einfach hier.\n\nThanks for the report! Please check whether your firewall blocks the launcher and try again.",
+      "messages": [
+        {
+          "from": "team",
+          "at": "2026-12-16T09:12:40Z",
+          "text": "Danke für die Meldung! Bitte prüfe, ob deine Firewall den Launcher blockiert, und teste es danach noch einmal. Wenn es weiter hakt, antworte einfach hier.\n\nThanks for the report! Please check whether your firewall blocks the launcher and try again."
+        },
+        {
+          "from": "you",
+          "at": "2026-12-16T18:40:00Z",
+          "text": "Die Firewall war es nicht, Port 8002 ist immer noch blockiert."
+        }
+      ]
     },
     {
       "ticket": "RoE-XY98ZT",
@@ -16,7 +28,8 @@
       "category": "voice",
       "description": "Sprachchat bleibt stumm, sobald ich in einer Squad-Lobby bin.",
       "answered": "",
-      "answer": ""
+      "answer": "",
+      "messages": []
     },
     {
       "ticket": "RoE-QW45ER",
@@ -25,7 +38,14 @@
       "category": "feedback",
       "description": "Wunsch: Die Rangliste sollte nach Region filterbar sein.",
       "answered": "2026-12-02 11:00:00",
-      "answer": "Das ist inzwischen eingebaut, viel Spaß!"
+      "answer": "Das ist inzwischen eingebaut, viel Spaß!",
+      "messages": [
+        {
+          "from": "team",
+          "at": "2026-12-02T11:00:00Z",
+          "text": "Das ist inzwischen eingebaut, viel Spaß!"
+        }
+      ]
     }
   ]
 }

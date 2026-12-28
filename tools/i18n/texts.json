@@ -4046,11 +4046,11 @@
   "ar": "الردود على بلاغاتك"
  },
  "tr_net11_d": {
-  "de": "Nur wenn du über „Problem melden“ etwas gesendet hast: beim Start, alle 5 Minuten und beim Zurückkehren ins Fenster (höchstens alle 2 Minuten) Ticketnummer und Zugangscode an die Support-Seite, Antwort: Status und Antworttext. Nach 60 Tagen oder gelesener Antwort auf ein geschlossenes Ticket endet die Abfrage.",
-  "en": "Only if you sent something via “Report a problem”: at start, every 5 minutes and when you return to the window (at most every 2 minutes), ticket number and access code to the support site; reply: status and answer text. Stops after 60 days or once the answer to a closed ticket has been read.",
-  "zh": "仅当你通过“报告问题”发送过内容时：启动时、每 5 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。",
-  "ru": "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 5 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет.",
-  "ar": "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 5 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة."
+  "de": "Nur wenn du über „Problem melden“ etwas gesendet hast: beim Start, alle 5 Minuten und beim Zurückkehren ins Fenster (höchstens alle 2 Minuten) Ticketnummer und Zugangscode an die Support-Seite, Antwort: Status und Antworttext. Nach 60 Tagen oder gelesener Antwort auf ein geschlossenes Ticket endet die Abfrage. Schreibst du im Launcher eine Antwort, gehen dieser Text, Nummer und Code bzw. Konto-Angaben an die Support-Seite.",
+  "en": "Only if you sent something via “Report a problem”: at start, every 5 minutes and when you return to the window (at most every 2 minutes), ticket number and access code to the support site; reply: status and answer text. Stops after 60 days or once the answer to a closed ticket has been read. If you write a reply in the launcher, that text, ticket number and code or account details go to the support site.",
+  "zh": "仅当你通过“报告问题”发送过内容时：启动时、每 5 分钟以及返回窗口时（最多每 2 分钟一次）向支持网站发送工单号和访问码，返回状态和回复内容。60 天后或已读取已关闭工单的回复后停止。如果你在启动器中回复，回复内容以及工单号和访问码或账号信息会发送到支持网站。",
+  "ru": "Только если вы что-то отправили через «Сообщить о проблеме»: при запуске, каждые 5 минут и при возврате в окно (не чаще раза в 2 минуты) номер тикета и код доступа на сайт поддержки, ответ: статус и текст ответа. Прекращается через 60 дней или после прочтения ответа на закрытый тикет. Если вы отвечаете из лаунчера, этот текст, номер тикета и код или данные аккаунта отправляются на сайт поддержки.",
+  "ar": "فقط إذا أرسلت شيئًا عبر «الإبلاغ عن مشكلة»: عند التشغيل وكل 5 دقائق وعند العودة إلى النافذة (مرة كل دقيقتين على الأكثر) يُرسل رقم التذكرة ورمز الوصول إلى موقع الدعم، والرد: الحالة ونص الرد. يتوقف بعد 60 يومًا أو بعد قراءة الرد على تذكرة مغلقة. إذا كتبت ردًا في المشغل، يُرسل هذا النص ورقم التذكرة والرمز أو بيانات الحساب إلى موقع الدعم."
  },
  "tray_exit": {
   "de": "Beenden",
@@ -7313,6 +7313,48 @@
   "zh": "客服回复 · {0}",
   "ru": "Ответ поддержки · {0}",
   "ar": "رد الدعم · {0}"
+ },
+ "tk_reply_btn": {
+  "de": "Antworten",
+  "en": "Reply",
+  "zh": "回复",
+  "ru": "Ответить",
+  "ar": "رد"
+ },
+ "tk_reply_send": {
+  "de": "Antwort senden",
+  "en": "Send reply",
+  "zh": "发送回复",
+  "ru": "Отправить ответ",
+  "ar": "إرسال الرد"
+ },
+ "tk_reply_you": {
+  "de": "Du · {0}",
+  "en": "You · {0}",
+  "zh": "你 · {0}",
+  "ru": "Ты · {0}",
+  "ar": "أنت · {0}"
+ },
+ "tk_reply_reopen": {
+  "de": "Das Ticket ist erledigt. Mit deiner Antwort wird es wieder geöffnet.",
+  "en": "This ticket is closed. Your reply will open it again.",
+  "zh": "此工单已关闭，回复后会重新打开。",
+  "ru": "Обращение закрыто. Твой ответ снова его откроет.",
+  "ar": "هذه التذكرة مغلقة. سيؤدي ردك إلى إعادة فتحها."
+ },
+ "tk_reply_fail": {
+  "de": "Die Antwort konnte nicht gesendet werden. Dein Text bleibt hier stehen, versuch es gleich noch einmal.",
+  "en": "The reply could not be sent. Your text stays here, please try again in a moment.",
+  "zh": "回复发送失败。内容已保留，请稍后再试。",
+  "ru": "Не удалось отправить ответ. Текст сохранён, попробуй ещё раз чуть позже.",
+  "ar": "تعذر إرسال الرد. نصك محفوظ هنا، حاول مرة أخرى بعد قليل."
+ },
+ "tk_reply_limit": {
+  "de": "Du hast gerade sehr viele Antworten geschickt. Bitte warte etwas.",
+  "en": "You have sent many replies in a short time. Please wait a little.",
+  "zh": "你在短时间内发送了太多回复，请稍等。",
+  "ru": "Слишком много ответов за короткое время. Подожди немного.",
+  "ar": "لقد أرسلت ردودًا كثيرة خلال وقت قصير. انتظر قليلًا."
  },
  "tk_waiting": {
   "en": "No reply yet. You'll get a notice here as soon as we answer.",
