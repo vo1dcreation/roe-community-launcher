@@ -610,15 +610,16 @@ public partial class MainWindow : Window
         ClearStats(Loc.T("stat_restarting"));
     }
 
-    private async Task RefreshRoleAsync(RoeAccount account)
+    private async Task RefreshRoleAsync(RoeAccount account, int retries = 3)
     {
         var token = ++_roleToken;
         var sv = SelectedServer;
         if (sv == null) return;
+        var role = "";
         try
         {
             var ips = await PlayService.ResolveIpsAsync(PlayService.ServerHost(sv.Address));
-            var role = await AccountClient.RoleOfAsync(ips[0], RoePaths.AccountFolder(sv.Address), account);
+            role = await AccountClient.RoleOfAsync(ips[0], RoePaths.AccountFolder(sv.Address), account);
             if (token != _roleToken) return;
             // Server WebUI (Profil, Teams, Turniere, eigene Räume, Waffenstatistik; Staff-Werkzeuge für GMs) für jedes
             // Konto, das der Server auf seine Webseite lässt (wie in Barrufets join-roe-os, 14.12.2026)
@@ -634,6 +635,10 @@ public partial class MainWindow : Window
             }
         }
         catch { /* keine Admin-Seite anzeigen */ }
+        // Keine brauchbare Antwort (Netz, Limit): später erneut fragen, sonst fehlen die Knöpfe bis zum Neustart
+        if (role != "" || retries <= 0) return;
+        await Task.Delay(TimeSpan.FromSeconds(60));
+        if (token == _roleToken) await RefreshRoleAsync(account, retries - 1);
     }
 
     private async void AddServer_Click(object sender, RoutedEventArgs e)
@@ -806,6 +811,8 @@ public partial class MainWindow : Window
                 running => Dispatcher.BeginInvoke(() =>
                 {
                     _gameRunning = running;
+                    // Gerade erst angelegtes Konto sofort übernehmen, nicht erst nach Spielende (Server Website, Replays, Freunde, Post)
+                    if (running && SelectedAccount?.Account is not { Token: not "" }) LoadAccounts();
                     PlayButton.Content = Loc.T(running ? "play_running" : "btn_play");
                     _ = UpdatePresenceAsync();
                     // Spielmodus: minimiert zeichnet Windows das Fenster nicht, das Spiel hat die Leistung für sich
