@@ -381,7 +381,6 @@
 
        <DockPanel Grid.Column="1" Height="30" VerticalAlignment="Bottom" Margin="14,0,36,8">
         <Button DockPanel.Dock="Right" Width="36" Height="30" Padding="0" Margin="12,0,0,0" Click="StatsRefresh_Click" ToolTip="{loc:T stat_refresh}" AutomationProperties.Name="{loc:T stat_refresh}"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="13" Margin="0"/></Button>
-        <TextBlock x:Name="StatPing" DockPanel.Dock="Right" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,0,0" Visibility="Collapsed" ToolTip="{loc:T ping_tip}"/>
         <TextBlock x:Name="StatUpdated" DockPanel.Dock="Right" Foreground="#D5DAE1" FontSize="15" VerticalAlignment="Center"/>
         <Path DockPanel.Dock="Left" Data="{StaticResource SlashGeometry}" Fill="{StaticResource OrangeBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
         <TextBlock ui:Ui.UpperText="{loc:T stat_title}" Style="{StaticResource SectionHead}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
