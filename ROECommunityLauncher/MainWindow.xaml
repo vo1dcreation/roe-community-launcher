@@ -93,7 +93,7 @@
        
       </StackPanel>
 
-      <StackPanel x:Name="NavBottom" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,20">
+      <StackPanel x:Name="NavBottom" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Margin="22,0,22,19">
        <Button x:Name="SideUpdateButton" Visibility="Collapsed" Click="UpdateNow_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" Padding="12,10" FontSize="11"/>
        <Button x:Name="DiscordButton" Click="Discord_Click" HorizontalContentAlignment="Center" Margin="0,0,0,8" Padding="12,0" Height="36" FontSize="15" ToolTip="Discord">
         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf392;" Style="{StaticResource BrandIcon}" FontSize="14" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T btn_discord}" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel>

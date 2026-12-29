@@ -1288,10 +1288,9 @@ public partial class MainWindow : Window
     private void RepairSteam_Click(object sender, RoutedEventArgs e)
     {
         if (UiTestMode.Active) { UiTestMode.Log("STEAM REPAIR blocked (no external start in UI test mode)"); return; }
-        // Fehlt die Programmdatei, soll die Reparatur trotzdem starten
-        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _) ?? _gameBase;
-        if (folder == "") return;
-        if (_busy || _gameRunning || VoiceService.GameRunning(folder))
+        if (_gameBase == "") return;
+        // Beide Fassungen prüfen (DX11 im Spielordner, DX12 in XVersion): Steam darf keine Dateien ersetzen, solange das Spiel läuft
+        if (_busy || _gameRunning || VoiceService.GameRunning(_gameBase) || VoiceService.GameRunning(Path.Combine(_gameBase, "XVersion")))
         {
             Dlg.Show(this, Loc.T("play_running"), Loc.T("btn_repair_steam"), MessageBoxButton.OK, MessageBoxImage.Information);
             return;
