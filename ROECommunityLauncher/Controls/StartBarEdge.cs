@@ -22,7 +22,7 @@ public sealed class StartBarEdge : Grid
             new PropertyMetadata(450.0, (d, _) => ((StartBarEdge)d).Rebuild()));
 
     // Linie: untere und obere Höhe (Mitte), Stärke, Eckenradius (klein, damit die Neigung zu sehen bleibt)
-    private const double Low = 30.75, High = 0.75, Thickness = 1.5, Corner = 4;
+    internal const double Low = 30.75, High = 0.75, Thickness = 1.5, Corner = 4;
 
     /// <summary>Breite der Schräge: gleiche Neigung wie die Knöpfe (14°).</summary>
     public static readonly double CutWidth = (Low - High) * Math.Tan(14 * Math.PI / 180);

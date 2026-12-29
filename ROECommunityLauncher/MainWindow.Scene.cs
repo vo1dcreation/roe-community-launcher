@@ -36,16 +36,21 @@ public partial class MainWindow
     private Button[] BarButtons => new[] { ReplaysButton, AdminButton, SteamPlayButton, PlayButton };
 
     /// <summary>
-    /// Schräge endet 28 links vom ersten sichtbaren Knopf, frühestens bei 120. Gemessen in den Koordinaten
-    /// der Leiste, stimmt daher auch gespiegelt (Arabisch) und verkleinert.
+    /// Die Schräge läuft parallel zum ersten sichtbaren Knopf, im selben Abstand wie die Linie über den Knöpfen; frühestens bei 120.
+    /// Gemessen in den Koordinaten der Leiste, stimmt daher auch gespiegelt (Arabisch) und verkleinert.
     /// </summary>
     private void UpdateBarCut()
     {
-        // Die Knöpfe sind um 14° geschert: links unten ragen sie um die halbe Höhe × tan 14° über ihren Rahmen hinaus
-        var lefts = BarButtons.Where(b => b.IsVisible && b.ActualWidth > 0)
-            .Select(b => b.TranslatePoint(new Point(0, 0), BarEdge).X - Math.Tan(14 * Math.PI / 180) * b.ActualHeight / 2)
-            .ToList();
-        if (lefts.Count > 0) BarEdge.CutX = Math.Max(120, lefts.Min() - Controls.StartBarEdge.CutWidth - 28);
+        const double angle = 14 * Math.PI / 180;
+        var ends = BarButtons.Where(b => b.IsVisible && b.ActualWidth > 0).Select(b =>
+        {
+            var top = b.TranslatePoint(new Point(0, 0), BarEdge);
+            var gap = top.Y - Controls.StartBarEdge.High;
+            // Knöpfe sind um ihre Mitte geschert: linke Kante bis zur Höhe der Linie verlängern, dann um den Abstand nach links
+            var edge = top.X + Math.Tan(angle) * (b.ActualHeight / 2 + gap);
+            return edge - gap / Math.Cos(angle);
+        }).ToList();
+        if (ends.Count > 0) BarEdge.CutX = Math.Max(120, ends.Min() - Controls.StartBarEdge.CutWidth);
     }
 
     private void OnSystemParameterChanged(object? sender, PropertyChangedEventArgs e)
