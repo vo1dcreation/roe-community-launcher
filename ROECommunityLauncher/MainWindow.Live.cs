@@ -29,7 +29,7 @@ public partial class MainWindow
         ServerBox.SelectionChanged += (_, _) =>
         {
             _liveAvailable = null; _liveAt = DateTime.MinValue; _liveState = null;
-            LiveLink.Visibility = Visibility.Collapsed; UpdateLiveNav(); RefreshRegionRows(); RenderHours();
+            UpdateLiveNav(); RefreshRegionRows(); RenderHours();
             RefreshLiveSoon();
         };
         // Sofort laden, sobald das Fenster sichtbar wird oder wieder hergestellt ist (nicht erst beim nächsten Takt)
@@ -78,13 +78,10 @@ public partial class MainWindow
             UpdateLiveNav();
             if (state == null)
             {
-                LiveLink.Visibility = Visibility.Collapsed;
                 LiveBody.Visibility = Visibility.Collapsed;
                 LiveEmpty.Text = Loc.T("live_none"); LiveEmpty.Visibility = Visibility.Visible;
                 return;
             }
-            LiveLinkText.Text = Loc.T("live_link", state.MatchCount, state.Searching);
-            LiveLink.Visibility = Visibility.Visible;
             LiveIntro.Text = Loc.T("live_intro", state.PlayersOnline);
             LiveUpdated.Text = state.Updated is { } u ? Loc.T("live_updated", Dates.TimeSeconds(u.ToLocalTime())) : "";
             _liveState = state;

@@ -266,7 +266,7 @@ internal sealed class DioneScene : ISceneSet
 
     private Canvas BuildMist()
     {
-        var mist = new Canvas { Clip = Frozen(new RectangleGeometry(new Rect(0, 0, 1208, 330))) };
+        var mist = new Canvas { Clip = Frozen(new RectangleGeometry(new Rect(-312, 0, 1600, 330))) };
         mist.Children.Add(MistBand(false, 1, 46, -173.95, 173.95));
         mist.Children.Add(MistBand(true, 0.8, 67, 173.95, -173.95));
         Canvas.SetLeft(mist, 312);
@@ -297,28 +297,28 @@ internal sealed class DioneScene : ISceneSet
 
     private Canvas BuildCableCar()
     {
-        var area = new Canvas { Clip = Frozen(new RectangleGeometry(new Rect(0, 0, 1208, 100))) };
+        var area = new Canvas { Clip = Frozen(new RectangleGeometry(new Rect(-312, 0, 1600, 120))) };
         Canvas.SetLeft(area, 312);
         Canvas.SetTop(area, 688);
 
-        var wire = Shape("M0 48L1208 12M0 53L1208 17", null);
+        var wire = Shape("M-312 57.3L1288 9.62M-312 62.3L1288 14.62", null);
         wire.Stroke = Solid("#6b7889", 0.34);
         wire.StrokeThickness = 1;
         area.Children.Add(wire);
 
-        // Standbild bei 35 % der Strecke
+        // Standbild bei 46 % der Strecke
         var move = new TranslateTransform(418.4, 35.5);
         var car = new Canvas { RenderTransform = move };
         Canvas.SetLeft(car, -17);
         Canvas.SetTop(car, -3);
-        Animate(car, ShiftX, new DoubleAnimation(-24, 1240, TimeSpan.FromSeconds(58))
+        Animate(car, ShiftX, new DoubleAnimation(-336, 1320, TimeSpan.FromSeconds(76))
         {
-            BeginTime = TimeSpan.FromSeconds(-20.3),
+            BeginTime = TimeSpan.FromSeconds(-34.6),
             RepeatBehavior = RepeatBehavior.Forever,
         });
-        Animate(car, "(UIElement.RenderTransform).(TranslateTransform.Y)", new DoubleAnimation(48.7, 11, TimeSpan.FromSeconds(58))
+        Animate(car, "(UIElement.RenderTransform).(TranslateTransform.Y)", new DoubleAnimation(58, 8.6, TimeSpan.FromSeconds(76))
         {
-            BeginTime = TimeSpan.FromSeconds(-20.3),
+            BeginTime = TimeSpan.FromSeconds(-34.6),
             RepeatBehavior = RepeatBehavior.Forever,
         });
 
@@ -328,11 +328,11 @@ internal sealed class DioneScene : ISceneSet
         // Weicher Schein statt Schlagschatten
         var halo = new Ellipse
         {
-            Width = 60,
-            Height = 50,
-            Fill = Radial(0.5, (Argb(0.45, 255, 153, 0), 0), (Argb(0.3, 255, 153, 0), 0.5), (Argb(0, 255, 153, 0), 1)),
+            Width = 50,
+            Height = 42,
+            Fill = Radial(0.5, (Argb(0.25, 255, 153, 0), 0), (Argb(0.17, 255, 153, 0), 0.5), (Argb(0, 255, 153, 0), 1)),
         };
-        Put(cabin, halo, -13, 3.5);
+        Put(cabin, halo, -8, 7.5);
 
         var hanger = Shape("M9 3H25M17 3V20", null);
         hanger.Stroke = Solid("#4d5866");

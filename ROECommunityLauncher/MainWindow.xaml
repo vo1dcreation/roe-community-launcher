@@ -271,6 +271,21 @@
      <!-- ===== SPIELEN ===== -->
      <Grid x:Name="PlayPage" Grid.Row="1" TextElement.FontSize="15">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid.Resources>
+       <!-- Spaltenrollen: der Balken liegt über dem Rand, die Kästen bleiben gleich breit -->
+       <Style x:Key="OverlayScroll" TargetType="ScrollViewer">
+        <Setter Property="Template">
+         <Setter.Value>
+          <ControlTemplate TargetType="ScrollViewer">
+           <Grid Background="{TemplateBinding Background}">
+            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Margin="{TemplateBinding Padding}" CanContentScroll="{TemplateBinding CanContentScroll}"/>
+            <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Value="{Binding VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+           </Grid>
+          </ControlTemplate>
+         </Setter.Value>
+        </Setter>
+       </Style>
+      </Grid.Resources>
 
       <!-- Hinweise: Update und neueste Neuigkeit -->
       <StackPanel Grid.Row="0" Margin="36,6,36,0">
@@ -385,7 +400,7 @@
        </DockPanel>
 
        <!-- Links: Server, Konto, Optionen -->
-       <ScrollViewer Grid.Row="1" Grid.Column="0" VerticalScrollBarVisibility="Auto">
+       <ScrollViewer Grid.Row="1" Grid.Column="0" VerticalScrollBarVisibility="Auto" Style="{StaticResource OverlayScroll}">
         <StackPanel Margin="36,1,14,16">
          <Border x:Name="SetupBanner" Visibility="Collapsed" Style="{StaticResource Card}" Background="#CC2A1E0A" BorderBrush="#99FF9900">
           <StackPanel>
@@ -440,7 +455,7 @@
        </ScrollViewer>
 
        <!-- Rechts: Serverstatus (kompakt: Summen oben, Regionen als Zeilen) -->
-       <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+       <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto" Style="{StaticResource OverlayScroll}">
         <StackPanel Margin="14,1,36,12">
          <!-- Summe aller Regionen, Spalten wie in den Regionszeilen -->
          <Grid Margin="0,0,0,14">
@@ -465,9 +480,6 @@
                </ItemsControl.ItemTemplate>
               </ItemsControl>
              </DockPanel>
-             <Button x:Name="LiveLink" Style="{StaticResource LinkButton}" Click="LiveNav_Click" HorizontalAlignment="Left" Margin="0,8,0,0" Visibility="Collapsed">
-              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf05b;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,6,2"/><TextBlock x:Name="LiveLinkText" FontSize="15" VerticalAlignment="Center"/></StackPanel>
-             </Button>
             </StackPanel>
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
              <TextBlock x:Name="TotalOnline" Text="–" FontSize="36" FontWeight="ExtraBold" Foreground="{StaticResource OrangeBrush}" HorizontalAlignment="Center"/>
