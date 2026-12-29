@@ -337,7 +337,7 @@ public partial class MainWindow
         SocialPillDot.Visibility = worldDot == Visibility.Visible && n == 0 ? Visibility.Visible : Visibility.Collapsed;
         SpReqBadge.Visibility = req > 0 ? Visibility.Visible : Visibility.Collapsed;
         SpReqBadgeText.Text = req.ToString();
-        var online = _friends?.Friends.Count(f => f.State != "offline") ?? 0;
+        var online = _friends?.Friends.Count(f => f.Online) ?? 0;
         SocialPillCount.Text = online.ToString();
         var name = _myName != "" ? _myName : _social?.Name ?? "";
         if (name == "") { SocialPillInitial.Text = SpInitial.Text = "?"; SocialPillAvatar.Fill = SpAvatar.Fill = new SolidColorBrush(Color.FromRgb(0x2A, 0x37, 0x46)); }

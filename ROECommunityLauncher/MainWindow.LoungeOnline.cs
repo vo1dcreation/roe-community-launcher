@@ -102,7 +102,7 @@ public partial class MainWindow
     private async Task RefreshSolPlayingAsync()
     {
         if (!SolOnline || _friends == null || SelectedServer?.Address is not { Length: > 0 } addr || WindowState == WindowState.Minimized || !IsVisible || _gameRunning) return;
-        var names = _friends.Friends.Where(f => f.State != "offline" || f.Launcher).Select(f => f.Name).ToList();
+        var names = _friends.Friends.Where(f => f.Online).Select(f => f.Name).ToList();
         if (names.Count == 0) { if (_solPlaying.Count > 0 || _friendAway.Count > 0) { _solPlaying.Clear(); _friendAway.Clear(); RenderFriends(); } return; }
         var who = await SolitaireService.WhoAsync(_cfg.SupportUrl!, AvatarService.ServerKey(addr), names);
         if (who == null) return;

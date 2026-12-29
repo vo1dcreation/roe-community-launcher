@@ -17,6 +17,8 @@ public static class SocialClient
     {
         public string Name = "", State = "offline", Room = "", MapTitle = "", ModeTitle = "";
         public bool Launcher, Custom;
+        /// <summary>Online: im Spiel oder nur mit offenem Launcher.</summary>
+        public bool Online => State != "offline" || Launcher;
     }
 
     public sealed class FriendList

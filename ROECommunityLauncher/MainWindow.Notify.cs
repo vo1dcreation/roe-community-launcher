@@ -70,7 +70,7 @@ public partial class MainWindow
         if (_trayFlyout != null) { _trayFlyout.Close(); _trayFlyout = null; }
         var name = _social?.Name is { Length: > 0 } sn ? sn : (AccountBox.SelectedItem as AccountItem)?.Account?.Name ?? "";
         var server = SelectedServer?.Name ?? "";
-        int friendsOnline = _friends?.Friends.Count(f => f.State != "offline") ?? 0, friendsAll = _friends?.Friends.Count ?? 0;
+        int friendsOnline = _friends?.Friends.Count(f => f.Online) ?? 0, friendsAll = _friends?.Friends.Count ?? 0;
         var status = _gameRunning ? Loc.T("trf_status_game", server)
             : name == "" ? Loc.T("trf_status_none") : Loc.T("trf_status_online", server);
         System.Windows.Media.ImageSource? avatar = null;
