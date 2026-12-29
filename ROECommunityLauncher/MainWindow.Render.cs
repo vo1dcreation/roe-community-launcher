@@ -177,5 +177,6 @@ public partial class MainWindow
                 target.RenderMode = mode;
         }
         catch (Exception ex) { Log.Write("RenderMode: " + ex.Message); }
+        UpdateScene();
     }
 }

@@ -41,7 +41,6 @@ public sealed class StartBarEdge : Grid
     public StartBarEdge()
     {
         IsHitTestVisible = false;
-        FlowDirection = FlowDirection.LeftToRight;
 
         var fill = new SolidColorBrush(Color.FromRgb(0x09, 0x0E, 0x15));
         fill.Freeze();

@@ -272,6 +272,13 @@
   "ru": "Обновлено {0}",
   "ar": "آخر تحديث {0}"
  },
+ "stat_all_regions": {
+  "de": "Alle Regionen",
+  "en": "All regions",
+  "zh": "所有地区",
+  "ru": "Все регионы",
+  "ar": "كل المناطق"
+ },
  "stat_nodata": {
   "de": "Für diesen Server liegen keine Statusdaten vor.",
   "en": "No status data is available for this server.",
@@ -4219,6 +4226,20 @@
   "zh": "此版本暂未提供此功能。",
   "ru": "В этой версии ещё не настроено.",
   "ar": "لم يتم إعداده في هذا الإصدار بعد."
+ },
+ "set_anim_bg": {
+  "de": "Animierter Hintergrund",
+  "en": "Animated background",
+  "zh": "动态背景",
+  "ru": "Анимированный фон",
+  "ar": "خلفية متحركة"
+ },
+ "set_anim_bg_d": {
+  "de": "Pausiert immer, während das Spiel läuft oder der Launcher im Hintergrund ist.",
+  "en": "Always pauses while the game is running or the launcher is in the background.",
+  "zh": "游戏运行时或启动器位于后台时会自动暂停。",
+  "ru": "Всегда приостанавливается, пока запущена игра или лаунчер находится в фоне.",
+  "ar": "تتوقف دائمًا أثناء تشغيل اللعبة أو عندما يكون المشغّل في الخلفية."
  },
  "stat_restarting": {
   "de": "Der Server startet gerade neu und ist gleich wieder da.",

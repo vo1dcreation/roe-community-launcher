@@ -31,6 +31,8 @@ public sealed record RegionVm(string Title, string State, Brush Accent, double D
     public List<RegionGroup> Groups { get; init; } = new();
     public List<RegionSummary> Summaries { get; init; } = new();
     public Visibility TopSearchVisibility { get; init; } = Visibility.Collapsed;
+    /// <summary>Zustandstext und farbige Linie nur, wenn die Region nicht im Normalzustand ist.</summary>
+    public Visibility StateVisibility { get; init; } = Visibility.Collapsed;
     /// <summary>Die Modus-Chips wiederholen die Zeilen: aufgeklappt ausgeblendet.</summary>
     public Visibility ChipsVisibility => DetailVisibility == Visibility.Visible ? Visibility.Collapsed : ModesVisibility;
     public string DetailEmpty { get; init; } = "";
@@ -106,6 +108,7 @@ public partial class MainWindow : Window
             { e.Cancel = true; _exiting = false; }
         };
         Application.Current.SessionEnding += (_, _) => _exiting = true;
+        InitScene();
         ShowPage("play");
         RefreshAll();
         InitEventsAndSteam();
@@ -213,6 +216,7 @@ public partial class MainWindow : Window
         OnFriendsPageShown(page == "friends");
         if (page == "trans") BuildTransparencyPage();
         if (nav == "chat") Dispatcher.BeginInvoke(() => { if (ChatInput.IsEnabled) ChatInput.Focus(); }, DispatcherPriority.Loaded);
+        UpdateScene();
     }
 
     // ---------- Verlauf für „Zurück“ (Profil) ----------
@@ -502,7 +506,7 @@ public partial class MainWindow : Window
             r.Down ? "–" : r.Searching.ToString("N0"), Loc.T("stat_queue"),
             r.Down ? "–" : r.Matches.ToString("N0"), Loc.T("stat_matches"),
             r.ModeList.Select(m => new ModeChip(m.Mode, m.Count.ToString("N0"), "", Visibility.Collapsed)).ToList(),
-            r.Down || r.ModeList.Count == 0 ? Visibility.Collapsed : Visibility.Visible) { Key = RegionKey(r.Title) })).ToList();
+            r.Down || r.ModeList.Count == 0 ? Visibility.Collapsed : Visibility.Visible) { Key = RegionKey(r.Title), StateVisibility = r.Down ? Visibility.Visible : Visibility.Collapsed })).ToList();
 
         // Warteschlangen des ganzen Servers (aus INFO): Modus, Suchende, maximale Wartezeit
         var queues = AccountClient.InfoQueues(info);
@@ -524,7 +528,6 @@ public partial class MainWindow : Window
         var token = ++_serverToken;
         var sv = SelectedServer;
         if (sv == null) return;
-        StatServerName.Text = HoursLtr(sv.Label);
         ServerStatus.Text = Loc.T("stat_connecting");
         ShowPing(null);
         ClearStats("");
@@ -539,7 +542,7 @@ public partial class MainWindow : Window
             if (c.Name != "")
             {
                 var fresh = RoeSettings.Load();
-                if (fresh.SetServerName(sv.Address, c.Name)) { fresh.Save(); _s = fresh; StatServerName.Text = HoursLtr($"{c.Name} ({sv.Address})"); }
+                if (fresh.SetServerName(sv.Address, c.Name)) { fresh.Save(); _s = fresh; }
             }
             ServerStatus.Text = Loc.T("stat_reachable") + (c.Notice != null ? "\n" + c.Notice : "");
             ShowStats(c.Info, c.Regions);
@@ -813,6 +816,7 @@ public partial class MainWindow : Window
                 running => Dispatcher.BeginInvoke(() =>
                 {
                     _gameRunning = running;
+                    UpdateScene();
                     // Gerade erst angelegtes Konto sofort übernehmen, nicht erst nach Spielende (Server Website, Replays, Freunde, Post)
                     if (running && SelectedAccount?.Account is not { Token: not "" }) LoadAccounts();
                     PlayButton.Content = Loc.T(running ? "play_running" : "btn_play");
@@ -841,6 +845,7 @@ public partial class MainWindow : Window
         {
             _busy = false;
             _gameRunning = false;
+            UpdateScene();
             RenderCards();
             _ = UpdatePresenceAsync();
             _ = RefreshTournamentsAsync();

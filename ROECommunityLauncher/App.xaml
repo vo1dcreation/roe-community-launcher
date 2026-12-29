@@ -1,8 +1,8 @@
 <Application x:Class="ROECommunityLauncher.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:ROECommunityLauncher">
   <Application.Resources>
-    <!-- Schrift: Sofia Sans Condensed (SIL OFL 1.1), eingebettet unter Assets/Fonts; sonst Bahnschrift, dann Segoe UI.
+    <!-- Schrift: Sofia Sans Condensed (SIL OFL 1.1), als „RoE Launcher Sans“ (mit „Condensed“ im Namen verliert WPF die Schriftstärken), eingebettet unter Assets/Fonts; sonst Bahnschrift, dann Segoe UI.
          Chinesisch und Arabisch kommen aus den Systemschriften. Relativer Pfad, weil Kommas in einer pack-URI die Liste trennen würden. -->
-    <FontFamily x:Key="AppFont">./Assets/Fonts/#Sofia Sans Condensed, Bahnschrift, Segoe UI</FontFamily>
+    <FontFamily x:Key="AppFont">./Assets/Fonts/#RoE Launcher Sans, Bahnschrift, Segoe UI</FontFamily>
     <!-- Symbole: Font Awesome Free 6.7.2 (Schrift: SIL OFL 1.1, Symbole: CC BY 4.0), eingebettet unter Assets/Fonts -->
     <FontFamily x:Key="IconFont">pack://application:,,,/Assets/Fonts/#Font Awesome 6 Free Solid</FontFamily>
     <FontFamily x:Key="BrandFont">pack://application:,,,/Assets/Fonts/#Font Awesome 6 Brands Regular</FontFamily>

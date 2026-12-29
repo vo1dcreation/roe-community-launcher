@@ -17,7 +17,7 @@ Im Logo stecken die Schriften „Feature“ (nur nicht kommerziell, funtypefonts
 „Ring of Elysium“ ist eine Marke von Tencent; RoE OS ist ein nicht kommerzielles Community-Projekt.
 
 ## Sofia Sans Condensed
-Schrift der Oberfläche (`ROECommunityLauncher/Assets/Fonts/SofiaSansCondensed-*.ttf`), eingebettet; feste Schnitte, aus der variablen Schrift erzeugt.
+Schrift der Oberfläche (`ROECommunityLauncher/Assets/Fonts/RoELauncherSans-*.ttf`), eingebettet; geänderte Fassung: feste Schnitte aus der variablen Schrift, umbenannt in „RoE Launcher Sans“.
 Von Lettersoup – https://github.com/lettersoup/Sofia-Sans · Lizenz: SIL Open Font License 1.1 (siehe `Assets/Fonts/SofiaSans-LICENSE.txt`).
 Für Zeichen, die sie nicht enthält (z. B. Chinesisch, Arabisch), werden die Schriften aus Windows verwendet.
 

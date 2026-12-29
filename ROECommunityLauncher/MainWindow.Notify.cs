@@ -216,6 +216,7 @@ public partial class MainWindow
         DiscordBox.IsChecked = _u.DiscordStatus;
         DiscordBox.IsEnabled = _discord != null;
         DiscordHint.Text = Loc.T(_discord != null ? "set_discord_d" : "set_discord_off");
+        AnimBackgroundBox.IsChecked = _u.AnimBackground;
     }
 
     private void NotifyOption_Changed(object sender, RoutedEventArgs e)
@@ -242,7 +243,9 @@ public partial class MainWindow
         var discord = DiscordBox.IsChecked == true;
         var discordChanged = discord != _u.DiscordStatus;
         _u.DiscordStatus = discord;
+        _u.AnimBackground = AnimBackgroundBox.IsChecked == true;
         SettingsService.Save(_u);
+        UpdateScene();
         UpdateTray();
         if (discordChanged) _ = UpdatePresenceAsync();
     }

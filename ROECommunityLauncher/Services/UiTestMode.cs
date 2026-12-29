@@ -117,7 +117,7 @@ internal static class UiTestMode
             TrayOnClose = false, MinimizeOnPlay = false, AutostartOpen = false, DiscordStatus = false,
             PrivacyShown = true, StarHintShown = true, TrayHintShown = true,
             NotifyOnline = false, NotifyGame = false, NotifyMatch = false, NotifyRequest = false, NotifyMention = false, NotifyWhilePlaying = false,
-            ChatFlash = false, ChatWorldHint = true, ChatStore = false, ShowAway = false, SolitaireStatus = false, CommunityOnline = true,
+            ChatFlash = false, ChatWorldHint = true, ChatStore = false, ShowAway = false, SolitaireStatus = false, CommunityOnline = true, AnimBackground = false,
             Tickets = { new TicketRef { Ticket = "RoE-AB12CD", Code = "K7M2QX9P", Created = DateTime.UtcNow.AddDays(-3), Status = "answered" } }
         });
 

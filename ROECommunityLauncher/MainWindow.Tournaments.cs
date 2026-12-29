@@ -186,7 +186,9 @@ public partial class MainWindow
         if (IcsFor(t.TournamentId) is { Length: > 0 } ics && !running)
         {
             var cal = CalendarButton(ics);
-            cal.Padding = new Thickness(8, 4, 8, 4);
+            cal.Padding = new Thickness(10, 0, 10, 0);
+            cal.Height = 30;
+            cal.Background = Frozen(0x22, 0x2B, 0x36);
             buttons.Add(cal);
         }
         var countdown = !running && !needsCheckIn && t.Start > now ? Countdown(t.Start - now) : "";

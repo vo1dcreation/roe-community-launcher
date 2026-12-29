@@ -80,15 +80,15 @@ public partial class MainWindow
 
         Put(new Border
         {
-            Style = (Style)FindResource("Chip"), Background = chipBrush, Margin = new Thickness(0, 0, 10, 0),
-            Child = new TextBlock { Text = chip, FontSize = 10, FontWeight = FontWeights.Black, HorizontalAlignment = HorizontalAlignment.Center, Foreground = (Brush)FindResource("InkBrush") }
+            Style = (Style)FindResource("Chip"), Background = chipBrush, CornerRadius = new CornerRadius(5), Margin = new Thickness(0, 0, 14, 0),
+            Child = new TextBlock { Text = chip, FontSize = 13, FontWeight = FontWeights.ExtraBold,HorizontalAlignment = HorizontalAlignment.Center, Foreground = (Brush)FindResource("InkBrush") }
         }, 0);
         if (thumb != null) Put(thumb, 1);
-        var text = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = detail == "" ? title : title + "\n" + detail };
-        text.Inlines.Add(new Run(title) { FontWeight = FontWeights.SemiBold });
-        if (detail != "") text.Inlines.Add(new Run("   " + detail) { FontSize = 11, Foreground = detailBrush ?? (Brush)FindResource("MutedBrush") });
+        var text = new TextBlock { VerticalAlignment = VerticalAlignment.Center, FontSize = 17, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = detail == "" ? title : title + "\n" + detail };
+        text.Inlines.Add(new Run(title) { FontWeight = FontWeights.Bold });
+        if (detail != "") text.Inlines.Add(new Run("   " + detail) { FontSize = 15, Foreground = detailBrush ?? (Brush)FindResource("MutedBrush") });
         Put(text, 2);
-        Put(new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) }, 3);
+        Put(new TextBlock { FontSize = 15,FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) }, 3);
         SetCountdown(grid, countdown);
         var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         foreach (var b in buttons) panel.Children.Add(b);
@@ -106,7 +106,7 @@ public partial class MainWindow
 
     private Button NoticeButton(string text, bool primary = false)
     {
-        var b = new Button { Content = text, Padding = new Thickness(12, 4, 12, 4), FontSize = 10.5, Margin = new Thickness(8, 0, 0, 0) };
+        var b = new Button { Content = text, Height = 30, Padding = new Thickness(12, 0, 12, 0), Background = Frozen(0x22, 0x2B, 0x36), FontSize = 14, Margin = new Thickness(8, 0, 0, 0) };
         if (primary) b.Style = (Style)FindResource("PrimaryButton");
         return b;
     }
@@ -115,8 +115,8 @@ public partial class MainWindow
     {
         var b = new Button
         {
-            Padding = new Thickness(8, 4, 8, 4), FontSize = 10.5, Margin = new Thickness(8, 0, 0, 0), ToolTip = Loc.T("card_dismiss"),
-            Content = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0) }
+            Height = 30, Padding = new Thickness(10, 0, 10, 0), Background = Frozen(0x22, 0x2B, 0x36), Margin = new Thickness(8, 0, 0, 0), ToolTip = Loc.T("card_dismiss"),
+            Content = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), FontSize = 13, Margin = new Thickness(0) }
         };
         System.Windows.Automation.AutomationProperties.SetName(b, Loc.T("card_dismiss"));
         b.Click += (_, _) => close();

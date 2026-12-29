@@ -114,9 +114,9 @@ internal sealed class DioneScene : ISceneSet
         var root = new Canvas { Width = 1600, Height = 900, ClipToBounds = true };
         root.Children.Add(BuildLandscape());
         root.Children.Add(BuildVeil());
-        root.Children.Add(BuildMist());
         root.Children.Add(BuildCableCar());
         root.Children.Add(BuildFlare());
+        root.Children.Add(BuildMist());
         return root;
     }
 
