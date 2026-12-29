@@ -202,7 +202,7 @@ public partial class MainWindow
                 ShowSocialProblem(ctx == null ? "" : Loc.T("fr_need_account"));
                 return;
             }
-            FriendsAs.Text = Loc.T("fr_as", ctx.Name, ctx.Server);
+            FriendsAs.Text = Loc.T("fr_as", Bidi.Name(ctx.Name), Bidi.Ltr(ctx.Server));
             // Sichtbar alle 10 s; sonst alle 25 s, wenn Hinweise eingeschaltet sind (auch minimiert oder im Infobereich), sonst 60 s
             var friendsDue = forceFriends || DateTime.UtcNow - _friendsAt > TimeSpan.FromSeconds(visible ? 10 : NotifyAny ? 20 : 60);
             if (_feat.Friends && friendsDue && (!Away || NotifyAny))
@@ -347,7 +347,7 @@ public partial class MainWindow
             SocialPillAvatar.Fill = SpAvatar.Fill = new ImageBrush(_avatars.For(AvServer, name)) { Stretch = Stretch.UniformToFill };
         }
         SpName.Text = name;
-        SpStatus.Text = _social == null ? "" : Loc.T("sp_me_status", _social.Server);
+        SpStatus.Text = _social == null ? "" : Loc.T("sp_me_status", Bidi.Ltr(_social.Server));
     }
 
     private bool IsHidden(string name) => _u.HiddenPlayers.Any(h => h.Equals(name, StringComparison.OrdinalIgnoreCase));
@@ -676,7 +676,7 @@ public partial class MainWindow
         if (!grouped)
         {
             var head = new TextBlock { FontSize = 13, Margin = new Thickness(4, 0, 4, 3), HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left };
-            head.Inlines.Add(new Run(own ? Loc.T("chat_you") : l.From)
+            head.Inlines.Add(new Run(Bidi.Name(own ? Loc.T("chat_you") : l.From))
             {
                 FontWeight = FontWeights.Bold,
                 Foreground = own ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromRgb(0x8F, 0xB8, 0xE8))
@@ -684,7 +684,7 @@ public partial class MainWindow
             if (l.Launcher) head.Inlines.Add(new Run(" ◆") { FontSize = 10, Foreground = muted, ToolTip = Loc.T("chat_from_launcher") });
             var time = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime : DateTime.MinValue;
             if (time != DateTime.MinValue)
-                head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? Dates.Time(time) : Dates.Stamp(time))) { Foreground = muted });
+                head.Inlines.Add(new Run("   " + Bidi.Mark() + (time.Date == DateTime.Today ? Dates.Time(time) : Dates.Stamp(time))) { Foreground = muted });
             if (!own && l.From != "")
             {
                 var from0 = l.From;

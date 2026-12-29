@@ -118,7 +118,7 @@ public partial class MainWindow
         RmStatusText.Text = item.StatusText.ToUpperInvariant(); RmStatusChip.Background = item.StatusBrush;
         RmTypeText.Text = item.TypeText.ToUpperInvariant(); RmTypeChip.Background = item.TypeBrush;
         RmTitle.Text = item.Title;
-        RmMeta.Text = item.Version != "" ? $"{Loc.T("rm_version_meta", item.Version)} · {Dates.Day(item.Created)}" : $"{item.Author} · {Dates.Day(item.Created)}";
+        RmMeta.Text = item.Version != "" ? $"{Loc.T("rm_version_meta", item.Version)} · {Dates.Day(item.Created)}" : $"{Bidi.Name(item.Author)} · {Bidi.Mark()}{Dates.Day(item.Created)}";
         RmBody.Text = item.Body;
         RmBody.Visibility = item.Body == "" ? Visibility.Collapsed : Visibility.Visible;
         UpdateRmVote();

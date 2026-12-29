@@ -29,7 +29,7 @@ public sealed class RmItem
     public Brush StatusBrush => Status switch { "planned" => Planned, "progress" => Progress, "done" => Done, _ => Open };
     public string Meta => Version != ""
         ? $"{Loc.T("rm_version_meta", Version)} · {Dates.Day(Created)}"
-        : $"{Author} · {Dates.Day(Created)} · {Loc.T("rm_comment_count", Comments)}";
+        : $"{Bidi.Name(Author)} · {Bidi.Mark()}{Dates.Day(Created)} · {Loc.T("rm_comment_count", Comments)}";
     public Brush UpBrush => MyVote > 0 ? Up : Neutral;
     public Brush DownBrush => MyVote < 0 ? Down : Neutral;
 
@@ -44,7 +44,7 @@ public sealed class RmComment
     public bool Staff { get; init; }
     public string Body { get; init; } = "";
     public DateTimeOffset Created { get; init; }
-    public string Head => Staff ? $"{Author} · {Loc.T("rm_team")} · {Dates.Stamp(Created)}" : $"{Author} · {Dates.Stamp(Created)}";
+    public string Head => Staff ? $"{Bidi.Name(Author)} · {Loc.T("rm_team")} · {Bidi.Mark()}{Dates.Stamp(Created)}" : $"{Bidi.Name(Author)} · {Bidi.Mark()}{Dates.Stamp(Created)}";
     public Brush HeadBrush => Staff ? (Brush)Application.Current.FindResource("OrangeBrush") : Brushes.White;
 }
 

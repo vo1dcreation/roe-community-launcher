@@ -463,7 +463,7 @@ public partial class MainWindow
             var region = info.Regions.FirstOrDefault(r => r.Id == parts[0]).Name ?? parts[0];
             region = region.Replace(" SERVER", "", StringComparison.OrdinalIgnoreCase).Replace(" Server", "");
             var label = new TextBlock { Text = $"{region.ToUpper(UiCulture)} · {parts[1].ToUpperInvariant()} · {parts[2].ToUpperInvariant()}",VerticalAlignment = VerticalAlignment.Center };
-            var rank = new TextBlock { Text = "#" + row!.Rank.ToString("N0"), FontWeight = FontWeights.Black, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+            var rank = new TextBlock { Text = Bidi.Ltr("#" + row!.Rank.ToString("N0")),FontWeight = FontWeights.Black, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
                                        Foreground = (Brush)FindResource("OrangeBrush") };
             var content = new StackPanel { Orientation = Orientation.Horizontal };
             content.Children.Add(label); content.Children.Add(rank);
@@ -479,7 +479,7 @@ public partial class MainWindow
     private void RenderProfileStats(LbRow row)
     {
         PfStats.Children.Clear();
-        PfStats.Children.Add(StatTile("\uf091", Loc.T("prf_rank"), "#" + row.Rank.ToString("N0"), true));
+        PfStats.Children.Add(StatTile("\uf091", Loc.T("prf_rank"), Bidi.Ltr("#" + row.Rank.ToString("N0")), true));
         PfStats.Children.Add(StatTile("\uf201", Loc.T("lb_sort_rating"), row.Rating.ToString("N0"), false));
         PfStats.Children.Add(StatTile("\uf2f2", Loc.T("lb_sort_survival"), row.Survival.ToString("N0"), false));
         PfStats.Children.Add(StatTile("\uf05b", Loc.T("lb_sort_kills"), row.Kill.ToString("N0"), false));
