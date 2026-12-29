@@ -260,10 +260,14 @@ public partial class MainWindow
 
     private void ShowPing(int? ms)
     {
-        if (ms == null) { PingText.Visibility = Visibility.Collapsed; return; }
-        PingText.Text = "● " + Loc.T("ping_ms", ms);
-        PingText.Foreground = ms < 80 ? OkBrush : ms < 160 ? (System.Windows.Media.Brush)FindResource("OrangeBrush") : BadBrush;
-        PingText.Visibility = Visibility.Visible;
+        if (ms == null) { PingText.Visibility = StatPing.Visibility = Visibility.Collapsed; return; }
+        var brush = ms < 80 ? OkBrush : ms < 160 ? (System.Windows.Media.Brush)FindResource("OrangeBrush") : BadBrush;
+        foreach (var t in new[] { PingText, StatPing })
+        {
+            t.Text = "● " + Loc.T("ping_ms", ms);
+            t.Foreground = brush;
+            t.Visibility = Visibility.Visible;
+        }
     }
 
     // ---------- Problem melden ----------
