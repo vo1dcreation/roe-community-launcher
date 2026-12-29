@@ -2,6 +2,26 @@
   "version": 1,
   "items": [
     {
+      "id": "launcher-0.33.0",
+      "type": "patch",
+      "date": "2026-12-30",
+      "image": "images/launcher-0.33.0.jpg",
+      "title": {
+        "de": "Launcher 0.33.0: der neue Look ist da",
+        "en": "Launcher 0.33.0: the new look is here",
+        "zh": "启动器 0.33.0：全新外观上线",
+        "ru": "Лаунчер 0.33.0: новый облик",
+        "ar": "المشغّل 0.33.0: المظهر الجديد وصل"
+      },
+      "text": {
+        "de": "Der Launcher sieht jetzt aus wie unsere Webseite: aufgeräumt, gut lesbar und mit ein bisschen Leben im Hintergrund.\n\nNeues Design\n• Alle Seiten im selben Stil, mit neuer Schrift und größeren Texten\n• Der Serverstatus zeigt alle Regionen gleich aufgebaut, die Zahlen stehen sauber untereinander\n• Auf kleinen Bildschirmen verkleinert sich die ganze Oberfläche, es wird nichts mehr abgeschnitten\n\nLebendiger Hintergrund\n• Auf der Spielen-Seite ziehen Wolken, eine Gondel fährt vorbei und ab und zu kommt ein Helikopter\n• Beim Spielen und im Hintergrund steht die Animation still. Ausschalten kannst du sie unter Einstellungen → Allgemein\n\nAußerdem\n• „In Steam reparieren“ findest du jetzt fest unter Einstellungen → Spiel\n• Freunde, die nur den Launcher offen haben, zählen oben rechts jetzt auch als online\n• Datum und Uhrzeit sind überall gleich geschrieben, passend zu deiner Sprache\n\nDas Update kommt automatisch beim nächsten Start. Schreib uns gern, wie es dir gefällt. Guten Rutsch!",
+        "en": "The launcher now looks like our website: tidy, easy to read and with a bit of life in the background.\n\nNew design\n• All pages share one style, with a new font and larger texts\n• The server status shows every region in the same layout, with all numbers neatly lined up\n• On small screens the whole interface scales down, so nothing is cut off anymore\n\nLiving background\n• On the Play page clouds drift by, a cable car passes and now and then a helicopter shows up\n• The animation stops while you play or when the launcher is in the background. You can turn it off under Settings → General\n\nAlso\n• \"Repair in Steam\" now has a fixed place under Settings → Game\n• Friends who only have the launcher open now count as online at the top right too\n• Dates and times look the same everywhere and match your language\n\nThe update installs automatically on your next start. Let us know how you like it. Happy New Year!",
+        "zh": "启动器现在与我们的网站风格一致：整洁、易读，背景也更有生气。\n\n全新设计\n• 所有页面采用统一风格，使用新字体，文字更大\n• 服务器状态中各地区布局一致，数字整齐对齐\n• 在小屏幕上，整个界面会等比缩小，内容不再被截断\n\n动态背景\n• 在“开始游戏”页面，云朵飘过，缆车驶过，偶尔还会出现直升机\n• 游戏运行时或启动器在后台时，动画会暂停。你可以在“设置 → 常规”中关闭它\n\n此外\n• “通过 STEAM 修复”现在固定在“设置 → 游戏”中\n• 仅打开启动器的好友现在也会在右上角计为在线\n• 日期和时间的格式处处统一，并与你的语言一致\n\n更新会在下次启动时自动安装。欢迎告诉我们你的感受。新年快乐！",
+        "ru": "Лаунчер теперь выглядит как наш сайт: аккуратно, хорошо читается, а фон немного ожил.\n\nНовый дизайн\n• Все страницы в одном стиле, с новым шрифтом и более крупным текстом\n• В статусе сервера все регионы оформлены одинаково, а цифры стоят ровно друг под другом\n• На небольших экранах уменьшается весь интерфейс, и ничего больше не обрезается\n\nЖивой фон\n• На странице «Играть» плывут облака, проезжает кабинка канатной дороги, а иногда пролетает вертолёт\n• Во время игры и в фоне анимация останавливается. Отключить её можно в настройках на вкладке «Общие»\n\nКроме того\n• Кнопка проверки файлов игры в Steam теперь всегда доступна в настройках на вкладке «Игра»\n• Друзья, у которых открыт только лаунчер, теперь тоже считаются в сети вверху справа\n• Дата и время везде записаны одинаково и соответствуют твоему языку\n\nОбновление установится автоматически при следующем запуске. Напиши нам, как тебе. С наступающим Новым годом!",
+        "ar": "أصبح المشغّل يشبه موقعنا: مرتب وسهل القراءة، مع لمسة حياة في الخلفية.\n\nتصميم جديد\n• كل الصفحات بنمط واحد مع خط جديد ونصوص أكبر\n• تعرض حالة الخادم كل المناطق بالتنسيق نفسه والأرقام مصطفّة بوضوح\n• على الشاشات الصغيرة تصغر الواجهة كاملة فلا يُقتطع أي شيء\n\nخلفية حيّة\n• في صفحة اللعب تمر الغيوم وعربة تلفريك، وتظهر مروحية بين الحين والآخر\n• تتوقف الحركة أثناء اللعب أو عندما يكون المشغّل في الخلفية. يمكنك إيقافها من الإعدادات ضمن «عام»\n\nأيضًا\n• أصبح لزر إصلاح ملفات اللعبة عبر Steam مكان ثابت في الإعدادات ضمن «اللعبة»\n• الأصدقاء الذين فتحوا المشغّل فقط يُحسبون الآن أيضًا متصلين في أعلى الشاشة\n• التاريخ والوقت بالشكل نفسه في كل مكان وبما يناسب لغتك\n\nيُثبَّت التحديث تلقائيًا عند التشغيل التالي. أخبرنا برأيك. سنة جديدة سعيدة!"
+      }
+    },
+    {
       "id": "launcher-0.32.0",
       "type": "patch",
       "date": "2026-12-25",
