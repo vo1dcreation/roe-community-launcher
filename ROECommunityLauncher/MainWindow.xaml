@@ -15,7 +15,7 @@
 
  <!-- Rahmen: unter Windows 11 zeichnet Windows ihn passend zu den runden Ecken (siehe MainWindow.xaml.cs), sonst dieser hier -->
  <Border x:Name="FrameBorder" BorderBrush="#2E3A48" BorderThickness="1">
-  <Grid ClipToBounds="True">
+  <Grid x:Name="RootGrid" ClipToBounds="True">
    <!-- Hintergrund -->
    <ctl:SceneBackground x:Name="Scene"/>
 

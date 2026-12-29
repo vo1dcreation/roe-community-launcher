@@ -9,8 +9,12 @@ namespace ROECommunityLauncher;
 /// <summary>Bewegter Hintergrund und Lauflicht der Startleiste: laufen nur, wenn sie auch jemand sieht.</summary>
 public partial class MainWindow
 {
+    private bool _sessionLocked;
+
     private void InitScene()
     {
+        RenderCapability.TierChanged += OnTierChanged;
+        Closed += (_, _) => RenderCapability.TierChanged -= OnTierChanged;
         Activated += (_, _) => UpdateScene();
         Deactivated += (_, _) => UpdateScene();
         StateChanged += (_, _) => UpdateScene();
@@ -24,12 +28,14 @@ public partial class MainWindow
         if (e.PropertyName == nameof(SystemParameters.ClientAreaAnimation)) Dispatcher.BeginInvoke(UpdateScene);
     }
 
+    private void OnTierChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(UpdateScene);
+
     private void UpdateScene()
     {
         if (!IsInitialized) return;
         var play = PlayPage.Visibility == Visibility.Visible;
         var software = PresentationSource.FromVisual(this) is HwndSource { CompositionTarget.RenderMode: RenderMode.SoftwareOnly };
-        var playing = _u.AnimBackground && play && !_gameRunning && !Away && IsActive && SystemParameters.ClientAreaAnimation
+        var playing = _u.AnimBackground && play && !_gameRunning && !Away && !_sessionLocked && IsActive && SystemParameters.ClientAreaAnimation
             && RenderCapability.Tier >> 16 >= 1 && !software && !UiTestMode.Active;
         Scene.Calm = !play;
         Scene.IsPlaying = BarEdge.IsPlaying = playing;

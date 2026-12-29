@@ -230,13 +230,6 @@
   "ru": "СТАТУС СЕРВЕРА",
   "ar": "حالة الخادم"
  },
- "stat_total": {
-  "de": "SPIELER ONLINE",
-  "en": "PLAYERS ONLINE",
-  "zh": "在线玩家",
-  "ru": "ИГРОКОВ ОНЛАЙН",
-  "ar": "اللاعبون المتصلون"
- },
  "stat_queue": {
   "de": "IM MATCHMAKING",
   "en": "IN QUEUE",
@@ -2609,13 +2602,6 @@
   "zh": "≤ {0} 秒",
   "ru": "≤ {0} с",
   "ar": "≤ {0} ث"
- },
- "stat_queues": {
-  "de": "WARTESCHLANGEN",
-  "en": "QUEUES",
-  "zh": "匹配队列",
-  "ru": "ОЧЕРЕДИ",
-  "ar": "قوائم الانتظار"
  },
  "btn_upd_now": {
   "de": "JETZT AKTUALISIEREN",
@@ -5199,13 +5185,6 @@
   "zh": "含机器人",
   "ru": "с ботами",
   "ar": "مع روبوتات"
- },
- "live_link": {
-  "de": "Matches: {0} laufen · {1} suchen",
-  "en": "Matches: {0} running · {1} searching",
-  "zh": "比赛：{0} 场进行中 · {1} 人匹配中",
-  "ru": "Матчи: идёт {0} · ищут {1}",
-  "ar": "المباريات: {0} جارية · {1} يبحثون"
  },
  "tr_net15_h": {
   "de": "Matches und Rangliste (Server, HTTPS)",

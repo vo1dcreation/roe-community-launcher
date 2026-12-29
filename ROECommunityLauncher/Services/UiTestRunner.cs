@@ -114,6 +114,10 @@ internal sealed class UiTestRunner
                 _host.Panel(null);
                 await _host.LoadPage("overlay-close");
             }
+            // Kleiner Bildschirm (Inhalt verkleinert): nur die Spielen-Seite
+            _size = "1100x704"; _page = "(Fenster)";
+            await ApplySizeAsync(1100, 704);
+            await RunStepAsync(_steps[0] with { Id = "play-small" });
             Finish(0, null);
         }
         catch (Exception ex)
@@ -216,7 +220,8 @@ internal sealed class UiTestRunner
     {
         var w = (int)Math.Ceiling(_win.ActualWidth);
         var h = (int)Math.Ceiling(_win.ActualHeight);
-        var rel = $"{UiTestMode.Lang}/{_size}/{step.Id}.png";
+        // play-small liegt im 1440x900-Ordner, weil die Vorschau im Workflow nur dort sucht
+        var rel = $"{UiTestMode.Lang}/{(step.Id == "play-small" ? "1440x900" : _size)}/{step.Id}.png";
         var path = Path.Combine(UiTestMode.OutDir, rel.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 

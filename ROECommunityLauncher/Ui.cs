@@ -16,7 +16,7 @@ public static class Ui
     public static readonly DependencyProperty UpperTextProperty = DependencyProperty.RegisterAttached(
         "UpperText", typeof(string), typeof(Ui), new PropertyMetadata(null, (d, e) =>
         {
-            if (d is System.Windows.Controls.TextBlock t) t.Text = (e.NewValue as string)?.ToUpper(System.Globalization.CultureInfo.CurrentCulture) ?? "";
+            if (d is System.Windows.Controls.TextBlock t) t.Text = (e.NewValue as string)?.ToUpper(MainWindow.UiCulture) ?? "";
         }));
 
     public static string? GetUpperText(DependencyObject o) => (string?)o.GetValue(UpperTextProperty);

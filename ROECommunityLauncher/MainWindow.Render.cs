@@ -165,6 +165,8 @@ public partial class MainWindow
 
     private void OnSessionSwitch(object? sender, SessionSwitchEventArgs e)
     {
+        if (e.Reason is SessionSwitchReason.SessionLock or SessionSwitchReason.SessionUnlock)
+            Dispatcher.BeginInvoke(() => { _sessionLocked = e.Reason == SessionSwitchReason.SessionLock; UpdateScene(); });
         if (e.Reason is SessionSwitchReason.SessionUnlock or SessionSwitchReason.ConsoleConnect or SessionSwitchReason.RemoteConnect)
             ResetRendering();
     }

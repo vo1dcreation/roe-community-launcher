@@ -37,7 +37,7 @@ public partial class MainWindow
     private void InitProfile()
     {
         _mailTimer.Tick += async (_, _) => { if (!HoldPolling) await RefreshMailCountAsync(true); };
-        SizeChanged += (_, _) => UpdateCompactNav();
+        SizeChanged += (_, _) => { UpdateScale(); UpdateCompactNav(); };
         Activated += (_, _) => ShowPrivacyOnce();
         OnReady(async () =>
         {
@@ -90,11 +90,24 @@ public partial class MainWindow
     // ---------- Kompaktes Menü ----------
 
     private bool _compact;
+    private double _uiScale = 1;
+
+    /// <summary>Kleines Fenster: den ganzen Inhalt samt Titelleiste gleichmäßig verkleinern (nie vergrößern, höchstens auf 75 %).</summary>
+    private void UpdateScale()
+    {
+        if (ActualWidth <= 0 || ActualHeight <= 0) return;
+        var s = Math.Max(0.75, Math.Min(1, Math.Min(ActualWidth / 1340, ActualHeight / 780)));
+        if (s >= 0.999) s = 1;
+        if (s == _uiScale) return;
+        _uiScale = s;
+        RootGrid.LayoutTransform = s == 1 ? Transform.Identity : new ScaleTransform(s, s);
+        System.Windows.Shell.WindowChrome.GetWindowChrome(this).CaptionHeight = 52 * s;
+    }
 
     /// <summary>Niedriges Fenster (z. B. Laptop mit 768 px): Menüpunkte enger, Logo kleiner, Schriftzug aus.</summary>
     private void UpdateCompactNav()
     {
-        var c = ActualHeight > 0 && ActualHeight < 880;
+        var c = ActualHeight > 0 && ActualHeight / _uiScale < 880;
         if (c == _compact && SideBar.Resources.Contains("NavPad")) return;
         _compact = c;
         SideBar.Resources["NavPad"] = c ? new Thickness(20, 5, 20, 5) : new Thickness(20, 11, 20, 11);
@@ -344,7 +357,7 @@ public partial class MainWindow
         PfLounge.Children.Add(StatTile("\uf274", Loc.T("prf_sol_days"), p != null ? p.SolDays.ToString("N0") : "–", false, 26));
     }
 
-    private static CultureInfo UiCulture
+    internal static CultureInfo UiCulture
     {
         get { try { return CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l }); } catch { return CultureInfo.CurrentCulture; } }
     }

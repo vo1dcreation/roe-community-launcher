@@ -133,6 +133,6 @@ Releases are not code-signed yet; a code signing certificate for open source dev
 
 Source code: GNU General Public License v3.0, see [LICENSE](LICENSE), like Barrufet's [roe-os-client](https://github.com/mschnati/roe-os-client), whose join logic the launcher ports to C# and whose voice chat DLL it ships.
 
-The avatars, profile banners, logo, icon, wallpaper and lounge graphics are © vo1dhaX and excluded from the GPL-3.0; use outside the launcher only with permission. Fonts and trademarks: [THIRD_PARTY.md](THIRD_PARTY.md).
+The avatars, profile banners, logo, icon, wallpaper, animated background (`Assets/Scene/`) and lounge graphics are © vo1dhaX and excluded from the GPL-3.0; use outside the launcher only with permission. Fonts and trademarks: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Ring of Elysium and related trademarks belong to their respective owners. This is a non-commercial community project and is not affiliated with or endorsed by them.

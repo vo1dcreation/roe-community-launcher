@@ -166,4 +166,4 @@ Die Avatar-Bilder in `ROECommunityLauncher/Assets/Avatars/` sind © vo1dhaX und 
 
 ## Logo, Symbol und Hintergrund
 
-Das RoE-OS-Design (`Assets/logo.png`, `Assets/splash-logo.png`, `Assets/app.ico`, `Assets/wallpaper.jpg`, die Spielgrafiken in `Assets/lounge/`) ist © vo1dhaX und ebenfalls von der GPL-3.0 ausgenommen. Details zu Schriften und Marken stehen in [THIRD_PARTY.md](THIRD_PARTY.md).
+Das RoE-OS-Design (`Assets/logo.png`, `Assets/splash-logo.png`, `Assets/app.ico`, `Assets/wallpaper.jpg`, der animierte Hintergrund in `Assets/Scene/`, die Spielgrafiken in `Assets/lounge/`) ist © vo1dhaX und ebenfalls von der GPL-3.0 ausgenommen. Details zu Schriften und Marken stehen in [THIRD_PARTY.md](THIRD_PARTY.md).
