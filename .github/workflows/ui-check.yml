@@ -86,7 +86,7 @@ jobs:
           $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
           $opt = New-Object Drawing.Imaging.EncoderParameters 1
           $opt.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 82L
-          foreach ($p in ($env:PREVIEW -split '\s+' | Where-Object { $_ -match '^[a-z]{2}/[a-z-]+$' })) {
+          foreach ($p in ($env:PREVIEW -split '\s+' | Where-Object { $_ -match '^[a-z]{2}/[a-z0-9-]+$' })) {
             $lang, $page = $p -split '/'
             $f = Get-ChildItem ui-results -Recurse -Filter "$page.png" | Where-Object { $_.FullName -match "[\\/]$lang[\\/]1440x900[\\/]" } | Select-Object -First 1
             if (-not $f) { Write-Host "PREVIEW-MISSING $p"; continue }

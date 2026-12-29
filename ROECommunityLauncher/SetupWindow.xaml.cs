@@ -63,6 +63,9 @@ public partial class SetupWindow : Window
         GoTo(_page, push: false);
     }
 
+    /// <summary>Nur für den UI-Testlauf: eine Seite ohne Klicks zeigen.</summary>
+    internal void ShowPageForTest(int page) => GoTo(page, push: false);
+
     private void GoTo(int page, bool push = true)
     {
         if (push && _page >= 0) _history.Push(_page);

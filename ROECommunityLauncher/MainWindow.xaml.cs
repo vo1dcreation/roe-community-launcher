@@ -132,7 +132,11 @@ public partial class MainWindow : Window
                     else if (page == "region") { if (RegionList.ItemsSource is IEnumerable<RegionVm> rv && rv.FirstOrDefault() is { } first) _openRegions.Add(first.Key); RefreshRegionRows(); }
                     else if (page == "mytickets") { await CheckTicketsAsync(true); ShowMyTickets(); }
                     else if (page == "overlay-close") CloseProfileEditor();
-                    else if (page.StartsWith("live-")) { _liveTab = page[5..]; RenderLive(); } })).RunAsync());
+                    else if (page.StartsWith("live-")) { _liveTab = page[5..]; RenderLive(); } },
+                () => new ReportWindow(this, _cfg.SupportUrl, SelectedServer?.Address ?? "",
+                    ReportService.SystemInfo(SelectedServer?.Address ?? "", Dx12Box.IsChecked == true, VoiceBox.IsChecked == true, _s.Firewall), "", TicketAccount, _ticketList.Count),
+                () => new SetupWindow(_u, _cfg) { Owner = this },
+                async () => { TrayMenu(); await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle); return _trayFlyout; })).RunAsync());
         }
         else FitToScreen();
         OnReady(async () =>

@@ -30,6 +30,8 @@ Im Testmodus geht `Services/UiTestRunner.cs` selbst alle Seiten durch, macht Scr
   Dazu einmal die Spielen-Seite bei 1100x704 als `play-small` (Datei im Ordner `1440x900`).
 - **Seiten je Größe:** play, news, streams, live, leaderboard, tournaments, roadmap, lounge, friends, settings-general / -game / -social / -updates / -help, trans,
   profile (Testpilot), profile-rival (Rival_Fox), mail, friends-panel (Freundesleiste über der Startseite, Liste), friends-panel-chat und mytickets („Meine Tickets“ mit Verlauf).
+- **Eigene Fenster** (einmal, Dateien im Ordner `1440x900`): report-window („Problem melden“), setup-1 bis setup-4 (Einrichtung), dialog (Beispieldialog),
+  toast (Hinweis unten rechts) und tray (Menü im Infobereich). Sie werden nur mit `Show()` geöffnet und danach geschlossen.
 - **Warten:** mindestens 1,5 s, danach bis zu 6 s, bis keine Ladeanzeige („Wird geladen …“, Fortschrittsbalken) mehr sichtbar ist.
 - **Automatische Prüfungen:** `error` bei Textschlüsseln statt Text und bei Fehlern, die die globalen Handler der App melden, sowie bei leerem Screenshot und falscher Fenstergröße;
   `warning` bei abgeschnittenen oder überlaufenden Texten, unterdrückten Dialogen (`Dlg.Show` und Eingabefenster blockieren im Testmodus nie, sie liefern Abbrechen/Standard)

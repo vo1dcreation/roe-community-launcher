@@ -32,4 +32,35 @@ internal static class WindowFrame
         }
         catch { return false; }
     }
+
+    [StructLayout(LayoutKind.Sequential)] private struct RECT { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)] private struct MONITORINFO { public int Size; public RECT Monitor, Work; public int Flags; }
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hwnd, int flags);
+    [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFO info);
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+    [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, int flags);
+
+    /// <summary>
+    /// Hält das Fenster ganz im Arbeitsbereich des Bildschirms, auf dem es liegt. Greift nur bei Größenänderungen, nie beim Ziehen.
+    /// </summary>
+    public static void KeepInWorkArea(Window window)
+    {
+        void Clamp()
+        {
+            var hwnd = new WindowInteropHelper(window).Handle;
+            var info = new MONITORINFO { Size = Marshal.SizeOf<MONITORINFO>() };
+            if (hwnd == IntPtr.Zero || !GetMonitorInfo(MonitorFromWindow(hwnd, 2 /* nächster Bildschirm */), ref info)) return;
+            var work = info.Work;
+            window.MaxHeight = Math.Max(200, (work.Bottom - work.Top) / System.Windows.Media.VisualTreeHelper.GetDpi(window).DpiScaleY - 16);
+            window.UpdateLayout();
+            if (!GetWindowRect(hwnd, out var r)) return;
+            var x = Math.Max(work.Left, Math.Min(r.Left, work.Right - (r.Right - r.Left)));
+            var y = Math.Max(work.Top, Math.Min(r.Top, work.Bottom - (r.Bottom - r.Top)));
+            if (x != r.Left || y != r.Top) SetWindowPos(hwnd, IntPtr.Zero, x, y, 0, 0, 0x0001 | 0x0004 | 0x0010);   // nur verschieben
+        }
+        // erst nach dem Layout: dann haben Fenstergröße und Startposition ihren neuen Stand
+        void Later() => window.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(Clamp));
+        window.SizeChanged += (_, _) => Later();
+        window.Loaded += (_, _) => Later();
+    }
 }

@@ -35,6 +35,7 @@ public partial class ReportWindow : Window
         if (account != null) AccountBox.Content = Loc.T("rep_link_account", account.Name);
         SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
         Owner = owner;
+        WindowFrame.KeepInWorkArea(this);   // wächst z. B. noch, wenn die häufigen Fragen geladen sind
         _supportUrl = supportUrl; _server = server; _system = system;
         foreach (var c in ReportService.Categories)
         {

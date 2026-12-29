@@ -35,6 +35,23 @@ public class SteamRepairTests
         Assert.False(GameFiles.IsSteamInstall(Steam, System.Array.Empty<string>()));
     }
 
+    [Fact]
+    public void ManifestFolder_IsFound_WithoutTheExe()
+    {
+        var steam = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "roe-steam-" + System.Guid.NewGuid().ToString("N"));
+        try
+        {
+            var apps = System.IO.Path.Combine(steam, "steamapps");
+            System.IO.Directory.CreateDirectory(apps);
+            System.IO.File.WriteAllText(System.IO.Path.Combine(apps, "appmanifest_755790.acf"), "\"AppState\" { \"installdir\" \"Ring of Elysium\" }");
+            var dirs = Services.SteamLocator.ManifestInstallDirs(steam, 755790);
+            Assert.True(GameFiles.IsSteamInstall(System.IO.Path.Combine(apps, "common", "Ring of Elysium"), dirs));
+            Assert.True(GameFiles.IsSteamInstall(System.IO.Path.Combine(apps, "common", "Ring of Elysium", "XVersion"), dirs));
+            Assert.False(GameFiles.IsSteamInstall(System.IO.Path.Combine(steam, "elsewhere"), dirs));
+        }
+        finally { System.IO.Directory.Delete(steam, true); }
+    }
+
     [Theory]
     [InlineData(Steam + @"\")]
     [InlineData(Steam + @"\XVersion")]

@@ -221,7 +221,7 @@ public sealed class PlayService
 
     /// <summary>Ist der Ordner eine Steam-Installation (für den Knopf in den Einstellungen)?</summary>
     public static bool IsSteamInstall(string client, int appId) =>
-        GameFiles.IsSteamInstall(client, SteamLocator.FindInstalls(appId).Select(i => i.Path));
+        GameFiles.IsSteamInstall(client, SteamLocator.FindInstalls(appId).Select(i => i.Path).Concat(SteamLocator.ManifestInstallDirs(appId)));
 
     /// <summary>Steam die Spieldateien prüfen lassen und das melden (auch für den Knopf in den Einstellungen).</summary>
     public static void StartSteamValidate(int appId, Action<string> log)

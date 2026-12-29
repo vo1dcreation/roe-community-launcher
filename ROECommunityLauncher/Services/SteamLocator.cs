@@ -137,6 +137,29 @@ public static class SteamLocator
         return result;
     }
 
+    /// <summary>
+    /// Spielordner laut appmanifest_&lt;id&gt;.acf, auch wenn die Europa_Client.exe fehlt (z. B. vom Virenschutz gelöscht).
+    /// </summary>
+    public static List<string> ManifestInstallDirs(int appId) =>
+        !UiTestMode.Active && GetSteamPath() is { } steam ? ManifestInstallDirs(steam, appId) : new();
+
+    public static List<string> ManifestInstallDirs(string steamPath, int appId)
+    {
+        var result = new List<string>();
+        foreach (var lib in GetLibraries(steamPath))
+        {
+            try
+            {
+                var acf = Path.Combine(lib, "steamapps", $"appmanifest_{appId}.acf");
+                if (!File.Exists(acf)) continue;
+                var dir = VdfReader.Parse(File.ReadAllText(acf))["AppState"]?["installdir"]?.Value;
+                if (!string.IsNullOrWhiteSpace(dir)) result.Add(Path.Combine(lib, "steamapps", "common", dir));
+            }
+            catch (Exception ex) { Log.Write("appmanifest: " + ex.Message); }
+        }
+        return result;
+    }
+
     private static void Add(List<SteamInstall> list, string? root, string lib)
     {
         if (root == null) return;

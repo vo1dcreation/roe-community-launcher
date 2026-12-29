@@ -40,7 +40,7 @@
    <!-- 1: Vorhandene Installation -->
    <StackPanel x:Name="P1" Visibility="Collapsed">
     <TextBlock x:Name="ScanText" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
-    <ListBox x:Name="InstallList" Height="230" DisplayMemberPath="Display" SelectionChanged="InstallList_SelectionChanged"/>
+    <ListBox x:Name="InstallList" Height="230" DisplayMemberPath="Display" SelectionChanged="InstallList_SelectionChanged" ui:Ui.ForwardWheel="True"/>
     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
      <Button Click="PickFolder_Click"><TextBlock ui:Ui.UpperText="{loc:T su_pick}"/></Button>
      <Button Click="Rescan_Click"><TextBlock ui:Ui.UpperText="{loc:T su_rescan}"/></Button>

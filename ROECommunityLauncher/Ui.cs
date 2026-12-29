@@ -36,7 +36,37 @@ public static class Ui
     public static CornerRadius GetRadius(DependencyObject o) => (CornerRadius)o.GetValue(RadiusProperty);
     public static void SetRadius(DependencyObject o, CornerRadius v) => o.SetValue(RadiusProperty, v);
 
-    public static readonly DependencyProperty ClipProperty = DependencyProperty.RegisterAttached(
+    /// <summary>Mausrad an die äußere Scrollfläche weitergeben, wenn die innere (Textfeld, Liste) nicht weiter scrollen kann.</summary>
+    public static readonly DependencyProperty ForwardWheelProperty = DependencyProperty.RegisterAttached(
+        "ForwardWheel", typeof(bool), typeof(Ui), new PropertyMetadata(false, (d, e) =>
+        {
+            if (d is not UIElement el) return;
+            el.PreviewMouseWheel -= ForwardWheelToParent;
+            if ((bool)e.NewValue) el.PreviewMouseWheel += ForwardWheelToParent;
+        }));
+
+    public static bool GetForwardWheel(DependencyObject o) => (bool)o.GetValue(ForwardWheelProperty);
+    public static void SetForwardWheel(DependencyObject o, bool v) => o.SetValue(ForwardWheelProperty, v);
+
+    private static void ForwardWheelToParent(object sender, System.Windows.Input.MouseWheelEventArgs e)
+    {
+        var el = (UIElement)sender;
+        var inner = FindScrollViewer(el);
+        if (inner != null && (e.Delta > 0 ? inner.VerticalOffset > 0.5 : inner.VerticalOffset < inner.ScrollableHeight - 0.5)) return;
+        if (VisualTreeHelper.GetParent(el) is not UIElement parent) return;
+        e.Handled = true;
+        parent.RaiseEvent(new System.Windows.Input.MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) { RoutedEvent = UIElement.MouseWheelEvent, Source = el });
+    }
+
+    private static System.Windows.Controls.ScrollViewer? FindScrollViewer(DependencyObject d)
+    {
+        if (d is System.Windows.Controls.ScrollViewer s) return s;
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++)
+            if (FindScrollViewer(VisualTreeHelper.GetChild(d, i)) is { } found) return found;
+        return null;
+    }
+
+    public static readonly DependencyProperty ClipProperty =DependencyProperty.RegisterAttached(
         "Clip", typeof(double), typeof(Ui), new PropertyMetadata(0.0, OnClipChanged));
 
     public static double GetClip(DependencyObject o) => (double)o.GetValue(ClipProperty);

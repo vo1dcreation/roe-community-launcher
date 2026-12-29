@@ -23,7 +23,10 @@ internal sealed record UiTestHost(
     Action<string> ShowSettingsTab,
     Action<string?> Panel,
     Func<string> MyName,
-    Func<string, Task> LoadPage);
+    Func<string, Task> LoadPage,
+    Func<Window> Report,
+    Func<SetupWindow> Setup,
+    Func<Task<Window?>> Tray);
 
 /// <summary>
 /// Läuft nur im UI-Testmodus (<see cref="UiTestMode"/>): geht alle Seiten in zwei Fenstergrößen durch, macht je Seite einen Screenshot
@@ -118,6 +121,10 @@ internal sealed class UiTestRunner
             _size = "1100x704"; _page = "(Fenster)";
             await ApplySizeAsync(1100, 704);
             await RunStepAsync(_steps[0] with { Id = "play-small" });
+            // Eigene Fenster (Melden, Einrichtung, Dialog, Hinweis, Infobereich-Menü): liegen ebenfalls im 1440x900-Ordner
+            _size = "1440x900"; _page = "(Fenster)";
+            await ApplySizeAsync(1440, 900);
+            await RunWindowsAsync();
             Finish(0, null);
         }
         catch (Exception ex)
@@ -128,6 +135,63 @@ internal sealed class UiTestRunner
     }
 
     // ---------- Ablauf ----------
+
+    /// <summary>Fenster neben dem Hauptfenster: nur Show() (nie ShowDialog), danach wieder schließen.</summary>
+    private async Task RunWindowsAsync()
+    {
+        await RunWindowAsync("report-window", "Fenster „Problem melden“", () => Shown(_host.Report()));
+
+        SetupWindow? setup = null;
+        var titles = new[] { "Auswahl", "vorhandene Installation", "neu installieren", "Fertig" };
+        for (var i = 0; i < titles.Length; i++)
+        {
+            var page = i;
+            await RunWindowAsync($"setup-{page + 1}", "Einrichtung: " + titles[page], () =>
+            {
+                if (setup == null) { setup = _host.Setup(); setup.Show(); }
+                setup.ShowPageForTest(page);
+                return Task.FromResult<Window?>(setup);
+            }, close: page == titles.Length - 1);
+        }
+
+        await RunWindowAsync("dialog", "Dialog (Beispiel)", () => Shown(new DialogWindow(_win, Loc.T("su_dl_running"), Loc.T("su_dl_running_title"),
+            MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)));
+        await RunWindowAsync("toast", "Hinweis unten rechts", () =>
+        {
+            Toast.Show("Rival_Fox", Loc.T("nt_online"), "R", null, null, Toast.Green);
+            return Task.FromResult(Application.Current.Windows.OfType<Window>().LastOrDefault(w => w.IsVisible && w.Topmost));
+        });
+        await RunWindowAsync("tray", "Menü im Infobereich", () => _host.Tray());
+
+        static Task<Window?> Shown(Window w) { w.Show(); return Task.FromResult<Window?>(w); }
+    }
+
+    private async Task RunWindowAsync(string id, string description, Func<Task<Window?>> show, bool close = true)
+    {
+        _page = id; _seen.Clear();
+        UiTestMode.Log($"RUNNER window {id}");
+        try
+        {
+            var window = await show();
+            if (window == null) { Add("error", "Fenster wurde nicht geöffnet"); return; }
+            await WaitLoadedAsync();
+            // Das Menü schließt sich selbst, sobald es den Fokus verliert
+            if (!window.IsVisible) Add("warning", "Fenster hat sich vor dem Screenshot geschlossen");
+            else
+            {
+                window.UpdateLayout();
+                CheckTree(window);
+                Capture(new Step(id, description, () => Task.CompletedTask), window);
+                if (close) window.Close();
+            }
+        }
+        catch (Exception ex)
+        {
+            UiTestMode.Log($"RUNNER window {id} failed: {ex}");
+            Add("error", $"Fenster konnte nicht fotografiert werden: {ex.GetType().Name}: {ex.Message}");
+        }
+        CheckLogs();
+    }
 
     private async Task RunStepAsync(Step step)
     {
@@ -141,9 +205,9 @@ internal sealed class UiTestRunner
             Add("error", $"Seite konnte nicht geöffnet werden: {ex.GetType().Name}: {ex.Message}");
         }
         await WaitLoadedAsync();
-        CheckTree();
+        CheckTree(_win);
         CheckLogs();
-        Capture(step);
+        Capture(step, _win);
     }
 
     private async Task ApplySizeAsync(int w, int h)
@@ -216,17 +280,17 @@ internal sealed class UiTestRunner
 
     // ---------- Screenshot ----------
 
-    private void Capture(Step step)
+    private void Capture(Step step, Window window)
     {
-        var w = (int)Math.Ceiling(_win.ActualWidth);
-        var h = (int)Math.Ceiling(_win.ActualHeight);
+        var w = (int)Math.Ceiling(window.ActualWidth);
+        var h = (int)Math.Ceiling(window.ActualHeight);
         // play-small liegt im 1440x900-Ordner, weil die Vorschau im Workflow nur dort sucht
         var rel = $"{UiTestMode.Lang}/{(step.Id == "play-small" ? "1440x900" : _size)}/{step.Id}.png";
         var path = Path.Combine(UiTestMode.OutDir, rel.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         var rtb = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-        rtb.Render(_win);
+        rtb.Render(window);
         var stride = w * 4;
         var pixels = new byte[stride * h];
         rtb.CopyPixels(pixels, stride, 0);
@@ -289,9 +353,9 @@ internal sealed class UiTestRunner
         return _keys.Contains(t) || KeyLike.IsMatch(t);
     }
 
-    private void CheckTree()
+    private void CheckTree(Window window)
     {
-        foreach (var d in Walk(_win))
+        foreach (var d in Walk(window))
         {
             // (e) Liste der Seite leer, obwohl die Beispieldaten sie füllen sollen (nur Seiten mit Beispielliste)
             if (d is ItemsControl { Name: "LbList" or "RmList" } list && list.Items.Count == 0 && _page is "leaderboard" or "roadmap")
