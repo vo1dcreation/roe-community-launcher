@@ -6034,11 +6034,11 @@
   "ar": "← الاستراحة"
  },
  "lg_play": {
-  "de": "Spielen →",
-  "en": "Play →",
-  "zh": "开始 →",
-  "ru": "Играть →",
-  "ar": "العب ←"
+  "de": "Spielen",
+  "en": "Play",
+  "zh": "开始",
+  "ru": "Играть",
+  "ar": "العب"
  },
  "lg_sol_desc": {
   "de": "Klondike mit Tages-Challenge, Bestenliste und Herausforderungen unter Freunden.",

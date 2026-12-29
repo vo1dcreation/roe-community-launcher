@@ -183,7 +183,7 @@
 
      <!-- ===== FREUNDESLEISTE (rechts, über allen Seiten) ===== -->
      <Border x:Name="SocialPanel" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed" Panel.ZIndex="10" HorizontalAlignment="Right" VerticalAlignment="Stretch"
-             Width="420" Margin="0,56,14,14" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="5" Padding="0">
+             Width="420" Margin="0,56,14,14" Background="#090E15" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="5" Padding="0">
       <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.55" Color="Black"/></Border.Effect>
       <Grid>
       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
@@ -274,22 +274,6 @@
      <!-- ===== SPIELEN ===== -->
      <Grid x:Name="PlayPage" Grid.Row="1" TextElement.FontSize="15">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-      <Grid.Resources>
-       <!-- Spaltenrollen: der Balken liegt über dem Rand, die Kästen bleiben gleich breit -->
-       <Style x:Key="OverlayScroll" TargetType="ScrollViewer">
-        <Setter Property="Template">
-         <Setter.Value>
-          <ControlTemplate TargetType="ScrollViewer">
-           <Grid Background="{TemplateBinding Background}">
-            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Margin="{TemplateBinding Padding}" CanContentScroll="{TemplateBinding CanContentScroll}"/>
-            <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Value="{Binding VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
-           </Grid>
-          </ControlTemplate>
-         </Setter.Value>
-        </Setter>
-       </Style>
-      </Grid.Resources>
-
       <!-- Hinweise: Update und neueste Neuigkeit -->
       <StackPanel Grid.Row="0" Margin="36,6,36,0">
        <Border CornerRadius="5" x:Name="UpdateBanner" Visibility="Collapsed" Margin="0,0,0,14" Padding="18,12" Background="#E62A1E0A" BorderBrush="{StaticResource OrangeBrush}" BorderThickness="1">
@@ -744,7 +728,7 @@
      </Grid>
 
      <!-- ===== NEUIGKEITEN ===== -->
-     <ScrollViewer x:Name="NewsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="NewsPage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <Grid Margin="36,0,22,30">
 
        <!-- Übersicht: Kacheln -->
@@ -849,7 +833,7 @@
      </ScrollViewer>
 
      <!-- ===== STREAMS ===== -->
-     <ScrollViewer x:Name="StreamsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="StreamsPage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,22,30">
        <DockPanel Margin="0,0,14,4">
         <Button x:Name="StreamsRefreshButton" DockPanel.Dock="Right" Click="StreamsRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
@@ -892,7 +876,7 @@
      </ScrollViewer>
 
      <!-- ===== MATCHES (öffentliche Schnittstelle) ===== -->
-     <ScrollViewer x:Name="LivePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="LivePage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <ScrollViewer.Resources>
        <!-- Kompakte Zeilen; feste Spaltenbreiten, damit die Werte untereinander stehen -->
        <DataTemplate DataType="{x:Type loc:LiveMatch}">
@@ -980,7 +964,7 @@
      </ScrollViewer>
 
      <!-- ===== TURNIERE ===== -->
-     <ScrollViewer x:Name="TournamentsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="TournamentsPage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,36,30">
        <DockPanel Margin="0,0,0,4">
         <Button DockPanel.Dock="Right" Click="TrRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
@@ -990,7 +974,7 @@
        <StackPanel x:Name="TrHost"/>
       </StackPanel>
      </ScrollViewer>
-     <ScrollViewer x:Name="LeaderboardPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="LeaderboardPage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,36,30">
        <DockPanel Margin="0,0,0,4">
         <Button x:Name="LbRefreshButton" DockPanel.Dock="Right" Click="LbRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
@@ -1053,13 +1037,13 @@
      </ScrollViewer>
 
      <!-- ===== LOUNGE ===== -->
-     <ScrollViewer x:Name="LoungePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <ScrollViewer x:Name="LoungePage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
       <Grid Margin="36,0,36,24">
       <!-- Übersicht: Spiele als Kacheln wie bei den News -->
       <StackPanel x:Name="LgHome">
        <TextBlock ui:Ui.UpperText="{loc:T lg_home_title}" FontSize="38" FontWeight="Black"/>
        <TextBlock Text="{loc:T lg_home_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" Margin="0,0,0,22" TextWrapping="Wrap"/>
-       <ctl:AutoGrid MinItemWidth="320" MaxColumns="3">
+       <ctl:AutoGrid MinItemWidth="320" MaxColumns="3" Margin="0,0,-14,0">
         <Grid Margin="0,0,14,14">
         <Button Style="{StaticResource TileButton}" Click="LgOpenSol_Click" Margin="0" Height="372">
          <DockPanel>
@@ -1072,22 +1056,20 @@
           </Grid>
           <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
            <TextBlock x:Name="LgSolStat" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center"/>
-           <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="14,6">
+           <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="12,6">
             <Border.Style>
              <Style TargetType="Border">
-              <Setter Property="Background" Value="#1FFF9900"/>
-              <Setter Property="BorderBrush" Value="#80FF9900"/>
-              <Setter Property="TextElement.Foreground" Value="{StaticResource OrangeBrush}"/>
+              <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
+              <Setter Property="BorderBrush" Value="{StaticResource ButtonLineBrush}"/>
               <Style.Triggers>
                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
-                <Setter Property="Background" Value="{StaticResource OrangeBrush}"/>
-                <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
-                <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+                <Setter Property="Background" Value="#222B36"/>
+                <Setter Property="BorderBrush" Value="#66FF9900"/>
                </DataTrigger>
               </Style.Triggers>
              </Style>
             </Border.Style>
-            <TextBlock ui:Ui.UpperText="{loc:T lg_play}" FontSize="13" FontWeight="Bold"/>
+            <TextBlock ui:Ui.UpperText="{loc:T lg_play}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
            </Border>
           </DockPanel>
           <StackPanel Margin="16,14,16,10">
@@ -1110,22 +1092,20 @@
           </Grid>
           <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
            <TextBlock x:Name="LgMsStat" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center"/>
-           <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="14,6">
+           <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="12,6">
             <Border.Style>
              <Style TargetType="Border">
-              <Setter Property="Background" Value="#1FFF9900"/>
-              <Setter Property="BorderBrush" Value="#80FF9900"/>
-              <Setter Property="TextElement.Foreground" Value="{StaticResource OrangeBrush}"/>
+              <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
+              <Setter Property="BorderBrush" Value="{StaticResource ButtonLineBrush}"/>
               <Style.Triggers>
                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
-                <Setter Property="Background" Value="{StaticResource OrangeBrush}"/>
-                <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
-                <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+                <Setter Property="Background" Value="#222B36"/>
+                <Setter Property="BorderBrush" Value="#66FF9900"/>
                </DataTrigger>
               </Style.Triggers>
              </Style>
             </Border.Style>
-            <TextBlock ui:Ui.UpperText="{loc:T lg_play}" FontSize="13" FontWeight="Bold"/>
+            <TextBlock ui:Ui.UpperText="{loc:T lg_play}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
            </Border>
           </DockPanel>
           <StackPanel Margin="16,14,16,10">
@@ -1287,7 +1267,7 @@
      </ScrollViewer>
 
      <!-- ===== PROFIL ===== -->
-     <ScrollViewer x:Name="ProfilePage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <ScrollViewer x:Name="ProfilePage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
       <StackPanel Margin="36,0,36,24">
        <!-- Banner mit Avatar und Namen -->
        <Grid Height="250">
@@ -1655,12 +1635,12 @@
       </Grid>
      </Grid>
 
-     <ScrollViewer x:Name="TransPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="TransPage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel x:Name="TransHost" Margin="36,0,36,30" MaxWidth="1040" HorizontalAlignment="Left"/>
      </ScrollViewer>
 
      <!-- ===== EINSTELLUNGEN ===== -->
-     <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+     <ScrollViewer x:Name="SettingsPage" Style="{StaticResource OverlayScroll}" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel x:Name="SettingsStack" Margin="36,0,36,30" MaxWidth="1040" HorizontalAlignment="Left">
        <TextBlock ui:Ui.UpperText="{loc:T set_title}" FontSize="38" FontWeight="Black" Margin="0,0,0,14"/>
        <WrapPanel x:Name="SettingsTabs" Margin="0,0,0,10"/>

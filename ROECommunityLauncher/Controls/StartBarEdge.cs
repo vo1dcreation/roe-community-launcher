@@ -9,7 +9,7 @@ namespace ROECommunityLauncher.Controls;
 
 /// <summary>
 /// Fläche der Startleiste mit schräger Stufe, dünner Verlaufslinie und Lauflicht.
-/// Die Schräge bleibt bei <c>CutX</c>, der rechte Teil reicht bis zur tatsächlichen Breite.
+/// Die Schräge bleibt bei <c>CutX</c> und hat Neigung und Rundung der Knöpfe daneben; der rechte Teil reicht bis zur tatsächlichen Breite.
 /// </summary>
 public sealed class StartBarEdge : Grid
 {
@@ -20,6 +20,12 @@ public sealed class StartBarEdge : Grid
     public static readonly DependencyProperty CutXProperty =
         DependencyProperty.Register(nameof(CutX), typeof(double), typeof(StartBarEdge),
             new PropertyMetadata(450.0, (d, _) => ((StartBarEdge)d).Rebuild()));
+
+    // Linie: untere und obere Höhe (Mitte), Stärke, Eckenradius wie bei den Knöpfen
+    private const double Low = 23.25, High = 0.75, Thickness = 1.5, Corner = 5;
+
+    /// <summary>Breite der Schräge: gleiche Neigung wie die Knöpfe (14°).</summary>
+    public static readonly double CutWidth = (Low - High) * Math.Tan(14 * Math.PI / 180);
 
     // Fortschritt des Lauflichts (0..1); unabhängig von der Breite, damit die Animation beim Vergrößern weiterläuft
     private static readonly DependencyProperty RunProperty =
@@ -111,20 +117,20 @@ public sealed class StartBarEdge : Grid
         var height = ActualHeight;
         var x = CutX;
 
-        _panel.Data = Polygon(
-            new Point(0, 24), new Point(x + 0.5, 24), new Point(x + 24, 1.5),
-            new Point(width, 1.5), new Point(width, height), new Point(0, height));
+        _panel.Data = Edge(x, width, height);
 
-        var edge = Polygon(
-            new Point(0, 22.5), new Point(x - 0.1, 22.5), new Point(x + 23.4, 0), new Point(width, 0),
-            new Point(width, 1.5), new Point(x + 24, 1.5), new Point(x + 0.5, 24), new Point(0, 24));
+        // Linie als Fläche, damit Verlauf und Lauflicht sie genau füllen
+        var pen = new Pen(Brushes.Black, Thickness);
+        pen.Freeze();
+        var edge = Edge(x, width, null).GetWidenedPathGeometry(pen);
+        edge.Freeze();
         _line.Data = edge;
         _glow.Data = edge;
         _light.Data = edge;
 
         // Der Verlauf wandert mit der Schräge, damit das Orange auf ihr bleibt
-        _lineBrush.StartPoint = new Point(x - 450, 0);
-        _lineBrush.EndPoint = new Point(x - 450 + 1208, 0);
+        _lineBrush.StartPoint = new Point(x + CutWidth / 2 - 462, 0);
+        _lineBrush.EndPoint = new Point(x + CutWidth / 2 - 462 + 1208, 0);
         MoveLight();
     }
 
@@ -155,13 +161,30 @@ public sealed class StartBarEdge : Grid
         _started = false;
     }
 
-    private static StreamGeometry Polygon(params Point[] points)
+    /// <summary>Kante mit zwei runden Knicken; mit <paramref name="bottom"/> geschlossen als Fläche bis dorthin.</summary>
+    private static StreamGeometry Edge(double x, double width, double? bottom)
     {
+        // Abstand vom Knick bis zum Beginn der Rundung: r · tan(halber Richtungswechsel), der Wechsel beträgt 76°
+        var t = Corner * Math.Tan(38 * Math.PI / 180);
+        var up = new Vector(Math.Sin(14 * Math.PI / 180), -Math.Cos(14 * Math.PI / 180)) * t;
+        var lower = new Point(x, Low);
+        var upper = new Point(x + CutWidth, High);
+        var round = new Size(Corner, Corner);
+
         var geometry = new StreamGeometry();
         using (var context = geometry.Open())
         {
-            context.BeginFigure(points[0], true, true);
-            context.PolyLineTo(points.Skip(1).ToList(), true, false);
+            context.BeginFigure(new Point(0, Low), bottom != null, bottom != null);
+            context.LineTo(new Point(lower.X - t, Low), true, false);
+            context.ArcTo(lower + up, round, 0, false, SweepDirection.Counterclockwise, true, false);
+            context.LineTo(upper - up, true, false);
+            context.ArcTo(new Point(upper.X + t, High), round, 0, false, SweepDirection.Clockwise, true, false);
+            context.LineTo(new Point(Math.Max(width, upper.X + t), High), true, false);
+            if (bottom is { } b)
+            {
+                context.LineTo(new Point(Math.Max(width, upper.X + t), b), true, false);
+                context.LineTo(new Point(0, b), true, false);
+            }
         }
         geometry.Freeze();
         return geometry;

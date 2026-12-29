@@ -603,7 +603,7 @@ public partial class MainWindow
     private RadioButton FrChip(string text, string channel, bool on, string group)
     {
         var b = new RadioButton { Content = text, GroupName = group, IsChecked = on, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 6) };
-        Ui.SetKeepCase(b, true);   // Kanal-Reiter bleiben wie geschrieben (Spielernamen)
+        if (channel != "") Ui.SetKeepCase(b, true);   // Kanal-Reiter bleiben wie geschrieben (Spielernamen)
         if (channel != "")
         {
             // Flüster-Chat: mit × schließen (Verlauf bleibt; eine neue Nachricht öffnet ihn wieder)

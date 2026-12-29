@@ -36,7 +36,7 @@ public partial class MainWindow
     private Button[] BarButtons => new[] { ReplaysButton, AdminButton, SteamPlayButton, PlayButton };
 
     /// <summary>
-    /// Schräge (24 breit) endet 36 links vom ersten sichtbaren Knopf, frühestens bei 120. Gemessen in den Koordinaten
+    /// Schräge endet 36 links vom ersten sichtbaren Knopf, frühestens bei 120. Gemessen in den Koordinaten
     /// der Leiste, stimmt daher auch gespiegelt (Arabisch) und verkleinert.
     /// </summary>
     private void UpdateBarCut()
@@ -45,7 +45,7 @@ public partial class MainWindow
         var lefts = BarButtons.Where(b => b.IsVisible && b.ActualWidth > 0)
             .Select(b => b.TranslatePoint(new Point(0, 0), BarEdge).X - Math.Tan(14 * Math.PI / 180) * b.ActualHeight / 2)
             .ToList();
-        if (lefts.Count > 0) BarEdge.CutX = Math.Max(120, lefts.Min() - 24 - 36);
+        if (lefts.Count > 0) BarEdge.CutX = Math.Max(120, lefts.Min() - Controls.StartBarEdge.CutWidth - 36);
     }
 
     private void OnSystemParameterChanged(object? sender, PropertyChangedEventArgs e)
