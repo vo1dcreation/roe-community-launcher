@@ -23,6 +23,7 @@
    <Button x:Name="NextButton" Content="{loc:T btn_next}" Click="Next_Click" Style="{StaticResource PrimaryButton}" Margin="0"/>
   </StackPanel>
 
+  <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
   <Grid>
    <!-- 0: Auswahl -->
    <StackPanel x:Name="P0">
@@ -47,8 +48,7 @@
    </StackPanel>
 
    <!-- 2: Neu installieren -->
-   <ScrollViewer x:Name="P2" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-    <StackPanel>
+   <StackPanel x:Name="P2" Visibility="Collapsed">
      <Border Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="18" Margin="0,0,0,12">
       <StackPanel>
        <TextBlock Text="{loc:T su_optA}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
@@ -68,8 +68,7 @@
        <TextBlock x:Name="ProgressText" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
       </StackPanel>
      </Border>
-    </StackPanel>
-   </ScrollViewer>
+   </StackPanel>
 
    <!-- 3: Fertig -->
    <StackPanel x:Name="P3" Visibility="Collapsed">
@@ -85,6 +84,7 @@
     </Border>
    </StackPanel>
   </Grid>
+  </ScrollViewer>
  </DockPanel>
  </Grid>
  </Border>

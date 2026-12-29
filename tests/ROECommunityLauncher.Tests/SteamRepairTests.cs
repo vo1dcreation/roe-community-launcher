@@ -26,6 +26,15 @@ public class SteamRepairTests
         Assert.False(GameFiles.CanRepairInSteam(found, Steam, System.Array.Empty<string>()));
     }
 
+    [Fact]
+    public void SteamInstall_DoesNotDependOnChangedFiles()
+    {
+        Assert.True(GameFiles.IsSteamInstall(Steam, Installs));
+        Assert.True(GameFiles.IsSteamInstall(Steam + @"\XVersion", Installs));
+        Assert.False(GameFiles.IsSteamInstall(@"D:\Games\Ring of Elysium", Installs));
+        Assert.False(GameFiles.IsSteamInstall(Steam, System.Array.Empty<string>()));
+    }
+
     [Theory]
     [InlineData(Steam + @"\")]
     [InlineData(Steam + @"\XVersion")]

@@ -95,7 +95,7 @@ public partial class MainWindow
 
     // ---------- Kompaktes Menü ----------
 
-    private bool _compact;
+    private int _compact;
     private double _uiScale = 1;
 
     /// <summary>Kleines Fenster: den ganzen Inhalt samt Titelleiste gleichmäßig verkleinern (nie vergrößern, höchstens auf 75 %).</summary>
@@ -110,18 +110,20 @@ public partial class MainWindow
         System.Windows.Shell.WindowChrome.GetWindowChrome(this).CaptionHeight = 52 * s;
     }
 
-    /// <summary>Passen Menü und Knöpfe nicht in die Höhe: Menüpunkte enger, Logo kleiner, Schriftzug aus.</summary>
+    /// <summary>Passen Menü und Knöpfe nicht in die Höhe: Menüpunkte enger, Logo kleiner, Schriftzug aus; reicht das nicht, noch eine Stufe.</summary>
     private void UpdateCompactNav()
     {
         // Höhe in normaler Darstellung: Kopf (173), Menüpunkte zu je 46, Block unten samt Abstand, Fensterrahmen (2)
-        var needed = 173 + 46 * NavTop.Children.OfType<RadioButton>().Count(r => r.Visibility == Visibility.Visible)
-            + NavBottom.Children.OfType<FrameworkElement>().Sum(e => e.DesiredSize.Height) + NavBottom.Margin.Bottom + 2;
-        var c = ActualHeight > 0 && ActualHeight / _uiScale < needed;
+        var items = NavTop.Children.OfType<RadioButton>().Count(r => r.Visibility == Visibility.Visible);
+        var bottom = NavBottom.Children.OfType<FrameworkElement>().Sum(e => e.DesiredSize.Height) + NavBottom.Margin.Bottom + 2;
+        var height = ActualHeight / _uiScale;
+        // Kompakt: Kopf 125 (Logo 80, ohne Schriftzug), Menüpunkte zu je 38
+        var c = ActualHeight <= 0 || height >= 173 + 46 * items + bottom ? 0 : height >= 125 + 38 * items + bottom ? 1 : 2;
         if (c == _compact && SideBar.Resources.Contains("NavHeight")) return;
         _compact = c;
-        SideBar.Resources["NavHeight"] = c ? 38.0 : 46.0;
-        SideLogo.Height = c ? 80 : 104;
-        SideLabel.Visibility = c ? Visibility.Collapsed : Visibility.Visible;
+        SideBar.Resources["NavHeight"] = c == 0 ? 46.0 : c == 1 ? 38.0 : 34.0;
+        SideLogo.Height = c == 0 ? 104 : c == 1 ? 80 : 60;
+        SideLabel.Visibility = c == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // ---------- Postfach-Zähler ----------

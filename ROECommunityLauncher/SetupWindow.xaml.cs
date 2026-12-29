@@ -23,6 +23,7 @@ public partial class SetupWindow : Window
     public SetupWindow(UserSettings u, LauncherConfig cfg)
     {
         InitializeComponent();
+        Height = Math.Min(700, SystemParameters.WorkArea.Height - 16);
         SourceInitialized += (_, _) => { if (WindowFrame.Apply(this)) FrameBorder.BorderThickness = new Thickness(0); };
         _u = u; _cfg = cfg;
         var stored = RoeSettings.Load();
@@ -66,6 +67,7 @@ public partial class SetupWindow : Window
     {
         if (push && _page >= 0) _history.Push(_page);
         _page = page;
+        PageScroll.ScrollToTop();
         P0.Visibility = page == 0 ? Visibility.Visible : Visibility.Collapsed;
         P1.Visibility = page == 1 ? Visibility.Visible : Visibility.Collapsed;
         P2.Visibility = page == 2 ? Visibility.Visible : Visibility.Collapsed;

@@ -1263,32 +1263,34 @@ public partial class MainWindow : Window
             }
         }
         finally { _updating = false; }
-        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
+        GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
         FolderNote.Text = problem != "" ? problem : Loc.T("folder_ok");
-        _ = UpdateRepairButtonAsync(folder);
+        _ = UpdateRepairButtonAsync();
     }
 
-    /// <summary>„In Steam reparieren“ nur zeigen, wenn Steam den aktuellen Ordner reparieren kann.</summary>
-    private async Task UpdateRepairButtonAsync(string? folder)
+    /// <summary>„In Steam reparieren“ immer zeigen, wenn der Spielordner eine Steam-Installation ist.</summary>
+    private async Task UpdateRepairButtonAsync()
     {
         RepairPanel.Visibility = Visibility.Collapsed;
-        if (folder == null) return;
+        var gameBase = _gameBase;
+        if (gameBase == "") return;
         var appId = _cfg.SteamAppId;
-        var repairable = await Task.Run(() =>
+        var steam = await Task.Run(() =>
         {
-            try { return PlayService.CanRepair(GameFiles.ChangedFiles(folder), folder, appId); }
+            try { return PlayService.IsSteamInstall(gameBase, appId); }
             catch (Exception ex) { Services.Log.Write("steam repair check: " + ex.Message); return false; }
         });
         // Inzwischen anderer Ordner gewählt: das Ergebnis gilt nicht mehr
-        if (folder != GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _)) return;
-        RepairPanel.Visibility = repairable ? Visibility.Visible : Visibility.Collapsed;
+        if (gameBase != _gameBase) return;
+        RepairPanel.Visibility = steam ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void RepairSteam_Click(object sender, RoutedEventArgs e)
     {
         if (UiTestMode.Active) { UiTestMode.Log("STEAM REPAIR blocked (no external start in UI test mode)"); return; }
-        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _);
-        if (folder == null) return;
+        // Fehlt die Programmdatei, soll die Reparatur trotzdem starten
+        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _) ?? _gameBase;
+        if (folder == "") return;
         if (_busy || _gameRunning || VoiceService.GameRunning(folder))
         {
             Dlg.Show(this, Loc.T("play_running"), Loc.T("btn_repair_steam"), MessageBoxButton.OK, MessageBoxImage.Information);

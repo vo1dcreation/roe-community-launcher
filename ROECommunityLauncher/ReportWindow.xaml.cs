@@ -24,6 +24,7 @@ public partial class ReportWindow : Window
     public ReportWindow(Window owner, string supportUrl, string server, string system, string preset = "", ReportService.TicketAccount? account = null, int myTickets = 0)
     {
         InitializeComponent();
+        MaxHeight = SystemParameters.WorkArea.Height - 16;
         Closing += (_, e) => { if (_sending) e.Cancel = true; };
         Closed += (_, _) => _closed = true;
         // Link zu „Meine Tickets“, auch wenn alle erledigt sind (der Knopf in der Seitenleiste zeigt nur offene)

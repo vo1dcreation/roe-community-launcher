@@ -106,6 +106,12 @@ public static class GameFiles
     public static bool CanRepairInSteam(IEnumerable<string> found, string client, IEnumerable<string> steamFolders)
     {
         if (!found.Any(f => !f.EndsWith("|added"))) return false;
+        return IsSteamInstall(client, steamFolders);
+    }
+
+    /// <summary>Liegt der Spielordner in einer der Steam-Installationen?</summary>
+    public static bool IsSteamInstall(string client, IEnumerable<string> steamFolders)
+    {
         static string Normalize(string folder) => GameBase(Path.GetFullPath(folder));
         var game = Normalize(client);
         return steamFolders.Any(s => string.Equals(Normalize(s), game, StringComparison.OrdinalIgnoreCase));

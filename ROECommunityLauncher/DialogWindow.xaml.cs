@@ -15,6 +15,7 @@ public partial class DialogWindow : Window
     public DialogWindow(Window? owner, string text, string title, MessageBoxButton buttons, MessageBoxImage image, MessageBoxResult defaultResult)
     {
         InitializeComponent();
+        MaxHeight = Math.Min(MaxHeight, SystemParameters.WorkArea.Height - 16);
         if (owner != null && owner.IsLoaded) Owner = owner; else WindowStartupLocation = WindowStartupLocation.CenterScreen;
         _buttons = buttons;
         TitleText.Text = title;

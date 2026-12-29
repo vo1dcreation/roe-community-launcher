@@ -215,9 +215,13 @@ public sealed class PlayService
         throw new OperationCanceledException();
     }
 
-    /// <summary>Kann Steam diese Abweichungen reparieren (auch für den Knopf in den Einstellungen)?</summary>
+    /// <summary>Kann Steam diese Abweichungen reparieren?</summary>
     public static bool CanRepair(List<string> found, string client, int appId) =>
         GameFiles.CanRepairInSteam(found, client, SteamLocator.FindInstalls(appId).Select(i => i.Path));
+
+    /// <summary>Ist der Ordner eine Steam-Installation (für den Knopf in den Einstellungen)?</summary>
+    public static bool IsSteamInstall(string client, int appId) =>
+        GameFiles.IsSteamInstall(client, SteamLocator.FindInstalls(appId).Select(i => i.Path));
 
     /// <summary>Steam die Spieldateien prüfen lassen und das melden (auch für den Knopf in den Einstellungen).</summary>
     public static void StartSteamValidate(int appId, Action<string> log)
