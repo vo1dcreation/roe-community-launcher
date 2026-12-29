@@ -4025,11 +4025,11 @@
   "ar": "هل تريد إضافته على أي حال؟"
  },
  "tk_new": {
-  "de": "Antwort auf dein Ticket {0}",
-  "en": "Reply to your ticket {0}",
-  "zh": "你的工单 {0} 有回复",
-  "ru": "Ответ на ваш тикет {0}",
-  "ar": "رد على تذكرتك {0}"
+  "de": "Neue Antwort",
+  "en": "New reply",
+  "zh": "有新回复",
+  "ru": "Новый ответ",
+  "ar": "رد جديد"
  },
  "tr_net11_h": {
   "de": "Antworten auf eigene Meldungen",
@@ -7231,11 +7231,11 @@
   "ar": "تمت إعادة تسمية الحساب في اللعبة: {0} → {1}. تم نقل الملف الشخصي والصورة الرمزية والمكافآت وصندوق البريد."
  },
  "tk_new_many": {
-  "en": "{0} new support replies",
-  "de": "{0} neue Antworten vom Support",
-  "zh": "{0} 条新的客服回复",
+  "en": "{0} new replies",
+  "de": "{0} neue Antworten",
+  "zh": "{0} 条新回复",
   "ru": "Ответы: {0}",
-  "ar": "{0} ردود جديدة من الدعم"
+  "ar": "{0} ردود جديدة"
  },
  "tk_mine_btn": {
   "en": "My tickets ({0})",

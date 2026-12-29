@@ -136,11 +136,11 @@ public partial class MainWindow
         if (!IsInitialized) return;
         var first = _ticketNew.Values.FirstOrDefault();
         SideTicketButton.Visibility = first != null ? Visibility.Visible : Visibility.Collapsed;
-        if (first != null) SideTicketText.Text = _ticketNew.Count > 1 ? Loc.T("tk_new_many", _ticketNew.Count) : Loc.T("tk_new", first.Ticket);
+        if (first != null) SideTicketText.Text = (_ticketNew.Count > 1 ? Loc.T("tk_new_many", _ticketNew.Count) : Loc.T("tk_new")).ToUpper(UiCulture);
         // Nur offene Tickets zählen: erledigte bleiben über „Problem melden“ → „Meine Tickets“ erreichbar
         var open = _ticketList.Count(t => t.Status != "closed");
         SideMyTicketsButton.Visibility = open > 0 && first == null ? Visibility.Visible : Visibility.Collapsed;
-        SideMyTicketsText.Text = Loc.T("tk_mine_btn", open);
+        SideMyTicketsText.Text = Loc.T("tk_mine_btn", open).ToUpper(UiCulture);
     }
 
     private void SideTicket_Click(object sender, RoutedEventArgs e) => ShowMyTickets();
