@@ -394,7 +394,7 @@
     <Style x:Key="NavBrandIcon" TargetType="TextBlock" BasedOn="{StaticResource NavIcon}">
       <Setter Property="FontFamily" Value="{StaticResource BrandFont}"/>
       <!-- Markenschrift sitzt höher als die Solid-Symbole -->
-      <Setter Property="Margin" Value="0,2,6,0"/>
+      <Setter Property="Margin" Value="0,2,14,0"/>
     </Style>
     <!-- Überschrift über Kästen -->
     <Style x:Key="SectionHead" TargetType="TextBlock">
