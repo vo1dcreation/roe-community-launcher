@@ -82,6 +82,7 @@ public partial class SetupWindow : Window
             2 => (Loc.T("su_step_new"), Loc.T("su_t_new")),
             _ => (Loc.T("su_step_done"), Loc.T("su_t_done"))
         };
+        TitleText.Text = TitleText.Text.ToUpper(MainWindow.UiCulture);
         if (page == 1) Scan();
         if (page == 3) SummaryGame.Text = _gameRoot ?? Loc.T("su_none");
         UpdateButtons();

@@ -65,7 +65,8 @@ public static class Toast
             {
                 WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent,
                 ShowInTaskbar = false, ShowActivated = false, Topmost = true, ResizeMode = ResizeMode.NoResize,
-                Width = 360, SizeToContent = SizeToContent.Height, Content = card, Opacity = 0, Focusable = false
+                Width = 360, SizeToContent = SizeToContent.Height, Content = card, Opacity = 0, Focusable = false,
+                FontFamily = (FontFamily)Application.Current.FindResource("AppFont")
             };
             card.MouseLeftButtonUp += (_, _) => { w.Close(); onClick?.Invoke(); };
             w.Closed += (_, _) => { Open.Remove(w); Arrange(); };
