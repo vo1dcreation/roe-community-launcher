@@ -16,7 +16,7 @@ public class DatesTests
 
     [Theory]
     [InlineData("en", "Tue, 29 Sep")]
-    [InlineData("de", "Di., 29.09.")]
+    [InlineData("de", "Di, 29.09.")]
     [InlineData("ru", "вт, 29.09")]
     [InlineData("zh", "周二 09/29")]
     public void DayShort_HasNoYear(string lang, string expected) => Assert.Equal(expected, Dates.DayShort(Sep, lang));
@@ -33,7 +33,7 @@ public class DatesTests
     public void Weekday_HasYear()
     {
         Assert.Equal("Tue, 29 Sep 2026", Dates.Weekday(Sep, "en"));
-        Assert.Equal("Di., 29.09.2026", Dates.Weekday(Sep, "de"));
+        Assert.Equal("Di, 29.09.2026", Dates.Weekday(Sep, "de"));
     }
 
     [Fact]

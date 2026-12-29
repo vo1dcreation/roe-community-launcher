@@ -25,7 +25,7 @@ public static class Dates
         var l = lang ?? Loc.Lang;
         return l switch
         {
-            "de" => $"{date.ToString("ddd", Culture(l))}, {date.ToString("dd'.'MM'.'", Inv)}",
+            "de" => $"{date.ToString("ddd", Culture(l)).TrimEnd('.')}, {date.ToString("dd'.'MM'.'", Inv)}",
             "ru" => $"{date.ToString("ddd", Culture(l))}, {date.ToString("dd'.'MM", Inv)}",
             "zh" => $"{date.ToString("ddd", Culture(l))} {date.ToString("MM'/'dd", Inv)}",
             "ar" => $"{date.ToString("ddd", Culture(l))}, {date.ToString(Regex.Replace(Culture(l).DateTimeFormat.ShortDatePattern, "[^Md]*y+[^Md]*", ""), Culture(l))}",
@@ -37,7 +37,7 @@ public static class Dates
     public static string Weekday(DateTime date, string? lang = null)
     {
         var l = lang ?? Loc.Lang;
-        return $"{date.ToString("ddd", l is "de" or "zh" or "ru" or "ar" ? Culture(l) : Inv)}, {Day(date, l)}";
+        return $"{date.ToString("ddd", l is "de" or "zh" or "ru" or "ar" ? Culture(l) : Inv).TrimEnd('.')}, {Day(date, l)}"; // je nach Windows „Di“ oder „Di.“
     }
 
     public static string MonthYear(DateTime date, string? lang = null)
