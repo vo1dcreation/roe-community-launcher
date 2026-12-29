@@ -22,10 +22,10 @@ public sealed class StartBarEdge : Grid
             new PropertyMetadata(450.0, (d, _) => ((StartBarEdge)d).Rebuild()));
 
     // Linie: untere und obere Höhe (Mitte), Stärke, Eckenradius (klein, damit die Neigung zu sehen bleibt)
-    internal const double Low = 30.75, High = 0.75, Thickness = 1.5, Corner = 4;
+    internal const double Low = 30.75, High = 0.75, Thickness = 1.5, Corner = 5;
 
-    /// <summary>Breite der Schräge: gleiche Neigung wie die Knöpfe (14°).</summary>
-    public static readonly double CutWidth = (Low - High) * Math.Tan(14 * Math.PI / 180);
+    /// <summary>Breite der Schräge: Neigung der Knöpfe (14°), unten 1 px weiter außen, damit sie trotz der Rundungen so schräg wirkt.</summary>
+    public static readonly double CutWidth = (Low - High) * Math.Tan(14 * Math.PI / 180) + 1;
 
     // Fortschritt des Lauflichts (0..1); unabhängig von der Breite, damit die Animation beim Vergrößern weiterläuft
     private static readonly DependencyProperty RunProperty =
@@ -164,9 +164,11 @@ public sealed class StartBarEdge : Grid
     /// <summary>Kante mit zwei runden Knicken; mit <paramref name="bottom"/> geschlossen als Fläche bis dorthin.</summary>
     private static StreamGeometry Edge(double x, double width, double? bottom)
     {
-        // Abstand vom Knick bis zum Beginn der Rundung: r · tan(halber Richtungswechsel), der Wechsel beträgt 76°
-        var t = Corner * Math.Tan(38 * Math.PI / 180);
-        var up = new Vector(Math.Sin(14 * Math.PI / 180), -Math.Cos(14 * Math.PI / 180)) * t;
+        // Abstand vom Knick bis zum Beginn der Rundung: r · tan(halber Richtungswechsel)
+        var t = Corner * Math.Tan(Math.Atan2(Low - High, CutWidth) / 2);
+        var up = new Vector(CutWidth, High - Low);
+        up.Normalize();
+        up *= t;
         var lower = new Point(x, Low);
         var upper = new Point(x + CutWidth, High);
         var round = new Size(Corner, Corner);
