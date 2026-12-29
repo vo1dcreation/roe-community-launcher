@@ -97,8 +97,8 @@ public partial class MainWindow
         var c = ActualHeight > 0 && ActualHeight < 880;
         if (c == _compact && SideBar.Resources.Contains("NavPad")) return;
         _compact = c;
-        SideBar.Resources["NavPad"] = c ? new Thickness(18, 8, 18, 8) : new Thickness(18, 14, 18, 14);
-        SideLogo.Height = c ? 70 : 104;
+        SideBar.Resources["NavPad"] = c ? new Thickness(20, 5, 20, 5) : new Thickness(20, 11, 20, 11);
+        SideLogo.Height = c ? 64 : 104;
         SideLabel.Visibility = c ? Visibility.Collapsed : Visibility.Visible;
     }
 

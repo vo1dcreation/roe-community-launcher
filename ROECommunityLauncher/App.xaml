@@ -1,7 +1,8 @@
 <Application x:Class="ROECommunityLauncher.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:ROECommunityLauncher">
   <Application.Resources>
-    <!-- Schrift: Eurostile, wenn installiert; sonst Bahnschrift (in Windows 10/11 enthalten), dann Segoe UI -->
-    <FontFamily x:Key="AppFont">Eurostile, Bahnschrift, Segoe UI</FontFamily>
+    <!-- Schrift: Sofia Sans Condensed (SIL OFL 1.1), eingebettet unter Assets/Fonts; sonst Bahnschrift, dann Segoe UI.
+         Chinesisch und Arabisch kommen aus den Systemschriften. Relativer Pfad, weil Kommas in einer pack-URI die Liste trennen würden. -->
+    <FontFamily x:Key="AppFont">./Assets/Fonts/#Sofia Sans Condensed, Bahnschrift, Segoe UI</FontFamily>
     <!-- Symbole: Font Awesome Free 6.7.2 (Schrift: SIL OFL 1.1, Symbole: CC BY 4.0), eingebettet unter Assets/Fonts -->
     <FontFamily x:Key="IconFont">pack://application:,,,/Assets/Fonts/#Font Awesome 6 Free Solid</FontFamily>
     <FontFamily x:Key="BrandFont">pack://application:,,,/Assets/Fonts/#Font Awesome 6 Brands Regular</FontFamily>
@@ -9,22 +10,30 @@
     <!-- Farben (Orange aus dem RoE-Logo) -->
     <SolidColorBrush x:Key="OrangeBrush" Color="#FF9900"/>
     <SolidColorBrush x:Key="OrangeHoverBrush" Color="#FFA21A"/>
-    <SolidColorBrush x:Key="BgBrush" Color="#080D14"/>
-    <SolidColorBrush x:Key="PanelBrush" Color="#B30E1621"/>
-    <SolidColorBrush x:Key="LineBrush" Color="#2EFFFFFF"/>
-    <SolidColorBrush x:Key="MutedBrush" Color="#9FB0C3"/>
+    <SolidColorBrush x:Key="BgBrush" Color="#070C13"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#ED090E15"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#1AFFFFFF"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#98A1AD"/>
     <SolidColorBrush x:Key="InkBrush" Color="#0A0F16"/>
+    <SolidColorBrush x:Key="ButtonBrush" Color="#161D26"/>
+    <SolidColorBrush x:Key="ButtonLineBrush" Color="#24FFFFFF"/>
+    <SolidColorBrush x:Key="ChipBrush" Color="#161D26"/>
+    <SolidColorBrush x:Key="SelectBrush" Color="#33270F"/>
+    <SolidColorBrush x:Key="SelectLineBrush" Color="#8CFF9900"/>
+
+    <!-- Zwei schräge Balken vor Überschriften (20 x 10), als Path mit Fill="{StaticResource OrangeBrush}" -->
+    <Geometry x:Key="SlashGeometry">M5,0 L10,0 5.6,10 0,10 Z M15,0 L20,0 15,10 10,10 Z</Geometry>
 
     <!-- Standard-Button: Glas -->
     <Style TargetType="Button">
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Foreground" Value="White"/>
-      <Setter Property="Background" Value="#26FFFFFF"/>
-      <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+      <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource ButtonLineBrush}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Padding" Value="18,10"/>
       <Setter Property="Margin" Value="0,0,8,0"/>
-      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -33,7 +42,7 @@
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#40FFFFFF"/><Setter TargetName="Bd" Property="BorderBrush" Value="#66FF9900"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#222B36"/><Setter TargetName="Bd" Property="BorderBrush" Value="#66FF9900"/></Trigger>
               <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="#59FFFFFF"/></Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4"/></Trigger>
             </ControlTemplate.Triggers>
@@ -66,15 +75,22 @@
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
       <Setter Property="FontWeight" Value="Black"/>
-      <Setter Property="FontSize" Value="22"/>
+      <Setter Property="FontSize" Value="28"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Grid>
-              <Border CornerRadius="5" x:Name="Bd" Background="{StaticResource OrangeBrush}" RenderTransformOrigin="0.5,0.5">
+              <Border CornerRadius="5" x:Name="Bd" RenderTransformOrigin="0.5,0.5">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FFB340" Offset="0"/>
+                    <GradientStop Color="#FF9900" Offset="0.55"/>
+                    <GradientStop Color="#E88600" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
                 <Border.RenderTransform><SkewTransform AngleX="-14"/></Border.RenderTransform>
-                <Border.Effect><DropShadowEffect Color="#FF9900" BlurRadius="26" ShadowDepth="0" Opacity="0.45"/></Border.Effect>
+                <Border.Effect><DropShadowEffect Color="#FF9900" BlurRadius="30" ShadowDepth="0" Opacity="0.35"/></Border.Effect>
               </Border>
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
@@ -104,7 +120,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Grid>
-              <Border x:Name="Bd" CornerRadius="5" Background="#14FFFFFF" BorderBrush="#4DFFFFFF" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+              <Border x:Name="Bd" CornerRadius="5" Background="{StaticResource ButtonBrush}" BorderBrush="{StaticResource ButtonLineBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform><SkewTransform AngleX="-14"/></Border.RenderTransform>
               </Border>
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -124,7 +140,7 @@
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontSize" Value="13"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
@@ -158,25 +174,37 @@
     </Style>
 
     <!-- Navigation (Abstand wird bei niedrigen Fenstern kleiner, siehe MainWindow.UpdateCompactNav) -->
-    <Thickness x:Key="NavPad">18,14</Thickness>
+    <Thickness x:Key="NavPad">20,11</Thickness>
     <Style TargetType="RadioButton">
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-      <Setter Property="Foreground" Value="#C7D2DF"/>
-      <Setter Property="FontWeight" Value="SemiBold"/>
-      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="#C2C8D0"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="16"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="{DynamicResource NavPad}">
-              <ContentPresenter VerticalAlignment="Center"/>
-            </Border>
+            <Grid>
+              <Border x:Name="Bd" Background="Transparent" Padding="{DynamicResource NavPad}">
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Bar" Width="3" HorizontalAlignment="Left" Margin="0,7" CornerRadius="0,2,2,0" Background="{StaticResource OrangeBrush}" Visibility="Collapsed"/>
+            </Grid>
             <ControlTemplate.Triggers>
-              <!-- Hover bis an die Kante: die (sonst unsichtbare) 3-px-Leiste links bekommt dieselbe Farbe -->
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/><Setter TargetName="Bd" Property="BorderBrush" Value="#14FFFFFF"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#0BFFFFFF"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#26FF9900"/>
-                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
+                <Setter TargetName="Bd" Property="Background">
+                  <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                      <GradientStop Color="#29FF9900" Offset="0"/>
+                      <GradientStop Color="#00FF9900" Offset="0.85"/>
+                    </LinearGradientBrush>
+                  </Setter.Value>
+                </Setter>
+                <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
                 <Setter Property="Foreground" Value="White"/>
               </Trigger>
             </ControlTemplate.Triggers>
@@ -198,14 +226,15 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ListBoxItem">
-            <Border CornerRadius="5" x:Name="Bd" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="14,10" Margin="0,0,0,4">
+            <Border CornerRadius="5" x:Name="Bd" Background="#161D26" BorderBrush="Transparent" BorderThickness="1" Padding="14,10" Margin="0,0,0,4">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/></Trigger>
               <Trigger Property="IsSelected" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#33FF9900"/>
-                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource SelectBrush}"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource SelectLineBrush}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -304,6 +333,15 @@
       <Setter Property="Margin" Value="0,0,0,14"/>
       <Setter Property="CornerRadius" Value="5"/>
     </Style>
+    <!-- Kurze orange Linie oben an einer Karte: als Rectangle neben die Karte in dasselbe Grid legen -->
+    <Style x:Key="BoxLine" TargetType="Rectangle">
+      <Setter Property="Width" Value="56"/>
+      <Setter Property="Height" Value="2"/>
+      <Setter Property="Fill" Value="{StaticResource OrangeBrush}"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="VerticalAlignment" Value="Top"/>
+      <Setter Property="IsHitTestVisible" Value="False"/>
+    </Style>
     <Style x:Key="Icon" TargetType="TextBlock">
       <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
       <Setter Property="FontSize" Value="13"/>
@@ -314,8 +352,29 @@
     <Style x:Key="BrandIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
       <Setter Property="FontFamily" Value="{StaticResource BrandFont}"/>
     </Style>
+    <!-- Symbole im Menü: grau, weiß beim Darüberfahren, orange auf der aktiven Seite -->
+    <Style x:Key="NavIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+      <Setter Property="Foreground" Value="#8B939E"/>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=RadioButton}}" Value="True">
+          <Setter Property="Foreground" Value="White"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}}" Value="True">
+          <Setter Property="Foreground" Value="{StaticResource OrangeBrush}"/>
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="NavBrandIcon" TargetType="TextBlock" BasedOn="{StaticResource NavIcon}">
+      <Setter Property="FontFamily" Value="{StaticResource BrandFont}"/>
+    </Style>
+    <!-- Überschrift über Kästen -->
+    <Style x:Key="SectionHead" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
     <Style x:Key="SectionLabel" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontSize" Value="14"/>
       <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="Foreground" Value="{StaticResource OrangeBrush}"/>
       <Setter Property="Margin" Value="0,0,0,10"/>
@@ -393,8 +452,8 @@
 
     <!-- Kennzahl-Beschriftung -->
     <Style x:Key="StatLabel" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="10"/>
-      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
     </Style>
     <!-- Tooltips im Launcher-Design -->
@@ -502,7 +561,7 @@
     <!-- Kleine Symbolknöpfe oben rechts (Roadmap, Einstellungen, Transparenz); Tag="on" = aktive Seite -->
     <Style x:Key="TopIcon" TargetType="Button">
       <Setter Property="Width" Value="38"/>
-      <Setter Property="Height" Value="34"/>
+      <Setter Property="Height" Value="32"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Foreground" Value="#A9B6C4"/>
       <Setter Property="Template">

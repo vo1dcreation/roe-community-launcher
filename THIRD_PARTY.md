@@ -16,8 +16,10 @@ Dateiformate (`roe-join.json`, `accounts.json`, `server.pin`, `backup.json`) und
 Im Logo stecken die Schriften „Feature“ (nur nicht kommerziell, funtypefonts.com) und Russo One (SIL Open Font License), jeweils als Pfade, nicht als Schriftdatei.
 „Ring of Elysium“ ist eine Marke von Tencent; RoE OS ist ein nicht kommerzielles Community-Projekt.
 
-## Schrift
-Eurostile wird verwendet, wenn sie auf dem Computer installiert ist (lizenzpflichtig, nicht enthalten); sonst Bahnschrift bzw. Segoe UI aus Windows.
+## Sofia Sans Condensed
+Schrift der Oberfläche (`ROECommunityLauncher/Assets/Fonts/SofiaSansCondensed-*.ttf`), eingebettet; feste Schnitte, aus der variablen Schrift erzeugt.
+Von Lettersoup – https://github.com/lettersoup/Sofia-Sans · Lizenz: SIL Open Font License 1.1 (siehe `Assets/Fonts/SofiaSans-LICENSE.txt`).
+Für Zeichen, die sie nicht enthält (z. B. Chinesisch, Arabisch), werden die Schriften aus Windows verwendet.
 
 ## Font Awesome Free 6.7.2
 Symbole in Navigation und Knöpfen (`ROECommunityLauncher/Assets/Fonts/fa-solid-900.otf`, `fa-brands-400.otf`), eingebettet als Schrift.

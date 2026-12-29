@@ -8,10 +8,20 @@ namespace ROECommunityLauncher;
 /// <list type="bullet">
 /// <item><c>Ui.Radius</c>: Eckenradius für Knöpfe (Standard 5).</item>
 /// <item><c>Ui.Clip</c>: schneidet Inhalt (z. B. Titelbilder) mit abgerundeten Ecken zu, damit nichts über die Rundung hinausragt.</item>
+/// <item><c>Ui.UpperText</c>: setzt den Text eines TextBlocks in Großbuchstaben, auch nach einem Sprachwechsel.</item>
 /// </list>
 /// </summary>
 public static class Ui
 {
+    public static readonly DependencyProperty UpperTextProperty = DependencyProperty.RegisterAttached(
+        "UpperText", typeof(string), typeof(Ui), new PropertyMetadata(null, (d, e) =>
+        {
+            if (d is System.Windows.Controls.TextBlock t) t.Text = (e.NewValue as string)?.ToUpper(System.Globalization.CultureInfo.CurrentCulture) ?? "";
+        }));
+
+    public static string? GetUpperText(DependencyObject o) => (string?)o.GetValue(UpperTextProperty);
+    public static void SetUpperText(DependencyObject o, string? v) => o.SetValue(UpperTextProperty, v);
+
     public static readonly DependencyProperty RadiusProperty = DependencyProperty.RegisterAttached(
         "Radius", typeof(CornerRadius), typeof(Ui),
         new FrameworkPropertyMetadata(new CornerRadius(5), FrameworkPropertyMetadataOptions.Inherits));
