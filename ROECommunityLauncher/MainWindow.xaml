@@ -7,7 +7,7 @@
         xmlns:ctl="clr-namespace:ROECommunityLauncher.Controls"
         Title="RoE Community Launcher" Icon="/Assets/app.ico" Height="900" Width="1440"
         ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BgBrush}" Foreground="White" FontFamily="{StaticResource AppFont}"
+        Background="{StaticResource BgBrush}" Foreground="White" FontFamily="{StaticResource AppFont}" FontSize="15"
         UseLayoutRounding="True" SnapsToDevicePixels="True" FlowDirection="{Binding Flow, Source={x:Static loc:Loc.I}}">
  <WindowChrome.WindowChrome>
   <WindowChrome CaptionHeight="52" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
@@ -109,9 +109,9 @@
        </Button>
        <Rectangle Height="1" Fill="#1FFFFFFF" Margin="0,0,0,16"/>
        <TextBlock Text="{loc:T side_credit}" Style="{StaticResource StatLabel}"/>
-       <Button Content="vo1dhaX" Style="{StaticResource LinkButton}" FontSize="15" FontWeight="SemiBold" Foreground="White" Click="Creator_Click" HorizontalAlignment="Left" Margin="0,3,0,12" ToolTip="https://www.void-creation.de"/>
+       <Button Content="vo1dhaX" Style="{StaticResource LinkButton}" ui:Ui.KeepCase="True" FontSize="15" FontWeight="SemiBold" Foreground="White" Click="Creator_Click" HorizontalAlignment="Left" Margin="0,3,0,12" ToolTip="https://www.void-creation.de"/>
        <TextBlock Text="{loc:T side_tech}" Style="{StaticResource StatLabel}"/>
-       <Button Content="&#x200E;Barrufet (mschnati)&#x200E;" Style="{StaticResource LinkButton}" FontSize="15" FontWeight="SemiBold" Foreground="White" Click="Tech_Click" HorizontalAlignment="Left" Margin="0,3,0,14" ToolTip="https://github.com/mschnati"/>
+       <Button Content="&#x200E;Barrufet (mschnati)&#x200E;" Style="{StaticResource LinkButton}" ui:Ui.KeepCase="True" FontSize="15" FontWeight="SemiBold" Foreground="White" Click="Tech_Click" HorizontalAlignment="Left" Margin="0,3,0,14" ToolTip="https://github.com/mschnati"/>
        <TextBlock x:Name="VersionText" Foreground="#718396" FontSize="12" FontWeight="Bold"/>
       </StackPanel>
       <Grid/>
@@ -183,60 +183,62 @@
 
      <!-- ===== FREUNDESLEISTE (rechts, über allen Seiten) ===== -->
      <Border x:Name="SocialPanel" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed" Panel.ZIndex="10" HorizontalAlignment="Right" VerticalAlignment="Stretch"
-             Width="420" Margin="0,56,14,14" Background="#F20B1118" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="4" Padding="0">
+             Width="420" Margin="0,56,14,14" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="5" Padding="0">
       <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.55" Color="Black"/></Border.Effect>
+      <Grid>
+      <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
       <DockPanel Margin="16,14,16,14">
        <!-- Kopf: eigenes Profil -->
        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
         <Button DockPanel.Dock="Right" Click="SocialPill_Click" Padding="8,5" VerticalAlignment="Top" ToolTip="{loc:T sp_close}" AutomationProperties.Name="{loc:T sp_close}">
-         <TextBlock Text="&#xf054;" Style="{StaticResource Icon}" FontSize="11" Margin="0"/>
+         <TextBlock Text="&#xf054;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/>
         </Button>
         <Grid x:Name="SpAvatarHost" Width="38" Height="38" Margin="0,0,10,0" Cursor="Hand" Background="Transparent" MouseLeftButtonUp="SpAvatar_Click" ToolTip="{loc:T av_change}">
-         <Rectangle x:Name="SpAvatar" Fill="#2A3746" RadiusX="7" RadiusY="7"/>
-         <TextBlock x:Name="SpInitial" FontSize="16" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         <Rectangle x:Name="SpAvatar" Fill="#2A3746" RadiusX="5" RadiusY="5"/>
+         <TextBlock x:Name="SpInitial" FontSize="18" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          <Ellipse Width="11" Height="11" Fill="#7FD6A0" Stroke="#0B1118" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         </Grid>
         <StackPanel VerticalAlignment="Center" Cursor="Hand" Background="Transparent" MouseLeftButtonUp="SpProfile_Click" ToolTip="{loc:T prf_mine}">
-         <TextBlock x:Name="SpName" FontWeight="Black" FontSize="14" TextTrimming="CharacterEllipsis"/>
-         <TextBlock x:Name="SpStatus" FontSize="11" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+         <TextBlock x:Name="SpName" FontWeight="Black" FontSize="16" TextTrimming="CharacterEllipsis"/>
+         <TextBlock x:Name="SpStatus" FontSize="13" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
        </DockPanel>
        <!-- Eigenes Profil und Postfach -->
        <UniformGrid x:Name="SpProfileRow" DockPanel.Dock="Top" Columns="2" Margin="0,0,0,12" Visibility="Collapsed">
         <Button Click="SpProfile_Click" Padding="10,7" Margin="0,0,6,0">
-         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2bb;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_mine_edit}" FontWeight="Bold" FontSize="12"/></StackPanel>
+         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2bb;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock ui:Ui.UpperText="{loc:T prf_mine_edit}" FontWeight="Bold" FontSize="14"/></StackPanel>
         </Button>
         <Button Click="MailPill_Click" Padding="10,7" Margin="6,0,0,0">
-         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T mbx_open}" FontWeight="Bold" FontSize="12"/>
-          <Border x:Name="SpMailBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="6,0,0,0"><TextBlock x:Name="SpMailBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock ui:Ui.UpperText="{loc:T mbx_open}" FontWeight="Bold" FontSize="14"/>
+          <Border x:Name="SpMailBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="5" MinWidth="14" Height="14" Padding="3,0" Margin="6,0,0,0"><TextBlock x:Name="SpMailBadgeText" FontSize="11" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
          </StackPanel>
         </Button>
        </UniformGrid>
        <!-- Reiter -->
-       <Border DockPanel.Dock="Top" Background="#14FFFFFF" CornerRadius="3" Padding="4" Margin="0,0,0,12">
+       <Border DockPanel.Dock="Top" Background="{StaticResource ButtonBrush}" CornerRadius="5" Padding="4" Margin="0,0,0,12">
         <UniformGrid Columns="3">
          <RadioButton x:Name="SpTabList" GroupName="sptab" IsChecked="True" Click="SpTab_Click" Tag="list" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_list}" AutomationProperties.Name="{loc:T sp_tab_list}"><TextBlock Text="&#xf0ca;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/></RadioButton>
          <RadioButton x:Name="SpTabChat" GroupName="sptab" Click="SpTab_Click" Tag="chat" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_chat}" AutomationProperties.Name="{loc:T sp_tab_chat}">
           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf086;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/>
            <Ellipse x:Name="SpChatDot" Visibility="Collapsed" Width="7" Height="7" Fill="{StaticResource OrangeBrush}" Margin="5,0,0,0" VerticalAlignment="Center" ToolTip="{loc:T chat_world_new}"/>
-           <Border x:Name="SpChatBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpChatBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+           <Border x:Name="SpChatBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="5" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpChatBadgeText" FontSize="11" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
           </StackPanel>
          </RadioButton>
          <RadioButton x:Name="SpTabAdd" GroupName="sptab" Click="SpTab_Click" Tag="add" Style="{StaticResource SpTab}" ToolTip="{loc:T sp_tab_add}" AutomationProperties.Name="{loc:T sp_tab_add}">
           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}" FontSize="14" Margin="0"/>
-           <Border x:Name="SpReqBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpReqBadgeText" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+           <Border x:Name="SpReqBadge" Visibility="Collapsed" Background="{StaticResource OrangeBrush}" CornerRadius="5" MinWidth="14" Height="14" Padding="3,0" Margin="5,0,0,0"><TextBlock x:Name="SpReqBadgeText" FontSize="11" FontWeight="Black" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
           </StackPanel>
          </RadioButton>
         </UniformGrid>
        </Border>
-       <TextBlock x:Name="SpProblem" DockPanel.Dock="Top" Foreground="#E5A04D" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+       <TextBlock x:Name="SpProblem" DockPanel.Dock="Top" Foreground="#E5A04D" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
        <Grid>
         <!-- Freunde -->
         <DockPanel x:Name="SpListView">
          <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
           <TextBox x:Name="SpSearch" Padding="30,8,10,8" TextChanged="SpSearch_TextChanged" AutomationProperties.Name="{loc:T sp_search}"/>
-          <TextBlock Text="&#xf002;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
-          <TextBlock x:Name="SpSearchHint" Text="{loc:T sp_search}" Foreground="#5C6B7A" FontSize="12" Margin="30,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          <TextBlock Text="&#xf002;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          <TextBlock x:Name="SpSearchHint" Text="{loc:T sp_search}" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="30,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
          </Grid>
          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SpFriendsHost" Margin="0,0,12,0"/></ScrollViewer>
         </DockPanel>
@@ -245,27 +247,28 @@
          <WrapPanel x:Name="SpChannelHost" DockPanel.Dock="Top" Margin="0,0,0,8"/>
          <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
           <DockPanel>
-           <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Tag="panel" Padding="12,8" Margin="6,0,0,0" ToolTip="{loc:T chat_send}" AutomationProperties.Name="{loc:T chat_send}"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
+           <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Tag="panel" Padding="12,8" Margin="6,0,0,0" ToolTip="{loc:T chat_send}" AutomationProperties.Name="{loc:T chat_send}"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="13" Margin="0"/></Button>
            <TextBox x:Name="SpChatInput" MaxLength="300" KeyDown="ChatInput_KeyDown" Tag="panel"/>
           </DockPanel>
-          <TextBlock x:Name="SpChatHint" Foreground="#718396" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+          <TextBlock x:Name="SpChatHint" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0"/>
          </StackPanel>
          <ScrollViewer x:Name="SpChatScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SpChatHost" Margin="0,0,12,0"/></ScrollViewer>
         </DockPanel>
         <!-- Hinzufügen -->
         <ScrollViewer x:Name="SpAddView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
          <StackPanel>
-          <TextBlock Text="{loc:T fr_add_label}" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+          <TextBlock ui:Ui.UpperText="{loc:T fr_add_label}" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
           <DockPanel Margin="0,0,0,6">
-           <Button DockPanel.Dock="Right" Click="FriendAdd_Click" Tag="panel" Padding="12,6" FontSize="11" Margin="8,0,0,0" Content="{loc:T fr_add}"/>
+           <Button DockPanel.Dock="Right" Click="FriendAdd_Click" Tag="panel" Padding="12,6" FontSize="13" Margin="8,0,0,0" Content="{loc:T fr_add}"/>
            <TextBox x:Name="SpAddBox" MaxLength="32" KeyDown="FriendAddBox_KeyDown" Tag="panel" ToolTip="{loc:T fr_add_tip}"/>
           </DockPanel>
-          <TextBlock x:Name="SpAddStatus" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
+          <TextBlock x:Name="SpAddStatus" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,6"/>
           <StackPanel x:Name="SpAddHost"/>
          </StackPanel>
         </ScrollViewer>
        </Grid>
       </DockPanel>
+      </Grid>
      </Border>
 
      <!-- ===== SPIELEN ===== -->
@@ -747,33 +750,36 @@
        <!-- Übersicht: Kacheln -->
        <StackPanel x:Name="NewsOverview">
         <DockPanel Margin="0,0,14,4">
-         <Button x:Name="NewsRefreshButton" DockPanel.Dock="Right" Click="NewsRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
-         <TextBlock Text="{loc:T news_title}" FontSize="34" FontWeight="Black"/>
+         <Button x:Name="NewsRefreshButton" DockPanel.Dock="Right" Click="NewsRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
+         <TextBlock ui:Ui.UpperText="{loc:T news_title}" FontSize="38" FontWeight="Black"/>
         </DockPanel>
-        <TextBlock Text="{loc:T news_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,4"/>
-        <TextBlock x:Name="NewsSourceText" Foreground="#718396" FontSize="11" Margin="0,0,0,18"/>
+        <TextBlock Text="{loc:T news_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" Margin="0,0,0,4"/>
+        <TextBlock x:Name="NewsSourceText" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,18"/>
         <TextBlock x:Name="NewsEmpty" Text="{loc:T news_empty}" Foreground="{StaticResource MutedBrush}" Visibility="Collapsed"/>
         <ItemsControl x:Name="NewsList">
-         <ItemsControl.ItemsPanel><ItemsPanelTemplate><ctl:AutoGrid MinItemWidth="290" MaxColumns="5"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+         <!-- 3 Spalten bei 1440 Breite; Titelbild fast 16:9 -->
+         <ItemsControl.ItemsPanel><ItemsPanelTemplate><ctl:AutoGrid MinItemWidth="340" MaxColumns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
          <ItemsControl.ItemTemplate>
           <DataTemplate>
-           <Button Style="{StaticResource TileButton}" Click="NewsTile_Click" Margin="0,0,14,14" Height="348">
+           <Grid Margin="0,0,14,14">
+           <Button Style="{StaticResource TileButton}" Click="NewsTile_Click" Margin="0" Height="358">
             <DockPanel>
-             <!-- Titelbild mit Typ oben links, Verlauf und Farbkante unten -->
-             <Grid DockPanel.Dock="Top" Height="164" ClipToBounds="True">
+             <!-- Titelbild (16:9) mit Typ oben rechts (links sitzt das Logo im Bild), Verlauf und Farbkante unten -->
+             <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
               <Border Background="{Binding Accent}" Opacity="0.14"/>
               <TextBlock Text="&#xf1ea;" Style="{StaticResource Icon}" Margin="0" FontSize="46" Foreground="#33FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               <Image FlowDirection="LeftToRight" Source="{Binding Cover}" Visibility="{Binding CoverVisibility}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-              <Border VerticalAlignment="Bottom" Height="70">
-               <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#D90E1621" Offset="1"/></LinearGradientBrush></Border.Background>
+              <Border VerticalAlignment="Bottom" Height="24">
+               <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#000E1621" Offset="0"/><GradientStop Color="#80090E15" Offset="1"/></LinearGradientBrush></Border.Background>
               </Border>
-              <StackPanel Orientation="Horizontal" Margin="12,12,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
-               <Border Style="{StaticResource Chip}" Background="{Binding Accent}" CornerRadius="5" Padding="9,4">
+              <!-- FlowDirection fest: auch bei Arabisch rechts, weil das Logo im Bild links bleibt -->
+              <StackPanel FlowDirection="LeftToRight" Orientation="Horizontal" Margin="0,10,10,0" VerticalAlignment="Top" HorizontalAlignment="Right">
+               <Border Style="{StaticResource Chip}" Background="{Binding Accent}" CornerRadius="5" Padding="9,4" Margin="0">
                 <Border.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.5" Color="Black"/></Border.Effect>
-                <TextBlock Text="{Binding TypeLabel}" FontSize="9" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
+                <TextBlock Text="{Binding TypeLabel}" FontSize="11" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
                </Border>
-               <Border CornerRadius="5" Background="#CC0E1621" Padding="7,3" VerticalAlignment="Center" Visibility="{Binding PinnedVisibility}" ToolTip="{Binding PinnedLabel}">
-                <TextBlock Text="&#xf08d;" Style="{StaticResource Icon}" Margin="0" FontSize="10" Foreground="{StaticResource OrangeBrush}"/>
+               <Border CornerRadius="5" Background="{StaticResource PanelBrush}" Padding="7,3" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding PinnedVisibility}" ToolTip="{Binding PinnedLabel}">
+                <TextBlock Text="&#xf08d;" Style="{StaticResource Icon}" Margin="0" FontSize="11" Foreground="{StaticResource OrangeBrush}"/>
                </Border>
               </StackPanel>
               <Border Height="3" VerticalAlignment="Bottom" Background="{Binding Accent}"/>
@@ -781,34 +787,34 @@
              <!-- Fuß: Weiterlesen und Datum -->
              <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-               <TextBlock Text="&#xf133;" Style="{StaticResource Icon}" FontSize="10" Margin="0,0,6,2" Foreground="#718396"/>
-               <TextBlock Text="{Binding ShortDate}" Foreground="#8C9BAB" FontSize="11" VerticalAlignment="Center"/>
+               <TextBlock Text="&#xf133;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2" Foreground="{StaticResource MutedBrush}"/>
+               <TextBlock Text="{Binding ShortDate}" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center"/>
               </StackPanel>
               <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="12,6">
                <Border.Style>
                 <Style TargetType="Border">
-                 <Setter Property="Background" Value="#1FFF9900"/>
-                 <Setter Property="BorderBrush" Value="#80FF9900"/>
-                 <Setter Property="TextElement.Foreground" Value="{StaticResource OrangeBrush}"/>
+                 <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
+                 <Setter Property="BorderBrush" Value="{StaticResource ButtonLineBrush}"/>
                  <Style.Triggers>
                   <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
-                   <Setter Property="Background" Value="{StaticResource OrangeBrush}"/>
-                   <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
-                   <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+                   <Setter Property="Background" Value="#222B36"/>
+                   <Setter Property="BorderBrush" Value="#66FF9900"/>
                   </DataTrigger>
                  </Style.Triggers>
                 </Style>
                </Border.Style>
-               <TextBlock Text="{Binding ReadLabel}" FontSize="11" FontWeight="Bold"/>
+               <TextBlock ui:Ui.UpperText="{Binding ReadLabel}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
               </Border>
              </DockPanel>
              <!-- Titel und Anriss -->
              <StackPanel Margin="16,14,16,10">
-              <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="44" LineHeight="21" LineStackingStrategy="BlockLineHeight"/>
-              <TextBlock Text="{Binding Excerpt}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" LineHeight="18" LineStackingStrategy="BlockLineHeight" Margin="0,7,0,0" Visibility="{Binding BodyVisibility}"/>
+              <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="48" LineHeight="24" LineStackingStrategy="BlockLineHeight"/>
+              <TextBlock Text="{Binding Excerpt}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="44" LineHeight="22" LineStackingStrategy="BlockLineHeight" Margin="0,7,0,0" Visibility="{Binding BodyVisibility}"/>
              </StackPanel>
             </DockPanel>
            </Button>
+           <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+           </Grid>
           </DataTemplate>
          </ItemsControl.ItemTemplate>
         </ItemsControl>
@@ -818,8 +824,8 @@
 
        <!-- Artikel -->
        <StackPanel x:Name="NewsArticle" Visibility="Collapsed" MaxWidth="1060" HorizontalAlignment="Center" Margin="0,0,14,0">
-        <Button Content="{loc:T news_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="NewsBack_Click" HorizontalAlignment="Left" Margin="0,4,0,16"/>
-        <Border CornerRadius="5" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1">
+        <Button Content="{loc:T news_back}" Style="{StaticResource LinkButton}" FontSize="14" Click="NewsBack_Click" HorizontalAlignment="Left" Margin="0,4,0,16"/>
+        <Border CornerRadius="5" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
          <StackPanel ui:Ui.Clip="4">
           <Border x:Name="ArticleAccent" Height="3"/>
           <Grid x:Name="ArticleCoverBox" ClipToBounds="True" Background="#0A0F16">
@@ -828,13 +834,13 @@
           <StackPanel Margin="36,24,36,32">
            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
             <Border x:Name="ArticleChip" Style="{StaticResource Chip}" CornerRadius="5" Padding="9,4">
-             <TextBlock x:Name="ArticleType" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
+             <TextBlock x:Name="ArticleType" FontSize="12.5" FontWeight="Black" Foreground="{StaticResource InkBrush}"/>
             </Border>
-            <TextBlock x:Name="ArticleDate" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ArticleDate" Foreground="{StaticResource MutedBrush}" FontSize="14" VerticalAlignment="Center"/>
            </StackPanel>
            <TextBlock x:Name="ArticleTitle" FontSize="28" FontWeight="Black" TextWrapping="Wrap"/>
-           <TextBlock x:Name="ArticleBody" Foreground="#D5DEE8" FontSize="14.5" TextWrapping="Wrap" LineHeight="24" Margin="0,16,0,0"/>
-           <Button x:Name="ArticleLink" Click="NewsLink_Click" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Padding="16,8" FontSize="11" Margin="0,22,0,0"/>
+           <TextBlock x:Name="ArticleBody" Foreground="#D5DEE8" FontSize="16.5" TextWrapping="Wrap" LineHeight="24" Margin="0,16,0,0"/>
+           <Button x:Name="ArticleLink" Click="NewsLink_Click" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Padding="16,8" FontSize="13" Margin="0,22,0,0"/>
           </StackPanel>
          </StackPanel>
         </Border>
@@ -846,36 +852,39 @@
      <ScrollViewer x:Name="StreamsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,22,30">
        <DockPanel Margin="0,0,14,4">
-        <Button x:Name="StreamsRefreshButton" DockPanel.Dock="Right" Click="StreamsRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
-        <TextBlock Text="{loc:T streams_title}" FontSize="34" FontWeight="Black"/>
+        <Button x:Name="StreamsRefreshButton" DockPanel.Dock="Right" Click="StreamsRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
+        <TextBlock ui:Ui.UpperText="{loc:T streams_title}" FontSize="38" FontWeight="Black"/>
        </DockPanel>
-       <TextBlock Text="{loc:T streams_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4"/>
-       <TextBlock x:Name="StreamsUpdated" Foreground="#718396" FontSize="11" Margin="0,0,0,18"/>
+       <TextBlock Text="{loc:T streams_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,4"/>
+       <TextBlock x:Name="StreamsUpdated" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,18"/>
        <TextBlock x:Name="StreamsEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed"/>
        <ItemsControl x:Name="StreamGrid">
         <ItemsControl.ItemsPanel><ItemsPanelTemplate><ctl:AutoGrid MinItemWidth="290" MaxColumns="5"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
          <DataTemplate>
-          <Button Style="{StaticResource TileButton}" Click="StreamTile_Click" Tag="{Binding Url}" Margin="0,0,14,14">
+          <Grid Margin="0,0,14,14">
+          <Button Style="{StaticResource TileButton}" Click="StreamTile_Click" Tag="{Binding Url}" Margin="0">
            <StackPanel>
             <Grid Height="160">
-             
+
               <Border Background="#33000000"><Image FlowDirection="LeftToRight" Source="{Binding Thumb}" Stretch="UniformToFill"/></Border>
-              <Border Background="#E5484D" CornerRadius="3" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6">
-               <TextBlock Text="{Binding LiveText}" FontSize="9" FontWeight="Black" Foreground="White"/>
+              <Border Background="#E5484D" CornerRadius="5" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6">
+               <TextBlock Text="{Binding LiveText}" FontSize="11" FontWeight="Black" Foreground="White"/>
               </Border>
-              <Border Background="#B3000000" CornerRadius="3" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="6">
-               <TextBlock Text="{Binding ViewersText}" FontSize="10" FontWeight="SemiBold" Foreground="White"/>
+              <Border Background="#B3000000" CornerRadius="5" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="6">
+               <TextBlock Text="{Binding ViewersText}" FontSize="12.5" FontWeight="SemiBold" Foreground="White"/>
               </Border>
              
             </Grid>
             <StackPanel Margin="14,10,14,14">
-             <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-             <TextBlock Text="{Binding Title}" Foreground="#C9D6E4" FontSize="12" TextWrapping="Wrap" MaxHeight="34" TextTrimming="CharacterEllipsis" Margin="0,3,0,6"/>
-             <TextBlock Text="{Binding Meta}" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+             <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+             <TextBlock Text="{Binding Title}" Foreground="#C9D6E4" FontSize="14" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis" Margin="0,3,0,6"/>
+             <TextBlock Text="{Binding Meta}" Foreground="{StaticResource MutedBrush}" FontSize="13"/>
             </StackPanel>
            </StackPanel>
           </Button>
+          <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+          </Grid>
          </DataTemplate>
         </ItemsControl.ItemTemplate>
        </ItemsControl>
@@ -887,26 +896,26 @@
       <ScrollViewer.Resources>
        <!-- Kompakte Zeilen; feste Spaltenbreiten, damit die Werte untereinander stehen -->
        <DataTemplate DataType="{x:Type loc:LiveMatch}">
-        <Border CornerRadius="4" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
+        <Border CornerRadius="5" Background="#F2101720" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
          <Grid>
-          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="340"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="340"/><ColumnDefinition Width="100"/><ColumnDefinition Width="210"/></Grid.ColumnDefinitions>
           <StackPanel VerticalAlignment="Center">
-           <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis"/>
-           <TextBlock Text="{Binding Tags}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Tags}"/>
+           <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding Tags}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextTrimming="CharacterEllipsis" ToolTip="{Binding Tags}"/>
           </StackPanel>
-          <TextBlock Grid.Column="1" Text="{Binding ZoneText}" ToolTip="{Binding ZoneText}" Foreground="{StaticResource OrangeBrush}" FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,0,0"/>
-          <TextBlock Grid.Column="2" Text="{Binding ElapsedText}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <TextBlock Grid.Column="1" Text="{Binding ZoneText}" ToolTip="{Binding ZoneText}" Foreground="{StaticResource OrangeBrush}" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <TextBlock Grid.Column="2" Text="{Binding ElapsedText}" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center" Margin="12,0,0,0"/>
           <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0" Visibility="{Binding DetailVisibility}">
            <DockPanel Margin="0,0,0,4">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-             <TextBlock Text="&#xf544;" Style="{StaticResource Icon}" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="6,0,4,2" Visibility="{Binding BotsVisibility}"/>
-             <TextBlock Text="{Binding BotsText}" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+             <TextBlock Text="&#xf544;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="6,0,4,2" Visibility="{Binding BotsVisibility}"/>
+             <TextBlock Text="{Binding BotsText}" Foreground="{StaticResource MutedBrush}" FontSize="13"/>
             </StackPanel>
-            <TextBlock Text="{Binding AliveText}" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding AliveText}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
            </DockPanel>
            <Grid Height="4">
             <Grid.ColumnDefinitions><ColumnDefinition Width="{Binding AliveCol}"/><ColumnDefinition Width="{Binding DeadCol}"/></Grid.ColumnDefinitions>
-            <Border Grid.ColumnSpan="2" Background="#22FFFFFF" CornerRadius="2"/>
+            <Border Grid.ColumnSpan="2" Background="{StaticResource LineBrush}" CornerRadius="2"/>
             <Border Background="{StaticResource OrangeBrush}" CornerRadius="2"/>
            </Grid>
           </StackPanel>
@@ -914,54 +923,57 @@
         </Border>
        </DataTemplate>
        <DataTemplate DataType="{x:Type loc:LiveRoom}">
-        <Border CornerRadius="4" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
+        <Border CornerRadius="5" Background="#F2101720" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
          <Grid>
-          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/><ColumnDefinition Width="210"/></Grid.ColumnDefinitions>
           <StackPanel VerticalAlignment="Center">
-           <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis"/>
-           <TextBlock Text="{Binding Info}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Info}"/>
+           <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding Info}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextTrimming="CharacterEllipsis" ToolTip="{Binding Info}"/>
           </StackPanel>
           <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-           <TextBlock Text="&#xf0c0;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,6,2"/>
-           <TextBlock Text="{Binding Fill}" FontWeight="Black" FontSize="13"/>
+           <TextBlock Text="&#xf0c0;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,6,2"/>
+           <TextBlock Text="{Binding Fill}" FontWeight="Black" FontSize="15"/>
           </StackPanel>
-          <TextBlock Grid.Column="2" Text="{Binding State}" Foreground="{Binding StateBrush}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <TextBlock Grid.Column="2" Text="{Binding State}" Foreground="{Binding StateBrush}" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
          </Grid>
         </Border>
        </DataTemplate>
        <DataTemplate DataType="{x:Type loc:LiveQueue}">
-        <Border CornerRadius="4" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
+        <Border CornerRadius="5" Background="#F2101720" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="14,6" Margin="0,0,0,4" MinHeight="46">
          <Grid>
-          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
-          <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-          <TextBlock Grid.Column="1" Text="{Binding SearchingText}" Foreground="{StaticResource OrangeBrush}" FontWeight="Black" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
-          <TextBlock Grid.Column="2" Text="{Binding WaitText}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/><ColumnDefinition Width="210"/></Grid.ColumnDefinitions>
+          <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="15" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Text="{Binding SearchingText}" Foreground="{StaticResource OrangeBrush}" FontWeight="Black" FontSize="14" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <TextBlock Grid.Column="2" Text="{Binding WaitText}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,0,0"/>
          </Grid>
         </Border>
        </DataTemplate>
       </ScrollViewer.Resources>
       <StackPanel Margin="36,0,36,30">
-       <TextBlock Text="{loc:T live_title}" FontSize="34" FontWeight="Black"/>
-       <TextBlock x:Name="LiveIntro" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
-       <TextBlock x:Name="LiveUpdated" Foreground="#718396" FontSize="11" Margin="0,2,0,16"/>
+       <TextBlock ui:Ui.UpperText="{loc:T live_title}" FontSize="38" FontWeight="Black"/>
+       <TextBlock x:Name="LiveIntro" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap"/>
+       <TextBlock x:Name="LiveUpdated" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,2,0,16"/>
+       <Grid>
        <Border x:Name="LiveHours" Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,12" Visibility="Collapsed">
         <StackPanel>
          <DockPanel>
           <Button x:Name="LiveHoursToggle" DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Click="HoursDetails_Click" VerticalAlignment="Center"/>
-          <TextBlock Text="{loc:T mh_title}" Style="{StaticResource SectionLabel}" Margin="0"/>
+          <TextBlock ui:Ui.UpperText="{loc:T mh_title}" Style="{StaticResource SectionLabel}" Margin="0"/>
          </DockPanel>
          <StackPanel x:Name="LiveHoursBody"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0" Visibility="{Binding Visibility, ElementName=LiveHours}"/>
+       </Grid>
        <TextBlock x:Name="LiveEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,12"/>
        <StackPanel x:Name="LiveBody">
         <WrapPanel x:Name="LiveRegionChips"/>
-        <TextBlock x:Name="LiveStats" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="2,0,0,10"/>
+        <TextBlock x:Name="LiveStats" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="2,0,0,10"/>
         <WrapPanel x:Name="LiveCategoryChips" Margin="0,0,0,6"/>
-        <TextBlock x:Name="LiveNone" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Visibility="Collapsed" Margin="2,4,0,0"/>
-        <TextBlock x:Name="LiveCaption1" Style="{StaticResource StatLabel}" FontSize="11" Margin="0,0,0,6"/>
+        <TextBlock x:Name="LiveNone" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" Visibility="Collapsed" Margin="2,4,0,0"/>
+        <TextBlock x:Name="LiveCaption1" Style="{StaticResource StatLabel}" FontSize="13" Margin="0,0,0,6"/>
         <ItemsControl x:Name="LiveList1"/>
-        <TextBlock x:Name="LiveCaption2" Style="{StaticResource StatLabel}" FontSize="11" Margin="0,8,0,6"/>
+        <TextBlock x:Name="LiveCaption2" Style="{StaticResource StatLabel}" FontSize="13" Margin="0,8,0,6"/>
         <ItemsControl x:Name="LiveList2"/>
        </StackPanel>
       </StackPanel>
@@ -971,21 +983,21 @@
      <ScrollViewer x:Name="TournamentsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,36,30">
        <DockPanel Margin="0,0,0,4">
-        <Button DockPanel.Dock="Right" Click="TrRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
-        <TextBlock Text="{loc:T tc_title}" FontSize="34" FontWeight="Black"/>
+        <Button DockPanel.Dock="Right" Click="TrRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
+        <TextBlock ui:Ui.UpperText="{loc:T tc_title}" FontSize="38" FontWeight="Black"/>
        </DockPanel>
-       <TextBlock Text="{loc:T tc_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,18"/>
+       <TextBlock Text="{loc:T tc_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,18"/>
        <StackPanel x:Name="TrHost"/>
       </StackPanel>
      </ScrollViewer>
      <ScrollViewer x:Name="LeaderboardPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="36,0,36,30">
        <DockPanel Margin="0,0,0,4">
-        <Button x:Name="LbRefreshButton" DockPanel.Dock="Right" Click="LbRefresh_Click" Padding="12,6" FontSize="11" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2"/><TextBlock Text="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
-        <TextBlock Text="{loc:T lb_title}" FontSize="34" FontWeight="Black"/>
+        <Button x:Name="LbRefreshButton" DockPanel.Dock="Right" Click="LbRefresh_Click" Padding="12,6" FontSize="13" Margin="0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T news_refresh}" VerticalAlignment="Center"/></StackPanel></Button>
+        <TextBlock ui:Ui.UpperText="{loc:T lb_title}" FontSize="38" FontWeight="Black"/>
        </DockPanel>
-       <TextBlock x:Name="LbIntro" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
-       <TextBlock x:Name="LbUpdated" Foreground="#718396" FontSize="11" Margin="0,2,0,16"/>
+       <TextBlock x:Name="LbIntro" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap"/>
+       <TextBlock x:Name="LbUpdated" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,2,0,16"/>
        <WrapPanel x:Name="LbFilters" Margin="0,0,0,6">
         <WrapPanel x:Name="LbRegions" Margin="0,0,18,10"/>
         <WrapPanel x:Name="LbTeams" Margin="0,0,18,10"/>
@@ -994,15 +1006,18 @@
         <WrapPanel x:Name="LbSeasons" Margin="0,0,0,10"/>
        </WrapPanel>
        <DockPanel Margin="0,0,0,14">
-        <Button DockPanel.Dock="Right" Click="LbSearch_Click" Padding="14,8" FontSize="11" Margin="8,0,0,0" Content="{loc:T lb_search_btn}"/>
+        <Button DockPanel.Dock="Right" Click="LbSearch_Click" Padding="14,8" FontSize="13" Margin="8,0,0,0" Content="{loc:T lb_search_btn}"/>
         <TextBox x:Name="LbSearchBox" KeyDown="LbSearchBox_KeyDown" TextChanged="LbSearchBox_TextChanged" MaxLength="32" ToolTip="{loc:T lb_search}"/>
        </DockPanel>
+       <Grid>
        <Border x:Name="LbMeCard" Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,14" Visibility="Collapsed">
-        <TextBlock x:Name="LbMeText" TextWrapping="Wrap" FontSize="13"/>
+        <TextBlock x:Name="LbMeText" TextWrapping="Wrap" FontSize="15"/>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0" Visibility="{Binding Visibility, ElementName=LbMeCard}"/>
+       </Grid>
        <TextBlock x:Name="LbEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,4,0,10"/>
        <Grid x:Name="LbHead" Margin="14,0,14,6">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="145"/><ColumnDefinition Width="145"/><ColumnDefinition Width="145"/></Grid.ColumnDefinitions>
         <TextBlock Text="#" Style="{StaticResource StatLabel}"/>
         <TextBlock Grid.Column="1" Text="{loc:T lb_col_player}" Style="{StaticResource StatLabel}"/>
         <TextBlock Grid.Column="2" Text="{loc:T lb_sort_rating}" Style="{StaticResource StatLabel}" HorizontalAlignment="Right"/>
@@ -1012,28 +1027,28 @@
        <ItemsControl x:Name="LbList">
         <ItemsControl.ItemTemplate>
          <DataTemplate>
-          <Border Background="{Binding RowBrush}" BorderBrush="{Binding RowBorder}" BorderThickness="1" CornerRadius="3" Padding="14,9" Margin="0,0,0,4">
+          <Border Background="{Binding RowBrush}" BorderBrush="{Binding RowBorder}" BorderThickness="1" CornerRadius="5" Padding="14,9" Margin="0,0,0,4">
            <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/><ColumnDefinition Width="135"/></Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="145"/><ColumnDefinition Width="145"/><ColumnDefinition Width="145"/></Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-             <TextBlock Text="&#xf091;" Style="{StaticResource Icon}" FontSize="12" Foreground="{Binding TrophyBrush}" Visibility="{Binding TrophyVisibility}" Margin="0,0,7,2" VerticalAlignment="Center"/>
-             <TextBlock Text="{Binding RankText}" Foreground="{Binding RankBrush}" FontWeight="Black" FontSize="14"/>
+             <TextBlock Text="&#xf091;" Style="{StaticResource Icon}" FontSize="13" Foreground="{Binding TrophyBrush}" Visibility="{Binding TrophyVisibility}" Margin="0,0,7,2" VerticalAlignment="Center"/>
+             <TextBlock Text="{Binding RankText}" Foreground="{Binding RankBrush}" FontWeight="Black" FontSize="16"/>
             </StackPanel>
             <Button Grid.Column="1" Style="{StaticResource PlainButton}" Click="LbName_Click" Tag="{Binding Name}" HorizontalAlignment="Left" ToolTip="{Binding Name}">
              <StackPanel Orientation="Horizontal">
-              <TextBlock Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="14" TextTrimming="CharacterEllipsis"/>
-              <TextBlock Text="&#xf4fc;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding FriendVisibility}" ToolTip="{loc:T lb_friend_tip}"/>
+              <TextBlock Text="{Binding Name}" FontWeight="{Binding NameWeight}" FontSize="16" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Text="&#xf4fc;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding FriendVisibility}" ToolTip="{loc:T lb_friend_tip}"/>
              </StackPanel>
             </Button>
-            <TextBlock Grid.Column="2" Text="{Binding RatingText}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right"/>
-            <TextBlock Grid.Column="4" Text="{Binding KillText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
-            <TextBlock Grid.Column="3" Text="{Binding SurvivalText}" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="2" Text="{Binding RatingText}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="4" Text="{Binding KillText}" Foreground="#C9D6E4" FontSize="15" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="3" Text="{Binding SurvivalText}" Foreground="#C9D6E4" FontSize="15" HorizontalAlignment="Right"/>
            </Grid>
           </Border>
          </DataTemplate>
         </ItemsControl.ItemTemplate>
        </ItemsControl>
-       <Button x:Name="LbMoreButton" Click="LbMore_Click" HorizontalAlignment="Center" Padding="16,8" FontSize="11" Margin="0,10,0,0" Visibility="Collapsed" Content="{loc:T lb_more}"/>
+       <Button x:Name="LbMoreButton" Click="LbMore_Click" HorizontalAlignment="Center" Padding="16,8" FontSize="13" Margin="0,10,0,0" Visibility="Collapsed" Content="{loc:T lb_more}"/>
       </StackPanel>
      </ScrollViewer>
 
@@ -1042,10 +1057,11 @@
       <Grid Margin="36,0,36,24">
       <!-- Übersicht: Spiele als Kacheln wie bei den News -->
       <StackPanel x:Name="LgHome">
-       <TextBlock Text="{loc:T lg_home_title}" FontSize="34" FontWeight="Black"/>
-       <TextBlock Text="{loc:T lg_home_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,0,22" TextWrapping="Wrap"/>
+       <TextBlock ui:Ui.UpperText="{loc:T lg_home_title}" FontSize="38" FontWeight="Black"/>
+       <TextBlock Text="{loc:T lg_home_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" Margin="0,0,0,22" TextWrapping="Wrap"/>
        <ctl:AutoGrid MinItemWidth="320" MaxColumns="3">
-        <Button Style="{StaticResource TileButton}" Click="LgOpenSol_Click" Margin="0,0,14,14" Height="372">
+        <Grid Margin="0,0,14,14">
+        <Button Style="{StaticResource TileButton}" Click="LgOpenSol_Click" Margin="0" Height="372">
          <DockPanel>
           <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
            <Image x:Name="LgSolTileImg" FlowDirection="LeftToRight" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -1055,7 +1071,7 @@
            <Border Height="3" VerticalAlignment="Bottom" Background="{StaticResource OrangeBrush}"/>
           </Grid>
           <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
-           <TextBlock x:Name="LgSolStat" DockPanel.Dock="Right" Foreground="#8C9BAB" FontSize="11" VerticalAlignment="Center"/>
+           <TextBlock x:Name="LgSolStat" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center"/>
            <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="14,6">
             <Border.Style>
              <Style TargetType="Border">
@@ -1071,16 +1087,19 @@
               </Style.Triggers>
              </Style>
             </Border.Style>
-            <TextBlock Text="{loc:T lg_play}" FontSize="11" FontWeight="Bold"/>
+            <TextBlock ui:Ui.UpperText="{loc:T lg_play}" FontSize="13" FontWeight="Bold"/>
            </Border>
           </DockPanel>
           <StackPanel Margin="16,14,16,10">
-           <TextBlock Text="{loc:T lg_title}" FontSize="17" FontWeight="Bold"/>
-           <TextBlock Text="{loc:T lg_sol_desc}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" LineHeight="18" LineStackingStrategy="BlockLineHeight" Margin="0,6,0,0"/>
+           <TextBlock Text="{loc:T lg_title}" FontSize="18" FontWeight="Bold"/>
+           <TextBlock Text="{loc:T lg_sol_desc}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="60" LineHeight="20" LineStackingStrategy="BlockLineHeight" Margin="0,6,0,0"/>
           </StackPanel>
          </DockPanel>
         </Button>
-        <Button Style="{StaticResource TileButton}" Click="LgOpenMs_Click" Margin="0,0,14,14" Height="372">
+        <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+        </Grid>
+        <Grid Margin="0,0,14,14">
+        <Button Style="{StaticResource TileButton}" Click="LgOpenMs_Click" Margin="0" Height="372">
          <DockPanel>
           <Grid DockPanel.Dock="Top" Height="190" ClipToBounds="True">
            <Image x:Name="LgMsTileImg" FlowDirection="LeftToRight" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -1090,7 +1109,7 @@
            <Border Height="3" VerticalAlignment="Bottom" Background="{StaticResource OrangeBrush}"/>
           </Grid>
           <DockPanel DockPanel.Dock="Bottom" Margin="16,0,16,16" LastChildFill="False">
-           <TextBlock x:Name="LgMsStat" DockPanel.Dock="Right" Foreground="#8C9BAB" FontSize="11" VerticalAlignment="Center"/>
+           <TextBlock x:Name="LgMsStat" DockPanel.Dock="Right" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center"/>
            <Border DockPanel.Dock="Left" CornerRadius="5" BorderThickness="1" Padding="14,6">
             <Border.Style>
              <Style TargetType="Border">
@@ -1106,116 +1125,118 @@
               </Style.Triggers>
              </Style>
             </Border.Style>
-            <TextBlock Text="{loc:T lg_play}" FontSize="11" FontWeight="Bold"/>
+            <TextBlock ui:Ui.UpperText="{loc:T lg_play}" FontSize="13" FontWeight="Bold"/>
            </Border>
           </DockPanel>
           <StackPanel Margin="16,14,16,10">
-           <TextBlock Text="{loc:T ms_title}" FontSize="17" FontWeight="Bold"/>
-           <TextBlock Text="{loc:T ms_desc}" Foreground="#AFC0D2" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" LineHeight="18" LineStackingStrategy="BlockLineHeight" Margin="0,6,0,0"/>
+           <TextBlock Text="{loc:T ms_title}" FontSize="18" FontWeight="Bold"/>
+           <TextBlock Text="{loc:T ms_desc}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="60" LineHeight="20" LineStackingStrategy="BlockLineHeight" Margin="0,6,0,0"/>
           </StackPanel>
          </DockPanel>
         </Button>
+        <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+        </Grid>
        </ctl:AutoGrid>
       </StackPanel>
 
       <!-- Solitär -->
       <StackPanel x:Name="LgSolView" Visibility="Collapsed">
-       <Button Content="{loc:T lg_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="LgBack_Click" HorizontalAlignment="Left" Margin="0,4,0,10"/>
+       <Button Content="{loc:T lg_back}" Style="{StaticResource LinkButton}" FontSize="14" Click="LgBack_Click" HorizontalAlignment="Left" Margin="0,4,0,10"/>
        <DockPanel Margin="0,0,0,18">
         <WrapPanel x:Name="LgModeChips" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
         <StackPanel>
-         <TextBlock Text="{loc:T lg_eyebrow}" Foreground="{StaticResource OrangeBrush}" FontSize="11" FontWeight="Bold"/>
-         <TextBlock Text="{loc:T lg_title}" FontSize="34" FontWeight="Black"/>
+         <TextBlock ui:Ui.UpperText="{loc:T lg_eyebrow}" Foreground="{StaticResource OrangeBrush}" FontSize="13" FontWeight="Bold"/>
+         <TextBlock ui:Ui.UpperText="{loc:T lg_title}" FontSize="38" FontWeight="Black"/>
         </StackPanel>
        </DockPanel>
        <WrapPanel>
         <StackPanel Width="768" Margin="0,0,40,0">
          <DockPanel Margin="0,0,0,16" LastChildFill="False">
           <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-           <TextBlock x:Name="LgTime" FontSize="16" FontWeight="Bold" Text="0:00"/>
-           <TextBlock x:Name="LgMoves" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="18,0,0,0" VerticalAlignment="Center"/>
-           <TextBlock x:Name="LgScore" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="18,0,0,0" VerticalAlignment="Center"/>
-           <TextBlock x:Name="LgPaused" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Text="{loc:T lg_paused}"/>
+           <TextBlock x:Name="LgTime" FontSize="18" FontWeight="Bold" Text="0:00"/>
+           <TextBlock x:Name="LgMoves" FontSize="15" Foreground="{StaticResource MutedBrush}" Margin="18,0,0,0" VerticalAlignment="Center"/>
+           <TextBlock x:Name="LgScore" FontSize="15" Foreground="{StaticResource MutedBrush}" Margin="18,0,0,0" VerticalAlignment="Center"/>
+           <TextBlock x:Name="LgPaused" FontSize="14" Foreground="{StaticResource OrangeBrush}" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Text="{loc:T lg_paused}"/>
           </StackPanel>
-          <Button DockPanel.Dock="Right" Click="LgNew_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_new}"/></StackPanel>
+          <Button DockPanel.Dock="Right" Click="LgNew_Click" Padding="12,7" FontSize="13" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2"/><TextBlock ui:Ui.UpperText="{loc:T lg_new}"/></StackPanel>
           </Button>
-          <Button DockPanel.Dock="Right" Click="LgHint_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_hint}"/></StackPanel>
+          <Button DockPanel.Dock="Right" Click="LgHint_Click" Padding="12,7" FontSize="13" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2"/><TextBlock ui:Ui.UpperText="{loc:T lg_hint}"/></StackPanel>
           </Button>
-          <Button x:Name="LgUndoButton" DockPanel.Dock="Right" Click="LgUndo_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e2;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_undo}"/></StackPanel>
+          <Button x:Name="LgUndoButton" DockPanel.Dock="Right" Click="LgUndo_Click" Padding="12,7" FontSize="13" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e2;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2"/><TextBlock ui:Ui.UpperText="{loc:T lg_undo}"/></StackPanel>
           </Button>
-          <Button x:Name="LgAutoButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="LgAuto_Click" Padding="12,7" FontSize="11" Visibility="Collapsed" Content="{loc:T lg_auto}"/>
+          <Button x:Name="LgAutoButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="LgAuto_Click" Padding="12,7" FontSize="13" Visibility="Collapsed" Content="{loc:T lg_auto}"/>
          </DockPanel>
-         <Border x:Name="LgChallengeBar" Visibility="Collapsed" CornerRadius="6" Background="#14FF9900" Padding="12,8" Margin="0,0,0,14">
+         <Border x:Name="LgChallengeBar" Visibility="Collapsed" CornerRadius="5" Background="#14FF9900" Padding="12,8" Margin="0,0,0,14">
           <StackPanel Orientation="Horizontal">
-           <TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}" FontSize="12"/>
-           <TextBlock x:Name="LgChallengeText" FontSize="13" VerticalAlignment="Center"/>
+           <TextBlock Text="&#xf522;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}" FontSize="13"/>
+           <TextBlock x:Name="LgChallengeText" FontSize="15" VerticalAlignment="Center"/>
           </StackPanel>
          </Border>
          <Grid>
           <Grid x:Name="LgBoardHost" HorizontalAlignment="Left"/>
-          <TextBlock x:Name="LgPreparing" Text="{loc:T lg_preparing}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,40,0,0" Visibility="Collapsed"/>
-          <Border x:Name="LgWin" Visibility="Collapsed" Width="460" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,120,0,0" CornerRadius="10" Background="#F70D141C" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="30,26">
+          <TextBlock x:Name="LgPreparing" Text="{loc:T lg_preparing}" Foreground="{StaticResource MutedBrush}" FontSize="15" Margin="0,40,0,0" Visibility="Collapsed"/>
+          <Border x:Name="LgWin" Visibility="Collapsed" Width="460" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,120,0,0" CornerRadius="5" Background="#F2101720" BorderBrush="{StaticResource ButtonLineBrush}" BorderThickness="1" Padding="30,26">
            <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.6" Color="Black"/></Border.Effect>
            <StackPanel>
             <Image FlowDirection="LeftToRight" Source="/Assets/logo-metal.png" Height="74" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
             <TextBlock Text="{loc:T lg_win_title}" FontSize="34" FontWeight="Black" HorizontalAlignment="Center" Margin="0,12,0,2"/>
-            <TextBlock x:Name="LgWinText" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
-            <TextBlock x:Name="LgWinRank" Foreground="{StaticResource OrangeBrush}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+            <TextBlock x:Name="LgWinText" Foreground="#C9D6E4" FontSize="15" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+            <TextBlock x:Name="LgWinRank" Foreground="{StaticResource OrangeBrush}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
             <UniformGrid Columns="3" Margin="-5,18,-5,20">
-             <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinTime" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_time}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
-             <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinMoves" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_moves_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
-             <Border Margin="5,0" CornerRadius="6" Background="#0DFFFFFF" Padding="10"><StackPanel><TextBlock x:Name="LgWinScore" FontSize="24" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_points_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
+             <Border Margin="5,0" CornerRadius="5" Background="{StaticResource ButtonBrush}" Padding="10"><StackPanel><TextBlock x:Name="LgWinTime" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_time}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
+             <Border Margin="5,0" CornerRadius="5" Background="{StaticResource ButtonBrush}" Padding="10"><StackPanel><TextBlock x:Name="LgWinMoves" FontSize="24" FontWeight="Black" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_moves_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
+             <Border Margin="5,0" CornerRadius="5" Background="{StaticResource ButtonBrush}" Padding="10"><StackPanel><TextBlock x:Name="LgWinScore" FontSize="24" FontWeight="Black" Foreground="{StaticResource OrangeBrush}" HorizontalAlignment="Center"/><TextBlock Text="{loc:T lg_points_label}" Style="{StaticResource StatLabel}" HorizontalAlignment="Center"/></StackPanel></Border>
             </UniformGrid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-             <Button Style="{StaticResource PrimaryButton}" Click="LgAgain_Click" Padding="18,9" FontSize="12" Content="{loc:T lg_again}"/>
-             <Button Click="LgFree_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Content="{loc:T lg_free_game}"/>
-             <Button x:Name="LgWinSend" Click="LgWinSend_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Visibility="Collapsed"/>
+             <Button Style="{StaticResource PrimaryButton}" Click="LgAgain_Click" Padding="18,9" FontSize="14" Content="{loc:T lg_again}"/>
+             <Button Click="LgFree_Click" Padding="18,9" FontSize="14" Margin="8,0,0,0" Content="{loc:T lg_free_game}"/>
+             <Button x:Name="LgWinSend" Click="LgWinSend_Click" Padding="18,9" FontSize="14" Margin="8,0,0,0" Visibility="Collapsed"/>
             </StackPanel>
            </StackPanel>
           </Border>
          </Grid>
-         <TextBlock Text="{loc:T lg_status}" Foreground="#718396" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap"/>
+         <TextBlock Text="{loc:T lg_status}" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,12,0,0" TextWrapping="Wrap"/>
         </StackPanel>
 
         <StackPanel Width="270">
          <DockPanel>
-          <TextBlock Text="{loc:T lg_today_h}" Style="{StaticResource SectionLabel}" Margin="0"/>
-          <TextBlock x:Name="LgToday" HorizontalAlignment="Right" Foreground="#718396" FontSize="12"/>
+          <TextBlock ui:Ui.UpperText="{loc:T lg_today_h}" Style="{StaticResource SectionLabel}" Margin="0"/>
+          <TextBlock x:Name="LgToday" HorizontalAlignment="Right" Foreground="{StaticResource MutedBrush}" FontSize="14"/>
          </DockPanel>
-         <TextBlock Text="{loc:T lg_today_text}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,10"/>
-         <Border BorderBrush="#14FFFFFF" BorderThickness="0,1" Padding="0,10">
+         <TextBlock Text="{loc:T lg_today_text}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" Margin="0,8,0,10"/>
+         <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1" Padding="0,10">
           <DockPanel>
-           <TextBlock Text="{loc:T lg_today_yours}" FontSize="13"/>
-           <TextBlock x:Name="LgTodayBest" HorizontalAlignment="Right" FontSize="13" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
+           <TextBlock Text="{loc:T lg_today_yours}" FontSize="15"/>
+           <TextBlock x:Name="LgTodayBest" HorizontalAlignment="Right" FontSize="15" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
           </DockPanel>
          </Border>
-         <TextBlock Text="{loc:T lg_board_h}" Style="{StaticResource SectionLabel}" Margin="0,22,0,6"/>
+         <TextBlock ui:Ui.UpperText="{loc:T lg_board_h}" Style="{StaticResource SectionLabel}" Margin="0,22,0,6"/>
          <StackPanel x:Name="LgBoardList"/>
-         <TextBlock x:Name="LgBoardInfo" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+         <TextBlock x:Name="LgBoardInfo" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,8,0,0"/>
 
-         <TextBlock Text="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,30,0,12"/>
+         <TextBlock ui:Ui.UpperText="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,30,0,12"/>
          <UniformGrid Columns="2">
-          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="LgPlayed" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_played}" Foreground="#718396" FontSize="12"/></StackPanel>
-          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="LgWonPct" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_wonpct}" Foreground="#718396" FontSize="12"/></StackPanel>
-          <StackPanel><TextBlock x:Name="LgBest" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_best}" Foreground="#718396" FontSize="12"/></StackPanel>
-          <StackPanel><TextBlock x:Name="LgStreak" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_streak}" Foreground="#718396" FontSize="12"/></StackPanel>
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="LgPlayed" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_played}" Foreground="{StaticResource MutedBrush}" FontSize="14"/></StackPanel>
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="LgWonPct" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_wonpct}" Foreground="{StaticResource MutedBrush}" FontSize="14"/></StackPanel>
+          <StackPanel><TextBlock x:Name="LgBest" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_best}" Foreground="{StaticResource MutedBrush}" FontSize="14"/></StackPanel>
+          <StackPanel><TextBlock x:Name="LgStreak" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_streak}" Foreground="{StaticResource MutedBrush}" FontSize="14"/></StackPanel>
          </UniformGrid>
-         <TextBlock Text="{loc:T lg_local}" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,24,0,0"/>
+         <TextBlock Text="{loc:T lg_local}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,24,0,0"/>
         </StackPanel>
        </WrapPanel>
       </StackPanel>
 
       <!-- Minesweeper -->
       <StackPanel x:Name="LgMsView" Visibility="Collapsed">
-       <Button Content="{loc:T lg_back}" Style="{StaticResource LinkButton}" FontSize="12" Click="LgBack_Click" HorizontalAlignment="Left" Margin="0,4,0,10"/>
+       <Button Content="{loc:T lg_back}" Style="{StaticResource LinkButton}" FontSize="14" Click="LgBack_Click" HorizontalAlignment="Left" Margin="0,4,0,10"/>
        <DockPanel Margin="0,0,0,18">
         <WrapPanel x:Name="MsLevelChips" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
         <StackPanel>
-         <TextBlock Text="{loc:T lg_eyebrow}" Foreground="{StaticResource OrangeBrush}" FontSize="11" FontWeight="Bold"/>
-         <TextBlock Text="{loc:T ms_title}" FontSize="34" FontWeight="Black"/>
+         <TextBlock ui:Ui.UpperText="{loc:T lg_eyebrow}" Foreground="{StaticResource OrangeBrush}" FontSize="13" FontWeight="Bold"/>
+         <TextBlock ui:Ui.UpperText="{loc:T ms_title}" FontSize="38" FontWeight="Black"/>
         </StackPanel>
        </DockPanel>
        <WrapPanel>
@@ -1223,41 +1244,41 @@
          <DockPanel Margin="0,0,0,16" LastChildFill="False">
           <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
            <TextBlock Text="&#xf024;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}" FontSize="13"/>
-           <TextBlock x:Name="MsMinesLeft" FontSize="16" FontWeight="Bold" Margin="0,0,20,0"/>
+           <TextBlock x:Name="MsMinesLeft" FontSize="18" FontWeight="Bold" Margin="0,0,20,0"/>
            <TextBlock Text="&#xf017;" Style="{StaticResource Icon}" Foreground="{StaticResource MutedBrush}" FontSize="13"/>
-           <TextBlock x:Name="MsTime" FontSize="16" FontWeight="Bold" Text="0:00"/>
-           <TextBlock x:Name="MsPaused" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Text="{loc:T lg_paused}"/>
+           <TextBlock x:Name="MsTime" FontSize="18" FontWeight="Bold" Text="0:00"/>
+           <TextBlock x:Name="MsPaused" FontSize="14" Foreground="{StaticResource OrangeBrush}" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Text="{loc:T lg_paused}"/>
           </StackPanel>
-          <Button DockPanel.Dock="Right" Click="MsNew_Click" Padding="12,7" FontSize="11" Margin="6,0,0,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2"/><TextBlock Text="{loc:T lg_new}"/></StackPanel>
+          <Button DockPanel.Dock="Right" Click="MsNew_Click" Padding="12,7" FontSize="13" Margin="6,0,0,0">
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf2f9;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2"/><TextBlock ui:Ui.UpperText="{loc:T lg_new}"/></StackPanel>
           </Button>
          </DockPanel>
          <Grid>
           <Grid x:Name="MsBoardHost" HorizontalAlignment="Left"/>
-          <Border x:Name="MsEnd" Visibility="Collapsed" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10" Background="#F70D141C" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="28,22">
+          <Border x:Name="MsEnd" Visibility="Collapsed" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="5" Background="#F2101720" BorderBrush="{StaticResource ButtonLineBrush}" BorderThickness="1" Padding="28,22">
            <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.6" Color="Black"/></Border.Effect>
            <StackPanel>
             <TextBlock x:Name="MsEndIcon" Style="{StaticResource Icon}" FontSize="34" HorizontalAlignment="Center" Margin="0"/>
             <TextBlock x:Name="MsEndTitle" FontSize="30" FontWeight="Black" HorizontalAlignment="Center" Margin="0,10,0,2"/>
-            <TextBlock x:Name="MsEndText" Foreground="#C9D6E4" FontSize="13" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+            <TextBlock x:Name="MsEndText" Foreground="#C9D6E4" FontSize="15" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
-             <Button Style="{StaticResource PrimaryButton}" Click="MsNew_Click" Padding="18,9" FontSize="12" Content="{loc:T lg_again}"/>
-             <Button Click="MsShowBoard_Click" Padding="18,9" FontSize="12" Margin="8,0,0,0" Content="{loc:T ms_show_board}"/>
+             <Button Style="{StaticResource PrimaryButton}" Click="MsNew_Click" Padding="18,9" FontSize="14" Content="{loc:T lg_again}"/>
+             <Button Click="MsShowBoard_Click" Padding="18,9" FontSize="14" Margin="8,0,0,0" Content="{loc:T ms_show_board}"/>
             </StackPanel>
            </StackPanel>
           </Border>
          </Grid>
-         <TextBlock Text="{loc:T ms_status}" Foreground="#718396" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap" MaxWidth="820" HorizontalAlignment="Left"/>
+         <TextBlock Text="{loc:T ms_status}" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,12,0,0" TextWrapping="Wrap" MaxWidth="820" HorizontalAlignment="Left"/>
         </StackPanel>
         <StackPanel Width="250">
-         <TextBlock Text="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,0,0,12"/>
+         <TextBlock ui:Ui.UpperText="{loc:T lg_stats_h}" Style="{StaticResource SectionLabel}" Margin="0,0,0,12"/>
          <UniformGrid Columns="2">
-          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="MsPlayed" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_played}" Foreground="#718396" FontSize="12"/></StackPanel>
-          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="MsWonPct" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_wonpct}" Foreground="#718396" FontSize="12"/></StackPanel>
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="MsPlayed" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_played}" Foreground="{StaticResource MutedBrush}" FontSize="14"/></StackPanel>
+          <StackPanel Margin="0,0,0,16"><TextBlock x:Name="MsWonPct" FontSize="22" FontWeight="Bold"/><TextBlock Text="{loc:T lg_wonpct}" Foreground="{StaticResource MutedBrush}" FontSize="14"/></StackPanel>
          </UniformGrid>
-         <TextBlock Text="{loc:T ms_best_h}" Style="{StaticResource SectionLabel}" Margin="0,14,0,8"/>
+         <TextBlock ui:Ui.UpperText="{loc:T ms_best_h}" Style="{StaticResource SectionLabel}" Margin="0,14,0,8"/>
          <StackPanel x:Name="MsBestList"/>
-         <TextBlock Text="{loc:T lg_local}" Foreground="#718396" FontSize="12" TextWrapping="Wrap" Margin="0,24,0,0"/>
+         <TextBlock Text="{loc:T lg_local}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,24,0,0"/>
         </StackPanel>
        </WrapPanel>
       </StackPanel>
@@ -1270,19 +1291,19 @@
       <StackPanel Margin="36,0,36,24">
        <!-- Banner mit Avatar und Namen -->
        <Grid Height="250">
-        <Border x:Name="PfBanner" CornerRadius="8" Height="180" VerticalAlignment="Top" ClipToBounds="True">
+        <Border x:Name="PfBanner" CornerRadius="5" Height="180" VerticalAlignment="Top" ClipToBounds="True">
          <Border.Background><ImageBrush ImageSource="/Assets/wallpaper.jpg" Stretch="UniformToFill" AlignmentY="Center" Opacity="0.85"/></Border.Background>
-         <Border CornerRadius="8">
+         <Border CornerRadius="5">
           <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0A0F16" Offset="0"/><GradientStop Color="#1A0A0F16" Offset="0.45"/><GradientStop Color="#E60A0F16" Offset="1"/></LinearGradientBrush></Border.Background>
           <Grid>
            <StackPanel Orientation="Horizontal" Margin="14,12,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
-            <Button x:Name="PfBackButton" Click="PfBack_Click" Padding="12,7" Margin="0,0,12,0" Background="#B30A0F16" ToolTip="{loc:T prf_back}" AutomationProperties.Name="{loc:T prf_back}">
-             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf060;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_back}" FontWeight="Bold" FontSize="11"/></StackPanel>
+            <Button x:Name="PfBackButton" Click="PfBack_Click" Padding="12,7" Margin="0,0,12,0" Background="{StaticResource PanelBrush}" ToolTip="{loc:T prf_back}" AutomationProperties.Name="{loc:T prf_back}">
+             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf060;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock ui:Ui.UpperText="{loc:T prf_back}" FontWeight="Bold" FontSize="13"/></StackPanel>
             </Button>
-            <TextBlock Text="{loc:T prf_title}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" Margin="0"/>
+            <TextBlock ui:Ui.UpperText="{loc:T prf_title}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" Margin="0"/>
            </StackPanel>
-           <Button x:Name="PfBannerButton" Visibility="Collapsed" Click="PfBanner_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Padding="12,7" Background="#B30A0F16">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf03e;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock Text="{loc:T prf_banner_change}" FontWeight="Bold" FontSize="11"/></StackPanel>
+           <Button x:Name="PfBannerButton" Visibility="Collapsed" Click="PfBanner_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Padding="12,7" Background="{StaticResource PanelBrush}">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf03e;" Style="{StaticResource Icon}" Foreground="{StaticResource OrangeBrush}"/><TextBlock ui:Ui.UpperText="{loc:T prf_banner_change}" FontWeight="Bold" FontSize="13"/></StackPanel>
            </Button>
           </Grid>
          </Border>
@@ -1295,13 +1316,13 @@
         <DockPanel VerticalAlignment="Bottom" Margin="176,0,0,8">
          <StackPanel x:Name="PfActions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
           <Button x:Name="PfMsgButton" Click="PfMsg_Click" Padding="16,9" Margin="0,0,10,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T prf_msg}" FontWeight="Bold"/></StackPanel>
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0e0;" Style="{StaticResource Icon}"/><TextBlock ui:Ui.UpperText="{loc:T prf_msg}" FontWeight="Bold"/></StackPanel>
           </Button>
           <Button x:Name="PfFriendButton" Click="PfFriend_Click" Style="{StaticResource PrimaryButton}" Padding="16,9" Margin="0,0,10,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}"/><TextBlock x:Name="PfFriendText" Text="{loc:T prf_add_friend}" FontWeight="Bold"/></StackPanel>
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf234;" Style="{StaticResource Icon}"/><TextBlock x:Name="PfFriendText" ui:Ui.UpperText="{loc:T prf_add_friend}" FontWeight="Bold"/></StackPanel>
           </Button>
           <Button x:Name="PfEditButton" Click="PfEdit_Click" Style="{StaticResource PrimaryButton}" Padding="16,9" Margin="0,0,10,0">
-           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf304;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T prf_edit}" FontWeight="Bold"/></StackPanel>
+           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf304;" Style="{StaticResource Icon}"/><TextBlock ui:Ui.UpperText="{loc:T prf_edit}" FontWeight="Bold"/></StackPanel>
           </Button>
           <Button x:Name="PfMoreButton" Click="PfMore_Click" Padding="12,9" ToolTip="{loc:T prf_more}" AutomationProperties.Name="{loc:T prf_more}">
            <TextBlock Text="&#xf142;" Style="{StaticResource Icon}" Margin="0"/>
@@ -1311,55 +1332,67 @@
           <TextBlock x:Name="PfName" FontSize="32" FontWeight="Black" TextTrimming="CharacterEllipsis"/>
           <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
            <Image x:Name="PfFlag" Width="24" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
-           <TextBlock x:Name="PfCountry" FontSize="14" FontWeight="SemiBold" Foreground="#D2DAE4" VerticalAlignment="Center"/>
-           <TextBlock x:Name="PfMeta" FontSize="14" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+           <TextBlock x:Name="PfCountry" FontSize="16" FontWeight="SemiBold" Foreground="#D2DAE4" VerticalAlignment="Center"/>
+           <TextBlock x:Name="PfMeta" FontSize="16" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
           <WrapPanel x:Name="PfBadges" Visibility="Collapsed" Margin="0,10,0,0"/>
          </StackPanel>
         </DockPanel>
        </Grid>
-       <TextBlock x:Name="PfNote" Visibility="Collapsed" Foreground="#E5A04D" FontSize="12" TextWrapping="Wrap" Margin="0,14,0,0"/>
+       <TextBlock x:Name="PfNote" Visibility="Collapsed" Foreground="#E5A04D" FontSize="14" TextWrapping="Wrap" Margin="0,14,0,0"/>
        <Grid Margin="0,18,0,0">
         <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="7*"/></Grid.ColumnDefinitions>
         <StackPanel Margin="0,0,14,0">
+         <Grid>
          <Border Style="{StaticResource Card}">
           <StackPanel>
-           <TextBlock Text="{loc:T prf_about}" Style="{StaticResource SectionLabel}"/>
-           <TextBlock x:Name="PfBio" FontSize="14" Foreground="#D7DEE8" TextWrapping="Wrap" LineHeight="22"/>
-           <TextBlock x:Name="PfLinksLabel" Text="{loc:T prf_links}" Style="{StaticResource SectionLabel}" Margin="0,16,0,8"/>
+           <TextBlock ui:Ui.UpperText="{loc:T prf_about}" Style="{StaticResource SectionLabel}"/>
+           <TextBlock x:Name="PfBio" FontSize="16" Foreground="#D7DEE8" TextWrapping="Wrap" LineHeight="24"/>
+           <TextBlock x:Name="PfLinksLabel" ui:Ui.UpperText="{loc:T prf_links}" Style="{StaticResource SectionLabel}" Margin="0,16,0,8"/>
            <WrapPanel x:Name="PfLinks"/>
           </StackPanel>
          </Border>
+         <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+         </Grid>
+         <Grid>
          <Border Style="{StaticResource Card}">
           <Grid>
            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
            <StackPanel>
-            <TextBlock Text="{loc:T prf_since}" Style="{StaticResource SectionLabel}"/>
-            <TextBlock x:Name="PfSince" FontSize="15" FontWeight="SemiBold"/>
+            <TextBlock ui:Ui.UpperText="{loc:T prf_since}" Style="{StaticResource SectionLabel}"/>
+            <TextBlock x:Name="PfSince" FontSize="17" FontWeight="SemiBold"/>
            </StackPanel>
            <StackPanel Grid.Column="1">
-            <TextBlock Text="{loc:T prf_langs}" Style="{StaticResource SectionLabel}"/>
+            <TextBlock ui:Ui.UpperText="{loc:T prf_langs}" Style="{StaticResource SectionLabel}"/>
             <WrapPanel x:Name="PfLangs"/>
            </StackPanel>
           </Grid>
          </Border>
+         <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+         </Grid>
         </StackPanel>
         <StackPanel Grid.Column="1">
+         <Grid>
          <Border Style="{StaticResource Card}">
           <StackPanel>
-           <TextBlock Text="{loc:T prf_stats}" Style="{StaticResource SectionLabel}"/>
+           <TextBlock ui:Ui.UpperText="{loc:T prf_stats}" Style="{StaticResource SectionLabel}"/>
            <TextBlock x:Name="PfPlacementsLabel" Text="{loc:T prf_placements}" Style="{StaticResource StatLabel}" Margin="0,0,0,8"/>
            <WrapPanel x:Name="PfPlacements" Margin="0,0,0,6"/>
            <UniformGrid x:Name="PfStats" Columns="2"/>
-           <TextBlock x:Name="PfStatsNone" Visibility="Collapsed" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+           <TextBlock x:Name="PfStatsNone" Visibility="Collapsed" FontSize="15" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
           </StackPanel>
          </Border>
+         <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+         </Grid>
+         <Grid>
          <Border Style="{StaticResource Card}">
           <StackPanel>
-           <TextBlock Text="{loc:T prf_lounge}" Style="{StaticResource SectionLabel}"/>
+           <TextBlock ui:Ui.UpperText="{loc:T prf_lounge}" Style="{StaticResource SectionLabel}"/>
            <UniformGrid x:Name="PfLounge" Columns="2"/>
           </StackPanel>
          </Border>
+         <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+         </Grid>
         </StackPanel>
        </Grid>
       </StackPanel>
@@ -1370,7 +1403,7 @@
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
       <DockPanel Margin="0,0,0,16">
        <Button DockPanel.Dock="Right" Click="MailNew_Click" Style="{StaticResource PrimaryButton}" Padding="16,9" VerticalAlignment="Bottom">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf304;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T mbx_new}" FontWeight="Bold"/></StackPanel>
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf304;" Style="{StaticResource Icon}"/><TextBlock ui:Ui.UpperText="{loc:T mbx_new}" FontWeight="Bold"/></StackPanel>
        </Button>
        <Button DockPanel.Dock="Right" Click="MailRefresh_Click" Padding="12,9" Margin="0,0,10,0" VerticalAlignment="Bottom" ToolTip="{loc:T mbx_refresh}" AutomationProperties.Name="{loc:T mbx_refresh}">
         <TextBlock Text="&#xf021;" Style="{StaticResource Icon}" Margin="0"/>
@@ -1379,72 +1412,78 @@
         <TextBlock Text="&#xf05e;" Style="{StaticResource Icon}" Margin="0"/>
        </Button>
        <StackPanel>
-        <TextBlock Text="{loc:T mbx_title}" FontSize="34" FontWeight="Black"/>
-        <TextBlock x:Name="MailSub" Text="{loc:T mbx_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+        <TextBlock ui:Ui.UpperText="{loc:T mbx_title}" FontSize="38" FontWeight="Black"/>
+        <TextBlock x:Name="MailSub" Text="{loc:T mbx_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap"/>
        </StackPanel>
       </DockPanel>
       <Grid Grid.Row="1">
        <Grid.ColumnDefinitions><ColumnDefinition Width="5*" MinWidth="300"/><ColumnDefinition Width="7*"/></Grid.ColumnDefinitions>
+       <Grid>
        <Border Style="{StaticResource Card}" Margin="0,0,14,0" Padding="10">
         <Grid>
          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="MailList" Margin="0,0,8,0"/></ScrollViewer>
-         <TextBlock x:Name="MailEmpty" Visibility="Collapsed" Text="{loc:T mbx_empty}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="10"/>
+         <TextBlock x:Name="MailEmpty" Visibility="Collapsed" Text="{loc:T mbx_empty}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" Margin="10"/>
         </Grid>
        </Border>
-       <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0">
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
+       <Grid Grid.Column="1">
+       <Border Style="{StaticResource Card}" Margin="0">
         <DockPanel>
          <!-- Schreiben -->
          <StackPanel x:Name="MailCompose" DockPanel.Dock="Bottom">
           <DockPanel Margin="0,0,0,8">
-           <TextBlock Text="{loc:T mbx_to}" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+           <TextBlock ui:Ui.UpperText="{loc:T mbx_to}" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
            <TextBox x:Name="MailTo" MaxLength="32"/>
           </DockPanel>
           <TextBox x:Name="MailBody" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" Height="84" VerticalScrollBarVisibility="Auto" TextChanged="MailBody_TextChanged"/>
           <DockPanel Margin="0,8,0,0">
            <Button DockPanel.Dock="Right" Click="MailSend_Click" x:Name="MailSendButton" Style="{StaticResource PrimaryButton}" Padding="18,9">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}"/><TextBlock Text="{loc:T mbx_send}" FontWeight="Bold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}"/><TextBlock ui:Ui.UpperText="{loc:T mbx_send}" FontWeight="Bold"/></StackPanel>
            </Button>
-           <TextBlock x:Name="MailCount" DockPanel.Dock="Right" Text="0 / 500" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-           <TextBlock x:Name="MailStatus" FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+           <TextBlock x:Name="MailCount" DockPanel.Dock="Right" Text="0 / 500" FontSize="13" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+           <TextBlock x:Name="MailStatus" FontSize="14" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
           </DockPanel>
          </StackPanel>
-         <TextBlock x:Name="MailHint" DockPanel.Dock="Top" Text="{loc:T mbx_pick}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
+         <TextBlock x:Name="MailHint" DockPanel.Dock="Top" Text="{loc:T mbx_pick}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,16"/>
          <!-- Gespräch -->
          <DockPanel x:Name="MailReader" Visibility="Collapsed" Margin="0,0,0,12">
           <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-            <Button Click="MailProfile_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_profile}" AutomationProperties.Name="{loc:T mbx_profile}"><TextBlock Text="&#xf007;" Style="{StaticResource Icon}" Margin="0"/></Button>
-            <Button Click="MailBlock_Click" Padding="10,6" FontSize="11" Margin="0,0,6,0" ToolTip="{loc:T mbx_block}" AutomationProperties.Name="{loc:T mbx_block}"><TextBlock Text="&#xf05e;" Style="{StaticResource Icon}" Margin="0"/></Button>
-            <Button Click="MailDelete_Click" Padding="10,6" FontSize="11" ToolTip="{loc:T mbx_delete_thread}" AutomationProperties.Name="{loc:T mbx_delete_thread}"><TextBlock Text="&#xf2ed;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailProfile_Click" Padding="10,6" FontSize="13" Margin="0,0,6,0" ToolTip="{loc:T mbx_profile}" AutomationProperties.Name="{loc:T mbx_profile}"><TextBlock Text="&#xf007;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailBlock_Click" Padding="10,6" FontSize="13" Margin="0,0,6,0" ToolTip="{loc:T mbx_block}" AutomationProperties.Name="{loc:T mbx_block}"><TextBlock Text="&#xf05e;" Style="{StaticResource Icon}" Margin="0"/></Button>
+            <Button Click="MailDelete_Click" Padding="10,6" FontSize="13" ToolTip="{loc:T mbx_delete_thread}" AutomationProperties.Name="{loc:T mbx_delete_thread}"><TextBlock Text="&#xf2ed;" Style="{StaticResource Icon}" Margin="0"/></Button>
            </StackPanel>
            <Grid x:Name="MailFromAvatar" Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Center"/>
            <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="MailFrom" FontSize="16" FontWeight="Black"/>
-            <TextBlock x:Name="MailWhen" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+            <TextBlock x:Name="MailFrom" FontSize="18" FontWeight="Black"/>
+            <TextBlock x:Name="MailWhen" FontSize="13" Foreground="{StaticResource MutedBrush}"/>
            </StackPanel>
           </DockPanel>
-          <Border DockPanel.Dock="Top" Height="1" Background="#22FFFFFF" Margin="0,0,0,8"/>
+          <Border DockPanel.Dock="Top" Height="1" Background="{StaticResource LineBrush}" Margin="0,0,0,8"/>
           <ScrollViewer x:Name="MailThreadScroll" VerticalScrollBarVisibility="Auto">
            <StackPanel x:Name="MailThread" Margin="0,4,8,4"/>
           </ScrollViewer>
          </DockPanel>
         </DockPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
       </Grid>
      </Grid>
 
      <Grid x:Name="RoadmapPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
       <DockPanel Margin="0,0,0,4">
-       <Button x:Name="RmSuggestButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="RmSuggest_Click" Padding="16,8" FontSize="11" VerticalAlignment="Center">
-        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf067;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,2"/><TextBlock Text="{loc:T rm_suggest}" VerticalAlignment="Center"/></StackPanel>
+       <Button x:Name="RmSuggestButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="RmSuggest_Click" Padding="16,8" FontSize="13" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf067;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T rm_suggest}" VerticalAlignment="Center"/></StackPanel>
        </Button>
        <StackPanel>
-        <TextBlock Text="{loc:T rm_title}" FontSize="34" FontWeight="Black"/>
-        <TextBlock Text="{loc:T rm_intro}" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
+        <TextBlock ui:Ui.UpperText="{loc:T rm_title}" FontSize="38" FontWeight="Black"/>
+        <TextBlock Text="{loc:T rm_intro}" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap"/>
         <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
-         <TextBlock Text="&#xf05a;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OrangeBrush}" Margin="0,0,7,2" VerticalAlignment="Center"/>
-         <TextBlock Text="{loc:T rm_scope}" Foreground="#C9D6E4" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+         <TextBlock Text="&#xf05a;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource OrangeBrush}" Margin="0,0,7,2" VerticalAlignment="Center"/>
+         <TextBlock Text="{loc:T rm_scope}" Foreground="#C9D6E4" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"/>
         </StackPanel>
        </StackPanel>
       </DockPanel>
@@ -1455,17 +1494,18 @@
         <RadioButton x:Name="RmTabDone" Style="{StaticResource LangChip}" GroupName="rmView" Tag="done" Checked="RmView_Checked"/>
        </WrapPanel>
        <WrapPanel Margin="0,0,18,8">
-        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="all" IsChecked="True" Checked="RmType_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf03a;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_all}" VerticalAlignment="Center"/></StackPanel></RadioButton>
-        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="bug" Checked="RmType_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf188;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_type_bug}" VerticalAlignment="Center"/></StackPanel></RadioButton>
-        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="idea" Checked="RmType_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_type_idea}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="all" IsChecked="True" Checked="RmType_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf03a;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_all}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="bug" Checked="RmType_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf188;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_type_bug}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmType" Tag="idea" Checked="RmType_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_type_idea}" VerticalAlignment="Center"/></StackPanel></RadioButton>
        </WrapPanel>
        <WrapPanel x:Name="RmOrderPanel" Margin="0,0,0,8">
-        <RadioButton Style="{StaticResource LangChip}" GroupName="rmOrder" Tag="top" IsChecked="True" Checked="RmOrder_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf06d;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_top}" VerticalAlignment="Center"/></StackPanel></RadioButton>
-        <RadioButton Style="{StaticResource LangChip}" GroupName="rmOrder" Tag="new" Checked="RmOrder_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf017;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_new}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmOrder" Tag="top" IsChecked="True" Checked="RmOrder_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf06d;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_top}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+        <RadioButton Style="{StaticResource LangChip}" GroupName="rmOrder" Tag="new" Checked="RmOrder_Checked"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf017;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_new}" VerticalAlignment="Center"/></StackPanel></RadioButton>
        </WrapPanel>
       </WrapPanel>
       <Grid Grid.Row="2">
        <Grid.ColumnDefinitions><ColumnDefinition Width="400"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Grid>
        <Border Style="{StaticResource Card}" Padding="8">
         <Grid>
          <TextBlock x:Name="RmEmpty" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10" Visibility="Collapsed"/>
@@ -1476,16 +1516,16 @@
              <Button Style="{StaticResource TileButton}" Click="RmItem_Click" Tag="{Binding Id}" Margin="0,0,0,6">
               <DockPanel Margin="12,10">
                <StackPanel DockPanel.Dock="Left" Width="40" VerticalAlignment="Center" Margin="0,0,10,0">
-                <TextBlock Text="&#xf062;" Style="{StaticResource Icon}" FontSize="11" Foreground="{Binding UpBrush}" Width="40" TextAlignment="Center"/>
-                <TextBlock Text="{Binding ScoreText}" FontWeight="Black" FontSize="15" Width="40" TextAlignment="Center"/>
-                <TextBlock Text="&#xf063;" Style="{StaticResource Icon}" FontSize="11" Foreground="{Binding DownBrush}" Width="40" TextAlignment="Center"/>
+                <TextBlock Text="&#xf062;" Style="{StaticResource Icon}" FontSize="12" Foreground="{Binding UpBrush}" Width="40" TextAlignment="Center"/>
+                <TextBlock Text="{Binding ScoreText}" FontWeight="Black" FontSize="17" Width="40" TextAlignment="Center"/>
+                <TextBlock Text="&#xf063;" Style="{StaticResource Icon}" FontSize="12" Foreground="{Binding DownBrush}" Width="40" TextAlignment="Center"/>
                </StackPanel>
                <StackPanel>
-                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="16" TextWrapping="Wrap" MaxHeight="44" TextTrimming="CharacterEllipsis"/>
                 <WrapPanel Margin="0,5,0,0">
-                 <TextBlock Text="{Binding TypeText}" Foreground="{Binding TypeBrush}" FontWeight="Black" FontSize="10" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                 <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontWeight="Bold" FontSize="10" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                 <TextBlock Text="{Binding Meta}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
+                 <TextBlock Text="{Binding TypeText}" Foreground="{Binding TypeBrush}" FontWeight="Black" FontSize="12.5" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                 <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontWeight="Bold" FontSize="12.5" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                 <TextBlock Text="{Binding Meta}" Foreground="{StaticResource MutedBrush}" FontSize="13" VerticalAlignment="Center"/>
                 </WrapPanel>
                </StackPanel>
               </DockPanel>
@@ -1496,45 +1536,48 @@
          </ScrollViewer>
         </Grid>
        </Border>
-       <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22,18">
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
+       <Grid Grid.Column="2">
+       <Border Style="{StaticResource Card}" Padding="22,18">
         <Grid>
          <TextBlock x:Name="RmPick" Text="{loc:T rm_pick}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
          <!-- Detail -->
          <DockPanel x:Name="RmDetail" Visibility="Collapsed">
           <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-           <TextBlock x:Name="RmHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed"/>
+           <TextBlock x:Name="RmHint" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed"/>
            <DockPanel>
-            <Button x:Name="RmCommentButton" DockPanel.Dock="Right" Click="RmComment_Click" Padding="16,8" FontSize="11" Margin="8,0,0,0" Content="{loc:T rm_post}"/>
+            <Button x:Name="RmCommentButton" DockPanel.Dock="Right" Click="RmComment_Click" Padding="16,8" FontSize="13" Margin="8,0,0,0" Content="{loc:T rm_post}"/>
             <TextBox x:Name="RmCommentBox" MaxLength="1000" ToolTip="{loc:T rm_comment_ph}"/>
            </DockPanel>
           </StackPanel>
           <ScrollViewer VerticalScrollBarVisibility="Auto">
            <StackPanel>
             <WrapPanel>
-             <Border Style="{StaticResource Chip}" x:Name="RmStatusChip" Margin="0,0,6,0"><TextBlock x:Name="RmStatusText" FontSize="10" FontWeight="Black" Foreground="{StaticResource InkBrush}"/></Border>
-             <Border Style="{StaticResource Chip}" x:Name="RmTypeChip"><TextBlock x:Name="RmTypeText" FontSize="10" FontWeight="Black" Foreground="White"/></Border>
+             <Border Style="{StaticResource Chip}" x:Name="RmStatusChip" CornerRadius="5" Margin="0,0,6,0"><TextBlock x:Name="RmStatusText" FontSize="12.5" FontWeight="Black" Foreground="{StaticResource InkBrush}"/></Border>
+             <Border Style="{StaticResource Chip}" x:Name="RmTypeChip" CornerRadius="5"><TextBlock x:Name="RmTypeText" FontSize="12.5" FontWeight="Black" Foreground="White"/></Border>
             </WrapPanel>
             <DockPanel Margin="0,10,0,0">
              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
-              <Button x:Name="RmUp" Click="RmVote_Click" Tag="1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_up}"><TextBlock x:Name="RmUpIcon" Text="&#xf062;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
+              <Button x:Name="RmUp" Click="RmVote_Click" Tag="1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_up}"><TextBlock x:Name="RmUpIcon" Text="&#xf062;" Style="{StaticResource Icon}" FontSize="13" Margin="0"/></Button>
               <TextBlock x:Name="RmScore" FontWeight="Black" FontSize="18" MinWidth="44" TextAlignment="Center" VerticalAlignment="Center"/>
-              <Button x:Name="RmDown" Click="RmVote_Click" Tag="-1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_down}"><TextBlock x:Name="RmDownIcon" Text="&#xf063;" Style="{StaticResource Icon}" FontSize="12" Margin="0"/></Button>
+              <Button x:Name="RmDown" Click="RmVote_Click" Tag="-1" Padding="10,6" Margin="0" ToolTip="{loc:T rm_vote_down}"><TextBlock x:Name="RmDownIcon" Text="&#xf063;" Style="{StaticResource Icon}" FontSize="13" Margin="0"/></Button>
              </StackPanel>
              <StackPanel>
               <TextBlock x:Name="RmTitle" FontSize="22" FontWeight="Black" TextWrapping="Wrap"/>
-              <TextBlock x:Name="RmMeta" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,4,0,0"/>
+              <TextBlock x:Name="RmMeta" Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,4,0,0"/>
              </StackPanel>
             </DockPanel>
-            <TextBlock x:Name="RmBody" Foreground="#C9D6E4" FontSize="13" TextWrapping="Wrap" Margin="0,14,0,0"/>
-            <Rectangle Height="1" Fill="#22FFFFFF" Margin="0,18,0,12"/>
+            <TextBlock x:Name="RmBody" Foreground="#C9D6E4" FontSize="15" TextWrapping="Wrap" Margin="0,14,0,0"/>
+            <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,18,0,12"/>
             <TextBlock x:Name="RmCommentsHead" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
-            <TextBlock x:Name="RmNoComments" Text="{loc:T rm_no_comments}" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+            <TextBlock x:Name="RmNoComments" Text="{loc:T rm_no_comments}" Foreground="{StaticResource MutedBrush}" FontSize="14"/>
             <ItemsControl x:Name="RmComments">
              <ItemsControl.ItemTemplate>
               <DataTemplate>
                <StackPanel Margin="0,0,0,12">
-                <TextBlock Text="{Binding Head}" Foreground="{Binding HeadBrush}" FontWeight="Bold" FontSize="12"/>
-                <TextBlock Text="{Binding Body}" Foreground="#C9D6E4" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                <TextBlock Text="{Binding Head}" Foreground="{Binding HeadBrush}" FontWeight="Bold" FontSize="14"/>
+                <TextBlock Text="{Binding Body}" Foreground="#C9D6E4" FontSize="15" TextWrapping="Wrap" Margin="0,3,0,0"/>
                </StackPanel>
               </DataTemplate>
              </ItemsControl.ItemTemplate>
@@ -1546,22 +1589,24 @@
          <StackPanel x:Name="RmCompose" Visibility="Collapsed">
           <TextBlock Text="{loc:T rm_suggest_head}" FontSize="22" FontWeight="Black" Margin="0,0,0,12"/>
           <WrapPanel Margin="0,0,0,12">
-           <RadioButton Style="{StaticResource LangChip}" x:Name="RmNewBug" GroupName="rmNewType"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf188;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_type_bug}" VerticalAlignment="Center"/></StackPanel></RadioButton>
-           <RadioButton Style="{StaticResource LangChip}" x:Name="RmNewIdea" GroupName="rmNewType" IsChecked="True"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock Text="{loc:T rm_type_idea}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+           <RadioButton Style="{StaticResource LangChip}" x:Name="RmNewBug" GroupName="rmNewType"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf188;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_type_bug}" VerticalAlignment="Center"/></StackPanel></RadioButton>
+           <RadioButton Style="{StaticResource LangChip}" x:Name="RmNewIdea" GroupName="rmNewType" IsChecked="True"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xf0eb;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,7,2" VerticalAlignment="Center"/><TextBlock ui:Ui.UpperText="{loc:T rm_type_idea}" VerticalAlignment="Center"/></StackPanel></RadioButton>
           </WrapPanel>
-          <TextBlock Text="{loc:T rm_field_title}" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
+          <TextBlock ui:Ui.UpperText="{loc:T rm_field_title}" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
           <TextBox x:Name="RmNewTitle" MaxLength="100" Margin="0,0,0,12"/>
-          <TextBlock Text="{loc:T rm_field_body}" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
+          <TextBlock ui:Ui.UpperText="{loc:T rm_field_body}" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
           <TextBox x:Name="RmNewBody" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" Height="150" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Margin="0,0,0,10"/>
-          <TextBlock x:Name="RmNewError" Foreground="#FF8A80" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,8"/>
-          <TextBlock x:Name="RmNewHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+          <TextBlock x:Name="RmNewError" Foreground="#FF8A80" FontSize="14" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,8"/>
+          <TextBlock x:Name="RmNewHint" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,12"/>
           <StackPanel Orientation="Horizontal">
-           <Button x:Name="RmNewSend" Style="{StaticResource PrimaryButton}" Click="RmNewSend_Click" Padding="18,9" FontSize="11" Content="{loc:T rm_send}"/>
-           <Button Click="RmNewCancel_Click" Padding="18,9" FontSize="11" Margin="10,0,0,0" Content="{loc:T btn_cancel}"/>
+           <Button x:Name="RmNewSend" Style="{StaticResource PrimaryButton}" Click="RmNewSend_Click" Padding="18,9" FontSize="13" Content="{loc:T rm_send}"/>
+           <Button Click="RmNewCancel_Click" Padding="18,9" FontSize="13" Margin="10,0,0,0" Content="{loc:T btn_cancel}"/>
           </StackPanel>
          </StackPanel>
         </Grid>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
       </Grid>
      </Grid>
 
@@ -1569,38 +1614,44 @@
      <Grid x:Name="FriendsPage" Grid.Row="1" Visibility="Collapsed" Margin="36,0,36,24">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
       <StackPanel Margin="0,0,0,14">
-       <TextBlock Text="{loc:T fr_title}" FontSize="34" FontWeight="Black"/>
-       <TextBlock x:Name="FriendsAs" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"/>
-       <TextBlock x:Name="FriendsProblem" Foreground="#E5A04D" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
+       <TextBlock ui:Ui.UpperText="{loc:T fr_title}" FontSize="38" FontWeight="Black"/>
+       <TextBlock x:Name="FriendsAs" Foreground="{StaticResource MutedBrush}" FontSize="15" TextWrapping="Wrap"/>
+       <TextBlock x:Name="FriendsProblem" Foreground="#E5A04D" FontSize="15" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
       </StackPanel>
       <Grid x:Name="FriendsBody" Grid.Row="1">
        <Grid.ColumnDefinitions><ColumnDefinition Width="380"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Grid>
        <Border Style="{StaticResource Card}" Padding="16">
         <DockPanel>
-         <TextBlock DockPanel.Dock="Top" Text="{loc:T fr_add_label}" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+         <TextBlock DockPanel.Dock="Top" ui:Ui.UpperText="{loc:T fr_add_label}" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
-          <Button x:Name="FriendAddButton" DockPanel.Dock="Right" Click="FriendAdd_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0" Content="{loc:T fr_add}"/>
+          <Button x:Name="FriendAddButton" DockPanel.Dock="Right" Click="FriendAdd_Click" Padding="12,6" FontSize="13" Margin="8,0,0,0" Content="{loc:T fr_add}"/>
           <TextBox x:Name="FriendAddBox" MaxLength="32" KeyDown="FriendAddBox_KeyDown" ToolTip="{loc:T fr_add_tip}"/>
          </DockPanel>
-         <TextBlock x:Name="FriendsStatus" DockPanel.Dock="Top" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <TextBlock x:Name="FriendsStatus" DockPanel.Dock="Top" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10"/>
          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="FriendsHost" Margin="0,0,12,0"/></ScrollViewer>
         </DockPanel>
        </Border>
-       <Border Grid.Column="2" Style="{StaticResource Card}" Padding="16">
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
+       <Grid Grid.Column="2">
+       <Border Style="{StaticResource Card}" Padding="16">
         <DockPanel>
          <WrapPanel x:Name="ChannelHost" DockPanel.Dock="Top" Margin="0,0,0,10"/>
          <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
           <DockPanel>
            <Button x:Name="ChatSendButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="ChatSend_Click" Padding="16,8" Margin="8,0,0,0">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,2"/><TextBlock Text="{loc:T chat_send}" VerticalAlignment="Center"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xf1d8;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,6,2"/><TextBlock ui:Ui.UpperText="{loc:T chat_send}" VerticalAlignment="Center"/></StackPanel>
            </Button>
            <TextBox x:Name="ChatInput" MaxLength="300" KeyDown="ChatInput_KeyDown"/>
           </DockPanel>
-          <TextBlock x:Name="ChatHint" Foreground="#718396" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+          <TextBlock x:Name="ChatHint" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0"/>
          </StackPanel>
          <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ChatHost" Margin="0,0,12,0"/></ScrollViewer>
         </DockPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
       </Grid>
      </Grid>
 
@@ -1611,128 +1662,163 @@
      <!-- ===== EINSTELLUNGEN ===== -->
      <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
       <StackPanel x:Name="SettingsStack" Margin="36,0,36,30" MaxWidth="1040" HorizontalAlignment="Left">
-       <TextBlock Text="{loc:T set_title}" FontSize="34" FontWeight="Black" Margin="0,0,0,14"/>
+       <TextBlock ui:Ui.UpperText="{loc:T set_title}" FontSize="38" FontWeight="Black" Margin="0,0,0,14"/>
        <WrapPanel x:Name="SettingsTabs" Margin="0,0,0,10"/>
 
-       <Border Style="{StaticResource Card}" Tag="general">
+       <Grid Tag="general">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_language}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_language}" Style="{StaticResource SectionLabel}"/>
          <WrapPanel x:Name="LangPanel"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="game">
+       <Grid Tag="game">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_folder}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_folder}" Style="{StaticResource SectionLabel}"/>
          <DockPanel><Button DockPanel.Dock="Right" Content="{loc:T btn_change}" Click="ChangeFolder_Click" Margin="8,0,0,0"/><TextBox x:Name="FolderBox" FlowDirection="LeftToRight" IsReadOnly="True"/></DockPanel>
-         <TextBlock x:Name="FolderNote" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+         <TextBlock x:Name="FolderNote" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,8,0,0"/>
+         <!-- Nur sichtbar, wenn Steam den aktuellen Ordner reparieren kann (MainWindow.UpdateRepairButtonAsync) -->
+         <StackPanel x:Name="RepairPanel" Visibility="Collapsed" Margin="0,12,0,0">
+          <Button Content="{loc:T btn_repair_steam}" Click="RepairSteam_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="13" Margin="0"/>
+          <TextBlock Text="{loc:T set_repair_d}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,8,0,0"/>
+         </StackPanel>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="game">
+       <Grid Tag="game">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_security}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_security}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="FirewallBox" Content="{loc:T set_fw}" Checked="Firewall_Changed" Unchecked="Firewall_Changed" Margin="0,0,0,10"/>
          <WrapPanel Margin="0,0,0,14">
-          <Button Content="{loc:T btn_fw_status}" Click="FirewallStatus_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
-          <Button Content="{loc:T btn_fw_reset}" Click="FirewallReset_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
+          <Button Content="{loc:T btn_fw_status}" Click="FirewallStatus_Click" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
+          <Button Content="{loc:T btn_fw_reset}" Click="FirewallReset_Click" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
          </WrapPanel>
          <CheckBox x:Name="FileCheckBox" Content="{loc:T set_filecheck}" Checked="FileCheck_Changed" Unchecked="FileCheck_Changed"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="social">
+       <Grid Tag="social">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_chat_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_chat_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="ChatFlashBox" Content="{loc:T set_chat_flash}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="ChatWorldBox" Content="{loc:T set_chat_world}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="ChatStoreBox" Content="{loc:T set_chat_store}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="SolStatusBox" Content="{loc:T set_sol_status}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="AwayBox" Content="{loc:T set_away}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="CommunityBox" Content="{loc:T set_community}" Checked="ChatOption_Changed" Unchecked="ChatOption_Changed" Margin="0,0,0,4"/>
-         <TextBlock Text="{loc:T set_community_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,10"/>
+         <TextBlock Text="{loc:T set_community_d}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="26,0,0,10"/>
          <DockPanel>
-          <Button DockPanel.Dock="Right" Content="{loc:T btn_chat_clear}" Click="ChatClear_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
-          <TextBlock x:Name="ChatStoreState" Text="{loc:T set_chat_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          <Button DockPanel.Dock="Right" Content="{loc:T btn_chat_clear}" Click="ChatClear_Click" Padding="12,6" FontSize="13" Margin="8,0,0,0"/>
+          <TextBlock x:Name="ChatStoreState" Text="{loc:T set_chat_d}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"/>
          </DockPanel>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="social">
+       <Grid Tag="social">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_notify_h}" Style="{StaticResource SectionLabel}"/>
-         <TextBlock Text="{loc:T set_notify_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_notify_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock Text="{loc:T set_notify_d}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,10"/>
          <CheckBox x:Name="NtOnlineBox" Content="{loc:T set_nt_online}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="NtGameBox" Content="{loc:T set_nt_game}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="NtMatchBox" Content="{loc:T set_nt_match}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="NtRequestBox" Content="{loc:T set_nt_request}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="NtMentionBox" Content="{loc:T set_nt_mention}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="NtPlayingBox" Content="{loc:T set_nt_playing}" Checked="NotifyOption_Changed" Unchecked="NotifyOption_Changed" Margin="0,0,0,10"/>
-         <Button Content="{loc:T btn_nt_test}" Click="NotifyTest_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="11"/>
+         <Button Content="{loc:T btn_nt_test}" Click="NotifyTest_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="13"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="general">
+       <Grid Tag="general">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_app_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_app_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="MinimizePlayBox" Content="{loc:T set_minplay}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="TrayBox" Content="{loc:T set_tray}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="AutostartBox" Content="{loc:T set_autostart}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,8"/>
          <CheckBox x:Name="AutostartOpenBox" Content="{loc:T set_autostart_open}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="26,0,0,8"/>
          <CheckBox x:Name="DiscordBox" Content="{loc:T set_discord}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,6"/>
-         <TextBlock x:Name="DiscordHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,12"/>
+         <TextBlock x:Name="DiscordHint" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="26,0,0,12"/>
          <CheckBox x:Name="AnimBackgroundBox" Content="{loc:T set_anim_bg}" Checked="AppOption_Changed" Unchecked="AppOption_Changed" Margin="0,0,0,6"/>
-         <TextBlock Text="{loc:T set_anim_bg_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="26,0,0,12"/>
-         <Button Content="{loc:T av_change}" Click="SpAvatar_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="11"/>
+         <TextBlock Text="{loc:T set_anim_bg_d}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="26,0,0,12"/>
+         <Button Content="{loc:T av_change}" Click="SpAvatar_Click" HorizontalAlignment="Left" Padding="12,6" FontSize="13"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="updates">
+       <Grid Tag="updates">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_updates_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_updates_h}" Style="{StaticResource SectionLabel}"/>
          <CheckBox x:Name="UpdateBox" Content="{loc:T set_updates}" Checked="UpdateBox_Changed" Unchecked="UpdateBox_Changed" Margin="0,0,0,10"/>
          <DockPanel>
-          <Button x:Name="UpdateCheckButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_check}" Click="UpdateCheck_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
-          <TextBlock x:Name="UpdateState" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          <Button x:Name="UpdateCheckButton" DockPanel.Dock="Right" Content="{loc:T btn_upd_check}" Click="UpdateCheck_Click" Padding="12,6" FontSize="13" Margin="8,0,0,0"/>
+          <TextBlock x:Name="UpdateState" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"/>
          </DockPanel>
          <ProgressBar x:Name="SetUpdateProgress" Visibility="Collapsed" Minimum="0" Maximum="100" Height="6" Margin="0,10,0,0"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="game">
+       <Grid Tag="game">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T steam_h}" Style="{StaticResource SectionLabel}"/>
-         <TextBlock Text="{loc:T steam_d}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <TextBlock ui:Ui.UpperText="{loc:T steam_h}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock Text="{loc:T steam_d}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,10"/>
          <DockPanel>
-          <Button DockPanel.Dock="Right" Content="{loc:T btn_copy}" Click="SteamCopy_Click" Padding="12,6" FontSize="11" Margin="8,0,0,0"/>
-          <TextBox x:Name="SteamLineBox" FlowDirection="LeftToRight" IsReadOnly="True" FontFamily="Consolas" FontSize="11"/>
+          <Button DockPanel.Dock="Right" Content="{loc:T btn_copy}" Click="SteamCopy_Click" Padding="12,6" FontSize="13" Margin="8,0,0,0"/>
+          <TextBox x:Name="SteamLineBox" FlowDirection="LeftToRight" IsReadOnly="True" FontFamily="Consolas" FontSize="13"/>
          </DockPanel>
-         <TextBlock x:Name="SteamStateText" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
-         <TextBlock x:Name="SteamCopyNote" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,6,0,0" Visibility="Collapsed" Text="{loc:T steam_copied}"/>
+         <TextBlock x:Name="SteamStateText" FontSize="14" TextWrapping="Wrap" Margin="0,8,0,0"/>
+         <TextBlock x:Name="SteamCopyNote" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,6,0,0" Visibility="Collapsed" Text="{loc:T steam_copied}"/>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="help">
+       <Grid Tag="help">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_accounts}" Style="{StaticResource SectionLabel}"/>
-         <TextBlock Text="{loc:T set_backup_note}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_accounts}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock Text="{loc:T set_backup_note}" Foreground="{StaticResource MutedBrush}" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,10"/>
          <WrapPanel>
-          <Button Content="{loc:T btn_export}" Click="Export_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
-          <Button Content="{loc:T btn_import}" Click="Import_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
+          <Button Content="{loc:T btn_export}" Click="Export_Click" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
+          <Button Content="{loc:T btn_import}" Click="Import_Click" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
          </WrapPanel>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
 
-       <Border Style="{StaticResource Card}" Tag="help">
+       <Grid Tag="help">
+       <Border Style="{StaticResource Card}">
         <StackPanel>
-         <TextBlock Text="{loc:T set_help}" Style="{StaticResource SectionLabel}"/>
+         <TextBlock ui:Ui.UpperText="{loc:T set_help}" Style="{StaticResource SectionLabel}"/>
          <WrapPanel>
-          <Button x:Name="ReportButton" Content="{loc:T btn_report}" Click="Report_Click" Style="{StaticResource PrimaryButton}" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
-          <Button Content="{loc:T btn_wizard}" Click="SetupNav_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
-          <Button Content="{loc:T btn_openlog}" Click="OpenLog_Click" Padding="12,6" FontSize="11" Margin="0,0,8,6"/>
+          <Button x:Name="ReportButton" Content="{loc:T btn_report}" Click="Report_Click" Style="{StaticResource PrimaryButton}" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
+          <Button Content="{loc:T btn_wizard}" Click="SetupNav_Click" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
+          <Button Content="{loc:T btn_openlog}" Click="OpenLog_Click" Padding="12,6" FontSize="13" Margin="0,0,8,6"/>
          </WrapPanel>
         </StackPanel>
        </Border>
+       <Rectangle Style="{StaticResource BoxLine}" Margin="19,-1,0,0"/>
+       </Grid>
       </StackPanel>
      </ScrollViewer>
     </Grid>

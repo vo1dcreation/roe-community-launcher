@@ -45,7 +45,8 @@ public partial class MainWindow
         {
             var p = new StackPanel { Orientation = Orientation.Horizontal };
             p.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
-            p.Children.Add(new TextBlock { Text = counts != null && counts.TryGetValue(view, out var n) ? $"{Loc.T(key)}  {n}" : Loc.T(key), VerticalAlignment = VerticalAlignment.Center });
+            var caption = Loc.T(key).ToUpper(UiCulture);
+            p.Children.Add(new TextBlock { Text = counts != null && counts.TryGetValue(view, out var n) ? $"{caption}  {n}" : caption, VerticalAlignment = VerticalAlignment.Center });
             return p;
         }
         RmTabIdeas.Content = T("\uf0eb", "rm_tab_ideas", "ideas");

@@ -46,6 +46,7 @@ public partial class SetupWindow : Window
         foreach (var (code, name) in Loc.Languages)
         {
             var chip = new RadioButton { Content = name, Tag = code, GroupName = "setuplang", Style = (Style)FindResource("LangChip"), IsChecked = Loc.Lang == code };
+            Ui.SetKeepCase(chip, true);
             chip.Checked += Lang_Checked;
             LangPanel.Children.Add(chip);
         }

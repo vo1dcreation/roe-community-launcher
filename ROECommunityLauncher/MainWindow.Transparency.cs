@@ -35,7 +35,7 @@ public partial class MainWindow
     private Border Card(string title, params UIElement[] content)
     {
         var panel = new StackPanel();
-        panel.Children.Add(new TextBlock { Text = title, Style = Sty("SectionLabel") });
+        panel.Children.Add(new TextBlock { Text = title.ToUpper(UiCulture), Style = Sty("SectionLabel") });
         foreach (var c in content) panel.Children.Add(c);
         return new Border { Style = Sty("Card"), Child = panel };
     }
@@ -86,7 +86,7 @@ public partial class MainWindow
         var ic = new TextBlock { Text = icon, Style = Sty("Icon"), FontSize = 16, Foreground = (Brush)FindResource("OrangeBrush"), Width = 30, VerticalAlignment = VerticalAlignment.Center };
         head.Children.Add(ic);
         var txt = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        txt.Children.Add(new TextBlock { Text = title, Style = Sty("SectionLabel"), Margin = new Thickness(0) });
+        txt.Children.Add(new TextBlock { Text = title.ToUpper(UiCulture), Style = Sty("SectionLabel"), Margin = new Thickness(0) });
         txt.Children.Add(new TextBlock { Text = summary, Foreground = Muted, FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
         head.Children.Add(txt);
         var toggle = new Button { Content = head, HorizontalContentAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), Cursor = System.Windows.Input.Cursors.Hand };
@@ -113,7 +113,7 @@ public partial class MainWindow
         var version = UpdateService.Current.ToString(3);
         var sourceOk = Uri.TryCreate(_cfg.SourceUrl, UriKind.Absolute, out var su) && su.Scheme == Uri.UriSchemeHttps;
 
-        TransHost.Children.Add(new TextBlock { Text = Loc.T("tr_title"), FontSize = 34, FontWeight = FontWeights.Black });
+        TransHost.Children.Add(new TextBlock { Text = Loc.T("tr_title").ToUpper(UiCulture), FontSize = 38, FontWeight = FontWeights.Black });
         TransHost.Children.Add(Para(Loc.T("tr_intro"), true, 15, 18));
 
         // Herausgeber
@@ -126,7 +126,7 @@ public partial class MainWindow
         ((Grid)markBox.Child).Children[0].SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
         pub.Children.Add(markBox);
         var info = new StackPanel();
-        info.Children.Add(new TextBlock { Text = Loc.T("tr_pub_h"), Style = Sty("SectionLabel"), Margin = new Thickness(0, 0, 0, 4) });
+        info.Children.Add(new TextBlock { Text = Loc.T("tr_pub_h").ToUpper(UiCulture), Style = Sty("SectionLabel"), Margin = new Thickness(0, 0, 0, 4) });
         var name = new TextBlock { FontSize = 26, FontWeight = FontWeights.Black, Margin = new Thickness(0, 0, 0, 2) };
         name.Inlines.Add(new System.Windows.Documents.Run("vo1d") { Foreground = new SolidColorBrush(Color.FromRgb(0x34, 0xA9, 0xDF)) });
         name.Inlines.Add(new System.Windows.Documents.Run("creation"));

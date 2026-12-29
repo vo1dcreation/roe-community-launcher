@@ -24,6 +24,23 @@
     <!-- Zwei schräge Balken vor Überschriften (20 x 10), als Path mit Fill="{StaticResource OrangeBrush}" -->
     <Geometry x:Key="SlashGeometry">M5,0 L10,0 5.6,10 0,10 Z M15,0 L20,0 15,10 10,10 Z</Geometry>
 
+    <!-- Knopftexte in Großbuchstaben (nur reine Texte; Ausnahme: ui:Ui.KeepCase="True") -->
+    <ui:UpperCaseConverter x:Key="UpperCase"/>
+    <ui:StringTemplateSelector x:Key="UpperStrings">
+      <ui:StringTemplateSelector.Template>
+        <DataTemplate>
+          <TextBlock TextWrapping="Wrap" TextAlignment="Center">
+            <TextBlock.Text>
+              <MultiBinding Converter="{StaticResource UpperCase}">
+                <Binding/>
+                <Binding Path="(ui:Ui.KeepCase)" RelativeSource="{RelativeSource Self}"/>
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+        </DataTemplate>
+      </ui:StringTemplateSelector.Template>
+    </ui:StringTemplateSelector>
+
     <!-- Standard-Button: Glas -->
     <Style TargetType="Button">
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -39,7 +56,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="{Binding (ui:Ui.Radius), RelativeSource={RelativeSource TemplatedParent}}" x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" ContentTemplateSelector="{StaticResource UpperStrings}"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#222B36"/><Setter TargetName="Bd" Property="BorderBrush" Value="#66FF9900"/></Trigger>
@@ -58,7 +75,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border CornerRadius="{Binding (ui:Ui.Radius), RelativeSource={RelativeSource TemplatedParent}}" x:Name="Bd" Background="{StaticResource OrangeBrush}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentTemplateSelector="{StaticResource UpperStrings}"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource OrangeHoverBrush}"/></Trigger>
@@ -140,11 +157,18 @@
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontSize" Value="15"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <TextBlock x:Name="T" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+            <TextBlock x:Name="T" Foreground="{TemplateBinding Foreground}">
+              <TextBlock.Text>
+                <MultiBinding Converter="{StaticResource UpperCase}">
+                  <Binding Path="Content" RelativeSource="{RelativeSource TemplatedParent}"/>
+                  <Binding Path="(ui:Ui.KeepCase)" RelativeSource="{RelativeSource Self}"/>
+                </MultiBinding>
+              </TextBlock.Text>
+            </TextBlock>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Foreground" Value="{StaticResource OrangeBrush}"/></Trigger>
             </ControlTemplate.Triggers>
@@ -271,13 +295,13 @@
 
     <!-- Eingabe, Fortschritt -->
     <Style TargetType="TextBox">
-      <Setter Property="Background" Value="#66000000"/>
+      <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
       <Setter Property="Foreground" Value="White"/>
-      <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+      <Setter Property="BorderBrush" Value="{StaticResource ButtonLineBrush}"/>
       <Setter Property="CaretBrush" Value="White"/>
       <Setter Property="SelectionBrush" Value="{StaticResource OrangeBrush}"/>
       <Setter Property="Padding" Value="10,8"/>
-      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontSize" Value="15"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -357,7 +381,7 @@
       <Setter Property="Foreground" Value="#8B939E"/>
       <Setter Property="Width" Value="20"/>
       <Setter Property="TextAlignment" Value="Center"/>
-      <Setter Property="Margin" Value="0,0,6,0"/>
+      <Setter Property="Margin" Value="0,0,14,0"/>
       <Style.Triggers>
         <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=RadioButton}}" Value="True">
           <Setter Property="Foreground" Value="White"/>
@@ -393,7 +417,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="3" Padding="6,5">
+            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Padding="6,5">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -411,7 +435,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Bd" Background="Transparent" CornerRadius="3" Padding="0,8">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="5" Padding="0,8">
               <Grid>
                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <Rectangle x:Name="Line" Height="2" Width="34" Fill="{StaticResource OrangeBrush}" VerticalAlignment="Bottom" Margin="0,0,0,-6" Visibility="Hidden"/>
@@ -433,14 +457,14 @@
     <Style x:Key="LangChip" TargetType="RadioButton">
       <Setter Property="Foreground" Value="#C7D2DF"/>
       <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontSize" Value="14"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Margin" Value="0,0,8,0"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border CornerRadius="5" x:Name="Bd" Background="#14FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="16,9">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border CornerRadius="5" x:Name="Bd" Background="{StaticResource ButtonBrush}" BorderBrush="{StaticResource ButtonLineBrush}" BorderThickness="1" Padding="16,9">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentTemplateSelector="{StaticResource UpperStrings}"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#99FF9900"/></Trigger>
@@ -464,11 +488,11 @@
     <!-- Tooltips im Launcher-Design -->
     <Style TargetType="ToolTip">
       <Setter Property="Foreground" Value="White"/>
-      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontSize" Value="14"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ToolTip">
-            <Border CornerRadius="5" Background="#F20E1621" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="10,6">
+            <Border CornerRadius="5" Background="#F2101720" BorderBrush="{StaticResource ButtonLineBrush}" BorderThickness="1" Padding="10,6">
               <ContentPresenter/>
             </Border>
           </ControlTemplate>
@@ -486,17 +510,17 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border CornerRadius="5" x:Name="Bd" Background="#B30E1621" BorderBrush="#1FFFFFFF" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+            <Border CornerRadius="5" x:Name="Bd" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
               <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
               <ContentPresenter ui:Ui.Clip="4"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="Bd" Property="BorderBrush" Value="#99FF9900"/>
-                <Setter TargetName="Bd" Property="Background" Value="#D9142030"/>
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource ButtonBrush}"/>
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#E61A2838"/>
+                <Setter TargetName="Bd" Property="Background" Value="#222B36"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -527,12 +551,12 @@
     <!-- Kontextmenüs im Launcher-Design (statt Windows-Standard) -->
     <Style TargetType="ContextMenu">
       <Setter Property="Foreground" Value="White"/>
-      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontSize" Value="14"/>
       <Setter Property="HasDropShadow" Value="True"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ContextMenu">
-            <Border Background="#F20E1621" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="5" Padding="4" MinWidth="170">
+            <Border Background="#F2101720" BorderBrush="{StaticResource ButtonLineBrush}" BorderThickness="1" CornerRadius="5" Padding="4" MinWidth="170">
               <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.5" Color="Black"/></Border.Effect>
               <!-- Lange Menüs (z. B. Sprachen im Profil) scrollen, sobald MaxHeight erreicht ist -->
               <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">

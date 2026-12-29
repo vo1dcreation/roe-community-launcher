@@ -201,7 +201,7 @@ public sealed class PlayService
         var text = GameFiles.Describe(found, client) + "\n\n";
         var repairable = await Task.Run(() =>
         {
-            try { return GameFiles.CanRepairInSteam(found, client, SteamLocator.FindInstalls(appId).Select(i => i.Path)); }
+            try { return CanRepair(found, client, appId); }
             catch (Exception ex) { Services.Log.Write("steam repair check: " + ex.Message); return false; }
         });
         if (!repairable)
@@ -211,21 +211,30 @@ public sealed class PlayService
         }
         var choice = await _prompt.AskRepairAsync(title, text + Loc.T("prompt_repair"), Loc.T("btn_repair_steam"), Loc.T("btn_start_anyway"));
         if (choice == RepairChoice.StartAnyway) return;
-        if (choice == RepairChoice.Repair)
-        {
-            try
-            {
-                ActivityLog.Sys($"steam://validate/{appId}");
-                Process.Start(new ProcessStartInfo($"steam://validate/{appId}") { UseShellExecute = true });
-                _log(Loc.T("pf_repair_started"));
-            }
-            catch (Exception ex)
-            {
-                Services.Log.Write("steam validate: " + ex.Message);
-                _log(Loc.T("gf_verify", VoiceService.VerifyHint));
-            }
-        }
+        if (choice == RepairChoice.Repair) StartSteamValidate(appId, _log);
         throw new OperationCanceledException();
+    }
+
+    /// <summary>Kann Steam diese Abweichungen reparieren (auch für den Knopf in den Einstellungen)?</summary>
+    public static bool CanRepair(List<string> found, string client, int appId) =>
+        GameFiles.CanRepairInSteam(found, client, SteamLocator.FindInstalls(appId).Select(i => i.Path));
+
+    /// <summary>Steam die Spieldateien prüfen lassen und das melden (auch für den Knopf in den Einstellungen).</summary>
+    public static void StartSteamValidate(int appId, Action<string> log)
+    {
+        // UI-Testmodus: nichts Externes starten
+        if (UiTestMode.Active) { UiTestMode.Log("STEAM REPAIR blocked (no external start in UI test mode)"); return; }
+        try
+        {
+            ActivityLog.Sys($"steam://validate/{appId}");
+            Process.Start(new ProcessStartInfo($"steam://validate/{appId}") { UseShellExecute = true });
+            log(Loc.T("pf_repair_started"));
+        }
+        catch (Exception ex)
+        {
+            Services.Log.Write("steam validate: " + ex.Message);
+            log(Loc.T("gf_verify", VoiceService.VerifyHint));
+        }
     }
 
     // ---------- Firewall-Schritt eines Beitritts ----------

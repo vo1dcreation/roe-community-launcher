@@ -34,7 +34,7 @@ public sealed record RegionVm(string Title, string State, Brush Accent, double D
     /// <summary>Zustandstext und farbige Linie nur, wenn die Region nicht im Normalzustand ist.</summary>
     public Visibility StateVisibility { get; init; } = Visibility.Collapsed;
     /// <summary>Die Modus-Chips wiederholen die Zeilen: aufgeklappt ausgeblendet.</summary>
-    public Visibility ChipsVisibility => DetailVisibility == Visibility.Visible ? Visibility.Collapsed : ModesVisibility;
+    public Visibility ChipsVisibility => ModesVisibility;
     public string DetailEmpty { get; init; } = "";
     public Visibility DetailEmptyVisibility { get; init; } = Visibility.Collapsed;
     public string ShowAll { get; init; } = "";
@@ -1257,13 +1257,48 @@ public partial class MainWindow : Window
             foreach (var (code, name) in Loc.Languages)
             {
                 var chip = new RadioButton { Content = name, Tag = code, GroupName = "lang", Style = (Style)FindResource("LangChip"), IsChecked = Loc.Lang == code };
+                Ui.SetKeepCase(chip, true);
                 chip.Checked += Lang_Checked;
                 LangPanel.Children.Add(chip);
             }
         }
         finally { _updating = false; }
-        GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
+        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out var problem);
         FolderNote.Text = problem != "" ? problem : Loc.T("folder_ok");
+        _ = UpdateRepairButtonAsync(folder);
+    }
+
+    /// <summary>„In Steam reparieren“ nur zeigen, wenn Steam den aktuellen Ordner reparieren kann.</summary>
+    private async Task UpdateRepairButtonAsync(string? folder)
+    {
+        RepairPanel.Visibility = Visibility.Collapsed;
+        if (folder == null) return;
+        var appId = _cfg.SteamAppId;
+        var repairable = await Task.Run(() =>
+        {
+            try { return PlayService.CanRepair(GameFiles.ChangedFiles(folder), folder, appId); }
+            catch (Exception ex) { Services.Log.Write("steam repair check: " + ex.Message); return false; }
+        });
+        // Inzwischen anderer Ordner gewählt: das Ergebnis gilt nicht mehr
+        if (folder != GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _)) return;
+        RepairPanel.Visibility = repairable ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void RepairSteam_Click(object sender, RoutedEventArgs e)
+    {
+        if (UiTestMode.Active) { UiTestMode.Log("STEAM REPAIR blocked (no external start in UI test mode)"); return; }
+        var folder = GameFiles.ChooseFolder(_gameBase, Dx12Box.IsChecked == true, out _);
+        if (folder == null) return;
+        if (_busy || _gameRunning || VoiceService.GameRunning(folder))
+        {
+            Dlg.Show(this, Loc.T("play_running"), Loc.T("btn_repair_steam"), MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        PlayService.StartSteamValidate(_cfg.SteamAppId, text =>
+        {
+            AddLog(text);
+            Dlg.Show(this, text, Loc.T("btn_repair_steam"), MessageBoxButton.OK, MessageBoxImage.Information);
+        });
     }
 
     private void Lang_Checked(object sender, RoutedEventArgs e)

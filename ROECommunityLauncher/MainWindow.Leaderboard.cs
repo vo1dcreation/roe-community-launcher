@@ -151,7 +151,7 @@ public partial class MainWindow
         {
             var content = new StackPanel { Orientation = Orientation.Horizontal };
             content.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
-            content.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
+            content.Children.Add(new TextBlock { Text = label.ToUpper(UiCulture), VerticalAlignment = VerticalAlignment.Center });
             var rb = new RadioButton { Content = content, GroupName = group, IsChecked = id == current, Style = (Style)FindResource("LangChip"), Margin = new Thickness(0, 0, 8, 8) };
             if (group == "lbTeam" && id == "squad") rb.ToolTip = Loc.T("lb_squad_tip");
             rb.Checked += (_, _) => picked(id);

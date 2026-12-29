@@ -462,7 +462,7 @@ public partial class MainWindow
             var parts = k.Split('|');
             var region = info.Regions.FirstOrDefault(r => r.Id == parts[0]).Name ?? parts[0];
             region = region.Replace(" SERVER", "", StringComparison.OrdinalIgnoreCase).Replace(" Server", "");
-            var label = new TextBlock { Text = $"{region} · {parts[1].ToUpperInvariant()} · {parts[2].ToUpperInvariant()}", VerticalAlignment = VerticalAlignment.Center };
+            var label = new TextBlock { Text = $"{region.ToUpper(UiCulture)} · {parts[1].ToUpperInvariant()} · {parts[2].ToUpperInvariant()}",VerticalAlignment = VerticalAlignment.Center };
             var rank = new TextBlock { Text = "#" + row!.Rank.ToString("N0"), FontWeight = FontWeights.Black, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
                                        Foreground = (Brush)FindResource("OrangeBrush") };
             var content = new StackPanel { Orientation = Orientation.Horizontal };
@@ -548,7 +548,7 @@ public partial class MainWindow
         CloseProfileEditor();
         var draft = new PlayerProfile { Name = src.Name, Banner = src.Banner, Country = src.Country, Langs = src.Langs.ToList(), Bio = src.Bio, Links = new(src.Links), Mail = src.Mail };
         var muted = (Brush)FindResource("MutedBrush");
-        TextBlock Label(string key) => new() { Text = Loc.T(key), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, 14, 0, 8) };
+        TextBlock Label(string key) => new() { Text = Loc.T(key).ToUpper(UiCulture), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, 14, 0, 8) };
 
         var body = new StackPanel();
         // Titelbild: Vorschaubilder, Standard = Wallpaper
@@ -780,7 +780,7 @@ public partial class MainWindow
             var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = columns, Margin = new Thickness(0, 0, -10, 6) };
             foreach (var t in tiles) grid.Children.Add(t);
             if (grid.Children.Count == 0) return;
-            all.Children.Add(new TextBlock { Text = title, Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, all.Children.Count == 0 ? 0 : 10, 0, 8) });
+            all.Children.Add(new TextBlock { Text = title.ToUpper(UiCulture), Style = (Style)FindResource("SectionLabel"), Margin = new Thickness(0, all.Children.Count == 0 ? 0 : 10, 0, 8) });
             all.Children.Add(grid);
         }
         Group(Loc.T("pfe_banner_group_std"), new[] { Tile("", false, Loc.T("pfe_banner_default")) });

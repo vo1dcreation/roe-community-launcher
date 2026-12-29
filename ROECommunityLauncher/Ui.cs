@@ -22,6 +22,13 @@ public static class Ui
     public static string? GetUpperText(DependencyObject o) => (string?)o.GetValue(UpperTextProperty);
     public static void SetUpperText(DependencyObject o, string? v) => o.SetValue(UpperTextProperty, v);
 
+    /// <summary>Knopftext bleibt, wie er ist (Namen von Personen, Chat-Kanäle, Sprachen).</summary>
+    public static readonly DependencyProperty KeepCaseProperty = DependencyProperty.RegisterAttached(
+        "KeepCase", typeof(bool), typeof(Ui), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits));
+
+    public static bool GetKeepCase(DependencyObject o) => (bool)o.GetValue(KeepCaseProperty);
+    public static void SetKeepCase(DependencyObject o, bool v) => o.SetValue(KeepCaseProperty, v);
+
     public static readonly DependencyProperty RadiusProperty = DependencyProperty.RegisterAttached(
         "Radius", typeof(CornerRadius), typeof(Ui),
         new FrameworkPropertyMetadata(new CornerRadius(5), FrameworkPropertyMetadataOptions.Inherits));
@@ -53,4 +60,24 @@ public static class Ui
         g.Freeze();
         fe.Clip = g;
     }
+}
+
+/// <summary>Großbuchstaben für Knopftexte: Werte sind Text und <c>Ui.KeepCase</c>.</summary>
+public sealed class UpperCaseConverter : System.Windows.Data.IMultiValueConverter
+{
+    public object Convert(object[] values, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+    {
+        var text = values[0] as string ?? "";
+        return values[1] is true ? text : text.ToUpper(MainWindow.UiCulture);
+    }
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, System.Globalization.CultureInfo culture) => throw new NotSupportedException();
+}
+
+/// <summary>Vorlage nur für reine Textinhalte; alles andere (Symbole, Panels) zeigt WPF wie gewohnt.</summary>
+public sealed class StringTemplateSelector : System.Windows.Controls.DataTemplateSelector
+{
+    public DataTemplate? Template { get; set; }
+
+    public override DataTemplate? SelectTemplate(object item, DependencyObject container) => item is string ? Template : null;
 }

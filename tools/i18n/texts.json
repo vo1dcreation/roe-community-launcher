@@ -2751,11 +2751,11 @@
   "ar": "← رجوع"
  },
  "news_read": {
-  "de": "Weiterlesen →",
-  "en": "Read more →",
-  "zh": "阅读全文 →",
-  "ru": "Читать далее →",
-  "ar": "اقرأ المزيد ←"
+  "de": "Weiterlesen",
+  "en": "Read more",
+  "zh": "阅读全文",
+  "ru": "Читать далее",
+  "ar": "اقرأ المزيد"
  },
  "ev_next": {
   "de": "NÄCHSTES EVENT",
@@ -8013,6 +8013,13 @@
   "zh": "Steam 正在验证游戏文件。Steam 完成后，请再次点击“开始游戏”。",
   "ru": "Steam проверяет файлы игры. Когда Steam закончит, снова нажмите «ИГРАТЬ».",
   "ar": "يتحقق Steam الآن من ملفات اللعبة. اضغط على «العب» مرة أخرى عندما ينتهي Steam."
+ },
+ "set_repair_d": {
+  "de": "Steam prüft alle Spieldateien und lädt beschädigte neu herunter.",
+  "en": "Steam checks all game files and downloads damaged ones again.",
+  "zh": "Steam 会检查所有游戏文件，并重新下载损坏的文件。",
+  "ru": "Steam проверит все файлы игры и заново скачает повреждённые.",
+  "ar": "يفحص Steam جميع ملفات اللعبة ويعيد تنزيل التالف منها."
  },
  "diag_files_ok": {
   "de": "✔ Spieldateien: alle original.",
