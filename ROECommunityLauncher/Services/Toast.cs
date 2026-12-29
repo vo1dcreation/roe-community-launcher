@@ -44,8 +44,8 @@ public static class Toast
                                                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
             }
             var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            texts.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.Bold, FontSize = 14, Foreground = Brushes.White, TextTrimming = TextTrimming.CharacterEllipsis });
-            texts.Children.Add(new TextBlock { Text = text, FontSize = 12, Foreground = accent, TextWrapping = TextWrapping.Wrap, MaxHeight = 34, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 0) });
+            texts.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.Bold, FontSize = 16, Foreground = Brushes.White, TextTrimming = TextTrimming.CharacterEllipsis });
+            texts.Children.Add(new TextBlock { Text = text, FontSize = 14, Foreground = accent, TextWrapping = TextWrapping.Wrap, MaxHeight = 40, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 0) });
             var row = new DockPanel { Margin = new Thickness(14, 12, 14, 12) };
             DockPanel.SetDock(avatar, Dock.Left);
             row.Children.Add(avatar);
@@ -55,8 +55,8 @@ public static class Toast
             inner.Children.Add(row);
             var card = new Border
             {
-                Background = new LinearGradientBrush(Color.FromArgb(0xF7, 0x17, 0x20, 0x2B), Color.FromArgb(0xF7, 0x0D, 0x13, 0x1A), 90),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
+                Background = (Brush)Application.Current.FindResource("PanelBrush"),
+                BorderBrush = (Brush)Application.Current.FindResource("ButtonLineBrush"), BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4), Child = inner, Cursor = Cursors.Hand, Margin = new Thickness(10),
                 FlowDirection = Loc.I.Flow,
                 Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 16, ShadowDepth = 3, Opacity = 0.5, Color = Colors.Black }

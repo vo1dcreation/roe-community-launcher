@@ -164,21 +164,21 @@ public partial class MainWindow
             {
                 CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 2, 8, 2), Margin = new Thickness(10, 0, 0, 0),
                 Background = new SolidColorBrush(t.Status switch { "answered" => Color.FromRgb(0x2E, 0x7D, 0x4F), "closed" => Color.FromRgb(0x44, 0x4C, 0x58), _ => Color.FromRgb(0x8A, 0x5A, 0x12) }),
-                Child = new TextBlock { Text = Loc.T("tk_status_" + (t.Status is "new" or "open" or "answered" or "closed" ? t.Status : "open")), FontSize = 11, FontWeight = FontWeights.Bold }
+                Child = new TextBlock { Text = Loc.T("tk_status_" + (t.Status is "new" or "open" or "answered" or "closed" ? t.Status : "open")), FontSize = 13, FontWeight = FontWeights.Bold }
             };
             DockPanel.SetDock(badge, Dock.Right);
             head.Children.Add(badge);
             head.Children.Add(new TextBlock
             {
                 Text = $"{t.Ticket}  ·  {Loc.T("rep_cat_" + t.Category)}  ·  {Local(t.Created)}" + (isNew ? "  ·  " + Loc.T("tk_unread") : ""),
-                FontWeight = FontWeights.Bold, FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
+                FontWeight = FontWeights.Bold, FontSize = 15, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
             });
             card.Children.Add(head);
-            card.Children.Add(new TextBlock { Text = Loc.T("tk_yours"), FontSize = 11, Opacity = 0.6, Margin = new Thickness(0, 2, 0, 2) });
+            card.Children.Add(new TextBlock { Text = Loc.T("tk_yours"), FontSize = 13, Opacity = 0.6, Margin = new Thickness(0, 2, 0, 2) });
             card.Children.Add(new TextBox
             {
                 Text = t.Description, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)), Padding = new Thickness(0), MaxHeight = 140,
+                Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)), Padding = new Thickness(0), MaxHeight = 160,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto
             });
             var messages = t.Messages;
@@ -188,19 +188,19 @@ public partial class MainWindow
             }
             else if (t.Answer != "") card.Children.Add(TicketBubble(Loc.T("tk_reply", Local(t.Answered)), t.Answer, true));
             if (messages is { Count: > 0 } ? !messages[^1].Team : t.Answer == "")
-                card.Children.Add(new TextBlock { Text = Loc.T("tk_waiting"), FontSize = 12, Opacity = 0.6, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+                card.Children.Add(new TextBlock { Text = Loc.T("tk_waiting"), FontSize = 14, Opacity = 0.6, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
             AddTicketActions(card, t);
             list.Children.Add(new Border
             {
                 Child = card, Margin = new Thickness(0, 0, 0, 12), Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(8),
-                Background = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)),
-                BorderBrush = new SolidColorBrush(isNew ? Color.FromArgb(0x99, 0x3C, 0xC8, 0x7A) : Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1)
+                Background = (Brush)FindResource("ButtonBrush"),
+                BorderBrush = isNew ? new SolidColorBrush(Color.FromArgb(0x99, 0x3C, 0xC8, 0x7A)) : (Brush)FindResource("LineBrush"), BorderThickness = new Thickness(1)
             });
         }
         var head2 = new DockPanel { Margin = new Thickness(0, 0, 0, 14) };
-        var close = new Button { Content = Loc.T("btn_close"), Padding = new Thickness(14, 6, 14, 6) };
+        var close = new Button { Content = Loc.T("btn_close").ToUpper(UiCulture), Padding = new Thickness(14, 6, 14, 6) };
         close.Click += (_, _) => CloseProfileEditor();
-        var report = new Button { Content = Loc.T("btn_report"), Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(0, 0, 8, 0) };
+        var report = new Button { Content = Loc.T("btn_report").ToUpper(UiCulture), Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(0, 0, 8, 0) };
         report.Click += (_, _) => { CloseProfileEditor(); OpenReport(""); };
         DockPanel.SetDock(close, Dock.Right); DockPanel.SetDock(report, Dock.Right);
         head2.Children.Add(close); head2.Children.Add(report);
@@ -210,7 +210,7 @@ public partial class MainWindow
         root.Children.Add(head2);
         if (TicketAccount == null)
         {
-            var hint = new TextBlock { Text = Loc.T("tk_mine_noacc"), FontSize = 12, Opacity = 0.65, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
+            var hint = new TextBlock { Text = Loc.T("tk_mine_noacc"), FontSize = 14, Opacity = 0.65, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
             DockPanel.SetDock(hint, Dock.Top);
             root.Children.Add(hint);
         }
@@ -245,7 +245,7 @@ public partial class MainWindow
     private static Border TicketBubble(string title, string text, bool team)
     {
         var box = new StackPanel();
-        box.Children.Add(new TextBlock { Text = title, FontSize = 11, Opacity = 0.7, Margin = new Thickness(0, 0, 0, 3) });
+        box.Children.Add(new TextBlock { Text = title, FontSize = 13, Opacity = 0.7, Margin = new Thickness(0, 0, 0, 3) });
         box.Children.Add(new TextBox
         {
             Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
@@ -271,24 +271,24 @@ public partial class MainWindow
         {
             var open = _ticketDraft.ContainsKey(id);
             var sending = _ticketSending.Contains(id);
-            var answer = new Button { Content = Loc.T("tk_reply_btn"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 8, 0), Visibility = open ? Visibility.Collapsed : Visibility.Visible };
+            var answer = new Button { Content = Loc.T("tk_reply_btn").ToUpper(UiCulture), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 8, 0), Visibility = open ? Visibility.Collapsed : Visibility.Visible };
             row.Children.Add(answer);
             var panel = new StackPanel { Margin = new Thickness(0, 10, 0, 0), Visibility = open ? Visibility.Visible : Visibility.Collapsed };
             if (t.Status == "closed")
-                panel.Children.Add(new TextBlock { Text = Loc.T("tk_reply_reopen"), FontSize = 12, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
+                panel.Children.Add(new TextBlock { Text = Loc.T("tk_reply_reopen"), FontSize = 14, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
             var box = new TextBox
             {
                 Text = _ticketDraft.GetValueOrDefault(id, ""), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MaxLength = 4000,
-                MinHeight = 70, MaxHeight = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, IsReadOnly = sending
+                MinHeight = 70, MaxHeight = 180, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, IsReadOnly = sending
             };
             AutomationProperties.SetName(box, $"{Loc.T("tk_reply_btn")} {id}");
             panel.Children.Add(box);
             _ticketBoxes[id] = box;
             if (_ticketError.TryGetValue(id, out var error))
-                panel.Children.Add(new TextBlock { Text = Loc.T(error), FontSize = 12, Foreground = Brushes.Orange, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+                panel.Children.Add(new TextBlock { Text = Loc.T(error), FontSize = 14, Foreground = Brushes.Orange, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
             var buttons = new WrapPanel();
-            var send = new Button { Content = Loc.T("tk_reply_send"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 8, 8, 0), IsEnabled = !sending && ReportService.ReplyLongEnough(box.Text) };
-            var cancel = new Button { Content = Loc.T("pfe_cancel"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 8, 0, 0), IsEnabled = !sending };
+            var send = new Button { Content = Loc.T("tk_reply_send").ToUpper(UiCulture), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 8, 8, 0), IsEnabled = !sending && ReportService.ReplyLongEnough(box.Text) };
+            var cancel = new Button { Content = Loc.T("pfe_cancel").ToUpper(UiCulture), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 8, 0, 0), IsEnabled = !sending };
             buttons.Children.Add(send); buttons.Children.Add(cancel);
             panel.Children.Add(buttons);
             card.Children.Add(panel);
@@ -321,7 +321,7 @@ public partial class MainWindow
         if (t.Status != "closed")
         {
             // „Problem gelöst“: schließt das Ticket auch im Support-Backend
-            var solved = new Button { Content = Loc.T("tk_solved"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 0, 0), ToolTip = Loc.T("tk_solved_tip") };
+            var solved = new Button { Content = Loc.T("tk_solved").ToUpper(UiCulture), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 10, 0, 0), ToolTip = Loc.T("tk_solved_tip") };
             solved.Click += async (_, _) => { solved.IsEnabled = false; await CloseTicketAsync(id); };
             row.Children.Add(solved);
         }

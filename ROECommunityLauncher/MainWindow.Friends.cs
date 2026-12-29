@@ -446,9 +446,9 @@ public partial class MainWindow
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.Children.Add(Avatar(f.Name, StateBrush(f), 32));
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
-        text.Children.Add(new TextBlock { Text = f.Name, FontWeight = FontWeights.Bold, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis,
-                                          Foreground = f.State == "offline" && !f.Launcher ? new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB)) : Brushes.White });
-        text.Children.Add(new TextBlock { Text = FriendState(f), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB)) });
+        text.Children.Add(new TextBlock { Text = f.Name, FontWeight = FontWeights.Bold, FontSize = 15, TextTrimming = TextTrimming.CharacterEllipsis,
+                                          Foreground = f.State == "offline" && !f.Launcher ? (Brush)FindResource("MutedBrush") : Brushes.White });
+        text.Children.Add(new TextBlock { Text = FriendState(f), FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = (Brush)FindResource("MutedBrush") });
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
         var b = new Button { Content = grid, Style = (Style)FindResource("SpRow"), Margin = new Thickness(0, 0, 0, 2), ToolTip = Loc.T(_feat.Chat ? "sp_row_tip" : "sp_row_tip_nochat") };
@@ -467,7 +467,7 @@ public partial class MainWindow
         host.Children.Add(b);
         var name = f.Name;
         var pb = new Button { Width = 30, Height = 30, Padding = new Thickness(0), Margin = new Thickness(0, 0, 8, 2), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
-                              ToolTip = Loc.T("prf_view"), Content = new TextBlock { Text = "\uf2bb", Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center } };
+                              ToolTip = Loc.T("prf_view"), Content = new TextBlock { Text = "\uf2bb", Style = (Style)FindResource("Icon"), FontSize = 13, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center } };
         System.Windows.Automation.AutomationProperties.SetName(pb, Loc.T("prf_view") + ": " + name);
         pb.Click += (_, _) => { SetPanel(false); _ = OpenProfileAsync(name); };
         host.Children.Add(pb);
@@ -527,7 +527,7 @@ public partial class MainWindow
         var mi = new MenuItem
         {
             Header = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, MaxWidth = 280 },
-            Icon = new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Foreground = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0) }
+            Icon = new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 13, Foreground = (Brush)FindResource("OrangeBrush"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0) }
         };
         if (act != null) mi.Click += (_, _) => act(); else mi.IsHitTestVisible = false;
         return mi;
@@ -597,7 +597,7 @@ public partial class MainWindow
             }
         }
         var hint = _channel == "" ? Loc.T("chat_hint_world") : Loc.T("chat_hint_whisper", _channel);
-        foreach (var h in new[] { ChatHint, SpChatHint }) { h.Text = hint; h.Foreground = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96)); }
+        foreach (var h in new[] { ChatHint, SpChatHint }) { h.Text = hint; h.Foreground = (Brush)FindResource("MutedBrush"); }
     }
 
     private RadioButton FrChip(string text, string channel, bool on, string group)
@@ -606,7 +606,7 @@ public partial class MainWindow
         if (channel != "")
         {
             // Flüster-Chat: mit × schließen (Verlauf bleibt; eine neue Nachricht öffnet ihn wieder)
-            var x = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), FontSize = 10, Margin = new Thickness(10, 0, -4, 0),
+            var x = new TextBlock { Text = "\uf00d", Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(10, 0, -4, 0),
                 Opacity = 0.6, Cursor = Cursors.Hand, ToolTip = Loc.T("chat_close"), Background = Brushes.Transparent };
             x.MouseEnter += (_, _) => x.Opacity = 1;
             x.MouseLeave += (_, _) => x.Opacity = 0.6;
@@ -667,20 +667,20 @@ public partial class MainWindow
     /// </summary>
     private FrameworkElement ChatRow(SocialClient.ChatLine l, SocialClient.ChatLine? prev)
     {
-        var muted = new SolidColorBrush(Color.FromRgb(0x71, 0x83, 0x96));
+        var muted = (Brush)FindResource("MutedBrush");
         bool own = l.Own;
         bool grouped = prev != null && prev.Own == own && prev.From.Equals(l.From, StringComparison.OrdinalIgnoreCase)
                        && prev.Channel == l.Channel && l.At - prev.At < 120;
         var box = new StackPanel { Margin = new Thickness(own ? 48 : 0, grouped ? 2 : 10, own ? 0 : 48, 0) };
         if (!grouped)
         {
-            var head = new TextBlock { FontSize = 11, Margin = new Thickness(4, 0, 4, 3), HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left };
+            var head = new TextBlock { FontSize = 13, Margin = new Thickness(4, 0, 4, 3), HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left };
             head.Inlines.Add(new Run(own ? Loc.T("chat_you") : l.From)
             {
                 FontWeight = FontWeights.Bold,
                 Foreground = own ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromRgb(0x8F, 0xB8, 0xE8))
             });
-            if (l.Launcher) head.Inlines.Add(new Run(" ◆") { FontSize = 9, Foreground = muted, ToolTip = Loc.T("chat_from_launcher") });
+            if (l.Launcher) head.Inlines.Add(new Run(" ◆") { FontSize = 10, Foreground = muted, ToolTip = Loc.T("chat_from_launcher") });
             var time = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime : DateTime.MinValue;
             if (time != DateTime.MinValue)
                 head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? Dates.Time(time) : Dates.Stamp(time))) { Foreground = muted });
@@ -703,13 +703,13 @@ public partial class MainWindow
                 : mention ? (Brush)FindResource("OrangeBrush") : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
             BorderThickness = new Thickness(mention ? 2 : 1), Padding = new Thickness(11, 7, 11, 7),
             HorizontalAlignment = own ? HorizontalAlignment.Right : HorizontalAlignment.Left,
-            Child = new TextBlock { Text = l.Text, TextWrapping = TextWrapping.Wrap, FontSize = 13 }
+            Child = new TextBlock { Text = l.Text, TextWrapping = TextWrapping.Wrap, FontSize = 15 }
         };
         box.Children.Add(bubble);
         if (!own && l.Channel == "whisper" && ChallengeSeed(l.Text) is int chSeed)
         {
-            var accept = new Button { Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(12, 6, 12, 6), FontSize = 11, Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
-                Content = Loc.T("lg_ch_accept") };
+            var accept = new Button { Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(12, 6, 12, 6), FontSize = 13, Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
+                Content = Loc.T("lg_ch_accept").ToUpper(UiCulture) };
             var from = l.From;
             accept.Click += async (_, _) => await AcceptChallengeAsync(from, chSeed);
             box.Children.Add(accept);
@@ -782,14 +782,14 @@ public partial class MainWindow
     // ---------- Bausteine ----------
     private static TextBlock FrSection(string text) => new()
     {
-        Text = text.ToUpperInvariant(), FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 12, 0, 6),
+        Text = text.ToUpperInvariant(), FontSize = 13, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 12, 0, 6),
         Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x99, 0x00))
     };
 
     private static TextBlock FrMuted(string text) => new()
     {
-        Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 2, 0, 8),
-        Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB))
+        Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 14, Margin = new Thickness(0, 2, 0, 8),
+        Foreground = (Brush)Application.Current.FindResource("MutedBrush")
     };
 
     private static FrameworkElement FrRow(string name, string state, Brush dot, params UIElement[] buttons)
@@ -803,16 +803,16 @@ public partial class MainWindow
         DockPanel.SetDock(e, Dock.Left);
         dock.Children.Add(e);
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.Bold, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
-        text.Children.Add(new TextBlock { Text = state, FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB)) });
+        text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.Bold, FontSize = 15, TextTrimming = TextTrimming.CharacterEllipsis });
+        text.Children.Add(new TextBlock { Text = state, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = (Brush)Application.Current.FindResource("MutedBrush") });
         dock.Children.Add(text);
         return dock;
     }
 
     private Button FrIconButton(string glyph, string tip, Func<Task> act)
     {
-        var b = new Button { Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(4, 0, 0, 0), ToolTip = tip, FontSize = 11 };
-        b.Content = new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center };
+        var b = new Button { Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(4, 0, 0, 0), ToolTip = tip, FontSize = 13 };
+        b.Content = new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center };
         System.Windows.Automation.AutomationProperties.SetName(b, tip);
         b.Click += async (_, _) => { b.IsEnabled = false; try { await act(); } finally { b.IsEnabled = true; } };
         return b;

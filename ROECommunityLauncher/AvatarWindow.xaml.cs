@@ -74,7 +74,7 @@ public partial class AvatarWindow : Window
 
         var (_, linked) = _av.Choice(_server, _name);
         DiscordBox.Visibility = _av.DiscordAvailable || linked ? Visibility.Visible : Visibility.Collapsed;
-        DiscordButton.Content = Loc.T(linked ? (_current == "discord" ? "av_discord_active" : "av_discord_use") : "av_discord_link");
+        DiscordButton.Content = Loc.T(linked ? (_current == "discord" ? "av_discord_active" : "av_discord_use") : "av_discord_link").ToUpper(MainWindow.UiCulture);
         DiscordButton.IsEnabled = !(linked && _current == "discord");
         DiscordUnlinkButton.Visibility = linked ? Visibility.Visible : Visibility.Collapsed;
     }

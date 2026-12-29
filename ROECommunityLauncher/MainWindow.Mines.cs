@@ -111,11 +111,11 @@ public partial class MainWindow
         foreach (var (id, key) in new[] { ("easy", "ms_easy"), ("medium", "ms_medium"), ("hard", "ms_hard") })
         {
             var row = new DockPanel { Margin = new Thickness(0, 0, 0, 0) };
-            var t = new TextBlock { Text = _lg.MsBest.TryGetValue(id, out var b) && b > 0 ? Clock(b) : "–", FontWeight = FontWeights.Bold, FontSize = 13 };
+            var t = new TextBlock { Text = _lg.MsBest.TryGetValue(id, out var b) && b > 0 ? Clock(b) : "–", FontWeight = FontWeights.Bold, FontSize = 15 };
             DockPanel.SetDock(t, Dock.Right);
             row.Children.Add(t);
-            row.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 13 });
-            MsBestList.Children.Add(new Border { BorderBrush = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(0, 7, 0, 7), Child = row });
+            row.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 15 });
+            MsBestList.Children.Add(new Border { BorderBrush = (Brush)FindResource("LineBrush"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(0, 7, 0, 7), Child = row });
         }
     }
 

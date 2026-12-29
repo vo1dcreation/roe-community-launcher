@@ -100,7 +100,7 @@ public sealed class SplashWindow : Window
         bottom.Children.Add(track);
         _status = new TextBlock
         {
-            Text = _texts[0], Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x97, 0xA5)), FontSize = 12, Margin = new Thickness(0, 10, 0, 0),
+            Text = _texts[0], Foreground = new SolidColorBrush(Color.FromRgb(0x98, 0xA1, 0xAD)), FontSize = 14, Margin = new Thickness(0, 10, 0, 0),
             HorizontalAlignment = HorizontalAlignment.Center, FontFamily = (FontFamily)Application.Current.FindResource("AppFont")
         };
         bottom.Children.Add(_status);

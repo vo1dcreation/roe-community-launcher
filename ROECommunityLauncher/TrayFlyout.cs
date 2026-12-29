@@ -25,8 +25,8 @@ public sealed class TrayFlyout : Window
     [DllImport("user32.dll")] private static extern bool GetCursorPos(out POINT p);
     [StructLayout(LayoutKind.Sequential)] private struct POINT { public int X, Y; }
 
-    private static readonly Brush Muted = Freeze(new SolidColorBrush(Color.FromRgb(0x8C, 0x97, 0xA5)));
-    private static readonly Brush Line = Freeze(new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)));
+    private static readonly Brush Muted = Freeze(new SolidColorBrush(Color.FromRgb(0x98, 0xA1, 0xAD)));
+    private static readonly Brush Line = Freeze(new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)));
     private static readonly Brush Hover = Freeze(new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0x99, 0x00)));
     private static Brush Freeze(Brush b) { b.Freeze(); return b; }
     private bool _closing;
@@ -36,14 +36,14 @@ public sealed class TrayFlyout : Window
         WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
         Left = -10000; Top = -10000;
         ResizeMode = ResizeMode.NoResize; ShowInTaskbar = false; Topmost = true; SizeToContent = SizeToContent.WidthAndHeight;
-        FontFamily = (FontFamily)Application.Current.FindResource("AppFont"); Foreground = Brushes.White; FontSize = 13;
+        FontFamily = (FontFamily)Application.Current.FindResource("AppFont"); Foreground = Brushes.White; FontSize = 15;
         FlowDirection = Loc.I.Flow;
         var orange = (Brush)Application.Current.FindResource("OrangeBrush");
 
         var stack = new StackPanel { Width = 300 };
         var card = new Border
         {
-            Background = new SolidColorBrush(Color.FromArgb(0xF7, 0x0E, 0x14, 0x1C)), BorderBrush = Line, BorderThickness = new Thickness(1),
+            Background = (Brush)Application.Current.FindResource("PanelBrush"), BorderBrush = Line, BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8), Margin = new Thickness(14), Child = stack,
             Effect = new DropShadowEffect { BlurRadius = 20, ShadowDepth = 3, Opacity = 0.55, Color = Colors.Black }
         };
@@ -56,8 +56,8 @@ public sealed class TrayFlyout : Window
         try { icon.Source = new BitmapImage(new Uri("pack://application:,,,/Assets/app-128.png")); } catch { }
         head.Children.Add(icon);
         var title = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        title.Children.Add(new TextBlock { Text = "RoE Community Launcher", FontWeight = FontWeights.Black, FontSize = 14 });
-        title.Children.Add(new TextBlock { Text = Loc.T("trf_version", UpdateService.Current.ToString(3)), Foreground = Muted, FontSize = 11 });
+        title.Children.Add(new TextBlock { Text = "RoE Community Launcher", FontWeight = FontWeights.Black, FontSize = 16 });
+        title.Children.Add(new TextBlock { Text = Loc.T("trf_version", UpdateService.Current.ToString(3)), Foreground = Muted, FontSize = 13 });
         head.Children.Add(title);
         stack.Children.Add(head);
         stack.Children.Add(new Rectangle { Height = 1, Fill = Line });
@@ -73,10 +73,10 @@ public sealed class TrayFlyout : Window
         if (profile.Avatar == null) av.Children.Add(new TextBlock { Text = profile.Name is { Length: > 0 } n ? n[..1].ToUpperInvariant() : "?", FontWeight = FontWeights.Black, FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
         prof.Children.Add(av);
         var who = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        who.Children.Add(new TextBlock { Text = profile.Name is { Length: > 0 } ? profile.Name : Loc.T("trf_no_account"), FontWeight = FontWeights.Bold, FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis });
+        who.Children.Add(new TextBlock { Text = profile.Name is { Length: > 0 } ? profile.Name : Loc.T("trf_no_account"), FontWeight = FontWeights.Bold, FontSize = 16, TextTrimming = TextTrimming.CharacterEllipsis });
         var st = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 0) };
         st.Children.Add(new Ellipse { Width = 7, Height = 7, Fill = profile.Name is { Length: > 0 } ? new SolidColorBrush(Color.FromRgb(0x46, 0xA7, 0x58)) : Muted, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
-        st.Children.Add(new TextBlock { Text = profile.Status, Foreground = Muted, FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 200 });
+        st.Children.Add(new TextBlock { Text = profile.Status, Foreground = Muted, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 200 });
         who.Children.Add(st);
         prof.Children.Add(who);
         stack.Children.Add(prof);
@@ -85,13 +85,13 @@ public sealed class TrayFlyout : Window
         var stats = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new Thickness(12, 0, 12, 12) };
         void Stat(string icon2, string? value, string label)
         {
-            var b = new Border { Background = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)), CornerRadius = new CornerRadius(5), Margin = new Thickness(4, 0, 4, 0), Padding = new Thickness(8, 7, 8, 7) };
+            var b = new Border { Background = (Brush)Application.Current.FindResource("ButtonBrush"), CornerRadius = new CornerRadius(5), Margin = new Thickness(4, 0, 4, 0), Padding = new Thickness(8, 7, 8, 7) };
             var p = new StackPanel();
             var top = new StackPanel { Orientation = Orientation.Horizontal };
-            top.Children.Add(new TextBlock { Text = icon2, Style = (Style)Application.Current.FindResource("Icon"), FontSize = 10, Foreground = orange, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
-            top.Children.Add(new TextBlock { Text = value ?? "–", FontWeight = FontWeights.Black, FontSize = 15 });
+            top.Children.Add(new TextBlock { Text = icon2, Style = (Style)Application.Current.FindResource("Icon"), FontSize = 11, Foreground = orange, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
+            top.Children.Add(new TextBlock { Text = value ?? "–", FontWeight = FontWeights.Black, FontSize = 17 });
             p.Children.Add(top);
-            p.Children.Add(new TextBlock { Text = label, Foreground = Muted, FontSize = 10 });
+            p.Children.Add(new TextBlock { Text = label, Foreground = Muted, FontSize = 12.5 });
             b.Child = p; stats.Children.Add(b);
         }
         Stat("", profile.Online, Loc.T("trf_online"));
@@ -107,7 +107,7 @@ public sealed class TrayFlyout : Window
             if (a == null) { list.Children.Add(new Rectangle { Height = 1, Fill = Line, Margin = new Thickness(8, 5, 8, 5) }); continue; }
             var row = new Border { CornerRadius = new CornerRadius(5), Padding = new Thickness(10, 8, 10, 8), Background = Brushes.Transparent, Cursor = a.Enabled ? Cursors.Hand : Cursors.Arrow, Opacity = a.Enabled ? 1 : 0.45 };
             var dp = new DockPanel();
-            if (a.Hint != null) { var h = new TextBlock { Text = a.Hint, Foreground = Muted, FontSize = 11, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(h, Dock.Right); dp.Children.Add(h); }
+            if (a.Hint != null) { var h = new TextBlock { Text = a.Hint, Foreground = Muted, FontSize = 13, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(h, Dock.Right); dp.Children.Add(h); }
             dp.Children.Add(new TextBlock { Text = a.Icon, Style = (Style)Application.Current.FindResource(a.Brand ? "BrandIcon" : "Icon"), FontSize = 13, Foreground = orange, Width = 22, VerticalAlignment = VerticalAlignment.Center });
             dp.Children.Add(new TextBlock { Text = a.Text, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) });
             row.Child = dp;

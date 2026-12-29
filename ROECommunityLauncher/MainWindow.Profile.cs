@@ -38,6 +38,12 @@ public partial class MainWindow
     {
         _mailTimer.Tick += async (_, _) => { if (!HoldPolling) await RefreshMailCountAsync(true); };
         SizeChanged += (_, _) => { UpdateScale(); UpdateCompactNav(); };
+        // Menüpunkte oder Knöpfe unten kommen und gehen ohne Größenänderung des Fensters
+        foreach (var item in NavTop.Children.OfType<RadioButton>().Cast<FrameworkElement>().Concat(NavBottom.Children.OfType<FrameworkElement>()))
+        {
+            item.IsVisibleChanged += (_, _) => Dispatcher.BeginInvoke(UpdateCompactNav, DispatcherPriority.Loaded);
+            item.SizeChanged += (_, e) => { if (item is Button && e.HeightChanged) UpdateCompactNav(); };
+        }
         Activated += (_, _) => ShowPrivacyOnce();
         OnReady(async () =>
         {
@@ -104,14 +110,17 @@ public partial class MainWindow
         System.Windows.Shell.WindowChrome.GetWindowChrome(this).CaptionHeight = 52 * s;
     }
 
-    /// <summary>Niedriges Fenster (z. B. Laptop mit 768 px): Menüpunkte enger, Logo kleiner, Schriftzug aus.</summary>
+    /// <summary>Passen Menü und Knöpfe nicht in die Höhe: Menüpunkte enger, Logo kleiner, Schriftzug aus.</summary>
     private void UpdateCompactNav()
     {
-        var c = ActualHeight > 0 && ActualHeight / _uiScale < 880;
-        if (c == _compact && SideBar.Resources.Contains("NavPad")) return;
+        // Höhe in normaler Darstellung: Kopf (173), Menüpunkte zu je 46, Block unten samt Abstand, Fensterrahmen (2)
+        var needed = 173 + 46 * NavTop.Children.OfType<RadioButton>().Count(r => r.Visibility == Visibility.Visible)
+            + NavBottom.Children.OfType<FrameworkElement>().Sum(e => e.DesiredSize.Height) + NavBottom.Margin.Bottom + 2;
+        var c = ActualHeight > 0 && ActualHeight / _uiScale < needed;
+        if (c == _compact && SideBar.Resources.Contains("NavHeight")) return;
         _compact = c;
-        SideBar.Resources["NavPad"] = c ? new Thickness(20, 5, 20, 5) : new Thickness(20, 11, 20, 11);
-        SideLogo.Height = c ? 64 : 104;
+        SideBar.Resources["NavHeight"] = c ? 38.0 : 46.0;
+        SideLogo.Height = c ? 80 : 104;
         SideLabel.Visibility = c ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -285,7 +294,7 @@ public partial class MainWindow
         PfBannerButton.Visibility = PfEditButton.Visibility;
         PfAvatarHost.Cursor = me ? Cursors.Hand : null;
         PfAvatarHost.ToolTip = me ? Loc.T("av_change") : null;
-        PfFriendText.Text = Loc.T("prf_add_friend");
+        PfFriendText.Text = Loc.T("prf_add_friend").ToUpper(UiCulture);
         PfFriendButton.Visibility = !me && social && _feat.Friends && friend == null ? Visibility.Visible : Visibility.Collapsed;
         PfMsgButton.Visibility = !me && p is { Launcher: true } && ProfileOn ? Visibility.Visible : Visibility.Collapsed;
         PfMsgButton.IsEnabled = p != null && MailAllowed(p);
@@ -309,10 +318,10 @@ public partial class MainWindow
             var row = new StackPanel { Orientation = Orientation.Horizontal };
             if (RewardService.Image(b.Id) is { } img)
                 row.Children.Add(new Image { Source = img, Width = 22, Height = 22, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
-            row.Children.Add(new TextBlock { Text = r.Title, FontSize = 12, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center });
+            row.Children.Add(new TextBlock { Text = r.Title, FontSize = 14, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center });
             PfBadges.Children.Add(new Border { Child = row, Padding = new Thickness(6, 3, 10, 3), Margin = new Thickness(0, 0, 6, 6), CornerRadius = new CornerRadius(12),
-                                               Background = new SolidColorBrush(Color.FromArgb(0xB3, 0x0A, 0x0F, 0x16)),
-                                               BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), ToolTip = tip });
+                                               Background = (Brush)FindResource("ButtonBrush"),
+                                               BorderBrush = (Brush)FindResource("ButtonLineBrush"), BorderThickness = new Thickness(1), ToolTip = tip });
         }
         PfBadges.Visibility = PfBadges.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -323,7 +332,7 @@ public partial class MainWindow
     {
         var muted = (Brush)FindResource("MutedBrush");
         PfBio.Text = p == null ? "…" : p.Bio != "" ? p.Bio : Loc.T(IsMe(_pfName) ? "prf_bio_empty_me" : "prf_bio_empty");
-        PfBio.Foreground = p != null && p.Bio != "" ? new SolidColorBrush(Color.FromRgb(0xD7, 0xDE, 0xE8)) : muted;
+        PfBio.Foreground = p != null && p.Bio != "" ? new SolidColorBrush(Color.FromRgb(0xC2, 0xC8, 0xD0)) : muted;
 
         PfLinks.Children.Clear();
         foreach (var k in ProfileService.LinkKinds)
@@ -347,10 +356,10 @@ public partial class MainWindow
             var flag = ProfileService.Flag(ProfileService.LanguageFlag(l));
             var sp = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 12, 6), ToolTip = ProfileService.LanguageName(l) };
             if (flag != null) sp.Children.Add(new Image { Source = flag, Width = 22, Height = 16, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
-            sp.Children.Add(new TextBlock { Text = ProfileService.LanguageName(l), FontSize = 12, Foreground = new SolidColorBrush(Color.FromRgb(0xD2, 0xDA, 0xE4)), VerticalAlignment = VerticalAlignment.Center });
+            sp.Children.Add(new TextBlock { Text = ProfileService.LanguageName(l), FontSize = 14, Foreground = new SolidColorBrush(Color.FromRgb(0xC2, 0xC8, 0xD0)), VerticalAlignment = VerticalAlignment.Center });
             PfLangs.Children.Add(sp);
         }
-        if (PfLangs.Children.Count == 0) PfLangs.Children.Add(new TextBlock { Text = "–", FontSize = 15, Foreground = muted });
+        if (PfLangs.Children.Count == 0) PfLangs.Children.Add(new TextBlock { Text = "–", FontSize = 17, Foreground = muted });
 
         PfLounge.Children.Clear();
         PfLounge.Children.Add(StatTile("\uf017", Loc.T("prf_sol_best"), p is { SolBestMs: > 0 } ? TimeSpan.FromMilliseconds(p.SolBestMs).ToString(@"m\:ss") : "–", false, 26));
@@ -386,12 +395,12 @@ public partial class MainWindow
     {
         var sp = new StackPanel();
         var head = new StackPanel { Orientation = Orientation.Horizontal };
-        head.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 12, Foreground = (Brush)FindResource("OrangeBrush") });
+        head.Children.Add(new TextBlock { Text = icon, Style = (Style)FindResource("Icon"), FontSize = 13, Foreground = (Brush)FindResource("OrangeBrush") });
         head.Children.Add(new TextBlock { Text = label.ToUpper(UiCulture), Style = (Style)FindResource("StatLabel"), VerticalAlignment = VerticalAlignment.Center });
         sp.Children.Add(head);
         sp.Children.Add(new TextBlock { Text = value, FontSize = size, FontWeight = FontWeights.Black, Margin = new Thickness(0, 8, 0, 0),
                                         Foreground = accent ? (Brush)FindResource("OrangeBrush") : Brushes.White });
-        return new Border { Child = sp, Background = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)),
+        return new Border { Child = sp, Background = (Brush)FindResource("ButtonBrush"), BorderBrush = (Brush)FindResource("LineBrush"),
                             BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(16, 14, 16, 14), Margin = new Thickness(0, 0, 10, 10) };
     }
 
@@ -483,7 +492,7 @@ public partial class MainWindow
     private async void PfFriend_Click(object sender, RoutedEventArgs e)
     {
         PfFriendButton.IsEnabled = false;
-        try { if (await FriendActionAsync("add", _pfName)) PfFriendText.Text = Loc.T("prf_request_sent"); }
+        try { if (await FriendActionAsync("add", _pfName)) PfFriendText.Text = Loc.T("prf_request_sent").ToUpper(UiCulture); }
         finally { PfFriendButton.IsEnabled = true; }
     }
 
@@ -550,8 +559,8 @@ public partial class MainWindow
         body.Children.Add(Label("pfe_country"));
         var countryNow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
         var countryImg = new Image { Width = 24, Height = 18, Margin = new Thickness(0, 0, 8, 0) };
-        var countryText = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        var countryClear = new Button { Content = "✕", Padding = new Thickness(8, 2, 8, 2), FontSize = 11, Margin = new Thickness(10, 0, 0, 0), ToolTip = Loc.T("pfe_country_clear") };
+        var countryText = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        var countryClear = new Button { Content = "✕", Padding = new Thickness(8, 2, 8, 2), FontSize = 13, Margin = new Thickness(10, 0, 0, 0), ToolTip = Loc.T("pfe_country_clear") };
         countryNow.Children.Add(countryImg); countryNow.Children.Add(countryText); countryNow.Children.Add(countryClear);
         void ShowCountry()
         {
@@ -567,11 +576,11 @@ public partial class MainWindow
         System.Windows.Automation.AutomationProperties.SetName(search, Loc.T("pfe_country_search"));
         var searchHost = new Grid();
         searchHost.Children.Add(search);
-        var searchHint = new TextBlock { Text = Loc.T("pfe_country_search"), Foreground = new SolidColorBrush(Color.FromRgb(0x5C, 0x6B, 0x7A)), FontSize = 12, Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        var searchHint = new TextBlock { Text = Loc.T("pfe_country_search"), Foreground = (Brush)FindResource("MutedBrush"), FontSize = 14, Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
         searchHost.Children.Add(searchHint);
         body.Children.Add(searchHost);
         var list = new StackPanel();
-        var listScroll = new ScrollViewer { Content = list, MaxHeight = 150, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
+        var listScroll = new ScrollViewer { Content = list, MaxHeight = 170, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
         body.Children.Add(listScroll);
         var names = ProfileService.Countries.Select(c => (Code: c, Name: ProfileService.CountryName(c))).OrderBy(c => c.Name, StringComparer.Create(UiCulture, true)).ToList();
         search.TextChanged += (_, _) =>
@@ -585,20 +594,20 @@ public partial class MainWindow
             {
                 var row = new StackPanel { Orientation = Orientation.Horizontal };
                 if (ProfileService.Flag(code) is { } fl) row.Children.Add(new Image { Source = fl, Width = 20, Height = 15, Margin = new Thickness(0, 0, 8, 0) });
-                row.Children.Add(new TextBlock { Text = nm, FontSize = 13 });
+                row.Children.Add(new TextBlock { Text = nm, FontSize = 15 });
                 var b = new Button { Content = row, Style = (Style)FindResource("SpRow"), Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(0, 0, 0, 2) };
                 var c = code;
                 b.Click += (_, _) => { draft.Country = c; ShowCountry(); search.Text = ""; };
                 list.Children.Add(b);
             }
-            if (list.Children.Count == 0) list.Children.Add(new TextBlock { Text = Loc.T("pfe_country_nomatch", q), Foreground = muted, FontSize = 12, Margin = new Thickness(8, 4, 0, 4) });
+            if (list.Children.Count == 0) list.Children.Add(new TextBlock { Text = Loc.T("pfe_country_nomatch", q), Foreground = muted, FontSize = 14, Margin = new Thickness(8, 4, 0, 4) });
         };
         ShowCountry();
 
         // Über mich
         body.Children.Add(Label("pfe_bio"));
-        var bio = new TextBox { Text = draft.Bio, MaxLength = 200, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 86, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        var bioCount = new TextBlock { FontSize = 11, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
+        var bio = new TextBox { Text = draft.Bio, MaxLength = 200, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 96, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        var bioCount = new TextBlock { FontSize = 13, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
         bio.TextChanged += (_, _) => bioCount.Text = $"{bio.Text.Length} / 200";
         bioCount.Text = $"{bio.Text.Length} / 200";
         body.Children.Add(bio); body.Children.Add(bioCount);
@@ -614,8 +623,8 @@ public partial class MainWindow
             {
                 var sp = new StackPanel { Orientation = Orientation.Horizontal };
                 if (ProfileService.Flag(ProfileService.LanguageFlag(l)) is { } fl) sp.Children.Add(new Image { Source = fl, Width = 20, Height = 15, Margin = new Thickness(0, 0, 6, 0) });
-                sp.Children.Add(new TextBlock { Text = ProfileService.LanguageName(l), FontSize = 12, VerticalAlignment = VerticalAlignment.Center });
-                sp.Children.Add(new TextBlock { Text = "  ✕", FontSize = 11, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
+                sp.Children.Add(new TextBlock { Text = ProfileService.LanguageName(l), FontSize = 14, VerticalAlignment = VerticalAlignment.Center });
+                sp.Children.Add(new TextBlock { Text = "  ✕", FontSize = 13, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
                 var b = new Button { Content = sp, Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(0, 0, 8, 8), ToolTip = Loc.T("pfe_lang_remove") };
                 var lang = l;
                 b.Click += (_, _) => { draft.Langs.Remove(lang); ShowLangs(); };
@@ -623,7 +632,7 @@ public partial class MainWindow
             }
             if (draft.Langs.Count < 5)
             {
-                var add = new Button { Content = "+  " + Loc.T("pfe_lang_add"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 8, 8) };
+                var add = new Button { Content = "+  " + Loc.T("pfe_lang_add").ToUpper(UiCulture), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 8, 8) };
                 add.Click += (_, _) =>
                 {
                     var menu = new ContextMenu { PlacementTarget = add, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom, MaxHeight = 320 };
@@ -655,7 +664,7 @@ public partial class MainWindow
             System.Windows.Automation.AutomationProperties.SetName(tb, LinkLabel(k.Key, ""));
             var g = new Grid();
             g.Children.Add(tb);
-            var hint = new TextBlock { Text = Loc.T("pfe_link_tip_" + k.Key), Foreground = new SolidColorBrush(Color.FromRgb(0x5C, 0x6B, 0x7A)), FontSize = 12, Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false,
+            var hint = new TextBlock { Text = Loc.T("pfe_link_tip_" + k.Key), Foreground = (Brush)FindResource("MutedBrush"), FontSize = 14, Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false,
                                      Visibility = tb.Text == "" ? Visibility.Visible : Visibility.Collapsed };
             tb.TextChanged += (_, _) => hint.Visibility = tb.Text == "" ? Visibility.Visible : Visibility.Collapsed;
             g.Children.Add(hint);
@@ -663,7 +672,7 @@ public partial class MainWindow
             linkBoxes[k.Key] = tb;
             body.Children.Add(dp);
         }
-        body.Children.Add(new TextBlock { Text = Loc.T("pfe_links_hint"), Foreground = muted, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+        body.Children.Add(new TextBlock { Text = Loc.T("pfe_links_hint"), Foreground = muted, FontSize = 13, TextWrapping = TextWrapping.Wrap });
 
         // Nachrichten
         body.Children.Add(Label("pfe_mail"));
@@ -678,9 +687,9 @@ public partial class MainWindow
         body.Children.Add(mailRow);
 
         // Kopf, Fuß, Rahmen
-        var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
-        var save = new Button { Content = Loc.T("pfe_save"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(20, 9, 20, 9), Margin = new Thickness(10, 0, 0, 0) };
-        var cancel = new Button { Content = Loc.T("pfe_cancel"), Padding = new Thickness(18, 9, 18, 9) };
+        var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 14, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var save = new Button { Content = Loc.T("pfe_save").ToUpper(UiCulture), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(20, 9, 20, 9), Margin = new Thickness(10, 0, 0, 0) };
+        var cancel = new Button { Content = Loc.T("pfe_cancel").ToUpper(UiCulture), Padding = new Thickness(18, 9, 18, 9) };
         cancel.Click += (_, _) => CloseProfileEditor();
         save.Click += async (_, _) =>
         {
@@ -748,7 +757,7 @@ public partial class MainWindow
                                    Opacity = locked ? 0.3 : 1 };
             var check = new Border { Width = 22, Height = 22, CornerRadius = new CornerRadius(11), Background = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(6),
                                      HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Visibility = Visibility.Collapsed,
-                                     Child = new TextBlock { Text = "\uf00c", Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0), Foreground = Brushes.Black,
+                                     Child = new TextBlock { Text = "\uf00c", Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0), Foreground = Brushes.Black,
                                                              HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             var inner = new Grid();
             inner.Children.Add(img);
@@ -799,7 +808,7 @@ public partial class MainWindow
         await RewardService.PrepareBannersAsync(_cfg.SupportUrl);
         if (_pfProfile is not { } src || !IsMe(_pfName)) return;
         CloseProfileEditor();
-        var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
+        var status = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xA0, 0x4D)), FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
         var picker = BannerPicker(() => src.Banner, async id =>
         {
             if (RmWho is not { } who || id == src.Banner) return;
@@ -828,7 +837,7 @@ public partial class MainWindow
         var frame = new Border
         {
             Child = content, Width = width, Margin = new Thickness(0, 30, 0, 30), Padding = new Thickness(26, 22, 26, 22), CornerRadius = new CornerRadius(10),
-            Background = new SolidColorBrush(Color.FromArgb(0xFA, 0x0C, 0x12, 0x1B)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
+            Background = (Brush)FindResource("PanelBrush"), BorderBrush = (Brush)FindResource("ButtonLineBrush"), BorderThickness = new Thickness(1),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = stretch ? VerticalAlignment.Stretch : VerticalAlignment.Center,
             Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Opacity = 0.6, Color = Colors.Black }
         };
@@ -909,7 +918,7 @@ public partial class MainWindow
         var threads = MailThreads();
         MailEmpty.Text = Loc.T("mbx_empty");
         MailEmpty.Visibility = threads.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        var muted = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB));
+        var muted = (Brush)FindResource("MutedBrush");
         foreach (var (peer, m, unread) in threads)
         {
             var g = new Grid();
@@ -919,16 +928,16 @@ public partial class MainWindow
             var av = new Rectangle { Width = 36, Height = 36, RadiusX = 7, RadiusY = 7, Fill = new ImageBrush(_avatars.For(AvServer, peer)) { Stretch = Stretch.UniformToFill }, VerticalAlignment = VerticalAlignment.Center };
             g.Children.Add(av);
             var text = new StackPanel { Margin = new Thickness(10, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
-            text.Children.Add(new TextBlock { Text = peer, FontWeight = unread == 0 ? FontWeights.SemiBold : FontWeights.Black, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(new TextBlock { Text = peer, FontWeight = unread == 0 ? FontWeights.SemiBold : FontWeights.Black, FontSize = 15, TextTrimming = TextTrimming.CharacterEllipsis });
             var preview = (m.Out ? Loc.T("mbx_you") + ": " : "") + m.Body.Replace('\n', ' ');
-            text.Children.Add(new TextBlock { Text = preview, FontSize = 12, Foreground = unread == 0 ? muted : new SolidColorBrush(Color.FromRgb(0xD2, 0xDA, 0xE4)), TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(new TextBlock { Text = preview, FontSize = 14, Foreground = unread == 0 ? muted : new SolidColorBrush(Color.FromRgb(0xC2, 0xC8, 0xD0)), TextTrimming = TextTrimming.CharacterEllipsis });
             Grid.SetColumn(text, 1); g.Children.Add(text);
             var right = new StackPanel { VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Right };
-            right.Children.Add(new TextBlock { Text = Ago(m.At), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right });
+            right.Children.Add(new TextBlock { Text = Ago(m.At), FontSize = 12.5, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Right });
             if (unread > 0)
             {
-                var badge = new Border { Background = (Brush)FindResource("OrangeBrush"), CornerRadius = new CornerRadius(8), MinWidth = 16, Height = 16, Padding = new Thickness(4, 0, 4, 0), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 5, 0, 0) };
-                badge.Child = new TextBlock { Text = unread > 9 ? "9+" : unread.ToString(UiCulture), FontSize = 10, FontWeight = FontWeights.Bold, Foreground = Brushes.Black, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                var badge = new Border { Background = (Brush)FindResource("OrangeBrush"), CornerRadius = new CornerRadius(9), MinWidth = 18, Height = 18, Padding = new Thickness(4, 0, 4, 0), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 5, 0, 0) };
+                badge.Child = new TextBlock { Text = unread > 9 ? "9+" : unread.ToString(UiCulture), FontSize = 12.5, FontWeight = FontWeights.Bold, Foreground = Brushes.Black, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
                 right.Children.Add(badge);
             }
             Grid.SetColumn(right, 2); g.Children.Add(right);
@@ -989,7 +998,7 @@ public partial class MainWindow
         MailWhen.Text = msgs.Count == 0 ? Loc.T("mbx_thread_new") : Loc.T("mbx_thread_count", msgs.Count);
         MailFromAvatar.Children.Clear();
         MailFromAvatar.Children.Add(new Rectangle { RadiusX = 8, RadiusY = 8, Fill = new ImageBrush(_avatars.For(AvServer, display)) { Stretch = Stretch.UniformToFill } });
-        var muted = new SolidColorBrush(Color.FromRgb(0x8C, 0x9B, 0xAB));
+        var muted = (Brush)FindResource("MutedBrush");
         DateTime? day = null;
         foreach (var m in msgs)
         {
@@ -997,7 +1006,7 @@ public partial class MainWindow
             if (day != local.Date)
             {
                 day = local.Date;
-                MailThread.Children.Add(new TextBlock { Text = Dates.Weekday(local), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) });
+                MailThread.Children.Add(new TextBlock { Text = Dates.Weekday(local), FontSize = 12.5, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) });
             }
             var bubble = new Border
             {
@@ -1011,20 +1020,20 @@ public partial class MainWindow
                 MaxWidth = 520
             };
             var stack = new StackPanel();
-            stack.Children.Add(new TextBox { Text = m.Body, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xE1, 0xE7, 0xEF)) });
+            stack.Children.Add(new TextBox { Text = m.Body, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), FontSize = 15, Foreground = new SolidColorBrush(Color.FromRgb(0xE1, 0xE7, 0xEF)) });
             var meta = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
-            meta.Children.Add(new TextBlock { Text = Dates.Time(local), FontSize = 10, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
+            meta.Children.Add(new TextBlock { Text = Dates.Time(local), FontSize = 12.5, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
             if (m.Out && m.Read)
             {
-                meta.Children.Add(new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 10, Foreground = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("mbx_seen") });
+                meta.Children.Add(new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 11, Foreground = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("mbx_seen") });
             }
             if (!m.Out)
             {
                 if (m.Reported)
-                    meta.Children.Add(new TextBlock { Text = " " + Loc.T("mbx_reported"), FontSize = 10, Foreground = muted, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+                    meta.Children.Add(new TextBlock { Text = " " + Loc.T("mbx_reported"), FontSize = 12.5, Foreground = muted, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
                 else
                 {
-                    var rep = new Button { Content = new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 9, Margin = new Thickness(0) }, Padding = new Thickness(5, 2, 5, 2), Margin = new Thickness(8, 0, 0, 0), Opacity = 0.6, ToolTip = Loc.T("mbx_report") };
+                    var rep = new Button { Content = new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 10, Margin = new Thickness(0) }, Padding = new Thickness(5, 2, 5, 2), Margin = new Thickness(8, 0, 0, 0), Opacity = 0.6, ToolTip = Loc.T("mbx_report") };
                     System.Windows.Automation.AutomationProperties.SetName(rep, Loc.T("mbx_report"));
                     var item = m;
                     rep.Click += async (_, _) => await ReportMailAsync(item);
@@ -1036,7 +1045,7 @@ public partial class MainWindow
             MailThread.Children.Add(bubble);
         }
         if (msgs.Count == 0)
-            MailThread.Children.Add(new TextBlock { Text = Loc.T("mbx_thread_empty", display), Foreground = muted, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+            MailThread.Children.Add(new TextBlock { Text = Loc.T("mbx_thread_empty", display), Foreground = muted, FontSize = 15, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
         Dispatcher.BeginInvoke(() => MailThreadScroll.ScrollToEnd(), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 

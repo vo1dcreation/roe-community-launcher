@@ -36,8 +36,8 @@ public sealed class LbRow
     public Brush RowBorder => IsMe ? MeBorder : Border;
     public FontWeight NameWeight => IsMe ? FontWeights.Black : FontWeights.SemiBold;
 
-    private static readonly Brush Gold = Frozen("#FFC233"), Silver = Frozen("#C9D6E4"), Bronze = Frozen("#D08A52"), Muted = Frozen("#718396"),
-        Row = Frozen("#0DFFFFFF"), MeRow = Frozen("#26FF9900"), Border = Frozen("#14FFFFFF"), MeBorder = Frozen("#99FF9900");
+    private static readonly Brush Gold = Frozen("#FFC233"), Silver = Frozen("#C9D6E4"), Bronze = Frozen("#D08A52"), Muted = Frozen("#98A1AD"),
+        Row = Frozen("#F2101720"), MeRow = Frozen("#F233270F"), Border = Frozen("#1AFFFFFF"), MeBorder = Frozen("#99FF9900");
     private static Brush Frozen(string hex) { var b = (Brush)new BrushConverter().ConvertFromString(hex)!; b.Freeze(); return b; }
 }
 

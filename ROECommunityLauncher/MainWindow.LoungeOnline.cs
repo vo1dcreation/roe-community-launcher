@@ -52,17 +52,17 @@ public partial class MainWindow
 
     private FrameworkElement SolRowEl(SolRow r)
     {
-        var medal = r.Rank switch { 1 => Color.FromRgb(0xFF, 0xC9, 0x4D), 2 => Color.FromRgb(0xC9, 0xD3, 0xDD), 3 => Color.FromRgb(0xD9, 0x8A, 0x4E), _ => Color.FromRgb(0x71, 0x83, 0x96) };
+        var medal = r.Rank switch { 1 => Color.FromRgb(0xFF, 0xC9, 0x4D), 2 => Color.FromRgb(0xC9, 0xD3, 0xDD), 3 => Color.FromRgb(0xD9, 0x8A, 0x4E), _ => Color.FromRgb(0x98, 0xA1, 0xAD) };
         var g = new Grid { Margin = new Thickness(0, 0, 0, 0) };
-        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(30) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var rank = new TextBlock { Text = r.Rank.ToString(), FontWeight = FontWeights.Black, Foreground = new SolidColorBrush(medal), FontSize = 13 };
-        var name = new TextBlock { Text = r.Me ? r.Name + "  " + Loc.T("lg_board_you") : r.Name, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis };
-        var time = new TextBlock { Text = Clock(r.Ms), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = r.Me ? (Brush)FindResource("OrangeBrush") : Brushes.White };
+        var rank = new TextBlock { Text = r.Rank.ToString(), FontWeight = FontWeights.Black, Foreground = new SolidColorBrush(medal), FontSize = 15 };
+        var name = new TextBlock { Text = r.Me ? r.Name + "  " + Loc.T("lg_board_you") : r.Name, FontSize = 15, TextTrimming = TextTrimming.CharacterEllipsis };
+        var time = new TextBlock { Text = Clock(r.Ms), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = r.Me ? (Brush)FindResource("OrangeBrush") : Brushes.White };
         Grid.SetColumn(name, 1); Grid.SetColumn(time, 2);
         g.Children.Add(rank); g.Children.Add(name); g.Children.Add(time);
-        return new Border { BorderBrush = new SolidColorBrush(Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(0, 7, 0, 7), Child = g };
+        return new Border { BorderBrush = (Brush)FindResource("LineBrush"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(0, 7, 0, 7), Child = g };
     }
 
     /// <summary>Gelöste Tages-Challenge einreichen; klappt es nicht (offline, Tag noch ohne Mischung), später erneut.</summary>

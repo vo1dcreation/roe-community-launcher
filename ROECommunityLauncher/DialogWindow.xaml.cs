@@ -33,10 +33,10 @@ public partial class DialogWindow : Window
         AccentBar.Background = brush;
 
         var yesNo = buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel;
-        PrimaryButton.Content = yesNo ? Loc.T("dlg_yes") : Loc.T("btn_ok");
-        SecondaryButton.Content = yesNo ? Loc.T("dlg_no") : Loc.T("btn_cancel");
+        PrimaryButton.Content = (yesNo ? Loc.T("dlg_yes") : Loc.T("btn_ok")).ToUpper(MainWindow.UiCulture);
+        SecondaryButton.Content = (yesNo ? Loc.T("dlg_no") : Loc.T("btn_cancel")).ToUpper(MainWindow.UiCulture);
         SecondaryButton.Visibility = buttons == MessageBoxButton.OK ? Visibility.Collapsed : Visibility.Visible;
-        CancelButton.Content = Loc.T("btn_cancel");
+        CancelButton.Content = Loc.T("btn_cancel").ToUpper(MainWindow.UiCulture);
         CancelButton.Visibility = buttons == MessageBoxButton.YesNoCancel ? Visibility.Visible : Visibility.Collapsed;
         _default = defaultResult;
         // Bei drei Knöpfen heißt Schließen/Escape immer Abbrechen, nie "Nein"
@@ -88,8 +88,8 @@ public static class Dlg
         try
         {
             var d = new DialogWindow(owner, text, title, buttons, image, defaultResult);
-            if (!string.IsNullOrEmpty(yesText)) d.PrimaryButton.Content = yesText;
-            if (!string.IsNullOrEmpty(noText)) d.SecondaryButton.Content = noText;
+            if (!string.IsNullOrEmpty(yesText)) d.PrimaryButton.Content = yesText.ToUpper(MainWindow.UiCulture);
+            if (!string.IsNullOrEmpty(noText)) d.SecondaryButton.Content = noText.ToUpper(MainWindow.UiCulture);
             d.ShowDialog();
             return d.Result;
         }

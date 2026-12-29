@@ -907,7 +907,7 @@ public partial class MainWindow : Window
         SideUpdateButton.Visibility = _update != null ? Visibility.Visible : Visibility.Collapsed;
         if (_update == null || _installing) return;
         UpdateText.Text = Loc.T("upd_banner", v!);
-        SideUpdateButton.Content = Loc.T("side_update", v!);
+        SideUpdateButton.Content = Loc.T("side_update", v!).ToUpper(UiCulture);
         UpdateNowButton.Visibility = _update.CanInstall ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -1070,8 +1070,8 @@ public partial class MainWindow : Window
         {
             var b = new Button
             {
-                Content = icon ? new TextBlock { Text = text, Style = (Style)FindResource("Icon"), FontSize = 11, Margin = new Thickness(0) } : text,
-                MinWidth = 38, Padding = new Thickness(10, 7, 10, 7), Margin = new Thickness(3, 0, 3, 0), FontSize = 12, FontWeight = FontWeights.Bold,
+                Content = icon ? new TextBlock { Text = text, Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0) } : text,
+                MinWidth = 38, Padding = new Thickness(10, 7, 10, 7), Margin = new Thickness(3, 0, 3, 0), FontSize = 14, FontWeight = FontWeights.Bold,
                 IsEnabled = target >= 0 && target < pages && target != _newsPage || on,
             };
             if (on) b.Style = (Style)FindResource("PrimaryButton");
@@ -1161,17 +1161,39 @@ public partial class MainWindow : Window
         ArticleType.Text = vm.TypeLabel;
         ArticleDate.Text = vm.DateLabel;
         ArticleTitle.Text = vm.Title;
-        ArticleBody.Text = vm.Body;
+        SetArticleBody(vm.Body);
         ArticleBody.Visibility = vm.BodyVisibility;
         ArticleCover.Source = vm.Cover;
         ArticleCoverBox.Visibility = vm.CoverVisibility;
-        ArticleLink.Content = vm.MoreLabel;
+        ArticleLink.Content = vm.MoreLabel.ToUpper(UiCulture);
         ArticleLink.Tag = vm.Link;
         ArticleLink.Visibility = vm.LinkVisibility;
         if (NewsArticle.Visibility != Visibility.Visible) FadeIn(NewsArticle);
         NewsOverview.Visibility = Visibility.Collapsed;
         NewsArticle.Visibility = Visibility.Visible;
         if (scroll) NewsPage.ScrollToTop();
+    }
+
+    /// <summary>Artikeltext. Zwischenüberschrift: kurze Zeile ohne „•“, direkt gefolgt von einer Aufzählungszeile.</summary>
+    private void SetArticleBody(string body)
+    {
+        ArticleBody.FontSize = 16;
+        ArticleBody.LineHeight = 25;
+        ArticleBody.Foreground = Frozen(0xD5, 0xDA, 0xE1);
+        ArticleBody.Inlines.Clear();
+        var lines = body.Replace("\r", "").Split('\n');
+        for (var i = 0; i < lines.Length; i++)
+        {
+            if (i > 0) ArticleBody.Inlines.Add(new System.Windows.Documents.LineBreak());
+            var run = new System.Windows.Documents.Run(lines[i]);
+            var line = lines[i].Trim();
+            if (line.Length is > 0 and <= 60 && !line.StartsWith('•') && i + 1 < lines.Length && lines[i + 1].TrimStart().StartsWith('•'))
+            {
+                run.FontWeight = FontWeights.Bold;
+                run.Foreground = Brushes.White;
+            }
+            ArticleBody.Inlines.Add(run);
+        }
     }
 
     private void NewsBack_Click(object sender, RoutedEventArgs e)

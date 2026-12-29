@@ -70,9 +70,9 @@ public partial class ReportWindow : Window
         FaqBox.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         foreach (var f in items)
         {
-            var answer = new TextBlock { Text = f.Answer, TextWrapping = TextWrapping.Wrap, FontSize = 12, Foreground = (System.Windows.Media.Brush)FindResource("MutedBrush"), Margin = new Thickness(16, 2, 0, 8), Visibility = Visibility.Collapsed };
+            var answer = new TextBlock { Text = f.Answer, TextWrapping = TextWrapping.Wrap, FontSize = 14, Foreground = (System.Windows.Media.Brush)FindResource("MutedBrush"), Margin = new Thickness(16, 2, 0, 8), Visibility = Visibility.Collapsed };
             var arrow = new System.Windows.Documents.Run("▸ ");
-            var q = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13, FontWeight = FontWeights.SemiBold, Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 3, 0, 3) };
+            var q = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 15, FontWeight = FontWeights.SemiBold, Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 3, 0, 3) };
             q.Inlines.Add(arrow);
             q.Inlines.Add(new System.Windows.Documents.Run(f.Question));
             q.MouseLeftButtonUp += (_, _) =>

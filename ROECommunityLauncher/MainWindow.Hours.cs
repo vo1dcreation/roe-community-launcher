@@ -109,7 +109,7 @@ public partial class MainWindow
         {
             if (h.Current(now) is not { } c) continue;
             var state = HoursJoin(new[] { Loc.T("mh_now", HoursWhat(h, now)), Loc.T("ev_until", HoursTime(c.Until, now)), HoursSwitch(h, now), HoursFill(h) });
-            LiveHoursBody.Children.Add(new TextBlock { Text = state, FontWeight = FontWeights.Bold, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+            LiveHoursBody.Children.Add(new TextBlock { Text = state, FontWeight = FontWeights.Bold, FontSize = 15, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
         }
         foreach (var (h, from, until) in MatchHours.Schedule(hours, now))
         {
@@ -125,7 +125,7 @@ public partial class MainWindow
             };
             for (var i = 0; i < cells.Length; i++)
             {
-                cells[i].FontSize = 12;
+                cells[i].FontSize = 14;
                 cells[i].TextTrimming = TextTrimming.CharacterEllipsis;
                 Grid.SetColumn(cells[i], i);
                 row.Children.Add(cells[i]);
@@ -165,5 +165,5 @@ public partial class MainWindow
     private static string HoursTime(DateTimeOffset when, DateTimeOffset now) =>
         (when.ToLocalTime().Date == now.ToLocalTime().Date ? "" : Dates.DayShort(when) + " ") + Dates.Time(when);
 
-    private TextBlock HoursMuted(string text) => new() { Text = text, FontSize = 12, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
+    private TextBlock HoursMuted(string text) => new() { Text = text, FontSize = 14, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
 }

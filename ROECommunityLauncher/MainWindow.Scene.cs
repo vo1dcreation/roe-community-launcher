@@ -1,7 +1,9 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Threading;
 using ROECommunityLauncher.Services;
 
 namespace ROECommunityLauncher;
@@ -21,6 +23,29 @@ public partial class MainWindow
         IsVisibleChanged += (_, _) => UpdateScene();
         SystemParameters.StaticPropertyChanged += OnSystemParameterChanged;
         Closed += (_, _) => SystemParameters.StaticPropertyChanged -= OnSystemParameterChanged;
+
+        // Die Schräge der Startleiste folgt dem ersten sichtbaren Knopf
+        BarEdge.SizeChanged += (_, _) => UpdateBarCut();
+        foreach (var button in BarButtons)
+        {
+            button.SizeChanged += (_, _) => UpdateBarCut();
+            button.IsVisibleChanged += (_, _) => Dispatcher.BeginInvoke(UpdateBarCut, DispatcherPriority.Loaded);
+        }
+    }
+
+    private Button[] BarButtons => new[] { ReplaysButton, AdminButton, SteamPlayButton, PlayButton };
+
+    /// <summary>
+    /// Schräge (24 breit) endet 36 links vom ersten sichtbaren Knopf, frühestens bei 120. Gemessen in den Koordinaten
+    /// der Leiste, stimmt daher auch gespiegelt (Arabisch) und verkleinert.
+    /// </summary>
+    private void UpdateBarCut()
+    {
+        // Die Knöpfe sind um 14° geschert: links unten ragen sie um die halbe Höhe × tan 14° über ihren Rahmen hinaus
+        var lefts = BarButtons.Where(b => b.IsVisible && b.ActualWidth > 0)
+            .Select(b => b.TranslatePoint(new Point(0, 0), BarEdge).X - Math.Tan(14 * Math.PI / 180) * b.ActualHeight / 2)
+            .ToList();
+        if (lefts.Count > 0) BarEdge.CutX = Math.Max(120, lefts.Min() - 24 - 36);
     }
 
     private void OnSystemParameterChanged(object? sender, PropertyChangedEventArgs e)

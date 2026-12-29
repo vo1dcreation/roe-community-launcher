@@ -85,7 +85,7 @@ public partial class SetupWindow : Window
     {
         BackButton.IsEnabled = _history.Count > 0 && !_downloading;
         NextButton.Visibility = _page == 0 ? Visibility.Collapsed : Visibility.Visible;
-        NextButton.Content = Loc.T(_page == 3 ? "btn_finish" : "btn_next");
+        NextButton.Content = Loc.T(_page == 3 ? "btn_finish" : "btn_next").ToUpper(MainWindow.UiCulture);
         NextButton.IsEnabled = !_downloading && (_page is 1 or 2 ? _gameRoot != null : true);
     }
 

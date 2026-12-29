@@ -18,7 +18,7 @@ public partial class MainWindow
     private Style Sty(string key) => (Style)FindResource(key);
     private Brush Muted => (Brush)FindResource("MutedBrush");
 
-    private TextBlock Para(string text, bool muted = false, double size = 13, double bottom = 8) => new()
+    private TextBlock Para(string text, bool muted = false, double size = 15, double bottom = 8) => new()
     {
         Text = text, TextWrapping = TextWrapping.Wrap, FontSize = size,
         Foreground = muted ? Muted : Brushes.White, Margin = new Thickness(0, 0, 0, bottom)
@@ -27,8 +27,8 @@ public partial class MainWindow
     private UIElement Item(string head, string body)
     {
         var p = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
-        p.Children.Add(new TextBlock { Text = head, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, FontSize = 13 });
-        p.Children.Add(new TextBlock { Text = body, Foreground = Muted, TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 3, 0, 0) });
+        p.Children.Add(new TextBlock { Text = head, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, FontSize = 15 });
+        p.Children.Add(new TextBlock { Text = body, Foreground = Muted, TextWrapping = TextWrapping.Wrap, FontSize = 14, Margin = new Thickness(0, 3, 0, 0) });
         return p;
     }
 
@@ -42,7 +42,7 @@ public partial class MainWindow
 
     private static Button Btn(string text, RoutedEventHandler click)
     {
-        var b = new Button { Content = text, Padding = new Thickness(12, 6, 12, 6), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
+        var b = new Button { Content = text.ToUpper(UiCulture), Padding = new Thickness(12, 6, 12, 6), FontSize = 13, Margin = new Thickness(0, 0, 8, 6) };
         b.Click += click;
         return b;
     }
@@ -56,7 +56,7 @@ public partial class MainWindow
 
     private TextBlock Mono() => new()
     {
-        Text = Loc.T("tr_hash_calc"), Foreground = Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap,
+        Text = Loc.T("tr_hash_calc"), Foreground = Muted, FontSize = 13, TextWrapping = TextWrapping.Wrap,
         FontFamily = new FontFamily("Consolas"), Margin = new Thickness(0, 0, 0, 12)
     };
 
@@ -80,14 +80,14 @@ public partial class MainWindow
     {
         var body = new StackPanel { Visibility = Visibility.Collapsed, Margin = new Thickness(0, 14, 0, 0) };
         foreach (var c in content) body.Children.Add(c);
-        var chevron = new TextBlock { Text = "", Style = Sty("Icon"), FontSize = 12, Foreground = Muted, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0) };
+        var chevron = new TextBlock { Text = "", Style = Sty("Icon"), FontSize = 13, Foreground = Muted, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0) };
         var head = new DockPanel();
         DockPanel.SetDock(chevron, Dock.Right); head.Children.Add(chevron);
         var ic = new TextBlock { Text = icon, Style = Sty("Icon"), FontSize = 16, Foreground = (Brush)FindResource("OrangeBrush"), Width = 30, VerticalAlignment = VerticalAlignment.Center };
         head.Children.Add(ic);
         var txt = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         txt.Children.Add(new TextBlock { Text = title, Style = Sty("SectionLabel"), Margin = new Thickness(0) });
-        txt.Children.Add(new TextBlock { Text = summary, Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        txt.Children.Add(new TextBlock { Text = summary, Foreground = Muted, FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
         head.Children.Add(txt);
         var toggle = new Button { Content = head, HorizontalContentAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), Cursor = System.Windows.Input.Cursors.Hand };
         System.Windows.Automation.AutomationProperties.SetName(toggle, title);
@@ -114,7 +114,7 @@ public partial class MainWindow
         var sourceOk = Uri.TryCreate(_cfg.SourceUrl, UriKind.Absolute, out var su) && su.Scheme == Uri.UriSchemeHttps;
 
         TransHost.Children.Add(new TextBlock { Text = Loc.T("tr_title"), FontSize = 34, FontWeight = FontWeights.Black });
-        TransHost.Children.Add(Para(Loc.T("tr_intro"), true, 13, 18));
+        TransHost.Children.Add(Para(Loc.T("tr_intro"), true, 15, 18));
 
         // Herausgeber
         var pub = new Grid();
@@ -131,10 +131,10 @@ public partial class MainWindow
         name.Inlines.Add(new System.Windows.Documents.Run("vo1d") { Foreground = new SolidColorBrush(Color.FromRgb(0x34, 0xA9, 0xDF)) });
         name.Inlines.Add(new System.Windows.Documents.Run("creation"));
         info.Children.Add(name);
-        info.Children.Add(Para(Loc.T("tr_pub_d"), true, 13, 10));
-        info.Children.Add(Para(Loc.T("tr_pub_meta", version), true, 11, 6));
+        info.Children.Add(Para(Loc.T("tr_pub_d"), true, 15, 10));
+        info.Children.Add(Para(Loc.T("tr_pub_meta", version), true, 13, 6));
         var buttons = new List<UIElement>();
-        var web = new Button { Style = Sty("PrimaryButton"), Padding = new Thickness(16, 8, 16, 8), Margin = new Thickness(0, 0, 8, 6), FontSize = 11 };
+        var web = new Button { Style = Sty("PrimaryButton"), Padding = new Thickness(16, 8, 16, 8), Margin = new Thickness(0, 0, 8, 6), FontSize = 13 };
         web.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { new TextBlock { Text = "", Style = Sty("Icon") }, new TextBlock { Text = "void-creation.de", FontWeight = FontWeights.Bold } } };
         web.Click += (_, _) => OpenUrl(CreatorUrl);
         buttons.Add(web);
@@ -150,8 +150,8 @@ public partial class MainWindow
 
         // Grundsätze: immer sichtbar, kurz
         TransHost.Children.Add(Card(Loc.T("tr_dec_h"),
-            new[] { "tr_dec1", "tr_dec2", "tr_dec3", "tr_dec4", "tr_dec5" }.Select(k => (UIElement)Para("• " + Loc.T(k), false, 12, 6)).ToArray()));
-        TransHost.Children.Add(Para(Loc.T("tr_details"), true, 12, 10));
+            new[] { "tr_dec1", "tr_dec2", "tr_dec3", "tr_dec4", "tr_dec5" }.Select(k => (UIElement)Para("• " + Loc.T(k), false, 14, 6)).ToArray()));
+        TransHost.Children.Add(Para(Loc.T("tr_details"), true, 14, 10));
 
         // Herkunft & Prüfsummen
         _exeHash = Mono();
@@ -162,7 +162,7 @@ public partial class MainWindow
             Item(Loc.T("tr_o2_h"), Loc.T("tr_o2_d")),
             Item(Loc.T("tr_o3_h", VoiceService.VoiceFile), Loc.T("tr_o3_d")),
             _dllHash,
-            sourceOk ? new TextBlock { Height = 0 } : Para(Loc.T("tr_src_none"), true, 12)));
+            sourceOk ? new TextBlock { Height = 0 } : Para(Loc.T("tr_src_none"), true, 14)));
         _ = FillHashesAsync();
 
         // Netzwerk
@@ -209,7 +209,7 @@ public partial class MainWindow
             Item(Loc.T("tr_s4_h"), $"{RoePaths.ClientExe} -language=en -garena -uid=<ID> -server=<IP>:{RoePaths.LobbyPort}")));
 
         // Live-Protokoll
-        _activityBox = new TextBox { IsReadOnly = true, Height = 210, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12, FlowDirection = FlowDirection.LeftToRight };
+        _activityBox = new TextBox { IsReadOnly = true, Height = 210, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 14, FlowDirection = FlowDirection.LeftToRight };
         foreach (var e in ActivityLog.Snapshot()) _activityBox.AppendText(e + "\n");
         if (!_activityHooked)
         {
@@ -223,7 +223,7 @@ public partial class MainWindow
                 Btn(Loc.T("tr_log_copy"), (_, _) => { try { Clipboard.SetText(box.Text); } catch { } }))));
 
         // Diagnose
-        _diagBox = new TextBox { IsReadOnly = true, Height = 190, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 12, FlowDirection = FlowDirection.LeftToRight };
+        _diagBox = new TextBox { IsReadOnly = true, Height = 190, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, FontFamily = new FontFamily("Consolas"), FontSize = 14, FlowDirection = FlowDirection.LeftToRight };
         _diagButton = Btn(Loc.T("tr_diag_btn"), async (_, _) => await RunDiagnosticAsync());
         TransHost.Children.Add(Fold("", Loc.T("tr_diag_h"), Loc.T("tr_diag_d"), Row(_diagButton), _diagBox));
     }

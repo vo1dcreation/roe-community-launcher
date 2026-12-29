@@ -22,8 +22,9 @@ public sealed class SceneBackground : Grid
         DependencyProperty.Register(nameof(Calm), typeof(bool), typeof(SceneBackground),
             new PropertyMetadata(false, (d, _) => ((SceneBackground)d).UpdateCalm()));
 
-    private const double CalmOpacity = 0.62;
+    private const double CalmOpacity = 0.78;
 
+    private readonly ISceneSet _scene;
     private readonly Storyboard _story;
     private readonly Rectangle _shade;
     private bool _started;
@@ -42,7 +43,7 @@ public sealed class SceneBackground : Grid
         night.Freeze();
         Background = night;
 
-        ISceneSet scene = new DioneScene();
+        var scene = _scene = new DioneScene();
         Children.Add(new Viewbox
         {
             Stretch = Stretch.UniformToFill,
@@ -83,6 +84,7 @@ public sealed class SceneBackground : Grid
 
     private void UpdateCalm()
     {
+        _scene.SetCalm(Calm);
         var from = _shade.Opacity;
         var to = Calm ? CalmOpacity : 0;
         _shade.BeginAnimation(OpacityProperty, null);
@@ -98,6 +100,8 @@ internal interface ISceneSet
 {
     UIElement Build();
     Storyboard CreateStoryboard();
+    /// <summary>Ruhige Darstellung: bewegte Einzelteile ausblenden (sie stünden sonst zwischen den Kästen).</summary>
+    void SetCalm(bool calm);
 }
 
 /// <summary>Mt. Dione bei Nacht: Himmel, Wolken, Berge, Hubschrauber, Seilbahn und Leuchtfackel.</summary>
@@ -109,13 +113,26 @@ internal sealed class DioneScene : ISceneSet
 
     public Storyboard CreateStoryboard() => _story;
 
+    /// <summary>Seilbahn samt Seil, Hubschrauber und Leuchtfackel.</summary>
+    private readonly List<UIElement> _movers = new();
+
+    public void SetCalm(bool calm)
+    {
+        // Visibility, weil die Deckkraft teils von der Animation belegt ist
+        foreach (var mover in _movers) mover.Visibility = calm ? Visibility.Hidden : Visibility.Visible;
+    }
+
     public UIElement Build()
     {
         var root = new Canvas { Width = 1600, Height = 900, ClipToBounds = true };
         root.Children.Add(BuildLandscape());
         root.Children.Add(BuildVeil());
-        root.Children.Add(BuildCableCar());
-        root.Children.Add(BuildFlare());
+        var cable = BuildCableCar();
+        var flare = BuildFlare();
+        _movers.Add(cable);
+        _movers.Add(flare);
+        root.Children.Add(cable);
+        root.Children.Add(flare);
         root.Children.Add(BuildMist());
         return root;
     }
@@ -147,7 +164,9 @@ internal sealed class DioneScene : ISceneSet
         Put(land, Clouds(clouds, 330, 0.38, 150, 60), 0, -10);
 
         Put(land, Picture("dione-ridge-far.png", 1600, 420), 0, 14);
-        land.Children.Add(BuildHelicopter());
+        var helicopter = BuildHelicopter();
+        _movers.Add(helicopter);
+        land.Children.Add(helicopter);
         Put(land, Picture("dione-ridge-mid.png", 1600, 420), 0, 14);
         Put(land, Picture("dione-mountain.png", 1600, 900), 0, 16);
         return land;

@@ -274,8 +274,8 @@ public partial class MainWindow
 
     private Button CalendarButton(string ics)
     {
-        var cal = new Button { Padding = new Thickness(10, 6, 10, 6), FontSize = 11, Margin = new Thickness(8, 0, 0, 0), ToolTip = Loc.T("tc_calendar_tip"),
-                               Content = new TextBlock { Text = "\uf073", Style = (Style)FindResource("Icon"), FontSize = 12, Margin = new Thickness(0) } };
+        var cal = new Button { Padding = new Thickness(10, 6, 10, 6), FontSize = 13, Margin = new Thickness(8, 0, 0, 0), ToolTip = Loc.T("tc_calendar_tip"),
+                               Content = new TextBlock { Text = "\uf073", Style = (Style)FindResource("Icon"), FontSize = 13, Margin = new Thickness(0) } };
         System.Windows.Automation.AutomationProperties.SetName(cal, Loc.T("tc_calendar_tip"));
         cal.Click += (_, _) => { try { Process.Start(new ProcessStartInfo(ics) { UseShellExecute = true }); } catch { } };
         return cal;
@@ -347,8 +347,8 @@ public partial class MainWindow
         TrHost.Children.Add(TrMuted(Loc.T("tc_how")));
     }
 
-    private TextBlock TrSection(string text) => new() { Text = text.ToUpper(UiCulture), FontSize = 12, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(0, 6, 0, 10) };
-    private TextBlock TrMuted(string text) => new() { Text = text, FontSize = 12, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 12) };
+    private TextBlock TrSection(string text) => new() { Text = text.ToUpper(UiCulture), FontSize = 14, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(0, 6, 0, 10) };
+    private TextBlock TrMuted(string text) => new() { Text = text, FontSize = 14, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 12) };
 
     /// <summary>Karte eines Turniers: öffentliche Daten (l) und, falls angemeldet, der eigene Stand (s).</summary>
     private Border TrCard(TournamentService.Listed? l, TournamentService.Signup? s, DateTimeOffset now, bool done = false)
@@ -374,12 +374,12 @@ public partial class MainWindow
         var card = new StackPanel();
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
         var chipEl = new Border { Style = (Style)FindResource("Chip"), Background = chipBrush, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(10, 2, 0, 0),
-                                  Child = new TextBlock { Text = chip, FontSize = 10, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("InkBrush") } };
+                                  Child = new TextBlock { Text = chip, FontSize = 12.5, FontWeight = FontWeights.Black, Foreground = (Brush)FindResource("InkBrush") } };
         DockPanel.SetDock(chipEl, Dock.Right);
         head.Children.Add(chipEl);
-        head.Children.Add(new TextBlock { Text = name, FontSize = 17, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
+        head.Children.Add(new TextBlock { Text = name, FontSize = 18, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
         card.Children.Add(head);
-        if (!done && !running && start > now) card.Children.Add(new TextBlock { Text = Countdown(start - now), Foreground = (Brush)FindResource("OrangeBrush"), FontWeight = FontWeights.Bold, FontSize = 13, Margin = new Thickness(0, 0, 0, 8) });
+        if (!done && !running && start > now) card.Children.Add(new TextBlock { Text = Countdown(start - now), Foreground = (Brush)FindResource("OrangeBrush"), FontWeight = FontWeights.Bold, FontSize = 15, Margin = new Thickness(0, 0, 0, 8) });
 
         var facts = new Grid { Margin = new Thickness(0, 0, 0, 4) };
         facts.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -389,8 +389,8 @@ public partial class MainWindow
             if (v == "") return;
             facts.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             var r = facts.RowDefinitions.Count - 1;
-            var a = new TextBlock { Text = k, Foreground = (Brush)FindResource("MutedBrush"), FontSize = 12, Margin = new Thickness(0, 0, 14, 4) };
-            var b = new TextBlock { Text = v, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
+            var a = new TextBlock { Text = k, Foreground = (Brush)FindResource("MutedBrush"), FontSize = 14, Margin = new Thickness(0, 0, 14, 4) };
+            var b = new TextBlock { Text = v, FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
             Grid.SetRow(a, r); Grid.SetRow(b, r); Grid.SetColumn(b, 1);
             facts.Children.Add(a); facts.Children.Add(b);
         }
@@ -416,12 +416,12 @@ public partial class MainWindow
                 : s.Reason == "not_open" && opens != null ? Loc.T("tc_st_not_open", EventTime(opens.Value))
                 : s.Reason == "closed" ? Loc.T("tc_st_closed") : s.Reason == "entry_out" ? Loc.T("tc_st_out") : "";
         else if (!done && !running && opens != null && opens > now) ciLine = Loc.T("tc_st_not_open", EventTime(opens.Value));
-        if (ciLine != "") card.Children.Add(new TextBlock { Text = ciLine, FontWeight = FontWeights.Bold, FontSize = 12, TextWrapping = TextWrapping.Wrap,
+        if (ciLine != "") card.Children.Add(new TextBlock { Text = ciLine, FontWeight = FontWeights.Bold, FontSize = 14, TextWrapping = TextWrapping.Wrap,
                                                             Foreground = needsCheckIn ? (Brush)FindResource("OrangeBrush") : Brushes.White, Margin = new Thickness(0, 6, 0, 0) });
         if (l != null && l.Description.Trim() != "")
         {
             var d = l.Description.Trim();
-            card.Children.Add(new TextBlock { Text = d.Length > 240 ? d[..237] + "…" : d, FontSize = 12, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) });
+            card.Children.Add(new TextBlock { Text = d.Length > 240 ? d[..237] + "…" : d, FontSize = 14, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) });
         }
 
         if (done && l is { Winners.Count: > 0 })
@@ -433,24 +433,24 @@ public partial class MainWindow
             var trophy = new TextBlock { Text = "\uf091", Style = (Style)FindResource("Icon"), Foreground = (Brush)FindResource("OrangeBrush"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 8, 0) };
             DockPanel.SetDock(trophy, Dock.Left);
             win.Children.Add(trophy);
-            win.Children.Add(new TextBlock { Text = Loc.T("tc_winners", names), FontWeight = FontWeights.Bold, FontSize = 12, TextWrapping = TextWrapping.Wrap });
+            win.Children.Add(new TextBlock { Text = Loc.T("tc_winners", names), FontWeight = FontWeights.Bold, FontSize = 14, TextWrapping = TextWrapping.Wrap });
             card.Children.Add(win);
         }
 
         var buttons = new WrapPanel { Margin = new Thickness(0, 14, 0, 0) };
         if (needsCheckIn && s!.CanCheckIn)
         {
-            var b = new Button { Content = Loc.T("tc_checkin"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 11, Margin = new Thickness(0, 0, 8, 6), IsEnabled = !_tourCheckingIn };
+            var b = new Button { Content = Loc.T("tc_checkin").ToUpper(UiCulture), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 13, Margin = new Thickness(0, 0, 8, 6), IsEnabled = !_tourCheckingIn };
             b.Click += async (_, _) => { b.IsEnabled = false; await CheckInAsync(s); };
             buttons.Children.Add(b);
         }
         else if (!done && s == null && l != null && l.SignupOpen && !full && !running && TourAccount() != null)
         {
-            var b = new Button { Content = Loc.T("tc_signup"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
+            var b = new Button { Content = Loc.T("tc_signup").ToUpper(UiCulture), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(14, 7, 14, 7), FontSize = 13, Margin = new Thickness(0, 0, 8, 6) };
             b.Click += async (_, _) => await OpenTournamentPageAsync(id, page);
             buttons.Children.Add(b);
         }
-        var p = new Button { Content = Loc.T(running ? "tc_follow" : "tc_page"), Padding = new Thickness(14, 6, 14, 6), FontSize = 11, Margin = new Thickness(0, 0, 8, 6) };
+        var p = new Button { Content = Loc.T(running ? "tc_follow" : "tc_page").ToUpper(UiCulture), Padding = new Thickness(14, 6, 14, 6), FontSize = 13, Margin = new Thickness(0, 0, 8, 6) };
         p.Click += async (_, _) => await OpenTournamentPageAsync(id, page);
         if (!done || page != "") buttons.Children.Add(p);
         if (!done && !running && IcsFor(id) is { Length: > 0 } ics) { var c = CalendarButton(ics); c.Margin = new Thickness(0, 0, 8, 6); buttons.Children.Add(c); }
@@ -459,7 +459,7 @@ public partial class MainWindow
         return new Border
         {
             Child = card, Width = 380, Margin = new Thickness(0, 0, 14, 14), Padding = new Thickness(18, 14, 18, 12), CornerRadius = new CornerRadius(8),
-            Background = new SolidColorBrush(Color.FromArgb(0xB3, 0x0E, 0x16, 0x21)),
+            Background = (Brush)FindResource("PanelBrush"),
             BorderBrush = needsCheckIn || (s == null && chip == Loc.T("tc_chip_open")) ? (Brush)FindResource("OrangeBrush") : running ? OkBrush : (Brush)FindResource("LineBrush"),
             BorderThickness = new Thickness(1)
         };

@@ -201,7 +201,7 @@ public partial class MainWindow
         LgWinText.Text = Loc.T(_lg.Mode == "daily" ? "lg_win_daily" : "lg_win_text");
         LgWinRank.Visibility = Visibility.Collapsed;
         var challenge = _lg.Mode == "free" && _lg.ChallengeWith != "" && _lg.ChallengeSeed == g.Seed;
-        LgWinSend.Content = challenge ? Loc.T("lg_ch_send", _lg.ChallengeWith) : "";
+        LgWinSend.Content = challenge ? string.Format(Loc.T("lg_ch_send").ToUpper(UiCulture), _lg.ChallengeWith) : "";
         LgWinSend.Visibility = challenge ? Visibility.Visible : Visibility.Collapsed;
         if (_lg.Mode == "daily")
         {

@@ -173,8 +173,8 @@
       </Setter>
     </Style>
 
-    <!-- Navigation (Abstand wird bei niedrigen Fenstern kleiner, siehe MainWindow.UpdateCompactNav) -->
-    <Thickness x:Key="NavPad">20,11</Thickness>
+    <!-- Navigation (feste Zeilenhöhe, bei niedrigen Fenstern kleiner, siehe MainWindow.UpdateCompactNav) -->
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=System.Runtime" x:Key="NavHeight">46</sys:Double>
     <Style TargetType="RadioButton">
       <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Foreground" Value="#C2C8D0"/>
@@ -185,7 +185,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
             <Grid>
-              <Border x:Name="Bd" Background="Transparent" Padding="{DynamicResource NavPad}">
+              <Border x:Name="Bd" Background="Transparent" Height="{DynamicResource NavHeight}" Padding="20,0">
                 <ContentPresenter VerticalAlignment="Center"/>
               </Border>
               <Border x:Name="Bar" Width="3" HorizontalAlignment="Left" Margin="0,7" CornerRadius="0,2,2,0" Background="{StaticResource OrangeBrush}" Visibility="Collapsed"/>
@@ -226,7 +226,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ListBoxItem">
-            <Border CornerRadius="5" x:Name="Bd" Background="#161D26" BorderBrush="Transparent" BorderThickness="1" Padding="14,10" Margin="0,0,0,4">
+            <Border CornerRadius="5" x:Name="Bd" Background="#161D26" BorderBrush="{Binding Background, RelativeSource={RelativeSource Self}}" BorderThickness="1" Padding="14,10" Margin="0,0,0,4">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -355,6 +355,9 @@
     <!-- Symbole im Menü: grau, weiß beim Darüberfahren, orange auf der aktiven Seite -->
     <Style x:Key="NavIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
       <Setter Property="Foreground" Value="#8B939E"/>
+      <Setter Property="Width" Value="20"/>
+      <Setter Property="TextAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
       <Style.Triggers>
         <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=RadioButton}}" Value="True">
           <Setter Property="Foreground" Value="White"/>
@@ -366,6 +369,8 @@
     </Style>
     <Style x:Key="NavBrandIcon" TargetType="TextBlock" BasedOn="{StaticResource NavIcon}">
       <Setter Property="FontFamily" Value="{StaticResource BrandFont}"/>
+      <!-- Markenschrift sitzt höher als die Solid-Symbole -->
+      <Setter Property="Margin" Value="0,2,6,0"/>
     </Style>
     <!-- Überschrift über Kästen -->
     <Style x:Key="SectionHead" TargetType="TextBlock">
