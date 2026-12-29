@@ -683,7 +683,7 @@ public partial class MainWindow
             if (l.Launcher) head.Inlines.Add(new Run(" ◆") { FontSize = 9, Foreground = muted, ToolTip = Loc.T("chat_from_launcher") });
             var time = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime : DateTime.MinValue;
             if (time != DateTime.MinValue)
-                head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? time.ToString("t") : time.ToString("g"))) { Foreground = muted });
+                head.Inlines.Add(new Run("   " + (time.Date == DateTime.Today ? Dates.Time(time) : Dates.Stamp(time))) { Foreground = muted });
             if (!own && l.From != "")
             {
                 var from0 = l.From;
@@ -742,7 +742,7 @@ public partial class MainWindow
 
     private void ReportChatLine(SocialClient.ChatLine l)
     {
-        var when = l.At > 0 ? DateTimeOffset.FromUnixTimeSeconds(l.At).LocalDateTime.ToString("g") : "";
+        var when = l.At > 0 ? Dates.Stamp(DateTimeOffset.FromUnixTimeSeconds(l.At)) : "";
         var channel = l.Channel == "world" ? "World" : "Whisper";
         var preset = Loc.T("chat_report_preset", when, l.From, channel, l.Text, _social?.Server ?? "");
         OpenReport(preset);

@@ -370,7 +370,7 @@ public static class AccountClient
             var reason = m.Groups[2].Value == "-" ? "" : Uri.UnescapeDataString(m.Groups[2].Value);
             reason = new string(reason.Where(c => !char.IsControl(c)).Take(200).ToArray()).Trim();
             var when = until == 0 ? Loc.T("err_ban_forever")
-                : Loc.T("err_ban_until", DateTimeOffset.FromUnixTimeSeconds(until).ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture));
+                : Loc.T("err_ban_until", Dates.Stamp(DateTimeOffset.FromUnixTimeSeconds(until)));
             return "\n\n" + when + (reason != "" ? "\n" + Loc.T("err_ban_reason", reason) : "");
         }
         catch { return ""; }

@@ -379,5 +379,5 @@ public partial class MainWindow
 
     private static string Local(string utc) =>
         DateTime.TryParse(utc, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var d)
-            ? d.ToLocalTime().ToString("g") : "";
+            ? Dates.Stamp(d.ToLocalTime()) : "";
 }

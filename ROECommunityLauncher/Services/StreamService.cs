@@ -24,7 +24,7 @@ public sealed class LiveStream : INotifyPropertyChanged
     public string Meta => string.Join(" · ", new[]
     {
         Lang == "" ? "" : Lang.ToUpperInvariant(),
-        Started is { } s ? Loc.T("streams_since", s.ToLocalTime().ToString("t")) : ""
+        Started is { } s ? Loc.T("streams_since", Dates.Time(s)) : ""
     }.Where(x => x != ""));
 
     private ImageSource? _thumb;

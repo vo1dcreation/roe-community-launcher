@@ -157,7 +157,7 @@ public static class SocialClient
             "NOTFOUND" => Loc.T("fr_err_notfound", name),
             "OFFLINE" => Loc.T("fr_err_whisper_offline", name),
             "MUTED" => long.TryParse(reason, out var until) && until > 0
-                ? Loc.T("fr_err_muted_until", DateTimeOffset.FromUnixTimeSeconds(until).LocalDateTime.ToString("g"))
+                ? Loc.T("fr_err_muted_until", Dates.Stamp(DateTimeOffset.FromUnixTimeSeconds(until)))
                 : Loc.T("fr_err_muted"),
             "REFUSED" => reason switch
             {

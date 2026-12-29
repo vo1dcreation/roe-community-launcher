@@ -244,7 +244,7 @@ public partial class MainWindow
         var ch = _lg.Mode == "free" && _lg.ChallengeWith != "" && g != null && _lg.ChallengeSeed == g.Seed;
         LgChallengeBar.Visibility = ch ? Visibility.Visible : Visibility.Collapsed;
         if (ch) LgChallengeText.Text = Loc.T("lg_ch_bar", _lg.ChallengeWith);
-        LgToday.Text = DateTime.Now.ToString("d");
+        LgToday.Text = Dates.Day(DateTime.Now);
         LgTodayBest.Text = _lg.DailyDate == SolitaireStore.Today && _lg.DailyBestMs > 0 ? Clock(_lg.DailyBestMs) : Loc.T("lg_today_open");
         LgPlayed.Text = _lg.Played.ToString();
         LgWonPct.Text = _lg.Played > 0 ? $"{Math.Round(100.0 * _lg.Won / _lg.Played)} %" : "–";

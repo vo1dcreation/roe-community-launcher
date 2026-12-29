@@ -516,7 +516,7 @@ public partial class MainWindow : Window
         if (AccountClient.Restarting(info)) { notes.Add(Loc.T("info_restart")); _restartSeen = DateTime.UtcNow; }
         StatEmpty.Text = string.Join("\n", notes);
         StatEmpty.Visibility = notes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        StatUpdated.Text = Loc.T("stat_updated", DateTime.Now.ToString("HH:mm:ss"));
+        StatUpdated.Text = Loc.T("stat_updated", Dates.TimeSeconds(DateTime.Now));
     }
 
     private async Task RefreshServerAsync()
@@ -1089,16 +1089,15 @@ public partial class MainWindow : Window
 
     private void RenderNews()
     {
-        string Date(DateTime d) => d.ToString("d", System.Globalization.CultureInfo.CurrentCulture);
         var all = _news.Select(n => new NewsVm(
             n.TitleText, n.BodyText, n.BodyText == "" ? Visibility.Collapsed : Visibility.Visible,
             Loc.T("news_type_" + n.Type), NewsBrush(n.Type),
-            Date(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Date(u)) : "")
+            Dates.Day(n.Date) + (n.Until is { } u ? " · " + Loc.T("news_until", Dates.Day(u)) : "")
                 + (n.Start is { } st ? " · " + Loc.T("news_starts", EventTime(st)) : ""),
             n.Pinned ? Visibility.Visible : Visibility.Collapsed, Loc.T("news_pinned"),
             Loc.T("news_more"), n.Link, n.Link == "" ? Visibility.Collapsed : Visibility.Visible,
             CoverOf(n), CoverOf(n) != null ? Visibility.Visible : Visibility.Collapsed,
-            n.Id, Date(n.Date), Excerpt(n.BodyText), Loc.T("news_read"))).ToList();
+            n.Id, Dates.Day(n.Date), Excerpt(n.BodyText), Loc.T("news_read"))).ToList();
         // Blättern: 6 Kacheln pro Seite
         var pages = Math.Max(1, (all.Count + NewsPerPage - 1) / NewsPerPage);
         _newsPage = Math.Clamp(_newsPage, 0, pages - 1);
@@ -1108,8 +1107,8 @@ public partial class MainWindow : Window
         NewsEmpty.Visibility = _news.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         NewsSourceText.Text = _newsSource switch
         {
-            NewsSource.Online => Loc.T("news_src_online", _newsStamp.ToString("g")),
-            NewsSource.Cache => Loc.T("news_src_cache", _newsStamp.ToString("g")),
+            NewsSource.Online => Loc.T("news_src_online", Dates.Stamp(_newsStamp)),
+            NewsSource.Cache => Loc.T("news_src_cache", Dates.Stamp(_newsStamp)),
             _ => NewsService.Configured(_cfg.NewsUrl) ? Loc.T("news_src_cache", "–") : Loc.T("news_src_local")
         };
 

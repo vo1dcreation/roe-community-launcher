@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -64,8 +62,8 @@ public partial class MainWindow
     }
 
     /// <summary>Der nächste Wechsel in der laufenden Zeit, z. B. „ab 21:30 Squad TPP“.</summary>
-    private static string HoursSwitch(MatchHours h, DateTimeOffset now, string format = "HH:mm") =>
-        h.NextSwitch(now) is { } v ? Loc.T("mh_switch", HoursLtr(v.Queue), v.At.ToLocalTime().ToString(format)) : "";
+    private static string HoursSwitch(MatchHours h, DateTimeOffset now) =>
+        h.NextSwitch(now) is { } v ? Loc.T("mh_switch", HoursLtr(v.Queue), Dates.Time(v.At)) : "";
 
     // Laufende zuerst, dann nach dem nächsten Beginn: für Leiste und Karte gleich
     private static List<MatchHours> HoursSorted(List<MatchHours> hours, DateTimeOffset now) =>
@@ -110,18 +108,18 @@ public partial class MainWindow
         foreach (var h in sorted)
         {
             if (h.Current(now) is not { } c) continue;
-            var state = HoursJoin(new[] { Loc.T("mh_now", HoursWhat(h, now)), Loc.T("ev_until", HoursTime(c.Until, now)), HoursSwitch(h, now, "HH:mm"), HoursFill(h) });
+            var state = HoursJoin(new[] { Loc.T("mh_now", HoursWhat(h, now)), Loc.T("ev_until", HoursTime(c.Until, now)), HoursSwitch(h, now), HoursFill(h) });
             LiveHoursBody.Children.Add(new TextBlock { Text = state, FontWeight = FontWeights.Bold, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
         }
         foreach (var (h, from, until) in MatchHours.Schedule(hours, now))
         {
             var row = new Grid { Margin = new Thickness(0, 5, 0, 0) };
-            foreach (var width in new[] { new GridLength(250), new GridLength(1, GridUnitType.Star), GridLength.Auto })
+            foreach (var width in new[] { new GridLength(270), new GridLength(1, GridUnitType.Star), GridLength.Auto })
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
-            var end = until - from < TimeSpan.FromDays(1) ? until.ToLocalTime().ToString("HH:mm") : HoursDate(until) + " · " + until.ToLocalTime().ToString("HH:mm");
+            var end = until - from < TimeSpan.FromDays(1) ? Dates.Time(until) : Dates.DayShort(until) + " · " + Dates.Time(until);
             var cells = new[]
             {
-                new TextBlock { Text = $"{HoursDate(from)} · {from.ToLocalTime():HH:mm} – {end}" },
+                new TextBlock { Text = $"{Dates.DayShort(from)} · {Dates.Time(from)} – {end}" },
                 new TextBlock { Text = HoursName(h, h.ComingQueue()), FontWeight = FontWeights.SemiBold, Margin = new Thickness(12, 0, 12, 0) },
                 new TextBlock { Text = Countdown(from - now), Foreground = (Brush)FindResource("MutedBrush") }
             };
@@ -163,19 +161,9 @@ public partial class MainWindow
         h.Region == "" ? Loc.T("mh_closed") : Loc.T("mh_closed_region", HoursLtr(h.Region))
     };
 
-    /// <summary>Wochentag, Tag und Monat in der Sprache des Launchers, z. B. „Tue, 12/29“.</summary>
-    private static string HoursDate(DateTimeOffset when)
-    {
-        var local = when.ToLocalTime();
-        CultureInfo ci;
-        try { ci = CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l == "en" ? "en-US" : l }); } catch { ci = CultureInfo.CurrentCulture; }
-        var dayMonth = Regex.Replace(ci.DateTimeFormat.ShortDatePattern, "[^Md]*y+[^Md]*", "");
-        return $"{local.ToString("ddd", ci)}, {local.ToString(dayMonth, ci)}";
-    }
-
     // Ende der laufenden Zeit: heute nur die Uhrzeit, sonst mit Tag
     private static string HoursTime(DateTimeOffset when, DateTimeOffset now) =>
-        (when.ToLocalTime().Date == now.ToLocalTime().Date ? "" : HoursDate(when) + " ") + when.ToLocalTime().ToString("HH:mm");
+        (when.ToLocalTime().Date == now.ToLocalTime().Date ? "" : Dates.DayShort(when) + " ") + Dates.Time(when);
 
     private TextBlock HoursMuted(string text) => new() { Text = text, FontSize = 12, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
 }

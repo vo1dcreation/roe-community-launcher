@@ -28,8 +28,8 @@ public sealed class RmItem
     public string StatusText => Loc.T("rm_status_" + Status);
     public Brush StatusBrush => Status switch { "planned" => Planned, "progress" => Progress, "done" => Done, _ => Open };
     public string Meta => Version != ""
-        ? $"{Loc.T("rm_version_meta", Version)} · {Created.ToLocalTime():d}"
-        : $"{Author} · {Created.ToLocalTime():d} · {Loc.T("rm_comment_count", Comments)}";
+        ? $"{Loc.T("rm_version_meta", Version)} · {Dates.Day(Created)}"
+        : $"{Author} · {Dates.Day(Created)} · {Loc.T("rm_comment_count", Comments)}";
     public Brush UpBrush => MyVote > 0 ? Up : Neutral;
     public Brush DownBrush => MyVote < 0 ? Down : Neutral;
 
@@ -44,7 +44,7 @@ public sealed class RmComment
     public bool Staff { get; init; }
     public string Body { get; init; } = "";
     public DateTimeOffset Created { get; init; }
-    public string Head => Staff ? $"{Author} · {Loc.T("rm_team")} · {Created.ToLocalTime():g}" : $"{Author} · {Created.ToLocalTime():g}";
+    public string Head => Staff ? $"{Author} · {Loc.T("rm_team")} · {Dates.Stamp(Created)}" : $"{Author} · {Dates.Stamp(Created)}";
     public Brush HeadBrush => Staff ? (Brush)Application.Current.FindResource("OrangeBrush") : Brushes.White;
 }
 

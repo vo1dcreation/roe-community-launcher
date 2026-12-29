@@ -96,7 +96,7 @@ public partial class MainWindow
             foreach (var r in page.Rows) if (_lbRows.All(x => x.Rank != r.Rank || x.Name != r.Name)) _lbRows.Add(r);
             _lbTotal = page.Total;
             if (reset) _lbAt = DateTime.UtcNow;
-            LbUpdated.Text = page.Updated is { } u ? Loc.T("lb_updated", u.ToLocalTime().ToString("t")) : "";
+            LbUpdated.Text = page.Updated is { } u ? Loc.T("lb_updated", Dates.Time(u.ToLocalTime())) : "";
             LbIntro.Text = SeasonText(page);
             await UpdateMyPlacementAsync();
             if (gen != _lbGen) return;
@@ -116,8 +116,8 @@ public partial class MainWindow
         var region = _lbInfo?.Regions.FirstOrDefault(r => r.Id == _lbRegion).Name ?? "";
         if (p.SeasonStart is { } s)
             return p.SeasonEnd is { } e
-                ? Loc.T("lb_intro_past", region, s.ToLocalTime().ToString("d"), e.ToLocalTime().ToString("d"))
-                : Loc.T("lb_intro_season", region, s.ToLocalTime().ToString("d"));
+                ? Loc.T("lb_intro_past", region, Dates.Day(s.ToLocalTime()), Dates.Day(e.ToLocalTime()))
+                : Loc.T("lb_intro_season", region, Dates.Day(s.ToLocalTime()));
         return Loc.T("lb_intro", region);
     }
 

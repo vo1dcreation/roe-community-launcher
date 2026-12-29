@@ -75,10 +75,7 @@ public partial class MainWindow
     /// <summary>Uhrzeit in der Ortszeit des Spielers, Wochentag in der Sprache des Launchers.</summary>
     private static string EventTime(DateTimeOffset when)
     {
-        var local = when.ToLocalTime();
-        CultureInfo ci;
-        try { ci = CultureInfo.GetCultureInfo(Loc.Lang switch { "zh" => "zh-CN", "ar" => "ar-AE", var l => l }); } catch { ci = CultureInfo.CurrentCulture; }
-        return $"{local.ToString("ddd", ci)}, {local.ToString("d", ci)} {local.ToString("HH:mm", ci)}";
+        return $"{Dates.Weekday(when)} {Dates.Time(when)}";
     }
 
     private static string Countdown(TimeSpan left)

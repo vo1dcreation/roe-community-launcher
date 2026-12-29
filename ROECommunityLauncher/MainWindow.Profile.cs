@@ -292,7 +292,7 @@ public partial class MainWindow
             var tip = new StackPanel { MaxWidth = 280 };
             tip.Children.Add(new TextBlock { Text = r.Title, FontWeight = FontWeights.Bold });
             if (b.Note != "") tip.Children.Add(new TextBlock { Text = b.Note, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
-            if (b.At is { } at) tip.Children.Add(new TextBlock { Text = Loc.T("rw_since", at.ToString("d", UiCulture)), Opacity = 0.7, Margin = new Thickness(0, 2, 0, 0) });
+            if (b.At is { } at) tip.Children.Add(new TextBlock { Text = Loc.T("rw_since", Dates.Day(at)), Opacity = 0.7, Margin = new Thickness(0, 2, 0, 0) });
             var row = new StackPanel { Orientation = Orientation.Horizontal };
             if (RewardService.Image(b.Id) is { } img)
                 row.Children.Add(new Image { Source = img, Width = 22, Height = 22, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
@@ -327,7 +327,7 @@ public partial class MainWindow
         }
         PfLinksLabel.Visibility = PfLinks.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        PfSince.Text = p?.Since is { } d ? d.ToString("MMMM yyyy", UiCulture) : "–";
+        PfSince.Text = p?.Since is { } d ? Dates.MonthYear(d) : "–";
         PfLangs.Children.Clear();
         foreach (var l in p?.Langs ?? new List<string>())
         {
@@ -934,7 +934,7 @@ public partial class MainWindow
         if (d.TotalMinutes < 1) return Loc.T("mbx_now");
         if (d.TotalHours < 1) return Loc.T("mbx_min", (int)d.TotalMinutes);
         if (d.TotalDays < 1) return Loc.T("mbx_hours", (int)d.TotalHours);
-        return at.ToLocalTime().ToString("d", UiCulture);
+        return Dates.Day(at);
     }
 
     private async Task SelectThreadAsync(string peer)
@@ -984,7 +984,7 @@ public partial class MainWindow
             if (day != local.Date)
             {
                 day = local.Date;
-                MailThread.Children.Add(new TextBlock { Text = local.ToString("D", UiCulture), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) });
+                MailThread.Children.Add(new TextBlock { Text = Dates.Weekday(local), FontSize = 10, Foreground = muted, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) });
             }
             var bubble = new Border
             {
@@ -1000,7 +1000,7 @@ public partial class MainWindow
             var stack = new StackPanel();
             stack.Children.Add(new TextBox { Text = m.Body, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xE1, 0xE7, 0xEF)) });
             var meta = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
-            meta.Children.Add(new TextBlock { Text = local.ToString("t", UiCulture), FontSize = 10, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
+            meta.Children.Add(new TextBlock { Text = Dates.Time(local), FontSize = 10, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
             if (m.Out && m.Read)
             {
                 meta.Children.Add(new TextBlock { Text = "", Style = (Style)FindResource("Icon"), FontSize = 10, Foreground = (Brush)FindResource("OrangeBrush"), Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, ToolTip = Loc.T("mbx_seen") });

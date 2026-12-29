@@ -70,7 +70,7 @@ public partial class MainWindow
         StreamGrid.ItemsSource = _streams.ToList();
         StreamsEmpty.Text = Loc.T("streams_none");
         StreamsEmpty.Visibility = live == 0 ? Visibility.Visible : Visibility.Collapsed;
-        StreamsUpdated.Text = _streamsAt is { } at ? Loc.T("streams_updated", at.ToString("t")) : "";
+        StreamsUpdated.Text = _streamsAt is { } at ? Loc.T("streams_updated", Dates.Time(at)) : "";
         StreamsBadge.Visibility = live > 0 ? Visibility.Visible : Visibility.Collapsed;
         StreamsBadgeText.Text = live > 99 ? "99+" : live.ToString();
     }

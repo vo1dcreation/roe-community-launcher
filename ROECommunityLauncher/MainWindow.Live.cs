@@ -86,7 +86,7 @@ public partial class MainWindow
             LiveLinkText.Text = Loc.T("live_link", state.MatchCount, state.Searching);
             LiveLink.Visibility = Visibility.Visible;
             LiveIntro.Text = Loc.T("live_intro", state.PlayersOnline);
-            LiveUpdated.Text = state.Updated is { } u ? Loc.T("live_updated", u.ToLocalTime().ToString("HH:mm:ss")) : "";
+            LiveUpdated.Text = state.Updated is { } u ? Loc.T("live_updated", Dates.TimeSeconds(u.ToLocalTime())) : "";
             _liveState = state;
             RenderLive();
             RefreshRegionRows();
