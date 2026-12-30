@@ -99,7 +99,25 @@ public class SceneAnimationTests
             scene.IsPlaying = bar.IsPlaying = false;
             Pump(200);
             var paused = CpuTime(5000);
-            _output.WriteLine($"CPU time in 5 s: playing {playing.TotalMilliseconds:F0} ms, paused {paused.TotalMilliseconds:F0} ms");
+            var pausedOps = Operations(3000);
+            var pausedAt = Snapshot(scene);
+            scene.IsHalted = bar.IsHalted = true;
+            Pump(300);
+            var halted = CpuTime(5000);
+            var haltedOps = Operations(3000);
+            _output.WriteLine($"CPU time in 5 s: playing {playing.TotalMilliseconds:F0} ms, paused {paused.TotalMilliseconds:F0} ms, halted {halted.TotalMilliseconds:F0} ms");
+            _output.WriteLine($"Dispatcher operations in 3 s: paused {pausedOps}, halted {haltedOps}");
+            // Angehalten darf nichts mehr takten (Spielmodus). Pausiert sind es rund 30 Takte je Sekunde.
+            Assert.True(haltedOps < 15, $"halted scene still ticks: {haltedOps} operations in 3 s");
+
+            // Danach läuft es weiter, und zwar am alten Stand statt von vorn
+            scene.IsHalted = bar.IsHalted = false;
+            scene.IsPlaying = bar.IsPlaying = true;
+            Pump(500);
+            var again = Snapshot(scene);
+            Pump(1000);
+            Assert.False(again.SequenceEqual(Snapshot(scene)), "scene does not run after halt");
+            Assert.False(sceneStart.SequenceEqual(pausedAt), "paused snapshot must differ from the still image");
         }
         finally { window.Close(); }
 
@@ -136,6 +154,18 @@ public class SceneAnimationTests
         };
         timer.Start();
         Dispatcher.PushFrame(frame);
+    }
+
+    /// <summary>Wie oft der Oberflächen-Thread in dieser Zeit geweckt wurde.</summary>
+    private static int Operations(int milliseconds)
+    {
+        var count = 0;
+        void Count(object? sender, DispatcherHookEventArgs e) => count++;
+        var hooks = Dispatcher.CurrentDispatcher.Hooks;
+        hooks.OperationCompleted += Count;
+        try { Pump(milliseconds); }
+        finally { hooks.OperationCompleted -= Count; }
+        return count;
     }
 
     private static TimeSpan CpuTime(int milliseconds)

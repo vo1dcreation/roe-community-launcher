@@ -28,8 +28,20 @@ public sealed class SceneBackground : Grid
     private readonly Storyboard _story;
     private readonly Rectangle _shade;
     private bool _started;
+    private TimeSpan _position;   // Stand beim Anhalten, damit es dort weitergeht
+    private bool _halted;
 
     public bool IsPlaying { get => (bool)GetValue(IsPlayingProperty); set => SetValue(IsPlayingProperty, value); }
+
+    /// <summary>
+    /// Ganz anhalten statt pausieren (zeigt das Standbild). Eine pausierte Animation fordert bei WPF weiter Takte an,
+    /// hier 30 pro Sekunde; angehalten arbeitet nichts mehr. Wirkt nur, solange <c>IsPlaying</c> aus ist.
+    /// </summary>
+    public bool IsHalted
+    {
+        get => _halted;
+        set { if (_halted == value) return; _halted = value; UpdatePlayback(); }
+    }
     public bool Calm { get => (bool)GetValue(CalmProperty); set => SetValue(CalmProperty, value); }
 
     public SceneBackground()
@@ -70,14 +82,17 @@ public sealed class SceneBackground : Grid
             {
                 _story.Begin(this, true);
                 _started = true;
+                if (_position > TimeSpan.Zero) _story.Seek(this, _position, TimeSeekOrigin.BeginTime);
             }
         }
+        else if (IsHalted) StopPlayback();
         else if (_started) _story.Pause(this);
     }
 
     private void StopPlayback()
     {
         if (!_started) return;
+        _position = _story.GetCurrentTime(this) ?? TimeSpan.Zero;
         _story.Remove(this);
         _started = false;
     }

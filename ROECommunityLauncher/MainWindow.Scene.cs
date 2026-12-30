@@ -12,11 +12,15 @@ namespace ROECommunityLauncher;
 public partial class MainWindow
 {
     private bool _sessionLocked;
+    /// <summary>Nur aus dem Vordergrund: kurz pausieren (kein Sprung im Bild), danach ganz anhalten.</summary>
+    private readonly DispatcherTimer _sceneHalt = new() { Interval = TimeSpan.FromSeconds(20) };
 
     private void InitScene()
     {
         RenderCapability.TierChanged += OnTierChanged;
         Closed += (_, _) => RenderCapability.TierChanged -= OnTierChanged;
+        _sceneHalt.Tick += (_, _) => { _sceneHalt.Stop(); Scene.IsHalted = BarEdge.IsHalted = true; };
+        Closed += (_, _) => _sceneHalt.Stop();
         Activated += (_, _) => UpdateScene();
         Deactivated += (_, _) => UpdateScene();
         StateChanged += (_, _) => UpdateScene();
@@ -68,6 +72,11 @@ public partial class MainWindow
         var playing = _u.AnimBackground && play && !_gameRunning && !Away && !_sessionLocked && IsActive && SystemParameters.ClientAreaAnimation
             && RenderCapability.Tier >> 16 >= 1 && !software && !UiTestMode.Active;
         Scene.Calm = !play;
+        // Im Spiel, minimiert, im Infobereich oder gesperrt sofort anhalten: Pausieren allein kostet weiter 30 Takte je Sekunde
+        var halt = _gameRunning || Away || _sessionLocked || !_u.AnimBackground;
+        _sceneHalt.Stop();
         Scene.IsPlaying = BarEdge.IsPlaying = playing;
+        if (playing || halt) Scene.IsHalted = BarEdge.IsHalted = halt;
+        else if (!Scene.IsHalted) _sceneHalt.Start();
     }
 }

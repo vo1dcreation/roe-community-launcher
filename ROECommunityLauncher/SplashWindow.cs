@@ -132,7 +132,11 @@ public sealed class SplashWindow : Window
             { BeginTime = TimeSpan.FromSeconds(0.6), RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase() });
             CompositionTarget.Rendering += OnFrame;
         };
-        Closed += (_, _) => CompositionTarget.Rendering -= OnFrame;
+        Closed += (_, _) =>
+        {
+            CompositionTarget.Rendering -= OnFrame;
+            shineMove.BeginAnimation(TranslateTransform.XProperty, null);   // Endlosschleife beenden, sonst taktet sie bis zur Speicherbereinigung weiter
+        };
     }
 
     private void OnFrame(object? sender, EventArgs e)
