@@ -2,6 +2,27 @@
   "version": 1,
   "items": [
     {
+      "id": "new-year-2027",
+      "type": "info",
+      "date": "2026-12-31",
+      "until": "2027-01-06",
+      "image": "images/new-year-2027.jpg",
+      "title": {
+        "de": "Frohes neues Jahr 2027!",
+        "en": "Happy New Year 2027!",
+        "zh": "2027 新年快乐！",
+        "ru": "С Новым 2027 годом!",
+        "ar": "كل عام وأنتم بخير، 2027!"
+      },
+      "text": {
+        "de": "Frohes neues Jahr euch allen!\n\nDen Launcher gibt es erst seit Ende November öffentlich, und es ist verrückt, was seitdem alles passiert ist. Ihr habt Fehler gemeldet, Ideen geschickt, Texte übersetzt und wart bei Game Nights und Turnieren dabei. Wegen euch fühlt sich das Spiel wieder lebendig an. Danke!\n\nEin großes Danke geht auch an alle, die für Ring of Elysium entwickeln: Barrufet, Codey, general_rj45, |NLG|Kowalski und Xuignus, und an alle, die ich hier vergessen habe. Jeder von euch hilft mit, dass dieses Spiel weiterlebt.\n\nFeiert schön, passt beim Böllern auf euch auf und kommt gut ins neue Jahr. Wir sehen uns auf dem Berg!\n\nvo1dhaX",
+        "en": "Happy New Year, everyone!\n\nThe launcher has only been public since the end of November, and it's crazy how much has happened since then. You reported bugs, sent ideas, translated texts and turned up for game nights and tournaments. You're the reason this game feels alive again. Thank you!\n\nA big thank you also goes to everyone developing for Ring of Elysium: Barrufet, Codey, general_rj45, |NLG|Kowalski and Xuignus, and to anyone I forgot here. Every one of you helps keep this game alive.\n\nHave a great night, stay safe with the fireworks and have a good start to 2027. See you on the mountain!\n\nvo1dhaX",
+        "zh": "祝大家新年快乐！\n\n启动器从十一月底才公开发布，这段时间发生的一切真是令人惊叹。你们反馈问题、提出想法、翻译文本，还参加了游戏之夜和赛事。正是因为你们，这款游戏才重新焕发了生机。谢谢大家！\n\n也非常感谢所有为 Ring of Elysium 做开发的人：Barrufet、Codey、general_rj45、|NLG|Kowalski 和 Xuignus，以及我在这里漏掉的每一位。你们每个人都在帮助这款游戏延续下去。\n\n祝大家今晚玩得开心，燃放烟花注意安全，顺利迎接 2027 年。我们雪山上见！\n\nvo1dhaX",
+        "ru": "С Новым годом!\n\nЛаунчер стал публичным только в конце ноября, и просто невероятно, сколько всего произошло с тех пор. Вы сообщали об ошибках, присылали идеи, переводили тексты и приходили на игровые вечера и турниры. Благодаря вам игра снова ожила. Спасибо!\n\nОгромное спасибо и всем, кто занимается разработкой для Ring of Elysium: Barrufet, Codey, general_rj45, |NLG|Kowalski и Xuignus, а также всем, кого я здесь забыл. Каждый из вас помогает этой игре жить дальше.\n\nХорошо вам отпраздновать, будьте осторожны с фейерверками и удачного начала 2027 года. Увидимся на горе!\n\nvo1dhaX",
+        "ar": "كل عام وأنتم بخير جميعًا!\n\nلم يصبح المشغّل متاحًا للجميع إلا في نهاية نوفمبر، ومن المدهش كم حدث منذ ذلك الحين. أبلغتم عن الأخطاء وأرسلتم الأفكار وترجمتم النصوص وشاركتم في أمسيات اللعب والبطولات. بفضلكم عادت الحياة إلى هذه اللعبة. شكرًا لكم!\n\nشكر كبير أيضًا لكل من يطوّر من أجل Ring of Elysium: Barrufet، Codey، general_rj45، ‎|NLG|Kowalski وXuignus، ولكل من نسيت ذكره هنا. كل واحد منكم يساعد في إبقاء هذه اللعبة حية.\n\nنتمنى لكم أمسية رائعة، انتبهوا عند إطلاق الألعاب النارية، وبداية موفقة لعام 2027. نراكم على الجبل!\n\nvo1dhaX"
+      }
+    },
+    {
       "id": "smarter-bots",
       "type": "info",
       "date": "2026-12-30",
