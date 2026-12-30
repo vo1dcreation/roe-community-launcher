@@ -101,6 +101,7 @@ public class SceneAnimationTests
             var paused = CpuTime(5000);
             var pausedOps = Operations(3000);
             var pausedAt = Snapshot(scene);
+            var (sceneTime, barTime) = (StoryTime(scene), StoryTime(bar));
             scene.IsHalted = bar.IsHalted = true;
             Pump(300);
             var halted = CpuTime(5000);
@@ -118,6 +119,8 @@ public class SceneAnimationTests
             Pump(1000);
             Assert.False(again.SequenceEqual(Snapshot(scene)), "scene does not run after halt");
             Assert.False(sceneStart.SequenceEqual(pausedAt), "paused snapshot must differ from the still image");
+            foreach (var (name, was, now) in new[] { ("scene", sceneTime, StoryTime(scene)), ("start bar", barTime, StoryTime(bar)) })
+                Assert.True(was > TimeSpan.FromSeconds(3) && now > was && now < was + TimeSpan.FromSeconds(5), $"{name} did not continue at its old position: {was} -> {now}");
         }
         finally { window.Close(); }
 
@@ -154,6 +157,12 @@ public class SceneAnimationTests
         };
         timer.Start();
         Dispatcher.PushFrame(frame);
+    }
+
+    private static TimeSpan StoryTime(FrameworkElement control)
+    {
+        var story = (System.Windows.Media.Animation.Storyboard)control.GetType().GetField("_story", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(control)!;
+        return story.GetCurrentTime(control) ?? TimeSpan.Zero;
     }
 
     /// <summary>Wie oft der Oberflächen-Thread in dieser Zeit geweckt wurde.</summary>

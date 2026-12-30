@@ -12,7 +12,7 @@ namespace ROECommunityLauncher;
 public partial class MainWindow
 {
     private bool _sessionLocked;
-    /// <summary>Nur aus dem Vordergrund: kurz pausieren (kein Sprung im Bild), danach ganz anhalten.</summary>
+    /// <summary>Nur aus dem Vordergrund oder auf einer anderen Seite: kurz pausieren (kein Sprung im Bild), danach ganz anhalten.</summary>
     private readonly DispatcherTimer _sceneHalt = new() { Interval = TimeSpan.FromSeconds(20) };
 
     private void InitScene()

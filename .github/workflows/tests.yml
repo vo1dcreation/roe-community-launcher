@@ -31,7 +31,7 @@ jobs:
       - name: Tests ausführen
         run: >
           dotnet test tests/ROECommunityLauncher.Tests/ROECommunityLauncher.Tests.csproj
-          -c Release --logger "trx;LogFileName=tests.trx" --logger "console;verbosity=normal"
+          -c Release --logger "trx;LogFileName=tests.trx" --logger "console;verbosity=detailed"
 
       - name: Prüfwerkzeug UiReview bauen
         # Wird sonst nur im Oberflächen-Check mit API-Schlüssel gebaut; so fallen Kompilierfehler schon hier auf
