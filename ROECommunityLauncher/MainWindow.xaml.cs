@@ -491,8 +491,7 @@ public partial class MainWindow : Window
     {
         var values = AccountClient.InfoValues(info);
         var live = regions.Where(r => !r.Down).ToList();
-        int Pick(string key, Func<AccountClient.RegionStat, int> sum) =>
-            values.TryGetValue(key, out var v) ? v : live.Sum(sum);
+        int Pick(string key, Func<AccountClient.RegionStat, int> sum) => AccountClient.Total(values, live, key, sum);
 
         if (values.Count == 0 && regions.Count == 0) { ClearStats(Loc.T("stat_nodata")); return; }
         TotalOnline.Text = Pick("players", r => r.Online).ToString("N0");

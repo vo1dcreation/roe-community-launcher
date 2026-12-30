@@ -225,6 +225,13 @@ public static class AccountClient
         return text;
     }
 
+    /// <summary>
+    /// Zahl für „Alle Regionen“: Summe der gezeigten Regionen, damit sie immer zu den Zeilen darunter passt. INFO zählt der
+    /// Server getrennt und kann kurz abweichen; es gilt nur, wenn keine Region Zahlen liefert.
+    /// </summary>
+    internal static int Total(Dictionary<string, int> info, IReadOnlyCollection<RegionStat> live, string key, Func<RegionStat, int> sum) =>
+        live.Count > 0 ? live.Sum(sum) : info.GetValueOrDefault(key);
+
     /// <summary>Zahlen aus INFO (players, matches, waiting, restarting …).</summary>
     public static Dictionary<string, int> InfoValues(string? reply)
     {
