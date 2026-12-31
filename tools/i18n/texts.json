@@ -622,6 +622,27 @@
   "ru": "Создать правила брандмауэра?\n\nТогда игра будет взаимодействовать только с этим компьютером и серверами, которым вы доверяете (рекомендуется). Windows однократно запросит права администратора. Настройку можно изменить в любое время.",
   "ar": "هل تريد إنشاء قواعد جدار الحماية؟\n\nستتواصل اللعبة عندها فقط مع هذا الكمبيوتر والخوادم التي تثق بها (موصى به). يطلب Windows إذن المسؤول مرة واحدة. يمكن تغيير هذا الإعداد في أي وقت."
  },
+ "dlg_newacct_title": {
+  "de": "Neues Konto",
+  "en": "New account",
+  "zh": "新账号",
+  "ru": "Новый аккаунт",
+  "ar": "حساب جديد"
+ },
+ "dlg_newacct_ask": {
+  "de": "Du hast auf diesem Server schon ein Konto: {0}\n\nMöchtest du wirklich noch eins anlegen? Freunde, Statistik und Belohnungen bleiben beim alten Konto.\n\nZum Weiterspielen brich hier ab und wähle dein Konto auf der Spielen-Seite aus.",
+  "en": "You already have an account on this server: {0}\n\nDo you really want to create another one? Friends, stats and rewards stay with the old account.\n\nTo keep playing with it, cancel here and select your account on the Play page.",
+  "zh": "你在此服务器上已有账号：{0}\n\n确定要再创建一个吗？好友、统计数据和奖励会保留在原账号中。\n\n如需继续使用原账号，请取消，并在“开始游戏”页面选择你的账号。",
+  "ru": "У тебя уже есть аккаунт на этом сервере: {0}\n\nТочно создать ещё один? Друзья, статистика и награды останутся на старом аккаунте.\n\nЧтобы играть дальше, нажми «Отмена» и выбери свой аккаунт на странице «Играть».",
+  "ar": "لديك بالفعل حساب على هذا الخادم: {0}\n\nهل تريد فعلًا إنشاء حساب آخر؟ سيبقى الأصدقاء والإحصائيات والمكافآت مع الحساب القديم.\n\nلمتابعة اللعب به، ألغِ هنا واختر حسابك في صفحة اللعب."
+ },
+ "dlg_newacct_yes": {
+  "de": "Neues Konto anlegen",
+  "en": "Create new account",
+  "zh": "创建新账号",
+  "ru": "Создать аккаунт",
+  "ar": "إنشاء حساب جديد"
+ },
  "dlg_fw_status": {
   "de": "Firewall-Status",
   "en": "Firewall status",
@@ -5143,6 +5164,34 @@
   "zh": "机器人 {0}/{1}",
   "ru": "Боты {0}/{1}",
   "ar": "روبوتات {0}/{1}"
+ },
+ "live_bot_level": {
+  "de": "Bots: {0}",
+  "en": "Bots: {0}",
+  "zh": "机器人：{0}",
+  "ru": "Боты: {0}",
+  "ar": "الروبوتات: {0}"
+ },
+ "live_bot_easy": {
+  "de": "leicht",
+  "en": "easy",
+  "zh": "简单",
+  "ru": "лёгкие",
+  "ar": "سهل"
+ },
+ "live_bot_medium": {
+  "de": "mittel",
+  "en": "medium",
+  "zh": "中等",
+  "ru": "средние",
+  "ar": "متوسط"
+ },
+ "live_bot_hard": {
+  "de": "schwer",
+  "en": "hard",
+  "zh": "困难",
+  "ru": "сложные",
+  "ar": "صعب"
  },
  "live_starts": {
   "de": "Start in {0} s",

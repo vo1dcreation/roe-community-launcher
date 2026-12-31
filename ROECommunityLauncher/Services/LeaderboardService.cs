@@ -75,6 +75,21 @@ public sealed class LiveMatch
     public int Bots { get; init; }
     public int BotsAlive { get; init; }
     public int Elapsed { get; init; }
+    /// <summary>Stärke der Bots, z. B. „leicht/mittel“; leer, wenn unbekannt.</summary>
+    public string BotLevel { get; init; } = "";
+    /// <summary>Zweite Zeile auf der Matches-Seite: Kennzeichen und Stärke der Bots.</summary>
+    public string Details => Private || Bots == 0 || BotLevel == "" ? Tags : (Tags != "" ? Tags + " · " : "") + Loc.T("live_bot_level", BotLevel);
+
+    /// <summary>„easy-medium“ des Servers in Worte. Kommt ein unbekanntes Wort vor, bleibt die Angabe ganz weg.</summary>
+    internal static string LevelText(string value)
+    {
+        var words = value.Split('-').Select(w => w switch
+        {
+            "easy" => Loc.T("live_bot_easy"), "medium" => Loc.T("live_bot_medium"), "hard" => Loc.T("live_bot_hard"), _ => ""
+        }).ToList();
+        return words.Contains("") ? "" : string.Join("/", words);
+    }
+
     public string AliveText => Private ? "" : Loc.T("live_alive", Alive, Players);
     public string BotsText => Private || Bots == 0 ? "" : Loc.T("live_bots", BotsAlive, Bots);
     public string ElapsedText => Private || Elapsed <= 0 ? "" : Elapsed >= 60 ? Loc.T("live_elapsed_min", Elapsed / 60, Elapsed % 60) : Loc.T("live_elapsed_s", Elapsed);
@@ -622,7 +637,8 @@ public static class LeaderboardService
                                     Custom = custom, Training = Str(m, "mode", 20) == "training", Title = custom && Str(m, "name", 40) is { Length: > 0 } n ? n : ModeMap(m),
                                     Tags = Join(custom ? Loc.T("live_custom") : "", custom ? ModeMap(m) : "", Up(Str(m, "team", 8)), Up(Str(m, "view", 4))),
                                     Players = (int)Num(m, "players"), Alive = (int)Num(m, "alive"), Bots = (int)Num(m, "bots"),
-                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = ElapsedOf(m, updated), Zone = ZoneOf(m)
+                                    BotsAlive = (int)Num(m, "bots_alive"), Elapsed = ElapsedOf(m, updated), Zone = ZoneOf(m),
+                                    BotLevel = LiveMatch.LevelText(Str(m, "bot_difficulty", 40))
                                 });
                         }
                     var rooms = new List<LiveRoom>();

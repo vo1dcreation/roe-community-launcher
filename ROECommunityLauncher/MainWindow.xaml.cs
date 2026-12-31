@@ -778,6 +778,13 @@ public partial class MainWindow : Window
 
     private async void Play_Click(object sender, RoutedEventArgs e) => await PlayAsync();
 
+    /// <summary>Namen der nutzbaren Konten für die Rückfrage (höchstens drei). Konten ohne Schlüssel zählen nicht, mit ihnen kann man nicht spielen.</summary>
+    internal static string ExistingAccounts(IEnumerable<RoeAccount?> accounts)
+    {
+        var names = accounts.Where(a => a is { Token: not "" }).Select(a => a!.Name).ToList();
+        return string.Join(", ", names.Take(3)) + (names.Count > 3 ? " …" : "");
+    }
+
     private bool _playStarting;
     private DateTime _serverRetryAt = DateTime.MinValue;
 
@@ -800,6 +807,10 @@ public partial class MainWindow : Window
         var sv = SelectedServer;
         if (sv == null) { Dlg.Show(this, Loc.T("dlg_choose_server"), Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Information); return false; }
         var item = SelectedAccount;
+        // Wer schon ein Konto hat, legt oft nur aus Versehen ein weiteres an: nachfragen, Vorauswahl ist Abbrechen
+        if (item?.Account == null && ExistingAccounts(AccountBox.Items.OfType<AccountItem>().Select(i => i.Account)) is { Length: > 0 } names
+            && Dlg.Show(this, Loc.T("dlg_newacct_ask", names), Loc.T("dlg_newacct_title"), MessageBoxButton.YesNo, MessageBoxImage.Question,
+                MessageBoxResult.No, Loc.T("dlg_newacct_yes"), Loc.T("btn_cancel")) != MessageBoxResult.Yes) return false;
 
         if (_s.Firewall == null)
         {

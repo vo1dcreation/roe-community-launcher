@@ -24,7 +24,8 @@
             "stage": 5,
             "last_stage": 9,
             "next_closing_seconds": 152
-          }
+          },
+          "bot_difficulty": "easy-medium"
         },
         {
           "mode_title": "Normal",
@@ -73,7 +74,8 @@
             "stage": 2,
             "last_stage": 9,
             "next_closing_seconds": 64
-          }
+          },
+          "bot_difficulty": "easy"
         },
         {
           "mode_title": "Normal",
@@ -84,7 +86,8 @@
           "alive": 52,
           "bots": 8,
           "bots_alive": 7,
-          "elapsed_seconds": 143
+          "elapsed_seconds": 143,
+          "bot_difficulty": "medium-hard"
         },
         {
           "mode_title": "Normal",
@@ -95,7 +98,8 @@
           "alive": 12,
           "bots": 30,
           "bots_alive": 3,
-          "elapsed_seconds": 1015
+          "elapsed_seconds": 1015,
+          "bot_difficulty": "hard"
         },
         {
           "mode_title": "Normal",
@@ -117,7 +121,8 @@
           "alive": 5,
           "bots": 6,
           "bots_alive": 1,
-          "elapsed_seconds": 1204
+          "elapsed_seconds": 1204,
+          "bot_difficulty": "medium"
         },
         {
           "mode_title": "Normal",
@@ -140,7 +145,8 @@
           "alive": 21,
           "bots": 29,
           "bots_alive": 20,
-          "elapsed_seconds": 310
+          "elapsed_seconds": 310,
+          "bot_difficulty": "nightmare"
         },
         {
           "mode": "training",
@@ -152,7 +158,8 @@
           "alive": 9,
           "bots": 22,
           "bots_alive": 8,
-          "elapsed_seconds": 640
+          "elapsed_seconds": 640,
+          "bot_difficulty": "easy"
         },
         {
           "mode": "training",
@@ -164,7 +171,8 @@
           "alive": 14,
           "bots": 12,
           "bots_alive": 11,
-          "elapsed_seconds": 52
+          "elapsed_seconds": 52,
+          "bot_difficulty": "easy"
         },
         {
           "custom": true,
@@ -290,7 +298,8 @@
             "stage": 4,
             "last_stage": 9,
             "next_closing_seconds": 75
-          }
+          },
+          "bot_difficulty": "easy"
         }
       ],
       "open_rooms": [],
