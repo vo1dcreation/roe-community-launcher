@@ -808,9 +808,16 @@ public partial class MainWindow : Window
         if (sv == null) { Dlg.Show(this, Loc.T("dlg_choose_server"), Loc.T("dlg_server"), MessageBoxButton.OK, MessageBoxImage.Information); return false; }
         var item = SelectedAccount;
         // Wer schon ein Konto hat, legt oft nur aus Versehen ein weiteres an: nachfragen, Vorauswahl ist Abbrechen
-        if (item?.Account == null && ExistingAccounts(AccountBox.Items.OfType<AccountItem>().Select(i => i.Account)) is { Length: > 0 } names
-            && Dlg.Show(this, Loc.T("dlg_newacct_ask", names), Loc.T("dlg_newacct_title"), MessageBoxButton.YesNo, MessageBoxImage.Question,
-                MessageBoxResult.No, Loc.T("dlg_newacct_yes"), Loc.T("btn_cancel")) != MessageBoxResult.Yes) return false;
+        if (item?.Account == null && ExistingAccounts(AccountBox.Items.OfType<AccountItem>().Select(i => i.Account)) is { Length: > 0 } names)
+        {
+            _playStarting = true;   // solange der Dialog offen ist, darf kein zweiter Start beginnen (Countdown über Steam)
+            try
+            {
+                if (Dlg.Show(this, Loc.T("dlg_newacct_ask", names), Loc.T("dlg_newacct_title"), MessageBoxButton.YesNo, MessageBoxImage.Question,
+                    MessageBoxResult.No, Loc.T("dlg_newacct_yes"), Loc.T("btn_cancel")) != MessageBoxResult.Yes) return false;
+            }
+            finally { _playStarting = false; }
+        }
 
         if (_s.Firewall == null)
         {
