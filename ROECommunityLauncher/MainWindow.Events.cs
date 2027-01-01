@@ -128,11 +128,19 @@ public partial class MainWindow
     /// </summary>
     private void OnSteamPlay()
     {
-        BringToFront();
+        if (_steamReady || IsLoaded) BringToFront();   // beim Öffnen nicht vor den Ladebildschirm drängeln
         if (_steamSession != null) return;   // läuft schon
         // Mit SPIELEN ist schon ein Start unterwegs (oder das Spiel läuft): nur noch die Spielzeit mitzählen lassen
         if (_playActive) { _steamSession = SteamHelper.OpenSession(); return; }
-        if (_steamReady) StartFromSteam();
+        if (DateTime.UtcNow < _steamIgnoreUntil)   // „Über Steam“, dann SPIELEN, dann abgebrochen: nicht doch noch starten
+        {
+            _steamIgnoreUntil = DateTime.MinValue;
+            _steamSession = SteamHelper.OpenSession();
+            AddLog(Loc.T("steam_cancelled"));
+            RefuseSteam();
+            return;
+        }
+        if (_steamReady || _installing) StartFromSteam();
         else { _steamPending = true; _steamSession = SteamHelper.OpenSession(); }
     }
 
@@ -142,6 +150,7 @@ public partial class MainWindow
         _steamReady = true;
         if (!_steamPending) return;
         _steamPending = false;
+        BringToFront();
         StartFromSteam();
     }
 

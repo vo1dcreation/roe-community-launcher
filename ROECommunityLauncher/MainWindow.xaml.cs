@@ -793,6 +793,8 @@ public partial class MainWindow : Window
 
     /// <summary>Vom Klick bis nach dem Spielende, auch während Rückfragen: Solange gibt es keinen zweiten Start.</summary>
     private bool _playActive;
+    /// <summary>Bis dahin wird ein verspäteter Start über Steam verworfen, weil der Spieler inzwischen abgebrochen hat.</summary>
+    private DateTime _steamIgnoreUntil = DateTime.MinValue;
 
     /// <summary>
     /// Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist. Wartet ein Steam-Helfer, zählt
@@ -803,11 +805,18 @@ public partial class MainWindow : Window
         if (_playActive) return false;
         _playActive = true;
         _steamPending = false;   // ein noch wartender Start über Steam ist damit erledigt, seine Spielzeit zählt mit
+        var steamOnTheWay = DateTime.UtcNow - _steamClicked < TimeSpan.FromSeconds(30);
         _steamClicked = DateTime.MinValue;
         _steamTimer.Stop();   // SPIELEN während des Countdowns: gleich los
         SteamBanner.Visibility = Visibility.Collapsed;
-        try { return await PlayOnceAsync(); }
-        finally { _playActive = false; EndSteamSession(); }
+        var played = false;
+        try { return played = await PlayOnceAsync(); }
+        finally
+        {
+            _playActive = false;
+            if (steamOnTheWay && !played && _steamSession == null) _steamIgnoreUntil = DateTime.UtcNow.AddSeconds(30);
+            EndSteamSession();
+        }
     }
 
     private async Task<bool> PlayOnceAsync()
@@ -972,6 +981,7 @@ public partial class MainWindow : Window
         _steamTimer.Stop();
         SteamBanner.Visibility = Visibility.Collapsed;
         _steamPending = false;
+        if (_steamSession != null) AddLog(Loc.T("steam_cancelled"));
         EndSteamSession();
         for (var i = 0; i < 25 && SteamHelper.Running; i++) await Task.Delay(200);
         if (SteamHelper.Running)   // das Spiel läuft noch, der Launcher wurde zwischendurch neu geöffnet
