@@ -2842,11 +2842,11 @@
   "ar": "التشغيل عبر STEAM"
  },
  "steam_d": {
-  "de": "Damit startet der Spielen-Knopf in Steam den Launcher: Er verwendet den zuletzt gewählten Server und das zuletzt gewählte Konto und startet das Spiel nach 3 Sekunden. Steam zählt die Spielzeit, das Steam-Overlay steht zur Verfügung.\n\nEinrichten: Zeile kopieren und in Steam unter Ring of Elysium › Eigenschaften › Allgemein › Startoptionen einfügen. Entfernen: Startoptionen leeren. Nach dem Verschieben des Launcher-Ordners die Zeile neu kopieren.",
-  "en": "With this, the Play button in Steam opens the launcher: it uses the most recently selected server and account and starts the game after 3 seconds. Steam tracks your playtime and the Steam overlay is available.\n\nSetup: copy the line and paste it in Steam under Ring of Elysium › Properties › General › Launch Options. To remove it, clear the launch options. If you move the launcher folder, copy the line again.",
-  "zh": "设置后，Steam 中的“开始游戏”按钮会打开启动器：启动器会使用你最近一次选择的服务器和账号，并在 3 秒后启动游戏。Steam 会记录你的游戏时长，你也可以使用 Steam 游戏内覆盖界面。\n\n设置方法：复制这行内容，并将其粘贴到 Steam 中 Ring of Elysium（《无限法则》）→ 属性 → 通用 → 启动选项。若要移除，请清空启动选项。若你移动了启动器文件夹，请重新复制这行内容。",
-  "ru": "После настройки кнопка «Играть» в Steam открывает лаунчер: он использует последний выбранный сервер и аккаунт и запускает игру через 3 секунды. Steam учитывает время в игре, оверлей Steam доступен.\n\nНастройка: скопируйте строку и вставьте её в Steam: Ring of Elysium › Свойства › Общие › Параметры запуска. Чтобы отключить, очистите параметры запуска. После перемещения папки лаунчера скопируйте строку заново.",
-  "ar": "بهذا يفتح زر «العب» في Steam هذا المشغّل: يستخدم آخر خادم وحساب تم اختيارهما ويبدأ اللعبة بعد 3 ثوانٍ. يسجّل Steam وقت اللعب، وتتوفر واجهة Steam داخل اللعبة.\n\nالتهيئة: انسخ السطر والصقه في Steam ضمن Ring of Elysium › الخصائص › عام › خيارات التشغيل. للإزالة: امسح خيارات التشغيل. إذا نقلت مجلد المشغّل، فانسخ السطر من جديد."
+  "de": "Damit startet der Spielen-Knopf in Steam das Spiel über den Launcher: mit dem zuletzt gewählten Server und Konto, nach 3 Sekunden. Steam zählt die Spielzeit, und der Launcher bleibt dabei offen. Das Steam-Overlay ist im Spiel aus, weil es sonst die Enter-Taste für den Chat abfängt.\n\nEinrichten: Zeile kopieren und in Steam unter Ring of Elysium › Eigenschaften › Allgemein › Startoptionen einfügen. Entfernen: Startoptionen leeren. Nach dem Verschieben des Launcher-Ordners die Zeile neu kopieren.",
+  "en": "With this, the Play button in Steam starts the game through the launcher: with the most recently selected server and account, after 3 seconds. Steam tracks your playtime and the launcher stays open. The Steam overlay is off in the game because it would catch the Enter key for the chat.\n\nSetup: copy the line and paste it in Steam under Ring of Elysium › Properties › General › Launch Options. To remove it, clear the launch options. If you move the launcher folder, copy the line again.",
+  "zh": "设置后，Steam 中的“开始游戏”按钮会通过启动器启动游戏：使用你最近一次选择的服务器和账号，并在 3 秒后启动。Steam 会记录你的游戏时长，启动器保持打开。游戏中不启用 Steam 覆盖界面，否则它会拦截用于聊天的 Enter 键。\n\n设置方法：复制这行内容，并将其粘贴到 Steam 中 Ring of Elysium（《无限法则》）→ 属性 → 通用 → 启动选项。若要移除，请清空启动选项。若你移动了启动器文件夹，请重新复制这行内容。",
+  "ru": "После настройки кнопка «Играть» в Steam запускает игру через лаунчер: с последним выбранным сервером и аккаунтом, через 3 секунды. Steam учитывает время в игре, а лаунчер остаётся открытым. Оверлей Steam в игре отключён, иначе он перехватывает клавишу Enter для чата.\n\nНастройка: скопируйте строку и вставьте её в Steam: Ring of Elysium › Свойства › Общие › Параметры запуска. Чтобы отключить, очистите параметры запуска. После перемещения папки лаунчера скопируйте строку заново.",
+  "ar": "بهذا يبدأ زر «العب» في Steam اللعبة عبر المشغّل: بآخر خادم وحساب تم اختيارهما وبعد 3 ثوانٍ. يسجّل Steam وقت اللعب ويبقى المشغّل مفتوحًا. واجهة Steam معطّلة داخل اللعبة لأنها تعترض مفتاح Enter الخاص بالدردشة.\n\nالتهيئة: انسخ السطر والصقه في Steam ضمن Ring of Elysium › الخصائص › عام › خيارات التشغيل. للإزالة: امسح خيارات التشغيل. إذا نقلت مجلد المشغّل، فانسخ السطر من جديد."
  },
  "btn_copy": {
   "de": "KOPIEREN",
@@ -2898,11 +2898,11 @@
   "ar": "عبر STEAM"
  },
  "steam_play_tip": {
-  "de": "Startet das Spiel über Steam (Spielzeit, Steam-Overlay). Der Launcher öffnet sich dabei kurz neu und verbindet wie gewohnt.",
-  "en": "Starts the game via Steam (playtime, Steam overlay). The launcher briefly reopens and connects as usual.",
-  "zh": "通过 Steam 启动游戏（记录游戏时长、Steam 内置界面）。启动器会短暂重新打开并照常连接。",
-  "ru": "Запускает игру через Steam (учёт времени, оверлей Steam). Лаунчер ненадолго откроется заново и подключится как обычно.",
-  "ar": "يبدأ اللعبة عبر Steam (وقت اللعب، واجهة Steam). يُعاد فتح المشغّل لفترة قصيرة ويتصل كالمعتاد."
+  "de": "Startet das Spiel über Steam, damit Steam die Spielzeit zählt. Der Launcher bleibt dabei offen.",
+  "en": "Starts the game via Steam so that Steam tracks your playtime. The launcher stays open.",
+  "zh": "通过 Steam 启动游戏，由 Steam 记录游戏时长。启动器保持打开。",
+  "ru": "Запускает игру через Steam, чтобы Steam учитывал время в игре. Лаунчер остаётся открытым.",
+  "ar": "يبدأ اللعبة عبر Steam ليسجّل Steam وقت اللعب. يبقى المشغّل مفتوحًا."
  },
  "steam_need_setup": {
   "de": "Damit Steam diesen Launcher startet, muss die Startoption einmalig in Steam eingetragen werden:\n\n{0}\n\nDie Zeile ist bereits in der Zwischenablage. In Steam: Ring of Elysium › Eigenschaften › Allgemein › Startoptionen › einfügen.\n\nIst die Zeile eingetragen? Dann jetzt über Steam starten.",
@@ -2919,11 +2919,11 @@
   "ar": "تم تعيين خيار تشغيل مختلف في Steam:\n{0}\n\nلهذا المشغّل يجب أن يكون:\n{1}\n\nالسطر موجود بالفعل في الحافظة. في Steam: ‏Ring of Elysium › الخصائص › عام › خيارات التشغيل › استبدال.\n\nهل استبدلت السطر؟ إذن ابدأ عبر Steam الآن."
  },
  "steam_starting": {
-  "de": "Steam startet das Spiel. Der Launcher öffnet sich dabei neu.",
-  "en": "Steam is starting the game. The launcher will reopen.",
-  "zh": "Steam 正在启动游戏，启动器将重新打开。",
-  "ru": "Steam запускает игру. Лаунчер откроется заново.",
-  "ar": "يقوم Steam ببدء اللعبة. سيُعاد فتح المشغّل."
+  "de": "Steam startet das Spiel. Das kann einen Moment dauern.",
+  "en": "Steam is starting the game. This can take a moment.",
+  "zh": "Steam 正在启动游戏，请稍候。",
+  "ru": "Steam запускает игру. Это может занять немного времени.",
+  "ar": "يقوم Steam ببدء اللعبة. قد يستغرق ذلك لحظات."
  },
  "steam_notfound": {
   "de": "Steam wurde auf diesem Computer nicht gefunden.",

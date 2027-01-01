@@ -32,7 +32,7 @@ LICENSE.txt
 
 ## Funktionen
 - **Spielen:** Server- und Kontoauswahl, Sprachchat, DirectX 12, Start mit einem Klick.
-- **Start über Steam:** Knopf „Über Steam“ neben SPIELEN oder Steams eigener Spielen-Knopf – mit Spielzeit und Steam-Overlay. Dafür einmalig die Startoption aus *Einstellungen → Start über Steam* in Steam eintragen.
+- **Start über Steam:** Knopf „Über Steam“ neben SPIELEN oder Steams eigener Spielen-Knopf. Steam zählt die Spielzeit, der Launcher bleibt offen. Dafür einmalig die Startoption aus *Einstellungen → Start über Steam* in Steam eintragen.
 - **Serverstatus:** Spieler online, im Matchmaking und in Matches – gesamt und je Region, Suchende je Modus, Warteschlangen mit Wartezeit; alle 15 Sekunden aktualisiert.
 - **Neuigkeiten:** Blog mit Titelbildern für Events, Updates, Wartungen und Infos; Hinweis auf der Spielen-Seite.
 - **Event-Countdown:** Playtests und Events erscheinen als Countdown auf der Spielen-Seite, in der Ortszeit jedes Spielers.

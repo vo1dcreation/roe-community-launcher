@@ -47,7 +47,7 @@
 
 | | |
 |---|---|
-| 🎮 **Play with one click** | Choose server and account, click Play. The launcher prepares everything and puts the original game files back afterwards. Start through Steam with playtime and overlay if you like. |
+| 🎮 **Play with one click** | Choose server and account, click Play. The launcher prepares everything and puts the original game files back afterwards. Start through Steam if you like, so it tracks your playtime. |
 | 👥 **Friends and chat** | See who is online and in which match, whisper, join the world chat, get notified when friends start playing. |
 | 📡 **Live server status** | Players online, in queue and in matches per region, running matches with mode, map and zone, open custom lobbies. |
 | 🏆 **Leaderboard and profiles** | Every placement at a glance. Your profile with banner, country flag, languages, links and stats. |

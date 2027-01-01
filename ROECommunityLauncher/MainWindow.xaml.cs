@@ -170,7 +170,7 @@ public partial class MainWindow : Window
                 if (IsVisible) await CheckUpdatesAsync(false);
                 else WhenShown(async () => await CheckUpdatesAsync(false));
             }
-            if (Environment.GetCommandLineArgs().Contains(SteamArg)) StartSteamCountdown(closeAfterGame: true);
+            SteamReady();
         });
     }
 

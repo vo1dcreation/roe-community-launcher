@@ -17,7 +17,9 @@ public partial class MainWindow
     private readonly DispatcherTimer _steamTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private string? _eventId;
     private int _steamLeft;
-    private bool _steamCloseAfterGame;
+    private bool _steamReady, _steamPending;
+    private DateTime _steamClicked = DateTime.MinValue;
+    private IDisposable? _steamSession;
 
     private void InitEventsAndSteam()
     {
@@ -36,11 +38,7 @@ public partial class MainWindow
 
         // Ein zweiter Start (Doppelklick oder Steams „Spielen“), während der Launcher schon offen ist
         InstanceSignal.Listen(InstanceSignal.Activate, () => Dispatcher.BeginInvoke(() => BringToFront()));
-        InstanceSignal.Listen(InstanceSignal.SteamPlay, () => Dispatcher.BeginInvoke(() =>
-        {
-            BringToFront();
-            StartSteamCountdown(closeAfterGame: false); // Steam sieht nur den kurzen zweiten Prozess, daher hier nicht schließen
-        }));
+        InstanceSignal.Listen(InstanceSignal.SteamPlay, () => Dispatcher.BeginInvoke(OnSteamPlay));
     }
 
     /// <summary>Zeile anhängen und nur die letzten 400 Zeilen behalten (Live-Protokolle wachsen sonst über Stunden).</summary>
@@ -124,20 +122,46 @@ public partial class MainWindow
 
     // ---------- Start über Steam ----------
 
-    private void StartSteamCountdown(bool closeAfterGame)
+    /// <summary>
+    /// Der Steam-Helfer bittet um den Spielstart. Solange <c>_steamSession</c> besteht, wartet er, und Steam zählt die Spielzeit.
+    /// Ist der Launcher noch beim Öffnen, geht es weiter, sobald er bereit ist (<see cref="SteamReady"/>).
+    /// </summary>
+    private void OnSteamPlay()
     {
-        if (_busy || _steamTimer.IsEnabled) return;
+        BringToFront();
+        if (_steamSession != null) return;   // läuft schon
+        if (_steamReady) StartFromSteam();
+        else { _steamPending = true; _steamSession = SteamHelper.OpenSession(); }
+    }
+
+    /// <summary>Launcher fertig geöffnet: einen inzwischen eingegangenen Start über Steam nachholen.</summary>
+    private void SteamReady()
+    {
+        _steamReady = true;
+        if (!_steamPending) return;
+        _steamPending = false;
+        StartFromSteam();
+    }
+
+    private void StartFromSteam()
+    {
+        // Gerade selbst „Über Steam“ geklickt: gleich los. Aus Steam heraus bleibt Zeit zum Abbrechen.
+        var clicked = DateTime.UtcNow - _steamClicked < TimeSpan.FromMinutes(2);
+        _steamClicked = DateTime.MinValue;
+        if (_busy || _installing) { EndSteamSession(); return; }
         if (!HasGame || SelectedServer == null)
         {
             AddLog(Loc.T("steam_notready"));
+            EndSteamSession();
             return;
         }
-        _steamCloseAfterGame = closeAfterGame;
-        _steamLeft = SteamDelaySeconds;
+        _steamSession ??= SteamHelper.OpenSession();
         ShowPage("play");
+        ActivityLog.Sys($"start from Steam ({SteamArg})");
+        if (clicked) { _ = PlayFromSteamAsync(); return; }
+        _steamLeft = SteamDelaySeconds;
         SteamBannerText.Text = Loc.T("steam_count", _steamLeft);
         SteamBanner.Visibility = Visibility.Visible;
-        ActivityLog.Sys($"start from Steam ({SteamArg})");
         _steamTimer.Start();
     }
 
@@ -147,31 +171,26 @@ public partial class MainWindow
         if (_steamLeft > 0) { SteamBannerText.Text = Loc.T("steam_count", _steamLeft); return; }
         _steamTimer.Stop();
         SteamBanner.Visibility = Visibility.Collapsed;
-        var ok = await PlayAsync();
-        // Von Steam gestartet: Dieser Prozess muss nach dem Spiel enden, damit Steam das Spielende (und die Spielzeit) erkennt.
-        // Damit der Launcher trotzdem offen bleibt, startet er sich vorher über den Explorer neu (nicht als Kind dieses
-        // Prozesses, sonst würde Steam ihn weiter als laufendes Spiel zählen).
-        if (ok && _steamCloseAfterGame) { RestartOutsideSteam(); _exiting = true; Close(); }
-        _steamCloseAfterGame = false;
+        await PlayFromSteamAsync();
     }
 
-    private void RestartOutsideSteam()
+    private async Task PlayFromSteamAsync()
     {
-        try
-        {
-            ((App)Application.Current).ReleaseSingleInstance();
-            var exe = SteamExe;
-            var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(explorer) { ArgumentList = { exe }, UseShellExecute = false });
-            ActivityLog.Sys("after Steam game: launcher reopened outside Steam");
-        }
-        catch (Exception ex) { Services.Log.Write("reopen after Steam: " + ex.Message); }
+        try { await PlayAsync(); }
+        finally { EndSteamSession(); }
+    }
+
+    /// <summary>Der Helfer merkt das Ende und beendet sich; für Steam ist das Spiel damit vorbei.</summary>
+    private void EndSteamSession()
+    {
+        _steamSession?.Dispose();
+        _steamSession = null;
     }
 
     private void SteamCancel_Click(object sender, RoutedEventArgs e)
     {
         _steamTimer.Stop();
-        _steamCloseAfterGame = false;
+        EndSteamSession();
         SteamBanner.Visibility = Visibility.Collapsed;
         AddLog(Loc.T("steam_cancelled"));
     }
@@ -195,8 +214,8 @@ public partial class MainWindow
     }
 
     /// <summary>
-    /// Knopf „Über Steam“: Steam startet das Spiel (Spielzeit, Overlay) – über die Startoption ruft Steam dabei diesen Launcher
-    /// mit --steam auf. Dieser Launcher gibt dafür ab und beendet sich; der von Steam gestartete übernimmt mit Countdown.
+    /// Knopf „Über Steam“: Steam ruft über die Startoption diesen Launcher mit --steam auf. Das ist nur ein unsichtbarer Helfer
+    /// (<see cref="SteamHelper"/>), der hier den Spielstart auslöst und für die Spielzeit bis zum Spielende wartet.
     /// </summary>
     private void SteamPlay_Click(object sender, RoutedEventArgs e)
     {
@@ -221,17 +240,15 @@ public partial class MainWindow
 
         try
         {
-            ActivityLog.Sys($"steam://rungameid/{_cfg.SteamAppId} (hand over to Steam)");
-            ((App)Application.Current).ReleaseSingleInstance();
+            ActivityLog.Sys($"steam://rungameid/{_cfg.SteamAppId} (Steam counts the playtime)");
+            _steamClicked = DateTime.UtcNow;
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"steam://rungameid/{_cfg.SteamAppId}") { UseShellExecute = true });
             AddLog(Loc.T("steam_starting"));
-            _exiting = true;
-            Close();
         }
         catch (Exception ex)
         {
             Services.Log.Write("steam start: " + ex.Message);
-            ((App)Application.Current).ReacquireSingleInstance();   // wir laufen weiter: Sperre zurückholen
+            _steamClicked = DateTime.MinValue;
             Dlg.Show(this, ex.Message, Loc.T("steam_h"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }

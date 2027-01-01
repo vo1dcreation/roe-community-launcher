@@ -5,6 +5,7 @@ namespace ROECommunityLauncher;
 
 public partial class App : Application
 {
+    public const string SingleInstanceName = @"Local\ROECommunityLauncher.SingleInstance";
     private Mutex? _single;
     private bool _owned;
 
@@ -54,18 +55,24 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += (_, ex) => Log.Write("Unhandled (domain): " + ex.ExceptionObject);
         TaskScheduler.UnobservedTaskException += (_, ex) => { Log.Write("Unobserved task: " + ex.Exception); ex.SetObserved(); };
 
+        // Von Steam gestartet: kein zweiter Launcher, nur ein unsichtbarer Helfer, der bis zum Spielende wartet
+        if (e.Args.Contains(ROECommunityLauncher.MainWindow.SteamArg))
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            Task.Run(SteamHelper.Run).ContinueWith(_ => Dispatcher.BeginInvoke(() => Shutdown()));
+            return;
+        }
+
         // Nur eine Instanz: zwei Launcher könnten sonst gleichzeitig die Sprachchat-DLL tauschen.
         // Nach einem Update startet die neue Version, während die alte sich noch beendet: dann kurz warten.
         var updated = e.Args.Contains(UpdateInstaller.UpdatedArg);
-        _single = new Mutex(false, @"Local\ROECommunityLauncher.SingleInstance");
-        // Über Steam gestartet: Hat gerade der Launcher selbst Steam aufgerufen, gibt er die Sperre vorher frei und beendet sich; kurz warten.
-        var fromSteam = e.Args.Contains(ROECommunityLauncher.MainWindow.SteamArg);
-        try { _owned = _single.WaitOne(updated ? 20000 : fromSteam ? 2000 : 0); }
+        _single = new Mutex(false, SingleInstanceName);
+        try { _owned = _single.WaitOne(updated ? 20000 : 0); }
         catch (AbandonedMutexException) { _owned = true; }
         if (!_owned)
         {
-            // Läuft schon: dem offenen Launcher Bescheid geben (nach vorn holen bzw. Start über Steam), statt eine Meldung zu zeigen.
-            if (!InstanceSignal.Send(fromSteam ? InstanceSignal.SteamPlay : InstanceSignal.Activate))
+            // Läuft schon: dem offenen Launcher Bescheid geben (nach vorn holen), statt eine Meldung zu zeigen.
+            if (!InstanceSignal.Send(InstanceSignal.Activate))
                 Dlg.Show(Loc.T("app_running"), "RoE Community Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
@@ -171,17 +178,10 @@ public partial class App : Application
         catch { return false; }
     }
 
-    /// <summary>Vor der Übergabe an Steam: Sperre freigeben, damit der von Steam gestartete Launcher sofort übernehmen kann.</summary>
+    /// <summary>Vor einem eigenen Neustart: Sperre freigeben, damit der neue Launcher sofort übernehmen kann.</summary>
     public void ReleaseSingleInstance()
     {
         try { if (_owned) { _single?.ReleaseMutex(); _owned = false; } } catch { }
-    }
-
-    /// <summary>Die Übergabe an Steam ist fehlgeschlagen: Sperre wieder nehmen (auf dem UI-Thread, wie beim Start).</summary>
-    public void ReacquireSingleInstance()
-    {
-        try { if (!_owned && _single != null) _owned = _single.WaitOne(0); }
-        catch (AbandonedMutexException) { _owned = true; }
     }
 
     protected override void OnExit(ExitEventArgs e)
