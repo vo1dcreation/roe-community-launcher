@@ -805,7 +805,7 @@ public partial class MainWindow : Window
         if (_playActive) return false;
         _playActive = true;
         _steamPending = false;   // ein noch wartender Start über Steam ist damit erledigt, seine Spielzeit zählt mit
-        var steamOnTheWay = DateTime.UtcNow - _steamClicked < TimeSpan.FromSeconds(30);
+        var steamUntil = _steamClicked == DateTime.MinValue ? DateTime.MinValue : _steamClicked.AddMinutes(2);   // so lange gilt ein Klick auf „Über Steam“
         _steamClicked = DateTime.MinValue;
         _steamTimer.Stop();   // SPIELEN während des Countdowns: gleich los
         SteamBanner.Visibility = Visibility.Collapsed;
@@ -814,7 +814,7 @@ public partial class MainWindow : Window
         finally
         {
             _playActive = false;
-            if (steamOnTheWay && !played && _steamSession == null) _steamIgnoreUntil = DateTime.UtcNow.AddSeconds(30);
+            if (!played && _steamSession == null) _steamIgnoreUntil = steamUntil;
             EndSteamSession();
         }
     }

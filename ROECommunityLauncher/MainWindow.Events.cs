@@ -164,7 +164,7 @@ public partial class MainWindow
         if (_installing || !HasGame || SelectedServer == null)
         {
             ActivityLog.Sys("start from Steam refused: " + (_installing ? "update is being installed" : "game folder or server missing"));
-            if (!_installing) AddLog(Loc.T("steam_notready"));
+            AddLog(Loc.T(_installing ? "steam_cancelled" : "steam_notready"));
             RefuseSteam();
             return;
         }
@@ -256,6 +256,7 @@ public partial class MainWindow
         {
             ActivityLog.Sys($"steam://rungameid/{_cfg.SteamAppId} (Steam counts the playtime)");
             _steamClicked = DateTime.UtcNow;
+        _steamIgnoreUntil = DateTime.MinValue;   // bewusst neu geklickt
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"steam://rungameid/{_cfg.SteamAppId}") { UseShellExecute = true });
             AddLog(Loc.T("steam_starting"));
         }
