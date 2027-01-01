@@ -14,6 +14,20 @@ public static class SteamHelper
     /// <summary>Besteht, solange der Launcher einen Start über Steam bearbeitet. Endet er (auch durch Absturz), verschwindet es von selbst.</summary>
     private const string SessionName = @"Local\ROECommunityLauncher.SteamSession";
 
+    public static bool Running
+    {
+        get
+        {
+            try
+            {
+                if (!Mutex.TryOpenExisting(HelperName, out var m)) return false;
+                m.Dispose();
+                return true;
+            }
+            catch { return false; }   // andere Rechte: wie nicht vorhanden behandeln
+        }
+    }
+
     public static IDisposable OpenSession() => new EventWaitHandle(false, EventResetMode.ManualReset, SessionName);
 
     public static bool SessionOpen()

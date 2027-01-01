@@ -141,36 +141,39 @@ public partial class MainWindow : Window
         else FitToScreen();
         OnReady(async () =>
         {
-            await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
-            await ChatMarker.RemoveAllAsync();           // ebenso die Chat-Datei im Spielordner
-            try { _steam = await Task.Run(() => SteamLocator.FindInstalls(_cfg.SteamAppId).FirstOrDefault()); }
-            catch (Exception ex) { Services.Log.Write("steam: " + ex.Message); }
-            RefreshAll();
-            _statsTimer.Tick += async (_, _) => await StatsTickAsync();
-            _statsTimer.Start();
-            _newsTimer.Tick += async (_, _) =>
+            try
             {
+                await VoiceService.RestoreAllAsync(AddLog); // Original-DLL zurück, falls ein Absturz sie liegen ließ
+                await ChatMarker.RemoveAllAsync();           // ebenso die Chat-Datei im Spielordner
+                try { _steam = await Task.Run(() => SteamLocator.FindInstalls(_cfg.SteamAppId).FirstOrDefault()); }
+                catch (Exception ex) { Services.Log.Write("steam: " + ex.Message); }
+                RefreshAll();
+                _statsTimer.Tick += async (_, _) => await StatsTickAsync();
+                _statsTimer.Start();
+                _newsTimer.Tick += async (_, _) =>
+                {
+                    await LoadNewsAsync();
+                    // Updates auch während der Launcher offen ist erkennen (ohne erneute Rückfrage, nur Hinweis)
+                    if (_u.CheckUpdates && !_installing && UpdateService.Configured(_cfg.UpdateRepo))
+                        try { _update = await UpdateService.CheckAsync(_cfg.UpdateRepo); ShowUpdate(); }
+                        catch (Exception ex) { Services.Log.Write("update check: " + ex.Message); }
+                };
+                _newsTimer.Start();
+                if (!_u.SetupDone && !HasGame) WhenShown(OpenSetup);   // beim Start mit Windows erst, wenn das Fenster zu sehen ist
                 await LoadNewsAsync();
-                // Updates auch während der Launcher offen ist erkennen (ohne erneute Rückfrage, nur Hinweis)
-                if (_u.CheckUpdates && !_installing && UpdateService.Configured(_cfg.UpdateRepo))
-                    try { _update = await UpdateService.CheckAsync(_cfg.UpdateRepo); ShowUpdate(); }
-                    catch (Exception ex) { Services.Log.Write("update check: " + ex.Message); }
-            };
-            _newsTimer.Start();
-            if (!_u.SetupDone && !HasGame) WhenShown(OpenSetup);   // beim Start mit Windows erst, wenn das Fenster zu sehen ist
-            await LoadNewsAsync();
-            if (Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg))
-            {
-                AddLog(Loc.T("upd_done", UpdateService.Current.ToString(3)));
-                Dlg.Show(this, Loc.T("upd_done", UpdateService.Current.ToString(3)), Loc.T("upd_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
+                if (Environment.GetCommandLineArgs().Contains(UpdateInstaller.UpdatedArg))
+                {
+                    AddLog(Loc.T("upd_done", UpdateService.Current.ToString(3)));
+                    Dlg.Show(this, Loc.T("upd_done", UpdateService.Current.ToString(3)), Loc.T("upd_done_title"), MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                if (!UiTestMode.Active) _ = Task.Run(() => UpdateInstaller.Cleanup());
+                if (_u.CheckUpdates)
+                {
+                    if (IsVisible) await CheckUpdatesAsync(false);
+                    else WhenShown(async () => await CheckUpdatesAsync(false));
+                }
             }
-            if (!UiTestMode.Active) _ = Task.Run(() => UpdateInstaller.Cleanup());
-            if (_u.CheckUpdates)
-            {
-                if (IsVisible) await CheckUpdatesAsync(false);
-                else WhenShown(async () => await CheckUpdatesAsync(false));
-            }
-            SteamReady();
+            finally { SteamReady(); }   // auch nach einem Fehler: Sonst wartet der Steam-Helfer ewig
         });
     }
 
@@ -788,8 +791,26 @@ public partial class MainWindow : Window
     private bool _playStarting;
     private DateTime _serverRetryAt = DateTime.MinValue;
 
-    /// <summary>Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist.</summary>
+    /// <summary>Vom Klick bis nach dem Spielende, auch während Rückfragen: Solange gibt es keinen zweiten Start.</summary>
+    private bool _playActive;
+
+    /// <summary>
+    /// Spiel starten (Knopf SPIELEN oder Start über Steam). true, wenn das Spiel gelaufen ist. Wartet ein Steam-Helfer, zählt
+    /// Steam die Spielzeit bis zum Ende dieses Starts, egal ob ihn der Countdown oder der Knopf ausgelöst hat.
+    /// </summary>
     private async Task<bool> PlayAsync()
+    {
+        if (_playActive) return false;
+        _playActive = true;
+        _steamPending = false;   // ein noch wartender Start über Steam ist damit erledigt, seine Spielzeit zählt mit
+        _steamClicked = DateTime.MinValue;
+        _steamTimer.Stop();   // SPIELEN während des Countdowns: gleich los
+        SteamBanner.Visibility = Visibility.Collapsed;
+        try { return await PlayOnceAsync(); }
+        finally { _playActive = false; EndSteamSession(); }
+    }
+
+    private async Task<bool> PlayOnceAsync()
     {
         if (UiTestMode.Active) { UiTestMode.Log("PLAY blocked (no game start in UI test mode)"); return false; }
         if (_busy || _installing || _playStarting) return false;
@@ -810,13 +831,8 @@ public partial class MainWindow : Window
         // Wer schon ein Konto hat, legt oft nur aus Versehen ein weiteres an: nachfragen, Vorauswahl ist Abbrechen
         if (item?.Account == null && ExistingAccounts(AccountBox.Items.OfType<AccountItem>().Select(i => i.Account)) is { Length: > 0 } names)
         {
-            _playStarting = true;   // solange der Dialog offen ist, darf kein zweiter Start beginnen (Countdown über Steam)
-            try
-            {
-                if (Dlg.Show(this, Loc.T("dlg_newacct_ask", names), Loc.T("dlg_newacct_title"), MessageBoxButton.YesNo, MessageBoxImage.Question,
-                    MessageBoxResult.No, Loc.T("dlg_newacct_yes"), Loc.T("btn_cancel")) != MessageBoxResult.Yes) return false;
-            }
-            finally { _playStarting = false; }
+            if (Dlg.Show(this, Loc.T("dlg_newacct_ask", names), Loc.T("dlg_newacct_title"), MessageBoxButton.YesNo, MessageBoxImage.Question,
+                MessageBoxResult.No, Loc.T("dlg_newacct_yes"), Loc.T("btn_cancel")) != MessageBoxResult.Yes) return false;
         }
 
         if (_s.Firewall == null)
@@ -950,8 +966,20 @@ public partial class MainWindow : Window
     private async Task InstallUpdateAsync()
     {
         if (_update == null || _installing) return;
-        if (_busy) { Dlg.Show(this, Loc.T("upd_game_running"), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        if (_busy || _playActive) { Dlg.Show(this, Loc.T("upd_game_running"), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Information); return; }
         _installing = true;
+        // Der Steam-Helfer läuft aus demselben Ordner und hält die Programmdateien fest: erst beenden lassen
+        _steamTimer.Stop();
+        SteamBanner.Visibility = Visibility.Collapsed;
+        _steamPending = false;
+        EndSteamSession();
+        for (var i = 0; i < 25 && SteamHelper.Running; i++) await Task.Delay(200);
+        if (SteamHelper.Running)   // das Spiel läuft noch, der Launcher wurde zwischendurch neu geöffnet
+        {
+            _installing = false;
+            Dlg.Show(this, Loc.T("upd_game_running"), Loc.T("upd_prompt_title"), MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
         UpdateNowButton.IsEnabled = SideUpdateButton.IsEnabled = PlayButton.IsEnabled = false;
         // Der Balken steht auf der Spielen-Seite und in den Einstellungen, egal von wo aus das Update gestartet wurde.
         UpdateBanner.Visibility = Visibility.Visible;

@@ -130,6 +130,8 @@ public partial class MainWindow
     {
         BringToFront();
         if (_steamSession != null) return;   // läuft schon
+        // Mit SPIELEN ist schon ein Start unterwegs (oder das Spiel läuft): nur noch die Spielzeit mitzählen lassen
+        if (_playActive) { _steamSession = SteamHelper.OpenSession(); return; }
         if (_steamReady) StartFromSteam();
         else { _steamPending = true; _steamSession = SteamHelper.OpenSession(); }
     }
@@ -148,17 +150,18 @@ public partial class MainWindow
         // Gerade selbst „Über Steam“ geklickt: gleich los. Aus Steam heraus bleibt Zeit zum Abbrechen.
         var clicked = DateTime.UtcNow - _steamClicked < TimeSpan.FromMinutes(2);
         _steamClicked = DateTime.MinValue;
-        if (_busy || _installing) { EndSteamSession(); return; }
-        if (!HasGame || SelectedServer == null)
+        _steamSession ??= SteamHelper.OpenSession();
+        if (_playActive) return;
+        if (_installing || !HasGame || SelectedServer == null)
         {
-            AddLog(Loc.T("steam_notready"));
-            EndSteamSession();
+            ActivityLog.Sys("start from Steam refused: " + (_installing ? "update is being installed" : "game folder or server missing"));
+            if (!_installing) AddLog(Loc.T("steam_notready"));
+            RefuseSteam();
             return;
         }
-        _steamSession ??= SteamHelper.OpenSession();
         ShowPage("play");
         ActivityLog.Sys($"start from Steam ({SteamArg})");
-        if (clicked) { _ = PlayFromSteamAsync(); return; }
+        if (clicked) { _ = PlayAsync(); return; }
         _steamLeft = SteamDelaySeconds;
         SteamBannerText.Text = Loc.T("steam_count", _steamLeft);
         SteamBanner.Visibility = Visibility.Visible;
@@ -171,13 +174,15 @@ public partial class MainWindow
         if (_steamLeft > 0) { SteamBannerText.Text = Loc.T("steam_count", _steamLeft); return; }
         _steamTimer.Stop();
         SteamBanner.Visibility = Visibility.Collapsed;
-        await PlayFromSteamAsync();
+        await PlayAsync();
     }
 
-    private async Task PlayFromSteamAsync()
+    /// <summary>Kein Start möglich: kurz bestehen lassen, damit der Helfer es sieht und gleich endet, statt 30 s zu warten.</summary>
+    private async void RefuseSteam()
     {
-        try { await PlayAsync(); }
-        finally { EndSteamSession(); }
+        var session = _steamSession;
+        await Task.Delay(1500);
+        if (ReferenceEquals(session, _steamSession) && !_playActive) EndSteamSession();
     }
 
     /// <summary>Der Helfer merkt das Ende und beendet sich; für Steam ist das Spiel damit vorbei.</summary>
@@ -219,7 +224,7 @@ public partial class MainWindow
     /// </summary>
     private void SteamPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (_busy || _installing || _steamTimer.IsEnabled) return;
+        if (_playActive || _busy || _installing || _steamTimer.IsEnabled) return;
         var (state, current) = SteamSetup();
         if (state == SteamLaunchSetup.NoSteam)
         {
