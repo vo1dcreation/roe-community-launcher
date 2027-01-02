@@ -25,6 +25,27 @@
       "link": "https://discord.gg/ringofelysium?event=1588639234879791258"
     },
     {
+      "id": "new-ranks-2027",
+      "type": "info",
+      "date": "2027-01-02",
+      "link": "https://roelauncher.com/#board",
+      "image": "images/new-ranks-2027.jpg",
+      "title": {
+        "de": "Neues Jahr, neue Rangliste",
+        "en": "New year, new leaderboards",
+        "zh": "新的一年，全新排行榜",
+        "ru": "Новый год, новая таблица лидеров",
+        "ar": "عام جديد، ترتيب جديد"
+      },
+      "text": {
+        "de": "Barrufet hat zum neuen Jahr die Ranglisten und Statistiken auf roe-os.de zurückgesetzt. Alle starten wieder bei null, und das bleibt jetzt erst mal eine Weile so.\n\n• Nach dem Match siehst du, wie viel Rang- und Kill-Wertung du wirklich gewonnen oder verloren hast\n• Jede Warteschlange wird jetzt mit Bots aufgefüllt\n• Auch FPP startet, wenn sonst niemand da ist, dann nur mit Bots. Such also ruhig öfter FPP!\n\nWie es mit den Bots weitergeht, wird noch überlegt.\n\nViel Spaß beim Klettern!",
+        "en": "For the new year, Barrufet has reset the leaderboards and stats on roe-os.de. Everyone starts from zero again, and it will stay that way for a while.\n\n• After a match you now see the real rank and kill rating you gained or lost\n• Every matchmaking queue now gets filled up with bots\n• FPP now also starts when nobody else is around, then with bots only. So go ahead and queue FPP more often!\n\nHow the bots will be adjusted in the future is still being decided.\n\nHave fun climbing!",
+        "zh": "新年之际，Barrufet 重置了 roe-os.de 的排行榜和统计数据。所有人重新从零开始，并且短期内不会再次重置。\n\n• 对局结束后，你会看到本局实际获得或失去的排名分和击杀分\n• 现在每个匹配队列都会用机器人补满\n• 即使没有其他玩家，FPP 现在也会开始，此时对手全部是机器人。欢迎多多匹配 FPP！\n\n今后机器人如何调整还在考虑中。\n\n祝大家冲榜愉快！",
+        "ru": "К новому году Barrufet сбросил таблицы лидеров и статистику на roe-os.de. Все снова начинают с нуля, и в ближайшее время нового сброса не будет.\n\n• После матча теперь видно, сколько рейтинга за место и за убийства вы действительно получили или потеряли\n• Каждая очередь теперь дополняется ботами\n• FPP теперь запускается, даже если других игроков нет, тогда только с ботами. Так что смело ищите матчи FPP чаще!\n\nКак настроить ботов в будущем, пока обсуждается.\n\nУдачи в борьбе за вершину!",
+        "ar": "بمناسبة العام الجديد أعاد Barrufet ضبط قوائم الترتيب والإحصاءات على roe-os.de. يبدأ الجميع من الصفر من جديد، وسيبقى الأمر كذلك لفترة.\n\n• بعد المباراة ترى الآن مقدار تقييم الترتيب وتقييم القتل الذي كسبته أو خسرته فعلًا\n• كل قائمة انتظار تُكمَّل الآن بالبوتات\n• يبدأ FPP الآن حتى إن لم يكن هناك لاعبون آخرون، وعندها مع البوتات فقط. فلا تتردد في البحث عن مباريات FPP أكثر!\n\nما زال التفكير جاريًا في كيفية ضبط البوتات مستقبلًا.\n\nنتمنى لكم تسلّقًا ممتعًا!"
+      }
+    },
+    {
       "id": "new-year-2027",
       "type": "info",
       "date": "2026-12-31",
